@@ -203,7 +203,7 @@ export const ModalLocationFilter = props => {
             <LocationItem>
               <InputWrapper>
                 <InputPlaceholder isShow={inputCity != ''}>
-                  Tỉnh / thành <span>*</span>
+                  Tỉnh / thành
                 </InputPlaceholder>
 
                 <InputSelect value={inputCity} handleClick={openCitiesModal} />
@@ -214,7 +214,7 @@ export const ModalLocationFilter = props => {
                   isShow={inputDistrict != ''}
                   className={inputCity != '' ? '' : 'disable'}
                 >
-                  Quận / huyện <span>*</span>
+                  Quận / huyện
                 </InputPlaceholder>
 
                 <InputSelect

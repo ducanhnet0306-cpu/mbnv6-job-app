@@ -236,10 +236,7 @@ export const FilterItem = props => {
   return (
     <>
       <InputWrapper>
-        <InputPlaceholder isShow={label != ''}>
-          {item.label}
-          <span>*</span>
-        </InputPlaceholder>
+        <InputPlaceholder isShow={label != ''}>{item.label}</InputPlaceholder>
         <InputSelect
           value={label}
           isDisable={false}
