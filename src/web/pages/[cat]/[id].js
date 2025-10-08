@@ -76,7 +76,7 @@ const Detail = props => {
   }
 
   const canonical = Resources.url.rootUrl + detail.url;
-  const imgDefaultSrc = `${Resources.images.staticUrl}/images/category-${detail.category_id}.png`;
+  const imgDefaultSrc = Resources.images.og_image;
   const preloads = [];
   let firstImg = imgDefaultSrc;
   if (detail.images && detail.images.length > 0) {
