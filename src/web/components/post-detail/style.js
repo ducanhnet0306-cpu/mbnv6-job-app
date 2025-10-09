@@ -555,6 +555,7 @@ export const MoreOptions = styled.div`
   overflow: hidden;
   cursor: pointer;
   width: max-content;
+  z-index: 5;
 
   ${props =>
     props.scrollOver
