@@ -10,32 +10,40 @@ export const isBrowser = typeof window !== 'undefined';
 export const numberOnly = value => value.replace(/[^0-9]/g, '');
 
 let scrollbarWidth = 0;
+let scrollPosition = 0;
 export const bodyOverflow = active => {
+  const w = window;
+  const d = document;
+  const de = d.documentElement;
+  const db = d.body;
+
   if (active) {
-    // Phải tính scrollbarWidth trước khi set overflow hidden vì lúc đó k còn scrollbar.
+    scrollPosition = w.scrollY || w.pageYOffset || de.scrollTop || 0;
+
     if (scrollbarWidth === 0) {
-      scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      scrollbarWidth = w.innerWidth - de.clientWidth;
     }
 
-    document.body.style.setProperty('overflow', 'hidden');
+    db.style.position = 'fixed';
+    db.style.top = `-${scrollPosition}px`;
+    db.style.left = '0';
+    db.style.right = '0';
+    db.style.width = '100%';
+    db.style.overflow = 'hidden';
+
     if (
       window.innerWidth > Constant.layout.width.lg &&
-      document.body.scrollHeight > document.documentElement.clientHeight
+      db.scrollHeight > de.clientHeight
     ) {
       const scrollbarWidthAsString = `${scrollbarWidth}px`;
-      document.body.style.setProperty('padding-right', scrollbarWidthAsString);
-      document.documentElement.style.setProperty(
-        '--missing-scrollbar-width',
-        scrollbarWidthAsString
-      );
+      db.style.setProperty('padding-right', scrollbarWidthAsString);
+      de.style.setProperty('--missing-scrollbar-width', scrollbarWidthAsString);
     }
   } else {
+    // Reset
     scrollbarWidth = 0;
-    document.documentElement.style.setProperty(
-      '--missing-scrollbar-width',
-      '0px'
-    );
-    document.body.removeAttribute('style');
+    de.style.setProperty('--missing-scrollbar-width', '0px');
+    db.removeAttribute('style');
   }
 };
 
