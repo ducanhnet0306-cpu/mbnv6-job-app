@@ -377,7 +377,7 @@ export const CardItem = ({
               className="logo"
             />
 
-            {item.expired_24h && (
+            {item.is_expired && (
               <ClassifiedExpired>
                 <img src="/icons/32/clock.svg" alt="" />
                 <span>Tin hết hạn</span>
