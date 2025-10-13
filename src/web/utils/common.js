@@ -43,12 +43,17 @@ export const bodyOverflow = active => {
     }
   } else {
     // Reset
-    if (scrollPosition !== 0) {
-      scrollbarWidth = 0;
-      de.style.setProperty('--missing-scrollbar-width', '0px');
-      db.removeAttribute('style');
-      w.scrollTo(0, scrollPosition);
-      scrollPosition = 0;
+    const currentScrollPosition = scrollPosition;
+
+    scrollbarWidth = 0;
+    de.style.setProperty('--missing-scrollbar-width', '0px');
+    db.removeAttribute('style');
+    scrollPosition = 0;
+
+    if (currentScrollPosition > 0) {
+      requestAnimationFrame(() => {
+        w.scrollTo(0, currentScrollPosition);
+      });
     }
   }
 };
