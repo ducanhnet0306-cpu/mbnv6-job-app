@@ -18,7 +18,9 @@ export const bodyOverflow = active => {
   const db = d.body;
 
   if (active) {
-    scrollPosition = w.scrollY || w.pageYOffset || de.scrollTop || 0;
+    if (scrollPosition === 0) {
+      scrollPosition = w.scrollY || 0;
+    }
 
     if (scrollbarWidth === 0) {
       scrollbarWidth = w.innerWidth - de.clientWidth;
@@ -41,9 +43,13 @@ export const bodyOverflow = active => {
     }
   } else {
     // Reset
-    scrollbarWidth = 0;
-    de.style.setProperty('--missing-scrollbar-width', '0px');
-    db.removeAttribute('style');
+    if (scrollPosition !== 0) {
+      scrollbarWidth = 0;
+      de.style.setProperty('--missing-scrollbar-width', '0px');
+      db.removeAttribute('style');
+      w.scrollTo(0, scrollPosition);
+      scrollPosition = 0;
+    }
   }
 };
 
