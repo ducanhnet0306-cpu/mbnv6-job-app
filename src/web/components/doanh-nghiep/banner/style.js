@@ -2,6 +2,10 @@ import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const SlideWrapper = styled.div`
+  max-height: 284px;
+  ${device.down.md`
+    max-height: 184px;
+  `}
   .slick-list {
     overflow: hidden;
   }
@@ -22,10 +26,11 @@ export const SlideWrapper = styled.div`
 
 export const BannerItem = styled.div`
   width: 1136px !important;
-  min-height: 185px;
+  height: 284px;
 
   ${device.down.md`
     width: 100vw !important;
+    height: 184px;
   `}
 
   img {

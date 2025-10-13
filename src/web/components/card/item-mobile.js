@@ -215,6 +215,17 @@ const JobCompany = styled.div`
   }
 `;
 
+const LogoWrapper = styled.div`
+  position: relative;
+  width: 88px;
+  height: 88px;
+
+  ${device.down.md`
+    width: 64px;
+    height: 64px;
+  `}
+`;
+
 const CompanyLogo = styled.img`
   width: 88px;
   height: 88px;
@@ -228,6 +239,32 @@ const CompanyLogo = styled.img`
     width: 64px;
     height: 64px;
   `}
+`;
+
+const ClassifiedExpired = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #00000080;
+  border-radius: 8px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  > img {
+    width: 16px;
+    height: 16px;
+  }
+
+  > span {
+    font-size: 10px;
+    line-height: 150%;
+    color: #ffffff;
+  }
 `;
 
 const TitleWrapper = styled.div`
@@ -325,12 +362,21 @@ export const CardItemMobile = ({
         )}
 
         <JobCompany isUrgent={isUrgent}>
-          <CompanyLogo
-            isUrgent={isUrgent}
-            src={item.company_image || defaultLogo}
-            alt="Company avatar"
-            className="logo"
-          />
+          <LogoWrapper>
+            <CompanyLogo
+              isUrgent={isUrgent}
+              src={item.company_image || defaultLogo}
+              alt="Company avatar"
+              className="logo"
+            />
+
+            {item.is_expired && (
+              <ClassifiedExpired>
+                <img src="/icons/32/clock.svg" alt="" />
+                <span>Tin hết hạn</span>
+              </ClassifiedExpired>
+            )}
+          </LogoWrapper>
 
           <TitleWrapper>
             <Title>

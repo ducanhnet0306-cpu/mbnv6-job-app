@@ -187,7 +187,7 @@ export const SuggestPosting = styled.div`
   bottom: 0;
   box-shadow: 0px -1px 5px 0px #0000001a;
   background: #ffffff;
-  width: 100%;
+  width: calc(100% - var(--missing-scrollbar-width, 0px));
   z-index: 90;
   display: flex;
   justify-content: space-around;

@@ -14,8 +14,14 @@ import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import queryString from 'query-string';
 import SuggestionCandidateInfo from './popup';
-import { recruiterServices, userServices } from '@/services';
+import {
+  filterServices,
+  getApiResp,
+  recruiterServices,
+  userServices
+} from '@/services';
 import { userAction } from '@/context/actions/user-action';
+import { defaultValueCandidate } from '@/components/candidates-listing/data';
 
 const defaultValue = {
   changed_at: 0,
@@ -102,17 +108,24 @@ const CandidatesSuggestion = ({
     toastUnimplementFeature();
   };
 
-  const clickMore = () => {
+  const clickMore = async () => {
     const params = {
-      ...defaultValue,
+      ...defaultValueCandidate,
       city_id: classified.city_id,
       job_types: classified.job_types[0]
     };
 
-    router.push({
-      pathname: Resources.pages.candidates,
-      hash: queryString.stringify(params)
-    });
+    const filterValuesResp = await getApiResp(
+      filterServices.getFilterCandidatesValues,
+      params
+    );
+
+    if (filterValuesResp) {
+      router.push(filterValuesResp.url, undefined, {
+        shallow: false,
+        scroll: true
+      });
+    }
   };
 
   const handleModalDetail = () => {

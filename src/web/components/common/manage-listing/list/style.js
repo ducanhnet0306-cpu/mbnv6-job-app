@@ -496,17 +496,25 @@ const RenderExpand = ({
     }
   });
 
-  const handleClickButton = item => {
+  const handleClickButton = async item => {
     switch (item.code) {
       case Constant.manage_listing.keyCode.edit: {
         const isDelete = isDeleteCateManage();
         if (isDelete) {
           return;
         }
-        if (classified?.source_id === Constant.sourceId.mbn) {
-          window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+        const checkBlockResp = await classifiedServices.editCheckBlock({
+          classified_id: classified.id
+        });
+
+        if (checkBlockResp.success) {
+          if (classified?.source_id === Constant.sourceId.mbn) {
+            window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+          } else {
+            router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
+          }
         } else {
-          router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
+          toast.error(checkBlockResp.error?.message || Resources.generalError);
         }
 
         break;
@@ -732,7 +740,7 @@ const RenderExpandMobile = ({
     return () => bodyOverflow(false);
   }, [expand]);
 
-  const handleClickButton = item => {
+  const handleClickButton = async item => {
     switch (item.code) {
       case Constant.manage_listing.keyCode.edit: {
         const isDelete = isDeleteCateManage();
@@ -740,10 +748,18 @@ const RenderExpandMobile = ({
           setExpand(false);
           return;
         }
-        if (classified?.source_id === Constant.sourceId.mbn) {
-          window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+        const checkBlockResp = await classifiedServices.editCheckBlock({
+          classified_id: classified.id
+        });
+
+        if (checkBlockResp.success) {
+          if (classified?.source_id === Constant.sourceId.mbn) {
+            window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
+          } else {
+            router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
+          }
         } else {
-          router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
+          toast.error(checkBlockResp.error?.message || Resources.generalError);
         }
         break;
       }
@@ -2245,13 +2261,13 @@ export const BoxError = ({ message, item }) => {
 
   const handleClickButton = async (item, type) => {
     if (type === 'new') {
-      const resp = await classifiedServices.postingCheckBlock();
+      const resp = await classifiedServices.postingCheckBlock({ site_id: 3 });
       if (resp.success) {
         router.push(Resources.pages.postingFlow);
       } else {
         toast.error(
           resp.error?.message ||
-            'Bạn đã vượt quá 10 tin nháp. Vui lòng mua dịch vụ cho các tin này và thử lại.'
+            'Vượt quá 10 tin chưa mua dịch vụ. Tài khoản của bạn bị khóa đăng tin.'
         );
       }
     } else {

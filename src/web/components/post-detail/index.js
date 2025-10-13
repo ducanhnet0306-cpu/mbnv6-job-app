@@ -26,10 +26,15 @@ import {
   MoreOptions,
   Option,
   NoteService,
-  ContentWrapper,
-  NoteServiceWrapper,
   BlockTime,
   WrapperBlockTime,
+  TitleBoxMain,
+  BoxExpired,
+  NoticeContent,
+  WrapperExpire,
+  SimilarBoxExpired,
+  SimilarBoxExpiredList,
+  ArrowButtons,
   BannerPosting,
   Banner,
   Click
@@ -45,7 +50,7 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
-import { getDetailListingGA } from '@/utils/ga';
+import { getDetailListingGA, getSelectJobGA } from '@/utils/ga';
 import { allowShowContact, classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
@@ -65,6 +70,9 @@ import { useRouter } from 'next/router';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { device } from '@/styles/break-points';
+import styled from 'styled-components';
+import CommonJobItemHome from '../common/common-job-item-home';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -81,6 +89,53 @@ const notRenderParams = [
   'Các quyền lợi khác',
   'Tên công ty'
 ];
+
+const NoteServiceWrapper = styled.div`
+  ${device.down.md`
+  background: #ffffff;
+    padding: 16px 16px 0;
+  `}
+`;
+
+const ContentWrapper = styled.div`
+  padding: 29px 12px 29px 114px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .title {
+    font-weight: 600;
+    color: #02296a !important;
+    font-size: 16px !important;
+    ${device.down.md`
+      font-size: 12px !important;
+    `}
+  }
+
+  .content {
+    font-size: 14px;
+    line-height: 150%;
+    color: #212325;
+
+    ${device.down.md`
+      font-size: 10px;
+    `}
+  }
+
+  button {
+    width: fit-content;
+    background: #ffffff;
+    border: 1px solid #e3e3e5;
+    border-radius: 8px;
+    padding: 3px 12px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  ${device.down.md`
+    padding: 16px 8px 16px 106px;
+  `}
+`;
 
 const PostDetail = ({
   detail = {},
@@ -165,11 +220,35 @@ const PostDetail = ({
   }, [showShareMethod]);
 
   useEffect(() => {
+    let timeScroll = null;
+    if (!window.scrollY) {
+      const boxExpiredElement = document.getElementById('box-expired');
+      const boxExpiredRect = boxExpiredElement?.getBoundingClientRect();
+
+      const header = document.getElementById('header-wrapper');
+      const headerRect = header?.getBoundingClientRect();
+
+      if (boxExpiredRect && headerRect.top > boxExpiredRect?.height)
+        timeScroll = setTimeout(() => {
+          setScrollOver(true);
+        }, 0);
+    }
+    return () => timeScroll && clearTimeout(timeScroll);
+  }, []);
+
+  useEffect(() => {
     const onScroll = event => {
       // 100px của header + breadcrumbs
       const offset = 100;
       const pinnedOffset = pinnedRef.current?.offsetTop + offset;
-      if (window.scrollY > pinnedOffset) {
+      const boxExpiredElement = document.getElementById('box-expired');
+      const boxExpiredRect = boxExpiredElement?.getBoundingClientRect();
+      const heightScroll = pinnedOffset + boxExpiredRect?.height || 0;
+
+      if (
+        window.scrollY > heightScroll ||
+        boxExpiredRect?.bottom > window.innerHeight - offset
+      ) {
         setScrollOver(true);
       } else {
         setScrollOver(false);
@@ -426,14 +505,39 @@ const PostDetail = ({
   ];
 
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
-
   const isJobDelete = detail?.is_job_delete || false;
+  const isExpiredOver30 = detail?.expired_over_30d || false;
+
+  const handleScrollToBoxPosting = () => {
+    const header = document.getElementById('header-wrapper');
+    setTimeout(() => {
+      window.scrollTo({
+        top: header.offsetTop - 20,
+        behavior: 'smooth'
+      });
+    }, 0);
+  };
+
+  const onTrackingGA = (item, post_listing) => {
+    const data = getSelectJobGA(item, categoryConfig);
+    dataLayer.push({
+      ...data,
+      post_listing
+    });
+  };
 
   return (
     <Container>
       <PostInfoWrapper>
+        {isExpiredOver30 && (
+          <ViewNotifyExpiredOver30
+            action={handleScrollToBoxPosting}
+            onTrackingGA={onTrackingGA}
+            similars={similars.slice(0, 9)}
+          />
+        )}
         <MainInfo>
-          <JobHeaderWrapper>
+          <JobHeaderWrapper id="header-wrapper">
             <JobHeaderInfo>
               <PostTitle>{detail.title}</PostTitle>
 
@@ -593,6 +697,28 @@ const PostDetail = ({
             <div ref={pinnedRef} />
           </JobHeaderWrapper>
 
+          {!detail.allow_apply && !isExpiredOver30 && (
+            <>
+              <SplitLine heightDesktop={16} heightMobile={0} />
+              <NoteServiceWrapper>
+                <NoteService>
+                  <img src="/images/oops-v2.png" alt="" />
+
+                  <ContentWrapper>
+                    <div className="content title">
+                      Tin này đã hết hạn nhưng có thể vẫn còn giá trị giao dịch
+                      hoặc tham khảo.
+                    </div>
+                    <div className="content">
+                      Hãy sử dụng công cụ tìm kiếm để tìm những tin đang mới
+                      nhất.
+                    </div>
+                  </ContentWrapper>
+                </NoteService>
+              </NoteServiceWrapper>
+            </>
+          )}
+
           <SplitLine heightDesktop={16} heightMobile={0} />
 
           <JobBodyWrapper>
@@ -700,38 +826,12 @@ const PostDetail = ({
               <ReportViolation detail={detail || {}} />
             </JobBodyMain>
           </JobBodyWrapper>
-
           <SplitLine heightDesktop={16} heightMobile={0} />
 
-          {!isMobile && (
-            <BannerPosting>
-              <Banner />
-              <Click href={Resources.pages.postingFlow}>
-                Đăng tin miễn phí
-              </Click>
-            </BannerPosting>
-          )}
-
-          {!detail.allow_apply && (
-            <>
-              <SplitLine heightDesktop={38} heightMobile={0} />
-              <NoteServiceWrapper>
-                <NoteService>
-                  <img src="/images/oops.png" alt="" />
-
-                  <ContentWrapper>
-                    <div className="content title">
-                      Tin đăng này đã hết hạn dịch vụ!!!
-                    </div>
-                    <div className="content">
-                      Có thể bạn vẫn sẽ trao đổi được với người đăng. Nhưng đừng
-                      chọn tin hết hạn quá lâu bạn nhé!
-                    </div>
-                  </ContentWrapper>
-                </NoteService>
-              </NoteServiceWrapper>
-            </>
-          )}
+          <BannerPosting className="pc-only">
+            <Banner />
+            <Click href={Resources.pages.postingFlow}>Đăng tin miễn phí</Click>
+          </BannerPosting>
 
           {/* <SplitLine heightDesktop={16} heightMobile={0} /> */}
 
@@ -783,3 +883,101 @@ const PostDetail = ({
 };
 
 export default PostDetail;
+
+const ViewNotifyExpiredOver30 = ({ action, onTrackingGA, similars }) => {
+  const [list, setList] = useState(similars);
+  const [page, setPage] = useState(1);
+  const totalPage = Math.max(Math.round(similars.length / 3), 0);
+
+  const sliceSimilars = page => {
+    const from = (page - 1) * 3;
+    return similars.slice(from, from + 3);
+  };
+
+  const onGetPrevs = () => {
+    if (page > 1) {
+      const newPage = page - 1;
+      setPage(newPage);
+      setList(sliceSimilars(newPage));
+    }
+  };
+
+  const onGetNexts = () => {
+    if (page < totalPage) {
+      const newPage = page + 1;
+      setPage(newPage);
+      setList(sliceSimilars(newPage));
+    }
+  };
+  return (
+    <BoxExpired id="box-expired">
+      <ViewNotifyExpired
+        topText="Tin đăng này đã hết hạn trên Vieclam.net"
+        bottomText="Bạn có thể tham khảo những gợi ý dưới đây hoặc sử dụng công cụ tìm
+              kiếm trên website để tìm những tin đăng mới nhất."
+        action={action}
+        isOver30={true}
+      />
+
+      {list?.length > 0 && (
+        <>
+          <SimilarBoxExpired>
+            <div className="top">
+              <h3 className="title">Việc làm dành cho bạn</h3>
+
+              <ArrowButtons className="arrow-button">
+                <button type="button" onClick={onGetPrevs} disabled={page < 2}>
+                  <img alt="" src="/icons/similar-arrow-left.svg" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onGetNexts}
+                  disabled={page === totalPage}
+                >
+                  <img alt="" src="/icons/similar-arrow-right.svg" />
+                </button>
+              </ArrowButtons>
+            </div>
+            <SimilarBoxExpiredList>
+              {list.map((item, index) => {
+                if (index >= 3) {
+                  item = {
+                    ...item,
+                    pcOnly: true
+                  };
+                }
+                return (
+                  <CommonJobItemHome
+                    key={item.id}
+                    item={item}
+                    onTrackingGA={onTrackingGA}
+                    post_listing={Constant.ga.post_list_name.similar}
+                  />
+                );
+              })}
+            </SimilarBoxExpiredList>
+          </SimilarBoxExpired>
+          <SplitLine heightDesktop={2} heightMobile={1} bgrcolor="#ECEDEF" />
+          <TitleBoxMain>Nội dung tin đăng:</TitleBoxMain>
+        </>
+      )}
+    </BoxExpired>
+  );
+};
+
+const ViewNotifyExpired = ({ topText, bottomText, action, isOver30 }) => (
+  <WrapperExpire isOver30={isOver30}>
+    <NoticeContent>
+      <img src="/images/detail/oops.png" alt="" />
+      <div className="description">
+        <div className="content">
+          <p className="special">{topText}</p>
+          <p>{bottomText}</p>
+        </div>
+        <div className="button-scroll" onClick={() => action()}>
+          Xem nội dung tin đăng
+        </div>
+      </div>
+    </NoticeContent>
+  </WrapperExpire>
+);

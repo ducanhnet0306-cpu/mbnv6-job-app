@@ -58,7 +58,7 @@ const SimilarPost = ({ items = [], categoryConfig }) => {
   return (
     <SimilarPostWrapper>
       <SimilarPostHeader>
-        <h3>Việc làm tương tự</h3>
+        <h3>Việc làm dành cho bạn</h3>
 
         <ArrowButtons>
           <button type="button" onClick={onGetPrevs} disabled={page < 2}>

@@ -4,10 +4,20 @@ import styled from 'styled-components';
 export const BannerWrapper = styled.div``;
 
 export const SlideWrapper = styled.div`
+  max-height: 296px;
+  ${device.down.md`
+    max-height: 184px;
+  `}
+
   .slick-list {
+    ${device.up.md`
+    border-radius: 16px;
+  `}
     overflow: hidden;
   }
+
   .slick-track {
+    height: 100%;
     display: flex;
   }
 
@@ -30,10 +40,11 @@ export const SlideWrapper = styled.div`
 
 export const BannerItem = styled.div`
   width: 1184px !important;
-  min-height: 185px;
+  height: 296px;
 
   ${device.down.md`
-    width: 100vw !important;
+   width: 100vw !important;
+    height: 184px;
   `}
 
   img {

@@ -78,8 +78,7 @@ export const SidebarDetail = ({
   const {
     state: {
       user: { authorized, favoriteClassifieds, jobseeker, self }
-    },
-    dispatch
+    }
   } = useAppContext();
 
   const [leftParams, setLeftParams] = useState([]);
@@ -432,6 +431,26 @@ export const SidebarDetail = ({
       <DetailBody className="mb-scroll-y" maxHeight={bodyMaxHeight}>
         {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
         <DetailBodyMain>
+          {!detail.allow_apply && !detail.expired_over_30d && (
+            <>
+              <NoteServiceWrapper>
+                <NoteService>
+                  <img src="/images/oops-v2.png" alt="" />
+
+                  <ContentWrapper style={{ padding: '16px 16px 16px 114px' }}>
+                    <div className="content title">
+                      Tin này đã hết hạn nhưng có thể vẫn còn giá trị giao dịch
+                      hoặc tham khảo.
+                    </div>
+                    <div className="content">
+                      Hãy sử dụng công cụ tìm kiếm để tìm những tin đang mới
+                      nhất.
+                    </div>
+                  </ContentWrapper>
+                </NoteService>
+              </NoteServiceWrapper>
+            </>
+          )}
           <DetailBlock>
             <h3>Thông tin cơ bản</h3>
 
@@ -514,27 +533,6 @@ export const SidebarDetail = ({
               </div>
             ))}
           </BlockTime>
-
-          {!detail.allow_apply && (
-            <>
-              <SplitLine heightDesktop={8} heightMobile={0} />
-              <NoteServiceWrapper>
-                <NoteService>
-                  <img src="/images/oops.png" alt="" />
-
-                  <ContentWrapper style={{ padding: '20px 100px 20px 116px' }}>
-                    <div className="content title">
-                      Tin đăng này đã hết hạn dịch vụ!!!
-                    </div>
-                    <div className="content">
-                      Có thể bạn vẫn sẽ trao đổi được với người đăng. Nhưng đừng
-                      chọn tin hết hạn quá lâu bạn nhé!
-                    </div>
-                  </ContentWrapper>
-                </NoteService>
-              </NoteServiceWrapper>
-            </>
-          )}
           {/* <ButtonWrapper>
             <Button onClick={onLike} mobileSize="medium">
               <img alt="save" src="/icons/favorite.svg" />

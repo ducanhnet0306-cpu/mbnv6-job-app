@@ -10,32 +10,51 @@ export const isBrowser = typeof window !== 'undefined';
 export const numberOnly = value => value.replace(/[^0-9]/g, '');
 
 let scrollbarWidth = 0;
+let scrollPosition = 0;
 export const bodyOverflow = active => {
+  const w = window;
+  const d = document;
+  const de = d.documentElement;
+  const db = d.body;
+
   if (active) {
-    // Phải tính scrollbarWidth trước khi set overflow hidden vì lúc đó k còn scrollbar.
-    if (scrollbarWidth === 0) {
-      scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    if (scrollPosition === 0) {
+      scrollPosition = w.scrollY || 0;
     }
 
-    document.body.style.setProperty('overflow', 'hidden');
+    if (scrollbarWidth === 0) {
+      scrollbarWidth = w.innerWidth - de.clientWidth;
+    }
+
+    db.style.position = 'fixed';
+    db.style.top = `-${scrollPosition}px`;
+    db.style.left = '0';
+    db.style.right = '0';
+    db.style.width = '100%';
+    db.style.overflow = 'hidden';
+
     if (
       window.innerWidth > Constant.layout.width.lg &&
-      document.body.scrollHeight > document.documentElement.clientHeight
+      db.scrollHeight > de.clientHeight
     ) {
       const scrollbarWidthAsString = `${scrollbarWidth}px`;
-      document.body.style.setProperty('padding-right', scrollbarWidthAsString);
-      document.documentElement.style.setProperty(
-        '--missing-scrollbar-width',
-        scrollbarWidthAsString
-      );
+      db.style.setProperty('padding-right', scrollbarWidthAsString);
+      de.style.setProperty('--missing-scrollbar-width', scrollbarWidthAsString);
     }
   } else {
+    // Reset
+    const currentScrollPosition = scrollPosition;
+
     scrollbarWidth = 0;
-    document.documentElement.style.setProperty(
-      '--missing-scrollbar-width',
-      '0px'
-    );
-    document.body.removeAttribute('style');
+    de.style.setProperty('--missing-scrollbar-width', '0px');
+    db.removeAttribute('style');
+    scrollPosition = 0;
+
+    if (currentScrollPosition > 0) {
+      requestAnimationFrame(() => {
+        w.scrollTo(0, currentScrollPosition);
+      });
+    }
   }
 };
 
@@ -788,4 +807,21 @@ export const toPascalCaseWithSpaces = str => {
     .split(' ')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
+};
+
+export const isMoreThan24Hours = datetimeString => {
+  try {
+    const givenDate = new Date(datetimeString);
+
+    const now = new Date();
+
+    const timeDifference = now.getTime() - givenDate.getTime();
+
+    const twentyFourHoursInMs = 24 * 60 * 60 * 1000;
+
+    return timeDifference > twentyFourHoursInMs;
+  } catch (error) {
+    console.error('Lỗi khi parse datetime:', error);
+    return false;
+  }
 };

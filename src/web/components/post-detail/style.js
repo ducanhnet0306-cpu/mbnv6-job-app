@@ -555,6 +555,7 @@ export const MoreOptions = styled.div`
   overflow: hidden;
   cursor: pointer;
   width: max-content;
+  z-index: 5;
 
   ${props =>
     props.scrollOver
@@ -602,33 +603,28 @@ export const NoteService = styled.div`
   background-color: #dbeeff;
   border-radius: 16px;
   position: relative;
-  height: 107px;
 
   > img {
     position: absolute;
     bottom: 0px;
-    left: 0px;
+    left: 16px;
 
     ${device.down.md`
-      width: 176px;
-      height: 107px
+      left: 8px;
     `}
   }
-
-  ${device.down.md`
-    margin: 0 16px;
-  `}
 `;
 
 export const ContentWrapper = styled.div`
   padding: 20px 160px 20px 116px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
 
   .title {
     font-weight: 600;
     color: #02296a !important;
+    font-size: 16px !important;
     ${device.down.md`
       font-size: 12px !important;
     `}
@@ -642,6 +638,16 @@ export const ContentWrapper = styled.div`
     ${device.down.md`
       font-size: 10px;
     `}
+  }
+
+  button {
+    width: fit-content;
+    background: #ffffff;
+    border: 1px solid #e3e3e5;
+    border-radius: 8px;
+    padding: 3px 12px;
+    font-size: 12px;
+    line-height: 18px;
   }
 
   ${device.down.md`
@@ -697,11 +703,174 @@ export const BlockTime = styled.div`
   }
 `;
 
+export const TitleBoxMain = styled.div`
+  display: flex;
+  align-items: start;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+`;
+
+export const BoxExpired = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  ${device.down.lg`
+    background-color: var(--state-white);
+    gap: 16px;
+    padding: 16px;
+  `}
+`;
+
+export const WrapperExpire = styled.div`
+  width: 100%;
+  ${device.down.lg`
+       background-color: var(--state-white);
+       padding: 16px 12px 0px 12px;
+  `}
+  ${props =>
+    props.isOver30 &&
+    ` ${device.down.lg`
+       padding: 0px;
+  `}`}
+`;
+
+export const NoticeContent = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background-color: #dbeeff;
+  flex: 1 1;
+  ${device.down.lg`
+     flex-direction: row;
+     align-items: flex-end;
+     padding: 0 8px;
+  `}
+  img {
+    width: 90px;
+    height: 110px;
+  }
+
+  .description {
+    flex-basis: calc(100% - 90px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    ${device.down.lg`
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-start;
+       padding: 16px 0;
+     `}
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 4px;
+      p {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 21px;
+        &.special {
+          color: #02296a;
+          font-size: 16px;
+          font-weight: 700;
+          line-height: 24px;
+        }
+        ${device.down.lg`
+            font-size: 10px;
+            line-height: 15px;
+             &.special {
+              font-size: 12px;
+              line-height: 18px;
+             }
+         `}
+      }
+    }
+
+    .button-scroll {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 165px;
+      border-radius: 8px;
+      border: 1px solid #e3e3e5;
+      background-color: var(--state-white);
+      color: #000;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 21px;
+      height: 32px;
+      cursor: pointer;
+      ${device.down.lg`
+       font-size: 12px;
+       height: 24px;
+       min-width: 145px;
+     `}
+    }
+  }
+`;
+
+export const SimilarBoxExpired = styled.div`
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #ecedef;
+  background-color: var(--state-white);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 24px 24px 24px;
+  ${device.down.lg`
+    border-radius: 0;
+    border:none;
+    gap: 8px;
+    padding: 16px 0;
+  `}
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 30px;
+      ${device.down.lg`
+        font-size: 16px;
+        line-height: 24px;
+
+     `}
+    }
+  }
+  .arrow-button {
+    ${device.up.lg`
+      display:none;
+  `}
+  }
+`;
+
+export const SimilarBoxExpiredList = styled.div`
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(328px, 1fr));
+  gap: 16px;
+  row-gap: 24px;
+  ${device.down.lg`
+      row-gap: 16px;
+  `}
+`;
+
 export const BannerPosting = styled.div`
   width: 744px;
   height: 136px;
   position: relative;
   margin: 0 auto;
+
   ${device.down.md`
     height: 100px;
     width: 336px;
@@ -712,6 +881,7 @@ export const Banner = styled.div`
   width: 100%;
   height: 100%;
   background: url(/images/banner/banner-posting.png) center no-repeat;
+
   @media (max-width: 786px) {
     background: url(/images/banner/banner-posting-mobile.png) center no-repeat;
   }
@@ -732,6 +902,7 @@ export const Click = styled.a`
   border: 1px solid #084ab9;
   border-radius: 8px;
   padding: 8px 16px;
+
   ${device.down.md`
     padding: 3px 12px;
     bottom: 16px;

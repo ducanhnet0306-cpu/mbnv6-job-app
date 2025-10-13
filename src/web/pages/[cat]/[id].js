@@ -76,7 +76,7 @@ const Detail = props => {
   }
 
   const canonical = Resources.url.rootUrl + detail.url;
-  const imgDefaultSrc = `${Resources.images.staticUrl}/images/category-${detail.category_id}.png`;
+  const imgDefaultSrc = Resources.images.og_image;
   const preloads = [];
   let firstImg = imgDefaultSrc;
   if (detail.images && detail.images.length > 0) {
@@ -244,7 +244,7 @@ Detail.getInitialProps = async ({ res, query }) => {
       if (index > -1) {
         similar.items.splice(index, 1);
       }
-      const limit = 8;
+      const limit = 9;
       if (similar.items.length > limit) {
         similar.items.splice(limit);
       }
