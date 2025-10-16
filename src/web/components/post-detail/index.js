@@ -42,6 +42,7 @@ import {
 import {
   bodyOverflow,
   copyToClipboard,
+  isServiceExpired,
   toastUnimplementFeature
 } from '@/utils/common';
 import { Button, ButtonVariant } from '../common/form';
@@ -697,7 +698,7 @@ const PostDetail = ({
             <div ref={pinnedRef} />
           </JobHeaderWrapper>
 
-          {!detail.allow_apply && !isExpiredOver30 && (
+          {!isExpiredOver30 && isServiceExpired(detail.service_end) && (
             <>
               <SplitLine heightDesktop={16} heightMobile={0} />
               <NoteServiceWrapper>
