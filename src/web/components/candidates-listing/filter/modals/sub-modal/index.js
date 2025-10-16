@@ -148,11 +148,11 @@ export const CandidatesSubFilter = ({
               );
 
               if (allOptionsIncluded) {
-                idsGroupBy.push(item.id);
+                idsGroupBy.push(item.code);
               }
             }
 
-            optionsGroupBy[+item.id] = optionsFilter;
+            optionsGroupBy[item.code] = optionsFilter;
           });
 
           setJobTypeGroup(idsGroupBy);
@@ -270,16 +270,16 @@ export const CandidatesSubFilter = ({
     setJobTypeGroup([]);
   };
 
-  const onClickJobTypeAllGroup = id => {
+  const onClickJobTypeAllGroup = code => {
     if (!Array.isArray(jobTypeGroup)) {
       jobTypeGroup = [jobTypeGroup];
     }
 
     let newValues = [];
-    if (jobTypeGroup.includes(id)) {
-      newValues = jobTypeGroup.filter(i => i !== id);
+    if (jobTypeGroup.includes(code)) {
+      newValues = jobTypeGroup.filter(i => i !== code);
     } else {
-      newValues = [...jobTypeGroup, id];
+      newValues = [...jobTypeGroup, code];
     }
 
     setJobTypeGroup(newValues);
@@ -297,8 +297,8 @@ export const CandidatesSubFilter = ({
     }
 
     // Khi uncheck parent -> uncheck tất cả child của parent
-    if (!newValues.includes(id)) {
-      optionsJobType[id]?.forEach(item => {
+    if (!newValues.includes(code)) {
+      optionsJobType[code]?.forEach(item => {
         if (childIdsArr.includes(item.id)) {
           childIdsArr = childIdsArr.filter(c => c != item.id);
         }
