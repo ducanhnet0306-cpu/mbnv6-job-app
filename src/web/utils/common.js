@@ -821,7 +821,18 @@ export const isMoreThan24Hours = datetimeString => {
 
     return timeDifference > twentyFourHoursInMs;
   } catch (error) {
-    console.error('Lỗi khi parse datetime:', error);
+    return false;
+  }
+};
+
+export const isServiceExpired = datetimeString => {
+  try {
+    const serviceEnd = new Date(datetimeString);
+
+    const now = new Date();
+
+    return serviceEnd.getTime() < now.getTime();
+  } catch (error) {
     return false;
   }
 };
