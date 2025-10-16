@@ -18,6 +18,8 @@ const RenderTypeCheckbox = ({
   jobConfig,
   onClickJobType
 }) => {
+  console.log('optionsJobType: ', optionsJobType);
+
   return (
     <OptionsWrapper>
       <CheckboxItemWrapper onClick={onClickJobTypeAll}>
@@ -29,26 +31,26 @@ const RenderTypeCheckbox = ({
       {Object.entries(optionsJobType).map(([key, value]) => (
         <Fragment key={key}>
           <CheckboxItemAllWrapper
-            onClick={() => onClickJobTypeAllGroup(+key)}
+            onClick={() => onClickJobTypeAllGroup(key)}
             isAll={isAllJobType}
           >
-            <IconActive isAll={isAllJobType} isActive={isActiveGroup(+key)} />
+            <IconActive isAll={isAllJobType} isActive={isActiveGroup(key)} />
             <span className="content-job-all">
-              {jobConfig.job_type_groups.find(e => e.id == key).name}
+              {jobConfig.job_type_groups.find(e => e.code == key).name}
             </span>
           </CheckboxItemAllWrapper>
 
           {value.map(item => (
             <Fragment key={item.id}>
               <CheckboxItemWrapper
-                onClick={() => onClickJobType(item, +key)}
+                onClick={() => onClickJobType(item, key)}
                 isAll={isAllJobType}
-                isAllGroup={isActiveGroup(+key) && isActive(item)}
+                isAllGroup={isActiveGroup(key) && isActive(item)}
               >
                 <IconActive
                   isActive={isActive(item)}
                   isAll={isAllJobType}
-                  isAllGroup={isActiveGroup(+key) && isActive(item)}
+                  isAllGroup={isActiveGroup(key) && isActive(item)}
                 />
                 <span className="content-all">{item.name}</span>
               </CheckboxItemWrapper>
