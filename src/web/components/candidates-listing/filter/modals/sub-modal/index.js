@@ -297,8 +297,8 @@ export const CandidatesSubFilter = ({
     }
 
     // Khi uncheck parent -> uncheck tất cả child của parent
-    if (!newValues.includes(id)) {
-      optionsJobType[id]?.forEach(item => {
+    if (!newValues.includes(code)) {
+      optionsJobType[code]?.forEach(item => {
         if (childIdsArr.includes(item.id)) {
           childIdsArr = childIdsArr.filter(c => c != item.id);
         }
