@@ -24,7 +24,7 @@ const PersonalMobile = ({
   };
 
   const redirectToEmployer = () => {
-    router.push(Resources.mbnPages.login(Resources.pages.employer));
+    router.push(Resources.pages.promo);
   };
 
   return (
