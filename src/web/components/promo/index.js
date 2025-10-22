@@ -6,6 +6,7 @@ import styled, { css } from 'styled-components';
 import { device } from '@/styles/break-points';
 import { Button, ButtonVariant } from '../common/form';
 import { candidatesData, recruitmentSolutions, serviceData } from './data';
+import { useAppContext } from '@/context';
 
 const styleResponse = css`
   &.desktop {
@@ -508,9 +509,18 @@ const TitleService = styled(Title)`
 
 const PromoComponent = () => {
   const router = useRouter();
+  const {
+    state: {
+      user: { authorized }
+    }
+  } = useAppContext();
 
-  const onClickToLogin = () => {
-    router.push(Resources.pages.postingFlow);
+  const onChangeRouter = (path, isPublic = false) => {
+    if (isPublic || authorized) {
+      router.push(path);
+    } else {
+      router.push(Resources.mbnPages.login(path));
+    }
   };
 
   const BlockContent = ({ title = '', list = [] }) => {
@@ -520,7 +530,10 @@ const PromoComponent = () => {
         <BlockContentDetail>
           {list.map(item => {
             return (
-              <BlockItem key={item.id} onClick={() => router.push(item.url)}>
+              <BlockItem
+                key={item.id}
+                onClick={() => onChangeRouter(item.url, item.isPublic)}
+              >
                 <div className="image-item">
                   <Image
                     width={100}
@@ -589,7 +602,7 @@ const PromoComponent = () => {
         <div className="button-candidate">
           <Button
             variant={ButtonVariant.solidBlue}
-            onClick={() => router.push(Resources.pages.candidates)}
+            onClick={() => onChangeRouter(Resources.pages.candidates, true)}
           >
             <span>Trải nghiệm ngay</span>
           </Button>
@@ -627,7 +640,7 @@ const PromoComponent = () => {
             <WrapperButton className="desktop">
               <Button
                 variant={ButtonVariant.solidBlue}
-                onClick={onClickToLogin}
+                onClick={() => onChangeRouter(Resources.pages.postingFlow)}
               >
                 <span>Đăng tin miễn phí</span>
               </Button>
@@ -656,7 +669,10 @@ const PromoComponent = () => {
         </MainBanner>
 
         <WrapperButton className="mobile">
-          <Button variant={ButtonVariant.solidBlue} onClick={onClickToLogin}>
+          <Button
+            variant={ButtonVariant.solidBlue}
+            onClick={() => onChangeRouter(Resources.pages.postingFlow)}
+          >
             <span>Đăng tin miễn phí</span>
           </Button>
         </WrapperButton>
@@ -684,7 +700,7 @@ const PromoComponent = () => {
                 href="https://vieclam.net/blog/bang-gia-dich-vu-tai-vieclamnet-21363"
                 target="_blank"
               >
-                Xem bảng giá tại đây
+                Xem chi tiết tại đây
               </a>
             </div>
           </ContentServiceItem>
