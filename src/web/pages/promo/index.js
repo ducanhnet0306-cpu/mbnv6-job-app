@@ -32,10 +32,13 @@ Promo.config = {
     header: {
       main: true,
       mobile: false,
-      showSearch: false
+      showSearch: false,
+      showLogo: true,
+      showHamburgerMenu: true
     },
     footer: true,
-    onTop: false
+    onTop: false,
+    isListing: true
   },
   isBgr: true
 };
