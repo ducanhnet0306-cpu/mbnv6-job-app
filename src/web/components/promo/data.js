@@ -8,7 +8,7 @@ export const recruitmentSolutions = [
     description:
       'Tiếp cận hơn 3 triệu người lao động chỉ với 1 phút đăng tin miễn phí!',
     link: '/khám-phá-ngay',
-    url: Resources.pages.manageListing
+    url: Resources.pages.postingFlow
   },
   {
     id: 2,
