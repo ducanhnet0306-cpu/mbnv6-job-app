@@ -7,8 +7,8 @@ export const recruitmentSolutions = [
     title: 'Đăng tuyển miễn phí',
     description:
       'Tiếp cận hơn 3 triệu người lao động chỉ với 1 phút đăng tin miễn phí!',
-    link: '/khám-phá-ngay',
-    url: Resources.pages.postingFlow
+    url: Resources.pages.postingFlow,
+    isPublic: false
   },
   {
     id: 2,
@@ -16,8 +16,8 @@ export const recruitmentSolutions = [
     title: 'Tìm kiếm ứng viên',
     description:
       'Chủ động tìm kiếm ứng viên từ kho hồ sơ với 100.000+ hồ sơ chất lượng cao.',
-    link: '/khám-phá-ngay',
-    url: Resources.pages.candidates
+    url: Resources.pages.candidates,
+    isPublic: true
   },
   {
     id: 3,
@@ -25,8 +25,8 @@ export const recruitmentSolutions = [
     title: 'Quản lý ứng viên',
     description:
       'Xem lại, lưu trữ và phân loại hồ sơ ứng viên với giao diện trực quan, tiện lợi.',
-    link: '/khám-phá-ngay',
-    url: Resources.pages.manageCandidates
+    url: Resources.pages.manageCandidates,
+    isPublic: false
   }
 ];
 
@@ -43,7 +43,7 @@ export const candidatesData = [
     image: 'candidate-2',
     title: 'Lọc và tìm kiếm ứng viên đúng nhu cầu',
     description:
-      'Dễ dàng tim kiếm ứng viên theo nhu cầu: khu vực, ngành nghề, mức lương, nhóm tuổi hay chất lượng hồ sơ. Hệ thống sẽ tự gợi ý hồ sơ phù hợp nhất cho bạn.'
+      'Dễ dàng tìm kiếm ứng viên theo nhu cầu: khu vực, ngành nghề, mức lương, nhóm tuổi hay chất lượng hồ sơ. Hệ thống sẽ tự gợi ý hồ sơ phù hợp nhất cho bạn.'
   },
   {
     id: 3,
