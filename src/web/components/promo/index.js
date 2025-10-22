@@ -228,6 +228,7 @@ const BlockItem = styled.div`
     flex-direction: row;
     padding: 16px;
     gap: 8px;
+    align-items: flex-start;
   `}
 
   .image-item {
@@ -235,10 +236,14 @@ const BlockItem = styled.div`
     width: 100px;
     height: 76px;
     ${device.down.sm`
-      width: 60px;
+      width: 70px;
+      height: 70px;
+    
     `}
     img {
-      object-fit: contain;
+      ${device.down.sm`
+        object-fit: cover;   
+       `}
       ${styleResponse}
     }
   }
@@ -525,7 +530,7 @@ const PromoComponent = () => {
                     className="desktop"
                   />
                   <Image
-                    width={60}
+                    width={70}
                     height={70}
                     src={`/images/promo/${item.image}.png`}
                     alt={item.image}
