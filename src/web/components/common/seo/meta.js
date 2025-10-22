@@ -25,7 +25,8 @@ const Meta = props => {
     (canonical.startsWith('http') ? '' : Resources.url.rootUrl) + canonical;
   return (
     <Head>
-      <title>{onlyTitle ? `${title}` : `${title} - Vieclam.net`} </title>
+      {onlyTitle && <title>{title}</title>}
+      {!onlyTitle && <title>{`${title} - Vieclam.net`}</title>}
       {description && <meta name="description" content={description} />}
       {keyword && <meta name="keywords" content={keyword} />}
       <meta name="robots" content={robots} />
