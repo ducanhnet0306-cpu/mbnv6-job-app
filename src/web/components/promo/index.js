@@ -553,11 +553,9 @@ const PromoComponent = () => {
                 <div className="item">
                   <div className="item-title">{item.title}</div>
                   <div className="item-description">{item.description}</div>
-                  {item?.link && (
-                    <LinkBox>
-                      <span>Khám phá ngay</span>
-                    </LinkBox>
-                  )}
+                  <LinkBox>
+                    <span>Khám phá ngay</span>
+                  </LinkBox>
                 </div>
               </BlockItem>
             );
@@ -588,7 +586,7 @@ const PromoComponent = () => {
                     <Image
                       width={92}
                       height={70}
-                      src={`/images/promo/${item.image}-mobile.png`}
+                      src={`/images/promo/${item.image}.png`}
                       alt={item.image}
                       className="mobile"
                     />
