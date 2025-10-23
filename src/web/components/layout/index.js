@@ -49,7 +49,9 @@ export const defaultLayout = {
       iconSearch: false
     },
     footer: false,
-    onTop: false
+    onTop: false,
+    // Employer: listing
+    isListing: false
   }
 };
 

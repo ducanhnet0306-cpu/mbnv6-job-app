@@ -53,7 +53,7 @@ const ModalWarningJob = props => {
 
   const body = (
     <Content>
-      <img src={`/images/manage-waring-job-type.png`} />
+      <img src={`/images/manage-waring-job-type.png`} alt="" />
       <Description>
         <div>
           Từ ngày 21/08/2025, huỷ bỏ một số danh mục thuộc việc làm và bất động

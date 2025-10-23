@@ -75,7 +75,7 @@ const HeaderTop = ({ config, menuConfig, jobConfig, citiesConfig }) => {
 
         <span />
 
-        {config.desktop.isListing && (
+        {(config.desktop.isListing || config.mobile.isListing) && (
           <HamburgerMenu
             config={config}
             menuConfig={menuConfig}

@@ -1,69 +1,69 @@
 import { Resources } from '@/resources';
 
-export const PROMO_CONTENT_TOP_DATA = [
+export const recruitmentSolutions = [
   {
     id: 1,
-    title: 'Đăng tin & quản lý tin đăng',
-    subTitle:
-      'Đăng tin để tiếp cận hơn 3 triệu ứng viên tiềm năng. Xem và thống kê hiệu quả trực quan',
-    icon: '/icons/promo/promo-top-content-1.svg',
-    url: Resources.pages.manageListing
+    image: 'recruitment-1',
+    title: 'Đăng tuyển miễn phí',
+    description:
+      'Tiếp cận hơn 3 triệu người lao động chỉ với 1 phút đăng tin miễn phí!',
+    url: Resources.pages.postingFlow,
+    isPublic: false
   },
   {
     id: 2,
+    image: 'recruitment-2',
     title: 'Tìm kiếm ứng viên',
-    subTitle:
-      'Chủ động tìm kiếm ứng viên từ kho hồ sơ với 50.000+ hồ sơ chất lượng cao',
-    icon: '/icons/promo/promo-top-content-2.svg',
-    url: Resources.pages.candidates
+    description:
+      'Chủ động tìm kiếm ứng viên từ kho hồ sơ với 100.000+ hồ sơ chất lượng cao.',
+    url: Resources.pages.candidates,
+    isPublic: true
   },
   {
     id: 3,
+    image: 'recruitment-3',
     title: 'Quản lý ứng viên',
-    subTitle:
-      'Xem lại hồ sơ ứng viên đã mua/ứng tuyển. Đặt trạng thái để phân loại hồ sơ',
-    icon: '/icons/promo/promo-top-content-3.svg',
-    url: Resources.pages.manageCandidates
+    description:
+      'Xem lại, lưu trữ và phân loại hồ sơ ứng viên với giao diện trực quan, tiện lợi.',
+    url: Resources.pages.manageCandidates,
+    isPublic: false
   }
 ];
 
-export const PROMO_BENEFIT_DATA = [
-  { id: 1, title: 'Công cụ hỗ trợ mạnh mẽ.', icon: '/icons/tick-bg-green.svg' },
-  { id: 2, title: 'Đa dạng ngành nghề. ', icon: '/icons/tick-bg-green.svg' },
-  {
-    id: 3,
-    title: 'Không giới hạn xem hồ sơ ứng tuyển tin.',
-    icon: '/icons/tick-bg-green.svg'
-  }
-];
-
-export const PROMO_JOBSEEKER_SOURCE_DATA = [
+export const candidatesData = [
   {
     id: 1,
-    title: 'Bể ứng viên với đa dạng ngành nghề',
-    subTitle:
-      'Hơn 50.000+ hồ sơ lao động sẵn có và được cập nhật mới mỗi ngày. Với hơn 40 ngành nghề, đảm bảo nguồn cung ứng đa dạng',
-    icon: '/icons/promo/promo-jobseeker-source-1.svg'
+    image: 'candidate-1',
+    title: 'Hơn 100.000+ ứng viên đa ngành nghề',
+    description:
+      'Với hơn 40 ngành nghề và 100.000+ hồ sơ mới được cập nhật mỗi ngày, bạn luôn có một nguồn ứng viên dồi dào để tìm đúng người, đúng việc.'
   },
   {
     id: 2,
+    image: 'candidate-2',
     title: 'Lọc và tìm kiếm ứng viên đúng nhu cầu',
-    subTitle:
-      'Dễ dàng tuỳ chỉnh để tìm ứng viên đúng nhu cầu nhất. Theo khu vực, ngành nghề, mức lương, nhóm tuổi, chất lượng hồ sơ.',
-    icon: '/icons/promo/promo-jobseeker-source-2.svg'
+    description:
+      'Dễ dàng tìm kiếm ứng viên theo nhu cầu: khu vực, ngành nghề, mức lương, nhóm tuổi hay chất lượng hồ sơ. Hệ thống sẽ tự gợi ý hồ sơ phù hợp nhất cho bạn.'
   },
   {
     id: 3,
-    title: 'Được xem thông tin trước khi mua',
-    subTitle:
-      'Miễn phí xem trước thông tin ứng viên trước khi quyết định mở thông tin liên hệ. Giúp tiết kiệm chi phí và xác định đúng ứng viên từ đầu.',
-    icon: '/icons/promo/promo-jobseeker-source-3.svg'
+    image: 'candidate-3',
+    title: 'Xem trước miễn phí, chỉ trả khi ưng ý',
+    description:
+      'Miễn phí xem thông tin ứng viên trước khi quyết định mở thông tin liên hệ, giúp bạn tiết kiệm chi phí tuyển dụng.'
   },
   {
     id: 4,
-    title: 'Quản lý trạng thái ứng viên',
-    subTitle:
-      'Tuỳ chỉnh trạng thái hồ sơ. Lọc hồ sơ theo tin tuyển dụng. Giúp nhà tuyển dụng có thể quản lý hồ sơ chủ động và dễ dàng hơn.',
-    icon: '/icons/promo/promo-jobseeker-source-4.svg'
+    image: 'candidate-4',
+    title: 'Công cụ quản lý ứng viên hiệu quả',
+    description:
+      'Dễ dàng tùy chỉnh trạng thái hồ sơ và sàng lọc theo tin tuyển dụng. Giúp bạn chủ động kiểm soát tiến độ tuyển dụng và không bỏ lỡ ứng viên tiềm năng.'
   }
+];
+
+export const serviceData = [
+  'Đa dạng gói dịch vụ đăng tin, linh hoạt lựa chọn theo nhu cầu và ngân sách.',
+  'Tin đăng luôn hiển thị ở top đầu, giúp bạn tiếp cận nhiều ứng viên, tuyển dụng thần tốc.',
+  'Tiết kiệm tới 64% chi phí mà vẫn đảm bảo hiệu quả.',
+  'Không giới hạn xem hồ sơ ứng tuyển tin.'
 ];

@@ -18,11 +18,16 @@ const nextConfig = {
     ];
   },
   images: {
-    domains: ['cloud.muaban.net', 'stagingcdn.muaban.net', 'dev.muaban.net'],
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: '*.muaban.net'
+        hostname: '**.muaban.net',
+        pathname: '/**'
+      },
+      {
+        protocol: 'http',
+        hostname: '**.muaban.net',
+        pathname: '/**'
       }
     ],
     deviceSizes: [800, 1024],

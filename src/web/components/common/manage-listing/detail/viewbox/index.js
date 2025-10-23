@@ -118,10 +118,10 @@ const ViewBoxClassified = ({
         <span className="content">{dataBox1}</span>
       </ViewBox>
 
-      <ViewBox>
+      {/* <ViewBox>
         <span className="title">{titleBox2}</span>
         <span className="content">{dataBox2}</span>
-      </ViewBox>
+      </ViewBox> */}
 
       <ViewBox className="last_child">
         <ButtonTooltip>
