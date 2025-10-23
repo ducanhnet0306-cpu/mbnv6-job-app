@@ -586,7 +586,7 @@ const PromoComponent = () => {
                     <Image
                       width={92}
                       height={70}
-                      src={`/images/promo/${item.image}-mobile.png`}
+                      src={`/images/promo/${item.image}.png`}
                       alt={item.image}
                       className="mobile"
                     />
