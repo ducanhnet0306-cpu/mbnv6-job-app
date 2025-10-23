@@ -553,11 +553,9 @@ const PromoComponent = () => {
                 <div className="item">
                   <div className="item-title">{item.title}</div>
                   <div className="item-description">{item.description}</div>
-                  {item?.link && (
-                    <LinkBox>
-                      <span>Khám phá ngay</span>
-                    </LinkBox>
-                  )}
+                  <LinkBox>
+                    <span>Khám phá ngay</span>
+                  </LinkBox>
                 </div>
               </BlockItem>
             );
