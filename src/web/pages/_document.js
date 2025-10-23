@@ -109,11 +109,6 @@ class MyDocument extends Document {
             src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
             defer
           /> */}
-          <script
-            id="lazysizes-id"
-            src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.2/lazysizes.min.js"
-            defer
-          />
         </Head>
         <body>
           <Main />
