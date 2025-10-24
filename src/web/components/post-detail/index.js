@@ -37,7 +37,9 @@ import {
   ArrowButtons,
   BannerPosting,
   Banner,
-  Click
+  Click,
+  BoxSuggests,
+  BoxSuggestContent
 } from './style';
 import {
   bodyOverflow,
@@ -145,7 +147,8 @@ const PostDetail = ({
   citiesConfig,
   refTooltip,
   openTooltip,
-  jobConfig
+  jobConfig,
+  suggests
 }) => {
   const {
     state: {
@@ -841,6 +844,7 @@ const PostDetail = ({
               <PostDetailWarning data={detail.seo_meta.footer} />
             </div>
           )} */}
+          <ViewBoxSuggest suggests={suggests} />
         </MainInfo>
 
         <PostSidebar
@@ -850,6 +854,7 @@ const PostDetail = ({
           userInfo={userInfo}
           jobConfig={jobConfig}
         />
+        <ViewBoxSuggest suggests={suggests} isDesktop={false} />
       </PostInfoWrapper>
 
       {openApply && (
@@ -982,3 +987,31 @@ const ViewNotifyExpired = ({ topText, bottomText, action, isOver30 }) => (
     </NoticeContent>
   </WrapperExpire>
 );
+
+const ViewBoxSuggest = ({ suggests, isDesktop = true }) => {
+  return (
+    <>
+      {suggests?.length > 0 ? (
+        <BoxSuggests>
+          <SplitLine heightDesktop={24} heightMobile={8} />
+          <div
+            className={`box-suggest ${isDesktop ? 'pc-only' : 'mobile-only'}`}
+          >
+            <div className="description">Từ khoá tìm kiếm</div>
+            <BoxSuggestContent
+              className={`${isDesktop ? 'pc-only' : 'mobile-only'}`}
+            >
+              {suggests.map((item, index) => {
+                return (
+                  <li key={index}>
+                    <Link href={item.url}>{item.name}</Link>
+                  </li>
+                );
+              })}
+            </BoxSuggestContent>
+          </div>
+        </BoxSuggests>
+      ) : null}
+    </>
+  );
+};

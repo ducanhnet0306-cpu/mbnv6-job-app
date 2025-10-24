@@ -911,3 +911,61 @@ export const Click = styled.a`
     border-radius: 6px;
   `}
 `;
+
+export const BoxSuggests = styled.div`
+  width: 100%;
+  .box-suggest {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: var(--state-white);
+    ${device.down.lg`
+     border-radius: 0px;
+   `}
+    .description {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 27px;
+      ${device.down.md`
+       font-size: 16px;
+       line-height: 24px;
+    `}
+    }
+  }
+`;
+export const BoxSuggestContent = styled.ul`
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+  list-style-type: none;
+
+  li {
+    max-height: 32px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    padding: 6px 8px;
+    background-color: #f2f2f2;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    letter-spacing: 0.1px;
+    &:hover {
+      background-color: var(--cement-lighter);
+    }
+    a {
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0px;
+      }
+    }
+  }
+`;

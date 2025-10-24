@@ -29,6 +29,7 @@ const Detail = props => {
   const [detail, setDetail] = useState(props.detail ?? {});
   const refTooltip = useRef(null);
   const [openTooltip, setOpenTooltip] = useState(false);
+  const [suggests, setSuggests] = useState(jobsList);
 
   useOnClickOutside(refTooltip, () => {
     setOpenTooltip(false);
@@ -176,6 +177,7 @@ const Detail = props => {
         refTooltip={refTooltip}
         openTooltip={openTooltip}
         jobConfig={props.jobConfig}
+        suggests={suggests}
       />
 
       <SplitLine heightDesktop={32} heightMobile={18} />
@@ -282,3 +284,55 @@ Detail.getInitialProps = async ({ res, query }) => {
 };
 
 export default Detail;
+const jobsList = [
+  {
+    id: 1,
+    name: 'Việc làm công nhân TPHCM',
+    url: '/jobs/worker-hcmc-1'
+  },
+  {
+    id: 2,
+    name: 'Việc làm công nhân TPHCM Việc làm công nhân TPHCM',
+    url: '/jobs/worker-hcmc-2'
+  },
+  {
+    id: 3,
+    name: 'Việc làm công nhân TPHCM Việc làm công nhân TPHCM',
+    url: '/jobs/worker-hcmc-3'
+  },
+  {
+    id: 4,
+    name: 'Việc làm công nhân TPHCM',
+    url: '/jobs/worker-hcmc-4'
+  },
+  {
+    id: 5,
+    name: 'Việc làm công nhân TPHCM Việc làm công nhân TPHCM',
+    url: '/jobs/worker-hcmc-5'
+  },
+  {
+    id: 6,
+    name: 'Việc làm công nhân TPHCM',
+    url: '/jobs/worker-hcmc-2'
+  },
+  {
+    id: 7,
+    name: 'Việc làm công nhân TPHCM Việc làm công nhân TPHCM',
+    url: '/jobs/worker-hcmc-3'
+  },
+  {
+    id: 8,
+    name: 'Việc làm công nhân TPHCM',
+    url: '/jobs/worker-hcmc-4'
+  },
+  {
+    id: 9,
+    name: 'Việc làm công nhân TPHCM',
+    url: '/jobs/worker-hcmc-5'
+  },
+  {
+    id: 10,
+    name: 'Việc làm công nhân TPHCM',
+    url: '/jobs/worker-hcmc-2'
+  }
+];
