@@ -385,7 +385,7 @@ const ListingBase = props => {
 
       {isShowSuggestPosting && (
         <SuggestPosting slideUp={isShowSuggestPosting}>
-          <div>Muốn bán nhanh hơn? Đăng tin miễn phí ngay hôm nay</div>
+          <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
           <a href={Resources.pages.postingFlow}>Đăng tin miễn phí</a>
           <CloseIcon onClick={handleClose} />
         </SuggestPosting>
