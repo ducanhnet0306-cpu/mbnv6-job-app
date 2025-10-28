@@ -6,6 +6,7 @@ export const ManageListingFilterContainerMobile = styled.div`
   gap: 16px;
   padding: 12px;
   background-color: #fff;
+  border-bottom: 1px solid var(--gray30);
 `;
 
 export const FilterTabsMobile = styled.div`
@@ -19,7 +20,7 @@ export const FilterTabsMobile = styled.div`
 
   .slick-track {
     display: flex !important;
-    gap: 8px;
+    gap: 16px;
 
     &::before,
     &::after {

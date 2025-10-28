@@ -20,7 +20,7 @@ export const ManageListingListPCContainer = styled.div`
   flex-direction: column;
   gap: 16px;
   padding: 16px 24px;
-  border-radius: 4px;
+  border-radius: 0 0 4px 4px;
   background-color: #fff;
 `;
 
@@ -29,7 +29,7 @@ const ManageListingListPCItemWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
-  border: 1px solid #ecedef;
+  border: 1px solid var(--cement-light);
   border-radius: 4px;
   padding: 16px;
 `;

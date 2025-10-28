@@ -4,12 +4,7 @@ import styled, { css } from 'styled-components';
 export const ManageListingContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
   min-height: 671px;
-
-  ${device.down.md`
-    gap: 1px;
-  `}
 `;
 
 export const WrapperNotFound = styled.div`

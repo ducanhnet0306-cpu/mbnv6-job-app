@@ -150,17 +150,14 @@ const ManageListingClassified = ({ filters }) => {
         }
         return { ...tab, status_id: tab.id, total: 0 };
       });
-
-      arrMerge[0].total = arrMerge
-        .map(item => item.total)
-        .reduce((a, b) => a + b);
-
+      const indexAll = arrMerge.findIndex(i => i.id == 0);
+      const totalAll = arrMerge.reduce((acc, item) => acc + item.total, 0);
+      arrMerge[indexAll] = { ...arrMerge[indexAll], total: totalAll };
       setFilterTabs(arrMerge);
     } else {
       const arrMerge = filters.data.tabs.map(tab => {
         return { ...tab, status_id: tab.id, total: 0 };
       });
-
       setFilterTabs(arrMerge);
     }
   };

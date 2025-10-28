@@ -1,21 +1,36 @@
 import styled from 'styled-components';
 
 const TabsContainer = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
   width: fit-content;
-  padding: 5.5px 8px;
+  padding: 2px;
   height: 32px;
-  background-color: #ecedef;
-  border-radius: 8px;
   cursor: pointer;
   text-align: center;
-
   font-size: 14px;
   line-height: 21px;
   white-space: nowrap;
-
+  .total {
+    display: flex;
+    justify-content: center;
+    border-radius: 8px;
+    background-color: #dbeeff;
+    color: #084ab9;
+    min-width: 30px;
+    padding: 2px 6px;
+    font-size: 12px;
+    font-weight: 400;
+  }
   &.active {
-    background-color: #000000;
-    color: #ffffff;
+    color: var(--default);
+    font-weight: 700;
+    border-bottom: 1px solid #084ab9;
+    .total {
+      background-color: #084ab9;
+      color: var(--state-white);
+    }
   }
 `;
 
@@ -37,8 +52,10 @@ export const TabsItem = ({
       className={params.status_id === item.id && 'active'}
       onClick={() => onChooseTab(item)}
     >
-      {item.name ? item.name : 'Tất cả'}{' '}
-      {item.total && item.total > 0 ? `(${item.total})` : ``}
+      <span className="name">{item.name ? item.name : 'Tất cả'}</span>
+      {item.total && item.total > 0 ? (
+        <span className="total"> {item.total}</span>
+      ) : null}
     </TabsContainer>
   );
 };
