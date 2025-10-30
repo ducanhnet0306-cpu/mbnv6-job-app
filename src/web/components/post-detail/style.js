@@ -943,12 +943,18 @@ export const BoxSuggestContent = styled.ul`
   flex-wrap: wrap;
   gap: 16px;
   list-style-type: none;
-
+  &.pc-only {
+    max-height: 131px;
+    overflow: hidden;
+  }
+  &.mobile-only {
+    max-height: 278px;
+    overflow: hidden;
+  }
   li {
-    max-height: 32px;
     position: relative;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     border-radius: 8px;
     padding: 6px 8px;
@@ -961,11 +967,20 @@ export const BoxSuggestContent = styled.ul`
       background-color: var(--cement-lighter);
     }
     a {
+      width: 100%;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      text-overflow: ellipsis;
+      overflow: hidden;
       &::after {
         content: '';
         position: absolute;
-        inset: 0px;
+        inset: 0.5px;
       }
+    }
+    &.out-limit {
+      display: none;
     }
   }
 `;

@@ -1002,8 +1002,10 @@ const ViewBoxSuggest = ({ suggests, isDesktop = true }) => {
               className={`${isDesktop ? 'pc-only' : 'mobile-only'}`}
             >
               {suggests.map((item, index) => {
+                const limit = isDesktop ? 10 : 8;
+                const cls = index + 1 > limit ? 'out-limit' : '';
                 return (
-                  <li key={index}>
+                  <li key={index} className={cls}>
                     <Link href={item.url}>{item.name}</Link>
                   </li>
                 );
