@@ -32,6 +32,9 @@ const TabsContainer = styled.div`
       color: var(--state-white);
     }
   }
+  &:hover {
+    color: #084ab9;
+  }
 `;
 
 export const TabsItem = ({
