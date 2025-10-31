@@ -9,8 +9,14 @@ import {
   CreateJobseekerHomeWrapper
 } from './style';
 import { dataContentCreateJobseekerHome } from './data';
+import { useAppContext } from '@/context';
 
-const CreateJobseekerHome = () => {
+const CreateJobseekerHome = ({ setOpenLogin, setStep, setReturnUrl }) => {
+  const {
+    state: {
+      user: { authorized }
+    }
+  } = useAppContext();
   const router = useRouter();
 
   const pushClickCreateProfileGA = () => {
@@ -20,8 +26,14 @@ const CreateJobseekerHome = () => {
   };
 
   const onClickCreateJobseeker = () => {
+    if (!authorized) {
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(`${Resources.pages.createJobseeker}?is_reader=true`);
+    } else {
+      router.push(`${Resources.pages.createJobseeker}?is_reader=true`);
+    }
     pushClickCreateProfileGA();
-    router.push(`${Resources.pages.createJobseeker}?is_reader=true`);
   };
 
   return (

@@ -463,7 +463,6 @@ export const MBN_VLN_MAPPINGS = {
   invoice: Resources.mbnPages.invoices,
   transaction: Resources.mbnPages.transactions,
   profile: Resources.mbnPages.profile,
-  change_password: Resources.mbnPages.changePassword,
   manage_wallet: Resources.mbnPages.mbpay
 };
 

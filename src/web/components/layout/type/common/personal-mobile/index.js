@@ -5,6 +5,7 @@ import GroupMenu from '@/components/common/group-menu';
 import { BadgeHot, ShowTitle, TitleBottom } from './style';
 import { useRouter } from 'next/navigation';
 import { Resources } from '@/resources';
+import LoginPopup from '@/components/common/login-popup';
 
 const PersonalMobile = ({
   menuConfig,
@@ -18,6 +19,9 @@ const PersonalMobile = ({
   const router = useRouter();
 
   const [tab, setTab] = useState('tab1');
+  const [openLogin, setOpenLogin] = useState(false);
+  const [step, setStep] = useState('');
+  const [returnUrl, setReturnUrl] = useState('');
 
   const onSwitchTab = tab => {
     setTab(tab);
@@ -60,6 +64,9 @@ const PersonalMobile = ({
             jobConfig={jobConfig}
             citiesConfig={citiesConfig}
             isMenu={true}
+            setOpenLogin={setOpenLogin}
+            setStep={setStep}
+            setReturnUrl={setReturnUrl}
           />
 
           <PersonalMenu
@@ -68,6 +75,9 @@ const PersonalMobile = ({
             menuConfig={menuConfig}
             config={config}
             authType={authType}
+            setOpenLogin={setOpenLogin}
+            setStep={setStep}
+            setReturnUrl={setReturnUrl}
           />
         </div>
       ) : (
@@ -99,6 +109,15 @@ const PersonalMobile = ({
             Đăng tin ngay
           </span>
         </TitleBottom>
+      )}
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+          currentStep={step}
+        />
       )}
     </div>
   );

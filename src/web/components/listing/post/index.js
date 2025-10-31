@@ -105,7 +105,11 @@ const ListingPosting = ({
   trackingIds,
   sortValue,
   setSortValue,
-  currentFilterValues
+  currentFilterValues,
+  setOpenLogin,
+  setStep,
+  setReturnUrl,
+  setIsTracking
 }) => {
   const {
     state: {
@@ -241,7 +245,10 @@ const ListingPosting = ({
 
   const onApply = async () => {
     if (!authorized) {
-      setShowLogin(true);
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(window.location.href);
+      setIsTracking(false);
       return;
     }
 
@@ -281,6 +288,17 @@ const ListingPosting = ({
       if (!onShowContact()) {
         return;
       }
+
+      const chatUrl = Resources.pages.chat({
+        user_id: detail.user_id,
+        classified_id: detail.id
+      });
+
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(chatUrl);
+      setIsTracking(true);
+      return;
     }
 
     openChat();

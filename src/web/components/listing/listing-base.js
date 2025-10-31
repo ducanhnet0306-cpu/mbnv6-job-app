@@ -11,7 +11,7 @@ import {
 } from '@/utils/common';
 import { loadFavoriteClassifieds } from '@/utils/favorites';
 import { getSelectJobGA } from '@/utils/ga';
-import { trackingImpression } from '@/utils/listing';
+import { trackingContact, trackingImpression } from '@/utils/listing';
 import { filterServices, getApiResp } from '@/services';
 import Meta from '../common/seo/meta';
 import ClassifiedNote from './note';
@@ -32,6 +32,11 @@ import {
   SuggestPosting
 } from './style';
 import { CloseIcon } from '../common/popup/style';
+import dynamic from 'next/dynamic';
+
+const LoginPopup = dynamic(() => import('../common/login-popup'), {
+  ssr: false
+});
 
 const trackingIds = [];
 
@@ -115,13 +120,15 @@ const ListingBase = props => {
       breadcrumbs: []
     }
   );
-
   const [detail, setDetail] = useState(null);
   const [isShowSuggestPosting, setIsShowSuggestPosting] = useState(false);
-
   const [sortValue, setSortValue] = useState(
     +query?.job_sort || Constant.sort_type_latest
   );
+  const [openLogin, setOpenLogin] = useState(false);
+  const [step, setStep] = useState('');
+  const [returnUrl, setReturnUrl] = useState('');
+  const [isTracking, setIsTracking] = useState(false);
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
@@ -332,6 +339,10 @@ const ListingBase = props => {
                   citiesConfig={citiesConfig}
                   jobConfig={jobConfig}
                   sourceCode="vln-listing"
+                  setOpenLogin={setOpenLogin}
+                  setStep={setStep}
+                  setReturnUrl={setReturnUrl}
+                  setIsTracking={setIsTracking}
                 />
               </div>
             )}
@@ -355,6 +366,10 @@ const ListingBase = props => {
               sortValue={sortValue}
               setSortValue={setSortValue}
               currentFilterValues={currentFilterValues}
+              setOpenLogin={setOpenLogin}
+              setStep={setStep}
+              setReturnUrl={setReturnUrl}
+              setIsTracking={setIsTracking}
             />
           </ListingMain>
 
@@ -367,6 +382,10 @@ const ListingBase = props => {
                 citiesConfig={citiesConfig}
                 jobConfig={jobConfig}
                 sourceCode="vln-listing"
+                setOpenLogin={setOpenLogin}
+                setStep={setStep}
+                setReturnUrl={setReturnUrl}
+                setIsTracking={setIsTracking}
               />
 
               <ListingQuickLink quicklink={quickLinks} />
@@ -389,6 +408,21 @@ const ListingBase = props => {
           <a href={Resources.pages.postingFlow}>Đăng tin miễn phí</a>
           <CloseIcon onClick={handleClose} />
         </SuggestPosting>
+      )}
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+          currentStep={step}
+          isTracking={isTracking}
+          tracking={trackingContact(
+            detail?.id,
+            detail?.user_id,
+            Constant.tracking_contact_type.chat
+          )}
+        />
       )}
     </>
   );

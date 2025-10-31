@@ -74,6 +74,7 @@ import Link from 'next/link';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import CommonJobItemHome from '../common/common-job-item-home';
+import LoginPopup from '../common/login-popup';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -174,6 +175,10 @@ const PostDetail = ({
   const [expand, setExpand] = useState(false);
   const [showShareMethod, setShowShareMethod] = useState(false);
   const [showTooltipCopy, setShowTooltipCopy] = useState(false);
+  const [openLogin, setOpenLogin] = useState(false);
+  const [step, setStep] = useState('');
+  const [returnUrl, setReturnUrl] = useState('');
+  const [isTracking, setIsTracking] = useState(false);
 
   const pinnedRef = useRef();
   const expandRef = useRef();
@@ -396,7 +401,10 @@ const PostDetail = ({
 
   const onApply = async () => {
     if (!authorized) {
-      setShowLogin(true);
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(window.location.href);
+      setIsTracking(false);
       return;
     }
 
@@ -436,6 +444,17 @@ const PostDetail = ({
       if (!onShowContact()) {
         return;
       }
+
+      const chatUrl = Resources.pages.chat({
+        user_id: detail.user_id,
+        classified_id: detail.id
+      });
+
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(chatUrl);
+      setIsTracking(true);
+      return;
     }
 
     trackingContact(
@@ -497,6 +516,23 @@ const PostDetail = ({
     const v = allowShowContact(detail.id);
     setShowLogin(!v);
     return v;
+  };
+
+  const onAddPosting = async e => {
+    e.preventDefault();
+    if (!authorized) {
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(Resources.pages.postingFlow);
+      setIsTracking(false);
+    } else {
+      const resp = await classifiedServices.postingCheckBlock({ site_id: 3 });
+      if (resp.success) {
+        router.push(Resources.pages.postingFlow);
+      } else {
+        toast.error(resp.error?.message || Resources.generalError);
+      }
+    }
   };
 
   const LIST_TIME = [
@@ -831,7 +867,9 @@ const PostDetail = ({
 
           <BannerPosting className="pc-only">
             <Banner />
-            <Click href={Resources.pages.postingFlow}>Đăng tin miễn phí</Click>
+            <Click href={Resources.pages.postingFlow} onClick={onAddPosting}>
+              Đăng tin miễn phí
+            </Click>
           </BannerPosting>
 
           {/* <SplitLine heightDesktop={16} heightMobile={0} /> */}
@@ -849,6 +887,7 @@ const PostDetail = ({
           similars={similars}
           userInfo={userInfo}
           jobConfig={jobConfig}
+          onAddPosting={onAddPosting}
         />
       </PostInfoWrapper>
 
@@ -878,6 +917,21 @@ const PostDetail = ({
 
       {showLogin && (
         <LoginModal onClose={() => setShowLogin(false)} detail={detail} />
+      )}
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+          currentStep={step}
+          isTracking={isTracking}
+          tracking={trackingContact(
+            detail?.id,
+            detail?.user_id,
+            Constant.tracking_contact_type.chat
+          )}
+        />
       )}
     </Container>
   );

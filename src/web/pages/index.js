@@ -19,7 +19,7 @@ import {
   loadFavoriteCandidates,
   loadFavoriteClassifieds
 } from '@/utils/favorites';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Meta from '@/components/common/seo/meta';
 import SEO from '@/components/common/seo';
 import CreateJobseekerHome from '@/components/home/create-jobseeker';
@@ -31,6 +31,11 @@ import Recruiter from '@/components/home/recruiter';
 import { getPopularSearches } from '@/components/home/search/data';
 import { useCommon, UseCommonType } from '@/hooks/use-common';
 import { useAppContext } from '@/context';
+import dynamic from 'next/dynamic';
+
+const LoginPopup = dynamic(() => import('@/components/common/login-popup'), {
+  ssr: false
+});
 
 const trackingIds = [];
 
@@ -57,6 +62,10 @@ const Home = props => {
       }
     }
   } = useAppContext();
+
+  const [openLogin, setOpenLogin] = useState(false);
+  const [step, setStep] = useState('');
+  const [returnUrl, setReturnUrl] = useState('');
 
   const organizationSchema = {
     '@context': 'https://schema.org',
@@ -220,15 +229,32 @@ const Home = props => {
 
       <SplitLine heightMobile={16} heightDesktop={24} />
 
-      <CreateJobseekerHome />
+      <CreateJobseekerHome
+        setOpenLogin={setOpenLogin}
+        setStep={setStep}
+        setReturnUrl={setReturnUrl}
+      />
 
       <SplitLine heightMobile={16} heightDesktop={24} />
 
-      <Category />
+      <Category
+        setOpenLogin={setOpenLogin}
+        setStep={setStep}
+        setReturnUrl={setReturnUrl}
+      />
 
       <SplitLine heightMobile={16} heightDesktop={24} />
 
       <SEO data={seo} />
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+          currentStep={step}
+        />
+      )}
     </>
   );
 };

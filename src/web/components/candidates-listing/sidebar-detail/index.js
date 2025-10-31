@@ -15,8 +15,7 @@ import {
 } from './style';
 import { jobseekerServices, recruiterServices } from '@/services';
 import { storage } from '@/browser/storage';
-import { Constant, Resources } from '@/resources';
-import { useRouter } from 'next/router';
+import { Constant } from '@/resources';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
 import { Button, ButtonVariant } from '@/components/common/form';
@@ -40,10 +39,10 @@ const SidebarDetail = ({
   authorized,
   onReload,
   totalView,
-  isMobile
+  isMobile,
+  setOpenLogin,
+  setReturnUrl
 }) => {
-  const router = useRouter();
-
   const [detail, setDetail] = useState({});
   const [openBuyView, setOpenBuyView] = useState(false);
   const [openConfirmView, setOpenConfirmView] = useState(false);
@@ -96,7 +95,8 @@ const SidebarDetail = ({
         setIsNotEnoughView(true);
       }
     } else {
-      router.push(Resources.mbnPages.login(router.asPath));
+      setOpenLogin(true);
+      setReturnUrl(window.location.href);
     }
   };
 

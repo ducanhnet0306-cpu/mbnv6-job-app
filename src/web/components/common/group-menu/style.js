@@ -1,6 +1,7 @@
 import { storage } from '@/browser/storage';
 import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import { Constant, Resources } from '@/resources';
 import { userServices } from '@/services';
 import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
@@ -84,7 +85,10 @@ export const MenuItem = ({
   authorized,
   authType,
   config,
-  isSidebar
+  isSidebar,
+  setOpenLogin,
+  setStep,
+  setReturnUrl
 }) => {
   const router = useRouter();
   const {
@@ -120,26 +124,26 @@ export const MenuItem = ({
       toastUnimplementFeature();
       return;
     }
+    const mbnUrl = MBN_VLN_MAPPINGS[item.code];
 
     if (item.is_anonymous === false && !authorized) {
-      router.push(Resources.mbnPages.login(router.asPath));
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(window.location.href);
     } else {
       if (Object.keys(MBN_VLN_MAPPINGS).includes(item.code)) {
-        const mbnUrl = MBN_VLN_MAPPINGS[item.code];
         if (typeof mbnUrl === 'function') {
-          const url = mbnUrl({
-            returnUrl: `${Resources.url.rootUrl}${router.asPath}`
-          });
+          const url = mbnUrl();
           if (isOpenNewTab) {
-            window.open(url, '_blank');
+            redirectToMBN(url, authorized, true);
           } else {
-            router.push(url);
+            redirectToMBN(url, authorized, false);
           }
         } else {
           if (isOpenNewTab) {
-            window.open(mbnUrl, '_blank');
+            redirectToMBN(mbnUrl, authorized, true);
           } else {
-            router.push(mbnUrl);
+            redirectToMBN(mbnUrl, authorized, false);
           }
         }
 
@@ -148,6 +152,12 @@ export const MenuItem = ({
 
       if (item.code === 'sign_out') {
         onLogout();
+        return;
+      }
+
+      if (item.code == 'change_password') {
+        setOpenLogin(true);
+        setStep('change_password');
         return;
       }
 

@@ -1,0 +1,200 @@
+import { device } from 'styles/break-points';
+import styled from 'styled-components';
+import StepLogin from './login';
+import { useEffect, useState } from 'react';
+import { Resources } from 'resources';
+import { Constant } from 'resources/constant';
+import { trackingContact } from 'utils/listing';
+import { useAppContext } from '@/context';
+import Popup, { PopupType } from '../popup';
+import { storage } from '@/browser/storage';
+import {
+  classifiedServices,
+  jobseekerServices,
+  userServices
+} from '@/services';
+import { userAction } from '@/context/actions/user-action';
+import StepForgotPassword from './forgot-password';
+import StepRegister from './register';
+import StepChangePassword from './change-password';
+import { toast } from 'react-toastify';
+import { useRouter } from 'next/router';
+import { PageLoader } from '../loader';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
+
+const LoginPopupWrapper = styled.div`
+  display: flex;
+  > img {
+    width: 332px;
+    height: 650px;
+  }
+
+  ${device.down.lg`
+    >img {
+      display: none;}
+  `}
+`;
+
+export const STEP = {
+  LOGIN: 'login',
+  REGISTER: 'register',
+  FORGOT_PASSWORD: 'forgot_password',
+  CHANGE_PASSWORD: 'change_password'
+};
+
+const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
+
+const LoginPopup = ({
+  open,
+  setOpen,
+  returnUrl = '',
+  currentStep = 'login',
+  isTracking = false,
+  tracking
+}) => {
+  const {
+    state: {
+      common: { isMobile },
+      user: { authorized }
+    },
+    dispatch
+  } = useAppContext();
+  const [step, setStep] = useState(currentStep);
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    setStep(currentStep);
+  }, [currentStep]);
+
+  const onResolvedHandler = async token => {
+    setLoading(true);
+    storage.setCache(Constant.storageKey.token, token);
+    const isMBNPage = returnUrl.includes(MBNUrl);
+
+    const resp = await userServices.getSelf();
+    if (resp.success) {
+      dispatch({ type: userAction.LOGIN, payload: { self: { ...resp.data } } });
+      dataLayer.push({
+        event: 'userLogin',
+        userId: resp?.data?.id ?? null,
+        userType: 'Activated',
+        loginType: 'phone',
+        userRole: null
+      });
+    }
+
+    const respJobseeker = await jobseekerServices.getSelf();
+    if (respJobseeker.success && respJobseeker.data) {
+      dispatch({
+        type: userAction.SET_JOBSEEKER,
+        payload: { data: { ...respJobseeker.data } }
+      });
+    } else {
+      dispatch({
+        type: userAction.SET_JOBSEEKER,
+        payload: { data: null }
+      });
+    }
+
+    if (isTracking) {
+      tracking();
+    }
+    if (returnUrl && returnUrl != window.location.href) {
+      if (isMBNPage) {
+        redirectToMBN(returnUrl, authorized, false);
+      } else {
+        // Check trường hợp login xong sẽ redirect vô page Đăng tin
+        // Check đủ điều kiện để đăng tin thì mới redirect
+        if (returnUrl == Resources.pages.postingFlow) {
+          const resp = await classifiedServices.postingCheckBlock({
+            site_id: 3
+          });
+          if (resp.success) {
+            router.push(Resources.pages.postingFlow);
+          } else {
+            toast.error(resp.error?.message || Resources.generalError);
+          }
+        } else {
+          router.push(returnUrl);
+        }
+      }
+
+      setOpen(false);
+    } else {
+      setOpen(false);
+    }
+
+    setLoading(false);
+  };
+
+  const onSetStep = step => {
+    setStep(step);
+  };
+
+  const renderStep = () => {
+    switch (step) {
+      case 'login':
+        return (
+          <StepLogin
+            onClose={() => setOpen(false)}
+            onResolved={onResolvedHandler}
+            onSetStep={onSetStep}
+          />
+        );
+      case 'forgot_password':
+        return (
+          <StepForgotPassword
+            onClose={() => setOpen(false)}
+            onSetNewStep={onSetStep}
+          />
+        );
+      case 'register':
+        return (
+          <StepRegister
+            onClose={() => setOpen(false)}
+            onResolved={onResolvedHandler}
+            onSetStep={onSetStep}
+          />
+        );
+      case 'change_password':
+        return (
+          <StepChangePassword
+            onClose={() => setOpen(false)}
+            onSetStep={onSetStep}
+          />
+        );
+      default:
+        return null;
+    }
+  };
+
+  const body = (
+    <LoginPopupWrapper>
+      <img
+        src={`${Resources.icon.staticUrl}/images/login/bg-login.png`}
+        alt=""
+      />
+      {renderStep()}
+    </LoginPopupWrapper>
+  );
+
+  if (loading) {
+    return <PageLoader />;
+  }
+
+  return (
+    <Popup
+      open={open}
+      width={!isMobile && '752px'}
+      height={!isMobile && '650px'}
+      onClose={() => setOpen(false)}
+      scrollBody={false}
+      type={isMobile ? PopupType.pinBottom : PopupType.center}
+      pinMarginTop="66px"
+      body={body}
+    />
+  );
+};
+
+export default LoginPopup;

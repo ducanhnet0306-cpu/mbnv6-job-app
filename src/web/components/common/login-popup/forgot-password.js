@@ -1,0 +1,271 @@
+import { useAppContext } from '@/context';
+import { userAction } from '@/context/actions/user-action';
+import { otpServices, userServices } from '@/services';
+import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import { useEffect, useRef, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { toast } from 'react-toastify';
+import styled from 'styled-components';
+import { STEP } from '.';
+import {
+  InputPasswordItem,
+  InputPhoneItem,
+  LoginHeader,
+  ModalHeader,
+  StepWrapper
+} from './style';
+import { Button, ButtonVariant } from '../form';
+import { AccountOtp } from './common/otp';
+
+const InputGroupItem = styled.div`
+  position: relative;
+  margin-top: 24px;
+`;
+
+const ReturnLogin = styled.div`
+  font-size: 14px;
+  line-height: 21px;
+  color: #0671ca;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 24px;
+`;
+
+const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+`;
+
+const steps = { phone: 'phone', otp: 'otp', password: 'password' };
+const fields = {
+  phone: 'phone',
+  captcha: 'captcha',
+  otp: 'otp',
+  otp_verify: 'otp_verify',
+  password: 'password'
+};
+
+const titles = {
+  phone: 'Quên mật khẩu',
+  otp: 'Xác thực số điện thoại',
+  password: 'Tạo mật khẩu mới',
+  success: ''
+};
+
+const StepForgotPassword = ({ onClose, onSetNewStep }) => {
+  const [stepChild, setStepChild] = useState(steps.phone);
+  const [dataOtp, setDataOtp] = useState({});
+  const [autoFill, setAutoFill] = useState(false);
+  const refReCaptcha = useRef();
+  const {
+    state: {
+      user: { authorized, self }
+    },
+    dispatch
+  } = useAppContext();
+
+  const {
+    register,
+    reset,
+    getValues,
+    setValue,
+    setFocus,
+    setError,
+    handleSubmit,
+    trigger,
+    formState: { errors, isSubmitting }
+  } = useForm({ mode: 'onBlur' });
+
+  const stepPhone = stepChild === steps.phone;
+  const stepPassword = stepChild === steps.password;
+
+  useEffect(() => {
+    if (self?.id > 0 && authorized) {
+      getSelf();
+      onClose();
+    }
+  }, [self]);
+
+  useEffect(() => {
+    try {
+      if (stepPhone) setFocus(fields.phone);
+      if (stepPassword) setFocus(fields.password);
+    } catch {}
+  }, [stepChild]);
+
+  useEffect(() => {
+    let timer = setInterval(() => {
+      const v = !!document.querySelector(
+        '#forgot-password input:-webkit-autofill'
+      );
+      if (v !== autoFill) setAutoFill(v);
+    }, 200);
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
+
+  const getPhone = () => getValues(fields.phone);
+
+  const getSelf = async () => {
+    const resp = await userServices.getSelf();
+    if (resp.success) {
+      dispatch({
+        type: userAction.LOGIN,
+        payload: { self: { ...resp.data } }
+      });
+    }
+  };
+
+  const sendOtp = async () => {
+    const captcha = await refReCaptcha.current.execute();
+    return otpServices.send({
+      captcha,
+      phone: getPhone(),
+      is_register: false
+    });
+  };
+
+  const verifyOtp = async data => {
+    const captcha = await refReCaptcha.current.execute();
+    return await otpServices.verify({
+      captcha,
+      phone: getPhone(),
+      otp: data.otp
+    });
+  };
+
+  const verifyOtpResolved = async data => {
+    setStepChild(steps.password);
+    setDataOtp(data);
+  };
+
+  const handlePhoneSubmit = async data => {
+    const resp = await userServices.forgotPasswordValid({
+      turnstile: '',
+      phone: data.phone
+    });
+
+    if (resp.success) {
+      const respOtp = await sendOtp();
+      if (respOtp.success) {
+        toast.success(respOtp.data.message);
+      } else {
+        toast.error(respOtp.error.message);
+      }
+
+      setStepChild(steps.otp);
+    } else {
+      reset(data);
+      setError(fields.phone, { type: 'custom', message: resp.error.message });
+    }
+  };
+
+  const onCompletedHandler = () => {
+    toast.success('Cập nhật mật khẩu thành công.');
+    onSetNewStep(STEP.LOGIN);
+  };
+
+  const handlePasswordSubmit = async data => {
+    const resp = await userServices.resetPassword({
+      phone: data.phone,
+      password: data.password,
+      otp: dataOtp.otp,
+      otp_verify: dataOtp.otp_verify
+    });
+
+    if (resp.success) {
+      onCompletedHandler();
+    } else {
+      toast.error(resp.error.message);
+    }
+  };
+
+  const onBackLogin = () => {
+    onSetNewStep(STEP.LOGIN);
+  };
+
+  return (
+    <Container>
+      <ModalHeader label={titles[stepChild]} onClose={onClose} />
+      <StepWrapper id="forgot-password">
+        <LoginHeader>
+          <span className="title">Xin chào bạn!</span>
+          <span className="subtitle">{titles[stepChild]}</span>
+          <img
+            src="/icons/24/x-button.svg"
+            alt=""
+            width={24}
+            height={24}
+            onClick={onClose}
+          />
+        </LoginHeader>
+        {stepChild === steps.phone ? (
+          <form onSubmit={handleSubmit(handlePhoneSubmit)}>
+            <InputPhoneItem
+              {...{
+                register,
+                getValues,
+                setValue,
+                setFocus,
+                errors,
+                autoFill,
+                trigger
+              }}
+            />
+            <InputGroupItem>
+              <Button
+                type="submit"
+                variant={ButtonVariant.solidBlue}
+                spinner={isSubmitting}
+              >
+                <span>Tiếp tục</span>
+              </Button>
+            </InputGroupItem>
+
+            <ReturnLogin onClick={onBackLogin}>
+              Đăng nhập bằng tài khoản khác
+            </ReturnLogin>
+          </form>
+        ) : null}
+
+        {stepChild === steps.otp ? (
+          <AccountOtp
+            phone={getPhone()}
+            typeOtp={'sms'}
+            sendOtp={sendOtp}
+            submitOtp={verifyOtp}
+            onResolved={verifyOtpResolved}
+            onCancel={() => setStepChild(steps.phone)}
+            cancel="Quay lại"
+          />
+        ) : null}
+
+        {stepChild === steps.password ? (
+          <form onSubmit={handleSubmit(handlePasswordSubmit)}>
+            <InputPasswordItem
+              {...{ register, getValues, setValue, errors, autoFill, trigger }}
+            />
+            <InputGroupItem>
+              <Button
+                type="submit"
+                variant={ButtonVariant.solidBlue}
+                spinner={isSubmitting}
+              >
+                <span>Cập nhật</span>
+              </Button>
+            </InputGroupItem>
+            <ReturnLogin onClick={onBackLogin}>
+              Đăng nhập bằng tài khoản khác
+            </ReturnLogin>
+          </form>
+        ) : null}
+
+        <ReCaptcha ref={refReCaptcha} />
+      </StepWrapper>
+    </Container>
+  );
+};
+
+export default StepForgotPassword;

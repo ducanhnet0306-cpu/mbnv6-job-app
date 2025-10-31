@@ -59,6 +59,7 @@ export const UnauthorizeContent = styled.div`
     line-height: 23px;
     color: var(--default);
     text-decoration: underline;
+    width: fit-content;
   }
 `;
 

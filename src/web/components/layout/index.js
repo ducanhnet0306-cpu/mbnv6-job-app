@@ -133,7 +133,7 @@ const Layout = props => {
         dataLayer.push({
           event: 'userRegister',
           userId: resp.data.id ?? null,
-          userType: 'Cơ bản',
+          userType: 'New User',
           siteName: 'vieclam.net'
         });
       }

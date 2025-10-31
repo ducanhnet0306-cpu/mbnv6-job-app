@@ -19,6 +19,9 @@ export const userServices = {
   resetPassword: p =>
     publicApi('/identity/v1/users/reset-password', method.put, p),
   login: p => publicApi('/identity/v1/users/login', method.post, p),
+  loginOtp: p => publicApi('/identity/v1/users/login-otp', method.post, p),
+  forgotPasswordValid: p =>
+    publicApi('/identity/v1/users/forgot-password-valid', method.post, p),
   validToken: () => privateApi('/identity/v1/users/valid-token'),
   getToken: p => publicApi('/identity/v1/users/token', method.post, p),
   logout: () => privateApi('/identity/v1/users/logout'),
@@ -36,5 +39,9 @@ export const userServices = {
     publicApi(`/identity/v1/user-email/verify/login`, method.post, p),
   emailSend: p => privateApi(`/identity/v1/users/email/send`, method.post, p),
   emailVerifySelf: p =>
-    privateApi(`/identity/v1/users/email/verify`, method.put, p)
+    privateApi(`/identity/v1/users/email/verify`, method.put, p),
+  changePassword: p =>
+    privateApi(`/identity/v1/users/change-password`, method.put, p),
+  tokenRequest: () =>
+    privateApi('/identity/v1/users/token-request', method.post, {})
 };
