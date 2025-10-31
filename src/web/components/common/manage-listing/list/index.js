@@ -20,6 +20,7 @@ const ManageListingList = ({
   onPageChange,
   pagination,
   loading,
+  setLoading,
   categoryConfig
 }) => {
   const {
@@ -120,6 +121,7 @@ const ManageListingList = ({
           infoConfirmBox={infoConfirmBox}
           setInfoConfirmBox={setInfoConfirmBox}
           loading={loading}
+          setLoading={setLoading}
           categoryConfig={categoryConfig}
           warningJobType={warningJobType}
           setWarningJobType={setWarningJobType}
@@ -149,6 +151,7 @@ const ManageListingList = ({
           infoConfirmBox={infoConfirmBox}
           setInfoConfirmBox={setInfoConfirmBox}
           loading={loading}
+          setLoading={setLoading}
           categoryConfig={categoryConfig}
           warningJobType={warningJobType}
           setWarningJobType={setWarningJobType}

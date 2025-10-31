@@ -46,6 +46,7 @@ const ManageListingListPC = ({
   infoConfirmBox,
   setInfoConfirmBox,
   loading,
+  setLoading,
   categoryConfig,
   warningJobType,
   setWarningJobType
@@ -165,6 +166,7 @@ const ManageListingListPC = ({
             setInfoConfirmBox={setInfoConfirmBox}
             categoryConfig={categoryConfig}
             setWarningJobType={setWarningJobType}
+            setLoading={setLoading}
           />
         ))}
 

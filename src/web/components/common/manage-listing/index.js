@@ -175,11 +175,22 @@ const ManageListingClassified = ({ filters }) => {
     setLoading(false);
   };
 
-  const fetchAfterAction = () => {
+  const fetchAfterAction = async (isDelay = false) => {
     const pageNum = params.page ?? 0;
     const offset = pageNum > 1 ? (pageNum - 1) * defaultLimit : 0;
-    getClassifieds({ ...params, offset: offset, limit: defaultLimit });
-    getClassifiedStatistic({ ...params });
+    if (isDelay) {
+      setTimeout(async () => {
+        await getClassifieds({
+          ...params,
+          offset: offset,
+          limit: defaultLimit
+        });
+        await getClassifiedStatistic({ ...params });
+      }, 7000);
+    } else {
+      getClassifieds({ ...params, offset: offset, limit: defaultLimit });
+      getClassifiedStatistic({ ...params });
+    }
   };
 
   const onPageChange = newPage => {
@@ -266,6 +277,7 @@ const ManageListingClassified = ({ filters }) => {
           pagination={pagination}
           onPageChange={onPageChange}
           loading={loading}
+          setLoading={setLoading}
           categoryConfig={categoryConfig}
         />
 

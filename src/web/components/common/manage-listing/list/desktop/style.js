@@ -113,7 +113,8 @@ export const ManageListingListPCItem = ({
   setIsOpenConfirmBox,
   setInfoConfirmBox,
   categoryConfig,
-  setWarningJobType
+  setWarningJobType,
+  setLoading
 }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState({});
@@ -216,6 +217,7 @@ export const ManageListingListPCItem = ({
                 setInfoConfirmBox={setInfoConfirmBox}
                 categoryConfig={categoryConfig}
                 setWarningJobType={setWarningJobType}
+                setLoading={setLoading}
               />
               <RenderButtonsPopupClassified
                 item={item}

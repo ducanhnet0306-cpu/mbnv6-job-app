@@ -46,6 +46,7 @@ const ManageListingListMobile = ({
   setInfoConfirmBox,
   categoryConfig,
   loading,
+  setLoading,
   warningJobType,
   setWarningJobType
 }) => {
@@ -164,6 +165,7 @@ const ManageListingListMobile = ({
             setInfoConfirmBox={setInfoConfirmBox}
             categoryConfig={categoryConfig}
             setWarningJobType={setWarningJobType}
+            setLoading={setLoading}
           />
         ))}
 
