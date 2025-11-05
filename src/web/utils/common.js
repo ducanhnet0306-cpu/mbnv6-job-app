@@ -836,3 +836,14 @@ export const isServiceExpired = datetimeString => {
     return false;
   }
 };
+
+/**
+ * @param {*} created
+ * @returns true - Tk user từ sau 20/12/2024, chưa phát sinh giao dịch nạp tiền
+ */
+export const isAccountHasDeposit = self => {
+  if (!self?.is_deposit) return false;
+  const dateCheck = new Date(2024, 11, 20);
+  const createdDate = new Date(self.created);
+  return createdDate >= dateCheck;
+};
