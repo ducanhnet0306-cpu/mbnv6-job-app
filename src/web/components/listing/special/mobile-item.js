@@ -319,6 +319,11 @@ const Info = styled.div`
  */
 export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
   const defaultLogo = '/images/post/default-logo-business.png';
+  const orgType = item?.org?.is_partner
+    ? 'partner'
+    : item?.org?.org_level == 3
+    ? 'level3'
+    : '';
   return (
     <ItemWrapper>
       <SpecialBadge>
@@ -332,7 +337,10 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
         <Info>
           <TitleWrapper>
             <Title onClick={() => onClick(item)}>{item.title}</Title>
-            <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
+            <PartnerBadgeWrapper
+              isVerifiedPartner={item?.org?.is_partner}
+              orgType={orgType}
+            >
               {item.org?.name && (
                 <span className="organization-name">
                   {item.org?.name?.toUpperCase()}

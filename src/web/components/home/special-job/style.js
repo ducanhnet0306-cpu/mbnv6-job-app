@@ -288,6 +288,9 @@ const JobInfo = styled.div`
     font-size: 14px;
     line-height: 21px;
     color: #64646d;
+    &.level3 {
+      width: unset;
+    }
 
     ${device.down.md`
       font-size: 12px;
@@ -315,6 +318,11 @@ export const SpecialJobItem = ({ item = {}, onTrackingGA, trackingIds }) => {
   }, [inView]);
 
   const defaultLogo = '/images/post/default-logo-business.png';
+  const orgType = item?.org?.is_partner
+    ? 'partner'
+    : item?.org?.org_level == 3
+    ? 'level3'
+    : '';
 
   return (
     <JobCardWrapper
@@ -337,8 +345,11 @@ export const SpecialJobItem = ({ item = {}, onTrackingGA, trackingIds }) => {
                 <span>{item.title}</span>
               </Link>
             </JobTitle>
-            <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
-              <span className="company-name">
+            <PartnerBadgeWrapper
+              isVerifiedPartner={item?.org?.is_partner}
+              orgType={orgType}
+            >
+              <span className={`company-name ${orgType}`}>
                 {item.org?.name?.toUpperCase()}
               </span>
             </PartnerBadgeWrapper>

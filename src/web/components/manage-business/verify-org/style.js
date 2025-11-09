@@ -118,6 +118,9 @@ export const OrgName = styled.div`
   font-weight: 700;
   line-height: 27px;
   cursor: default;
+  .icon {
+    margin-left: 4px;
+  }
 `;
 
 export const OrgAddress = styled.div`

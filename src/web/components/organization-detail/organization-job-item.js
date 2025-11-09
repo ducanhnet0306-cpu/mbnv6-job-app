@@ -19,7 +19,7 @@ import {
 import { isPostingUrgent } from '@/utils/common';
 import { useInView } from 'react-intersection-observer';
 import Link from 'next/link';
-import { PartnerBadge } from '../common';
+import { BusinessPartnerBadge } from '../common';
 
 const OrganizationJobItem = ({
   item,
@@ -41,6 +41,12 @@ const OrganizationJobItem = ({
       trackingIds?.push(item.id);
     }
   }, [inView]);
+
+  const orgType = item?.is_partner
+    ? 'partner'
+    : item?.org_level == 3
+    ? 'level3'
+    : '';
 
   const RenderExtend = ({ item }) => (
     <JobItemExtra>
@@ -96,11 +102,13 @@ const OrganizationJobItem = ({
                   <h3 className="title">{item.title}</h3>
                 </Link>
               </JobTitle>
+
               <CompanyInfo isPartner={item?.is_partner}>
-                {item?.is_partner && <PartnerBadge isSmallSize={true} />}
-                <span className="company-name">
+                {item?.is_partner && <BusinessPartnerBadge />}
+                <span className={`company-name ${orgType}`}>
                   {item.company_name?.toUpperCase()}
                 </span>
+                {orgType == 'level3' && <span className="icon-verify" />}
               </CompanyInfo>
             </JobTitleWrapper>
             <Content className="pc-only">

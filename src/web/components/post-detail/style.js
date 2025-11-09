@@ -167,7 +167,7 @@ export const DetailCompany = styled.div`
   display: flex;
   gap: 8px;
   align-items: center;
-  max-width: calc(100% - 28px);
+  max-width: 100%;
 
   img.avatar {
     border: solid 1px #ecedef;
@@ -180,8 +180,20 @@ export const DetailCompany = styled.div`
     font-weight: 500;
     line-height: 18px;
     color: #212325;
+    color: #212325;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
   }
-
+  &.level3 {
+    justify-content: flex-start;
+    span.company-name {
+      width: auto;
+    }
+  }
   ${device.up.lg`
     display: none;
   `}

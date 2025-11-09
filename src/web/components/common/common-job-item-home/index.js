@@ -80,6 +80,12 @@ const CommonJobItemHome = ({
 
   const className = `job-item ${item.pcOnly ? 'up-lg-only' : ''}`;
 
+  const orgType = item?.is_partner
+    ? 'partner'
+    : item?.org_level == 3
+    ? 'level3'
+    : '';
+
   return (
     <JobCardHomeWrapper
       className={className}
@@ -97,9 +103,12 @@ const CommonJobItemHome = ({
             <Link href={item.url}>{item.title}</Link>
           </JobHomeTitle>
 
-          <PartnerBadgeWrapper isVerifiedPartner={item?.is_partner}>
+          <PartnerBadgeWrapper
+            isVerifiedPartner={item?.is_partner}
+            orgType={orgType}
+          >
             {item.company_name && (
-              <JobHomeCompanyName>
+              <JobHomeCompanyName className={orgType}>
                 {item.company_name?.toUpperCase()}
               </JobHomeCompanyName>
             )}

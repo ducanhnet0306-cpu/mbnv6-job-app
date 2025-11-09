@@ -227,7 +227,16 @@ const VerifyOrg = ({
                     : 'Chưa xác minh'}
                 </Badge>
               </BadgeWrapper>
-              <OrgName>{data.org.name}</OrgName>
+              <OrgName>
+                {data.org.name}
+                {data?.org_level == 3 && (
+                  <img
+                    className="icon"
+                    src="/icons/16/verify-green.svg"
+                    alt=""
+                  />
+                )}
+              </OrgName>
               <OrgAddress>{data.org.address}</OrgAddress>
             </InfoContent>
           </InfoContentWrapper>

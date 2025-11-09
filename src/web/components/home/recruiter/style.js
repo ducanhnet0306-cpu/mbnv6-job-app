@@ -84,16 +84,62 @@ const Avatar = styled.img`
 `;
 
 const RecruiterName = styled.span`
+  display: flex;
+  z-index: 2;
+  position: relative;
   font-size: 14px;
-  line-height: 21px;
-  font-weight: 700;
+  line-height: 20px;
+  font-weight: 600;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
   color: #000000;
-  z-index: 2;
+
+  .partner {
+    color: #f85f18;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .line {
+    display: inline-block;
+    width: 0.5px;
+    height: 16px;
+    background: #64646d;
+    margin: 0 4px 2px 4px;
+    vertical-align: middle;
+  }
+
+  &.level3 {
+    position: relative;
+
+    .title-org {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      display: -webkit-box;
+      color: #000;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      padding-right: 16px;
+    }
+
+    .icon-verify {
+      position: absolute;
+      right: 0;
+      top: 1px;
+      width: 16px;
+      height: 16px;
+      background: url('/icons/16/verify-green.svg') center/contain no-repeat;
+      z-index: 3;
+    }
+  }
 `;
 
 const RecruiterNameWrapper = styled.div`
@@ -130,6 +176,9 @@ const RecruiterNameWrapper = styled.div`
     overflow: hidden;
     text-overflow: ellipsis;
     width: 100%;
+    &.level3 {
+      width: calc(100% - 10px);
+    }
   }
 `;
 
@@ -159,19 +208,14 @@ const RecruiterItemFooter = styled.div`
   align-items: center;
 `;
 
-const RecruiterBadge = styled.div`
-  position: relative;
-  background-color: #f26622;
-  border-radius: 6px;
-  padding: 3px 16px;
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 18px;
-  color: #ffffff;
-`;
-
 export const RecruiterItem = (item = {}) => {
   const [openTooltip, setOpenTooltip] = useState(false);
+
+  const orgType = item?.is_partner
+    ? 'partner'
+    : item?.org_level == 3
+    ? 'level3'
+    : '';
 
   const onActionTooltip = () => {
     setOpenTooltip(!openTooltip);
@@ -188,8 +232,29 @@ export const RecruiterItem = (item = {}) => {
 
         <RecruiterNameWrapper>
           <img className="bg-cover" src="/images/bg-org-card.png" alt="" />
-          <RecruiterName>{item.name.toUpperCase()}</RecruiterName>
-          <span className="field">{item.industries}</span>
+
+          <RecruiterName className={orgType}>
+            {orgType == 'partner' ? (
+              <>
+                {item?.is_partner && (
+                  <>
+                    <span className="partner">Đối tác</span>
+                    <span className="line" />
+                  </>
+                )}
+                {item.name.toUpperCase()}
+              </>
+            ) : (
+              <>
+                <span className="title-org">
+                  {item.name.toUpperCase()}
+                  {orgType == 'level3' && <span className="icon-verify" />}
+                </span>
+              </>
+            )}
+          </RecruiterName>
+
+          <span className={`field ${orgType}`}>{item.industries}</span>
         </RecruiterNameWrapper>
       </RecruiterItemName>
 
@@ -204,10 +269,6 @@ export const RecruiterItem = (item = {}) => {
             </span>
           </Link>
         </RecruiterItemJobs>
-
-        {item.is_partner && (
-          <RecruiterBadge onClick={onActionTooltip}>Đối tác</RecruiterBadge>
-        )}
       </RecruiterItemFooter>
     </RecruiterItemWrapper>
   );

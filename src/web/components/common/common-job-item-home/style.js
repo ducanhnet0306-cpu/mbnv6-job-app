@@ -103,6 +103,9 @@ export const JobHomeCompanyName = styled.div`
     font-size: 12px;
     line-height: 18px;
   `}
+  &.level3 {
+    width: auto;
+  }
 `;
 
 export const JobHomeTitle = styled.span`
