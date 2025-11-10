@@ -88,7 +88,7 @@ const RecruiterName = styled.span`
   z-index: 2;
   position: relative;
   font-size: 14px;
-  line-height: 20px;
+  line-height: 21px;
   font-weight: 600;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -96,50 +96,6 @@ const RecruiterName = styled.span`
   overflow: hidden;
   text-overflow: ellipsis;
   color: #000000;
-
-  .partner {
-    color: #f85f18;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 21px;
-  }
-
-  .line {
-    display: inline-block;
-    width: 0.5px;
-    height: 16px;
-    background: #64646d;
-    margin: 0 4px 2px 4px;
-    vertical-align: middle;
-  }
-
-  &.level3 {
-    position: relative;
-
-    .title-org {
-      display: block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      display: -webkit-box;
-      color: #000;
-      font-size: 14px;
-      line-height: 20px;
-      font-weight: 600;
-      padding-right: 16px;
-    }
-
-    .icon-verify {
-      position: absolute;
-      right: 0;
-      top: 1px;
-      width: 16px;
-      height: 16px;
-      background: url('/icons/16/verify-green.svg') center/contain no-repeat;
-      z-index: 3;
-    }
-  }
 `;
 
 const RecruiterNameWrapper = styled.div`
@@ -148,7 +104,7 @@ const RecruiterNameWrapper = styled.div`
   flex-direction: column;
   flex: 1;
   gap: 4px;
-  padding: 2px 8px;
+  padding: 4px 8px;
   background-color: #dcf9f7;
   border-radius: 8px;
 
@@ -160,7 +116,6 @@ const RecruiterNameWrapper = styled.div`
     top: 0;
     right: 0;
     bottom: 0;
-
     opacity: 0.4;
     z-index: 1;
     object-fit: cover;
@@ -208,6 +163,21 @@ const RecruiterItemFooter = styled.div`
   align-items: center;
 `;
 
+const LevelContent = styled.div`
+  display: flex;
+  .partner {
+    color: #f85f18;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 21px;
+  }
+  .icon-verify {
+    width: 16px;
+    height: 16px;
+    background: url('/icons/16/verify-green.svg') center/contain no-repeat;
+  }
+`;
+
 export const RecruiterItem = (item = {}) => {
   const [openTooltip, setOpenTooltip] = useState(false);
 
@@ -232,28 +202,9 @@ export const RecruiterItem = (item = {}) => {
 
         <RecruiterNameWrapper>
           <img className="bg-cover" src="/images/bg-org-card.png" alt="" />
-
           <RecruiterName className={orgType}>
-            {orgType == 'partner' ? (
-              <>
-                {item?.is_partner && (
-                  <>
-                    <span className="partner">Đối tác</span>
-                    <span className="line" />
-                  </>
-                )}
-                {item.name.toUpperCase()}
-              </>
-            ) : (
-              <>
-                <span className="title-org">
-                  {item.name.toUpperCase()}
-                  {orgType == 'level3' && <span className="icon-verify" />}
-                </span>
-              </>
-            )}
+            {item.name.toUpperCase()}
           </RecruiterName>
-
           <span className={`field ${orgType}`}>{item.industries}</span>
         </RecruiterNameWrapper>
       </RecruiterItemName>
@@ -269,6 +220,11 @@ export const RecruiterItem = (item = {}) => {
             </span>
           </Link>
         </RecruiterItemJobs>
+
+        <LevelContent>
+          {orgType == 'partner' && <span className="partner">Đối tác</span>}
+          {orgType == 'level3' && <span className="icon-verify" />}
+        </LevelContent>
       </RecruiterItemFooter>
     </RecruiterItemWrapper>
   );
