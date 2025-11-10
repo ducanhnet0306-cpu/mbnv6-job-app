@@ -8,6 +8,7 @@ import { editExistInfoConfig } from '../../data';
 import { Constant } from '@/resources';
 import { InputRender } from '@/components/common/recruit/input-render';
 import Popup, { PopupType } from '@/components/common/popup';
+import { LocationModal } from '@/components/common/recruit-ai';
 
 const ModalInputWrapper = styled.div`
   padding: 24px 16px;
@@ -50,13 +51,15 @@ export const EditExistInfoModal = ({
   jobseeker,
   openEditInfo,
   loading,
-  categoryConfig
+  categoryConfig,
+  citiesConfig
 }) => {
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
   // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
   const [hiddenFields, setHiddenFields] = useState({});
   const [activeNoExperience, setActiveNoExperience] = useState({});
+  const [openLocation, setOpenLocation] = useState(false);
 
   const {
     handleSubmit,
@@ -66,6 +69,7 @@ export const EditExistInfoModal = ({
     register,
     control,
     watch,
+    reset,
     formState: { errors }
   } = useForm({ mode: 'onBlur', defaultValues: { ...jobseeker } });
 
@@ -83,6 +87,20 @@ export const EditExistInfoModal = ({
       location: detail.location
     });
   }, []);
+
+  useEffect(() => {
+    if (jobseeker?.locations?.length > 0) {
+      const { locations } = jobseeker;
+      let values = jobseeker;
+      values = {
+        ...values,
+        cities: [locations[0]],
+        districts: locations.slice(1)
+      };
+      delete values.locations;
+      reset({ ...values });
+    }
+  }, [jobseeker]);
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {
@@ -118,6 +136,11 @@ export const EditExistInfoModal = ({
   const openOptions = item => {
     setItemActive(item);
     setActiveOption(true);
+  };
+
+  const onOpenLocation = item => {
+    setItemActive(item);
+    setOpenLocation(true);
   };
 
   return (
@@ -161,6 +184,8 @@ export const EditExistInfoModal = ({
                           hiddenFields={hiddenFields}
                           activeNoExperience={activeNoExperience}
                           watch={watch}
+                          citiesConfig={citiesConfig}
+                          onOpenLocation={onOpenLocation}
                         />
                       ))}
                     </Stack>
@@ -192,6 +217,19 @@ export const EditExistInfoModal = ({
           clearErrors={clearErrors}
           itemActive={itemActive}
           maxOption={itemActive.maxOptions}
+        />
+      )}
+
+      {openLocation && (
+        <LocationModal
+          citiesConfig={citiesConfig}
+          item={itemActive}
+          control={control}
+          setValue={setValue}
+          getValues={getValues}
+          onClose={() => setOpenLocation(false)}
+          isActive={openLocation}
+          isSubModal={true}
         />
       )}
     </>

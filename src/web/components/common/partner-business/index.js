@@ -112,7 +112,7 @@ const BusinessInfoItemNew = styled.div`
 const ContentPartnerBadge = styled.div`
   display: flex;
   align-items: center;
-  min-width: 52px;
+  min-width: 51px;
   cursor: pointer;
   color: #f85f18;
   font-size: 14px;

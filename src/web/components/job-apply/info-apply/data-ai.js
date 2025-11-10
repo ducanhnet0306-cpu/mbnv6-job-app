@@ -111,6 +111,36 @@ export const stepApplyJobConfigAI = [
               },
               show_required: true,
               auto_ai: true
+            }
+          ]
+        },
+        {
+          id: 105,
+          label: 'Khu vực muốn làm việc',
+          block: 'locations',
+          is_required: true,
+          items: [
+            {
+              id: 12,
+              specialLabel: 'Khu vực muốn làm việc',
+              label: 'Tỉnh/thành',
+              input_type: 'location',
+              is_required: true,
+              name: 'cities',
+              message: 'Tỉnh/thành',
+              fieldAfter: 'districts'
+            },
+
+            {
+              id: 13,
+              label: 'Quận/huyện',
+              input_type: 'location',
+              is_required: true,
+              name: 'districts',
+              message: 'Quận/huyện',
+              multiple: true,
+              maxOptions: 3,
+              dependOn: 'cities'
             },
             {
               id: 5,

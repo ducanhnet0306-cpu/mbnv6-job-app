@@ -251,7 +251,13 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
     }
   };
 
-  const onSubmit = async data => {
+  const onSubmit = async values => {
+    const data = {
+      ...values,
+      locations: [...values.cities, ...values.districts]
+    };
+    delete data?.cities;
+    delete data?.districts;
     const isAdd = !!jobseeker;
     let resp = null;
     if (isAdd) {

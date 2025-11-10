@@ -83,17 +83,33 @@ export const EditInfoModal = ({
     watch,
     setError,
     setFocus,
+    reset,
     formState: { errors, dirtyFields }
   } = useForm({ mode: 'onBlur', defaultValues: { ...jobseeker } });
 
   const has_experience = watch('has_experience');
 
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
+  const isUpdateLocation = jobseeker?.locations?.length <= 1;
 
   const hasReviewError =
     jobseeker?.process_state === Constant.reviewStatus.rejected &&
     jobseeker?.error_message_display &&
     Object.keys(jobseeker.error_message_display).length > 0;
+
+  useEffect(() => {
+    if (jobseeker?.locations?.length > 0) {
+      const { locations } = jobseeker;
+      let values = jobseeker;
+      values = {
+        ...values,
+        cities: [locations[0]],
+        districts: locations.slice(1)
+      };
+      delete values.locations;
+      reset({ ...values });
+    }
+  }, [jobseeker]);
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {
@@ -142,6 +158,15 @@ export const EditInfoModal = ({
     }
   }, [isJobTypeDelete]);
 
+  useEffect(() => {
+    if (isUpdateLocation) {
+      setError('districts', {
+        type: 'custom',
+        message: 'Bạn cần cập nhật thông tin Quận/huyện'
+      });
+    }
+  }, [isUpdateLocation]);
+
   const openOptions = item => {
     setItemActive(item);
     setActiveOption(true);
@@ -161,7 +186,13 @@ export const EditInfoModal = ({
     }
   };
 
-  const onSaveAndApply = async data => {
+  const onSaveAndApply = async values => {
+    const data = {
+      ...values,
+      locations: [...values.cities, ...values.districts]
+    };
+    delete data?.cities;
+    delete data?.districts;
     setLoading(true);
     const resp = await jobseekerServices.edit(data);
     setLoading(false);

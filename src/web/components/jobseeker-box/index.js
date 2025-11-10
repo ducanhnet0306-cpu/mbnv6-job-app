@@ -6,7 +6,8 @@ import {
   CardJobTypes,
   CardTitle,
   Content,
-  Profile
+  Profile,
+  UpdateField
 } from './style';
 import { Constant, Resources } from '@/resources';
 import { useRouter } from 'next/router';
@@ -103,7 +104,7 @@ export const JobseekerBox = ({
   const onClickCard = () => {
     const redirect =
       authorized && jobseeker
-        ? isJobTypeDelete
+        ? isJobTypeDelete || isUpdateLocation
           ? `${Resources.pages.jobseeker}#open_edit=1`
           : Resources.pages.jobseeker
         : `${Resources.pages.createJobseeker}?is_reader=true`;
@@ -116,6 +117,7 @@ export const JobseekerBox = ({
     ) || [];
 
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
+  const isUpdateLocation = jobseeker?.locations?.length <= 1;
 
   const handleAutoApply = async email => {
     setLoading(true);
@@ -169,11 +171,26 @@ export const JobseekerBox = ({
           <CardInfo>
             <span className="title">{jobseeker?.full_name}</span>
             <CardJobTypes>
-              <img alt="" src="/icons/job-icon-grey.svg" />
+              {isUpdateLocation && isJobTypeDelete ? (
+                <img
+                  alt=""
+                  src="/icons/16/lineal-error.svg"
+                  className="icon-update"
+                />
+              ) : (
+                <img alt="" src="/icons/job-icon-grey.svg" />
+              )}
               <span className={isJobTypeDelete ? 'update' : 'job-type'}>
                 {isJobTypeDelete ? (
                   <>
-                    Cần cập nhật ngành nghề <span className="icon" />
+                    {isJobTypeDelete && !isUpdateLocation && (
+                      <>
+                        Cần cập nhật ngành nghề <span className="icon" />
+                      </>
+                    )}
+                    {isJobTypeDelete && isUpdateLocation && (
+                      <>Cần cập nhật thông tin ngành nghề, quận/huyện</>
+                    )}
                   </>
                 ) : (
                   jobTypes.join(', ')
@@ -183,7 +200,11 @@ export const JobseekerBox = ({
           </CardInfo>
         </CardInfoWrapper>
       </div>
-
+      {!isJobTypeDelete && isUpdateLocation && (
+        <UpdateField>
+          <span className="icon" /> Cần cập nhật thông tin quận/huyện
+        </UpdateField>
+      )}
       {!isMenuMobile && (
         <AutoApplyJobWrapper>
           <AutoApplyTitle>

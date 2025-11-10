@@ -76,6 +76,7 @@ export const editExistInfoConfig = [
         dataSources: { from: 'job_config', name: 'job_contract_type' },
         message: 'loại hình công việc'
       },
+
       {
         id: 3,
         label: 'Hình thức trả lương',
@@ -84,6 +85,28 @@ export const editExistInfoConfig = [
         name: 'salary_type',
         dataSources: { from: 'job_config', name: 'job_salary_type' },
         message: 'hình thức trả lương'
+      },
+      {
+        id: 7,
+        specialLabel: 'Khu vực muốn làm việc',
+        label: 'Tỉnh/thành',
+        input_type: 'location',
+        is_required: true,
+        name: 'cities',
+        message: 'Tỉnh/thành',
+        fieldAfter: 'districts'
+      },
+
+      {
+        id: 8,
+        label: 'Quận/huyện',
+        input_type: 'location',
+        is_required: true,
+        name: 'districts',
+        message: 'Quận/huyện',
+        multiple: true,
+        maxOptions: 3,
+        dependOn: 'cities'
       },
       {
         id: 4,

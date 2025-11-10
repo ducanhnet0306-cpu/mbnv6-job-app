@@ -3,6 +3,8 @@ import {
   copyToClipboard,
   formatDate,
   getCandidateCoverLetter,
+  getCandidateLocationDetail,
+  getCandidatesLocation,
   getCandidateStatus,
   getCoverBackgroundColor,
   readSalary,
@@ -805,11 +807,15 @@ const MainTaskDisplay = ({ label, value }) => (
   </TextDisplayWrapper>
 );
 
-const TagDisplay = ({ label, values }) => (
+const TagDisplay = ({ label, values, string = '' }) => (
   <TagDisplayWrapper>
     <div className="label">{label}</div>
     <ValueContainer>
-      {values?.map(v => v && <TagItem key={v}>{v}</TagItem>)}
+      {string ? (
+        <TagItem>{string}</TagItem>
+      ) : (
+        <> {values?.map(v => v && <TagItem key={v}>{v}</TagItem>)}</>
+      )}
     </ValueContainer>
   </TagDisplayWrapper>
 );
@@ -858,6 +864,20 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
     (detail.has_experience &&
       (detail.old_company || old_position || detail.old_job_description));
 
+  let locationName = '';
+  if (detail?.locations?.length > 0) {
+    const locationsDistrict = getCandidateLocationDetail(
+      detail.locations,
+      citiesConfig
+    );
+    const locationsCity = getCandidatesLocation(detail.locations, citiesConfig);
+    if (detail.locations.length == 1) {
+      locationName = locationsCity;
+    } else {
+      locationName = `${locationsDistrict.join(' / ')} (${locationsCity})`;
+    }
+  }
+
   return (
     <RightColumnWrapper>
       <RightColumnContentWrapper>
@@ -882,7 +902,7 @@ export const RightColumn = ({ detail, citiesConfig, jobConfig }) => {
           )}
 
           {locations.length > 0 && (
-            <TagDisplay label="Khu vực muốn làm việc" values={locations} />
+            <TagDisplay label="Khu vực muốn làm việc" string={locationName} />
           )}
 
           <TagDisplay label="Ngành nghề ứng tuyển" values={jobTypes} />
