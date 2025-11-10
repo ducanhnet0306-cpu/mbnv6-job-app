@@ -173,9 +173,18 @@ InputIcon.defaultProps = {
 };
 
 export const InputPhoneItem = props => {
-  const { register, getValues, setValue, setFocus, errors, autoFill, trigger } =
-    props;
+  const {
+    register,
+    getValues,
+    setValue,
+    setFocus,
+    errors,
+    autoFill,
+    trigger,
+    validationCustom = null
+  } = props;
   const [focused, setFocused] = useState(false);
+  const [validation, setValidation] = useState(validationPhone);
   const field = 'phone';
 
   const clearPhone = () => {
@@ -195,6 +204,14 @@ export const InputPhoneItem = props => {
     } catch {}
   }, []);
 
+  useEffect(() => {
+    if (validationCustom) {
+      setValidation(validationCustom);
+    } else {
+      setValidation(validationPhone);
+    }
+  }, [validationCustom]);
+
   return (
     <InputGroupItem>
       <InputPlaceholder
@@ -207,7 +224,7 @@ export const InputPhoneItem = props => {
       <InputWithIcon iconPosition="right">
         <Input
           {...register(field, {
-            ...validationPhone,
+            ...validation,
             onChange: e => setValue(field, numberOnly(e.target.value))
           })}
           type="tel"

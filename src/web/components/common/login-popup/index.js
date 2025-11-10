@@ -78,7 +78,7 @@ const LoginPopup = ({
       dataLayer.push({
         event: 'userLogin',
         userId: resp?.data?.id ?? null,
-        userType: 'Activated',
+        userType: 'Return user',
         loginType: 'phone',
         userRole: null
       });

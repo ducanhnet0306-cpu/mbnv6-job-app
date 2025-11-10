@@ -401,10 +401,7 @@ const PostDetail = ({
 
   const onApply = async () => {
     if (!authorized) {
-      setOpenLogin(true);
-      setStep('login');
-      setReturnUrl(window.location.href);
-      setIsTracking(false);
+      setShowLogin(true);
       return;
     }
 

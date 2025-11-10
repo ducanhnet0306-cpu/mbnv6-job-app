@@ -34,6 +34,12 @@ export const Input = styled.input`
   &[aria-valid='false'] {
     border: 1px solid var(--state-negative);
   }
+  &::-ms-reveal,
+  &::-ms-clear,
+  &::-webkit-reveal-button,
+  &::-webkit-clear-button {
+    display: none;
+  }
   ${device.down.lg`
     font-size: 14px;
   `}

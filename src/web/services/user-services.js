@@ -1,4 +1,4 @@
-import { method, privateApi, publicApi } from './api';
+import { method, privateApi, privateToken, publicApi } from './api';
 
 export const userServices = {
   getFavoriteClassifieds: p =>
@@ -20,6 +20,8 @@ export const userServices = {
     publicApi('/identity/v1/users/reset-password', method.put, p),
   login: p => publicApi('/identity/v1/users/login', method.post, p),
   loginOtp: p => publicApi('/identity/v1/users/login-otp', method.post, p),
+  loginLatest: p =>
+    privateToken(`/identity/v1/users/login-latest`, method.post, p, p.token),
   forgotPasswordValid: p =>
     publicApi('/identity/v1/users/forgot-password-valid', method.post, p),
   validToken: () => privateApi('/identity/v1/users/valid-token'),
