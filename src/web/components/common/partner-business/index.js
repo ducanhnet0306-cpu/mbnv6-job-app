@@ -103,16 +103,15 @@ const BusinessInfoItemNew = styled.div`
     min-width: 16px;
     height: 16px;
   }
-
   ${device.down.lg`
-     gap: 4px;
+     gap: 0px;
  `}
 `;
 
 const ContentPartnerBadge = styled.div`
   display: flex;
   align-items: center;
-  min-width: 51px;
+  min-width: 52px;
   cursor: pointer;
   color: #f85f18;
   font-size: 14px;
@@ -121,6 +120,7 @@ const ContentPartnerBadge = styled.div`
   ${device.down.md`
       padding: 0;
       height: 18px;
+      min-width: 55px;
     `}
   .line {
     position: relative;

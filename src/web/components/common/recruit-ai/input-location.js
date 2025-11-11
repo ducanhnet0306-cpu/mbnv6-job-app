@@ -113,9 +113,11 @@ export const InputLocation = ({
   trigger
 }) => {
   const formValue = useWatch({ name: item.name, control }) || [];
-  const formValueDependOn = item?.dependOn
-    ? useWatch({ name: [item.dependOn], control }) || []
-    : [];
+  const formValueDependOn =
+    useWatch({
+      name: item?.dependOn ? [item.dependOn] : [],
+      control
+    }) || [];
 
   const getValidation = () => {
     const validation = {};
@@ -210,9 +212,11 @@ export const LocationModal = ({
   const [districtId, setDistrictId] = useState();
 
   const formValue = useWatch({ name: item.name, control }) || [];
-  const formValueDependOn = item?.dependOn
-    ? useWatch({ name: [item.dependOn], control }) || []
-    : [];
+  const formValueDependOn =
+    useWatch({
+      name: item?.dependOn ? [item.dependOn] : [],
+      control
+    }) || [];
 
   const fieldValueDepend =
     formValueDependOn?.[0] && Array.isArray(formValueDependOn[0]);
