@@ -38,6 +38,12 @@ const Container = styled.div`
   width: 100%;
 `;
 
+const SubTitle = styled.div`
+  color: #000;
+  font-size: 14px;
+  line-height: 21px;
+`;
+
 const steps = { phone: 'phone', otp: 'otp', password: 'password' };
 const fields = {
   phone: 'phone',
@@ -193,6 +199,12 @@ const StepForgotPassword = ({ onClose, onSetNewStep }) => {
     onSetNewStep(STEP.LOGIN);
   };
 
+  const descriptions = {
+    phone: 'Nhập số điện thoại để nhận mã OTP khôi phục mật khẩu',
+    opt: '',
+    password: `Hãy đặt một mật khẩu mới mạnh và dễ nhớ cho bạn.`
+  };
+
   return (
     <Container>
       <ModalHeader label={titles[stepChild]} onClose={onClose} />
@@ -208,6 +220,11 @@ const StepForgotPassword = ({ onClose, onSetNewStep }) => {
             onClick={onClose}
           />
         </LoginHeader>
+        {descriptions[stepChild] && (
+          <SubTitle
+            dangerouslySetInnerHTML={{ __html: descriptions[stepChild] }}
+          />
+        )}
         {stepChild === steps.phone ? (
           <form onSubmit={handleSubmit(handlePhoneSubmit)}>
             <InputPhoneItem

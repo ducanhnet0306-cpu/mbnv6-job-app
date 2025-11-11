@@ -145,6 +145,9 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
       phone: data.phone
     });
 
+    const tokens = storage.getCache('tokens') || {};
+    const token = tokens[data.phone];
+
     if (resp.success) {
       const respOtp = await otpServices.send({
         captcha,
@@ -152,14 +155,17 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
         is_register: false
       });
       if (respOtp.success) {
-        toast.success(respOtp.data.message);
-        setValue('otp', '');
-        resetCounter(60);
+        if (token) {
+          setStep(Step.password);
+        } else {
+          toast.success(respOtp.data.message);
+          setValue('otp', '');
+          resetCounter(60);
+          setStep(Step.otp);
+        }
       } else {
         toast.error(respOtp.error.message);
       }
-
-      setStep(Step.otp);
     } else {
       reset(data);
       setError('phone', { type: 'custom', message: resp.error.message });
@@ -487,7 +493,7 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
       'phone'
     )}</b>`,
     forgot_password: 'Nhập số điện thoại để nhận mã OTP khôi phục mật khẩu.',
-    update_password: ''
+    update_password: 'Hãy đặt một mật khẩu mới mạnh và dễ nhớ cho bạn.'
   };
 
   const renderContent = () => (
