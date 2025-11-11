@@ -280,11 +280,14 @@ export const CardJobTypes = styled.div`
         position: relative;
         margin-left: 4px;
       }
+      .error {
+        > img {
+          position: relative;
+          top: 4px;
+          padding-right: 2px;
+        }
+      }
     }
-  }
-  .icon-update {
-    position: relative;
-    top: -9px;
   }
 `;
 

@@ -142,25 +142,23 @@ export const JobseekerBox = ({
           <CardInfo>
             <span className="title">{jobseeker?.full_name}</span>
             <CardJobTypes>
-              {isUpdateLocation && isJobTypeDelete ? (
-                <img
-                  alt=""
-                  src="/icons/16/lineal-error.svg"
-                  className="icon-update"
-                />
-              ) : (
+              {isUpdateLocation && isJobTypeDelete ? null : (
                 <img alt="" src="/icons/job-icon-grey.svg" />
               )}
+
               <span className={isJobTypeDelete ? 'update' : 'job-type'}>
                 {isJobTypeDelete ? (
                   <>
                     {isJobTypeDelete && !isUpdateLocation && (
-                      <>
+                      <span className="error">
                         Cần cập nhật ngành nghề <span className="icon" />
-                      </>
+                      </span>
                     )}
                     {isJobTypeDelete && isUpdateLocation && (
-                      <>Cần cập nhật thông tin ngành nghề, quận/huyện</>
+                      <span className="error">
+                        <img alt="" src="/icons/16/lineal-error.svg" />
+                        Cần cập nhật thông tin ngành nghề, quận/huyện
+                      </span>
                     )}
                   </>
                 ) : (
