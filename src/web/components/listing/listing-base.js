@@ -296,6 +296,17 @@ const ListingBase = props => {
     sessionStorage.setItem('is_show_once', true);
   };
 
+  const handlePosting = e => {
+    e.preventDefault();
+
+    if (!authorized) {
+      setOpenLogin(true);
+      setReturnUrl(Resources.pages.postingFlow);
+      setStep('login');
+      setIsTracking(false);
+    }
+  };
+
   const isEmpty = classifiedList?.items?.length === 0;
 
   return (
@@ -408,7 +419,9 @@ const ListingBase = props => {
       {isShowSuggestPosting && (
         <SuggestPosting slideUp={isShowSuggestPosting}>
           <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
-          <a href={Resources.pages.postingFlow}>Đăng tin miễn phí</a>
+          <a href={Resources.pages.postingFlow} onClick={handlePosting}>
+            Đăng tin miễn phí
+          </a>
           <CloseIcon onClick={handleClose} />
         </SuggestPosting>
       )}

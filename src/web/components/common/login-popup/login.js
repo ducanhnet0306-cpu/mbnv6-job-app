@@ -111,7 +111,6 @@ const fields = {
 const StepLogin = ({ onClose, onResolved, onSetStep }) => {
   const [step, setStep] = useState(steps.phone);
   const [autoFill, setAutoFill] = useState(false);
-  const [loading, setLoading] = useState(true);
 
   const {
     register,
@@ -146,13 +145,6 @@ const StepLogin = ({ onClose, onResolved, onSetStep }) => {
       setFocus(fields.phone);
     } catch {}
   }, [step]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 50);
-    return () => {
-      clearTimeout(timer);
-    };
-  }, []);
 
   const getPhone = () => getValues(fields.phone);
 
@@ -234,14 +226,6 @@ const StepLogin = ({ onClose, onResolved, onSetStep }) => {
 
     signIn(provider);
   };
-
-  if (loading) {
-    return (
-      <StepWrapper style={{ position: 'relative' }}>
-        <ModalLoader />
-      </StepWrapper>
-    );
-  }
 
   return (
     <Container>
