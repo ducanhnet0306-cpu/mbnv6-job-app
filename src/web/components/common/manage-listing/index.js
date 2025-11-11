@@ -19,6 +19,7 @@ import Slider from 'react-slick';
 import SlickStyle from '@/styles/slick';
 import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';
+import { isAccountHasDeposit } from '@/utils/common';
 
 const defaultParams = {
   page: 1,
@@ -112,8 +113,9 @@ const ManageListingClassified = ({ filters }) => {
   }, [params, filterTabs]);
 
   useEffect(() => {
-    setShowBoxPromotion(account?.is_deposit ? false : true);
-  }, [account]);
+    const isDeposit = isAccountHasDeposit(self);
+    setShowBoxPromotion(isDeposit);
+  }, [self]);
 
   //-------------Functions----------------------
   const onBack = () => {
