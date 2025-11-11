@@ -142,9 +142,14 @@ const JobApply = ({
       ...data,
       classified_id: detail.id,
       recruiter_id: detail.user_id,
-      user_id: self.id,
-      locations: [...data.cities, ...data.districts]
+      user_id: self.id
     };
+    if (data?.cities) {
+      applyParams = {
+        ...applyParams,
+        locations: [...data.cities, ...data.districts]
+      };
+    }
     delete applyParams?.cities;
     delete applyParams?.districts;
 

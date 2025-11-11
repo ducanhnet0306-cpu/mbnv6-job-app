@@ -187,10 +187,15 @@ export const EditInfoModal = ({
   };
 
   const onSaveAndApply = async values => {
-    const data = {
-      ...values,
-      locations: [...values.cities, ...values.districts]
+    let data = {
+      ...values
     };
+    if (values?.cities) {
+      data = {
+        ...data,
+        locations: [...values.cities, ...values.districts]
+      };
+    }
     delete data?.cities;
     delete data?.districts;
     setLoading(true);

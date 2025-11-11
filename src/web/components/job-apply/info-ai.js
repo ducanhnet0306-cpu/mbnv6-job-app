@@ -184,17 +184,22 @@ const JobApplyInfoAI = props => {
   const onApplyJobWithData = async data => {
     const phone = self?.phone ?? getValues('phone');
     const email = getValues('email') ?? '';
-
-    const applyParams = {
+    let applyParams = {
       ...data,
       classified_id: detail.id,
       recruiter_id: detail.user_id,
       user_id: self ? self.id : undefined,
       user_uid: self ? undefined : uid,
       phone,
-      email,
-      locations: [...data.cities, ...data.districts]
+      email
     };
+
+    if (data?.cities) {
+      applyParams = {
+        ...applyParams,
+        locations: [...data.cities, ...data.districts]
+      };
+    }
     delete applyParams?.cities;
     delete applyParams?.districts;
     const res = await jobServices.jobApply(applyParams);
