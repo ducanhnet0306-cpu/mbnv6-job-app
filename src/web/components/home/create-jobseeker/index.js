@@ -14,14 +14,15 @@ import { useAppContext } from '@/context';
 const CreateJobseekerHome = ({ setOpenLogin, setStep, setReturnUrl }) => {
   const {
     state: {
-      user: { authorized }
+      user: { authorized, self }
     }
   } = useAppContext();
   const router = useRouter();
 
   const pushClickCreateProfileGA = () => {
     dataLayer.push({
-      event: 'click_create_profile'
+      event: 'click_create_profile',
+      user_id: self?.id ?? null
     });
   };
 

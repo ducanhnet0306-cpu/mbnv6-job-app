@@ -162,12 +162,27 @@ export const EditInfoModal = ({
   };
 
   const onSaveAndApply = async data => {
+    const getWards =
+      data?.locations &&
+      data?.locations?.length > 0 &&
+      data?.locations.filter((_, index) => index !== 0);
+
     setLoading(true);
     const resp = await jobseekerServices.edit(data);
     setLoading(false);
     if (resp.success) {
       dataLayer.push({
-        event: 'updated_profile_success'
+        event: 'cv_updated',
+        user_id: self?.id ?? null,
+        jobseeker_id: data?.user_id ?? null,
+        jobseeker_g: data?.gender ?? null,
+        jobseeker_a: data?.age ?? null,
+        jobtypes: data?.job_types ?? null,
+        cities:
+          data?.locations && data?.locations?.length > 0
+            ? [data?.locations[0]]
+            : [],
+        wards: getWards
       });
 
       toast.success(resp.data.message);

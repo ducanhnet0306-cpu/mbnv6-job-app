@@ -52,7 +52,7 @@ const ResumeForm = ({
   const router = useRouter();
   const {
     state: {
-      user: { authorized, jobseeker }
+      user: { authorized, jobseeker, self }
     }
   } = useAppContext();
 
@@ -100,7 +100,8 @@ const ResumeForm = ({
 
   const pushClickCreateProfileGA = () => {
     dataLayer.push({
-      event: 'click_create_profile'
+      event: 'click_create_profile',
+      user_id: self?.id ?? null
     });
   };
 

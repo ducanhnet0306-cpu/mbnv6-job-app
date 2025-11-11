@@ -263,7 +263,8 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
 
     if (resp.success) {
       dataLayer.push({
-        event: 'create_profile_success'
+        event: 'create_profile_success',
+        user_id: self?.id ?? null
       });
 
       setAddSuccess(true);

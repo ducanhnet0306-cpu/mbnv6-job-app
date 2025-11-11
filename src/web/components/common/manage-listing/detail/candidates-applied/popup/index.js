@@ -52,6 +52,7 @@ const PopupCandidateApplied = ({
   const trackingCallCandidate = () => {
     dataLayer.push({
       event: 'click_call_candidate',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail, citiesConfig)
     });
   };
@@ -59,6 +60,7 @@ const PopupCandidateApplied = ({
   const trackingViewCandidate = () => {
     dataLayer.push({
       event: 'view_candidate',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail, citiesConfig)
     });
   };
@@ -71,6 +73,7 @@ const PopupCandidateApplied = ({
   const trackingChatCandidate = () => {
     dataLayer.push({
       event: 'click_chat_candidate',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail, citiesConfig)
     });
   };

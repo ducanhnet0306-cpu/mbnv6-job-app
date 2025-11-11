@@ -77,10 +77,10 @@ const LoginPopup = ({
       dispatch({ type: userAction.LOGIN, payload: { self: { ...resp.data } } });
       dataLayer.push({
         event: 'userLogin',
-        userId: resp?.data?.id ?? null,
-        userType: 'Return user',
-        loginType: 'phone',
-        userRole: null
+        user_id: resp?.data?.id ?? null,
+        user_type: 'Return user',
+        login_type: 'phone',
+        user_role: null
       });
     }
 

@@ -3,6 +3,7 @@ import { Container, PageLoader } from '@/components/common';
 import Meta from '@/components/common/seo/meta';
 import CreateJobseekerStep from '@/components/create-jobseeker';
 import CreateJobseekerStepAI from '@/components/create-jobseeker/create-ai';
+import { useAppContext } from '@/context';
 
 import { Constant, Resources } from '@/resources';
 import {
@@ -18,6 +19,11 @@ import { useEffect, useState } from 'react';
 
 const CreateJobseeker = ({ citiesConfig = {}, jobConfig = {}, seo }) => {
   const router = useRouter();
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
   const [checkingJobseeker, setCheckingJobseeker] = useState(true);
 
   useEffect(() => {
@@ -29,7 +35,8 @@ const CreateJobseeker = ({ citiesConfig = {}, jobConfig = {}, seo }) => {
     dataLayer.push({
       event: 'page_view',
       page_type: 'Create profile',
-      page_platform: 'Web'
+      page_platform: 'Web',
+      user_id: self?.id ?? null
     });
   }, []);
 

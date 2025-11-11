@@ -80,8 +80,9 @@ const PostingLayout = props => {
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({
       event: 'PageView',
-      pageType: hashPath.id ? 'edit_post' : 'Post',
-      pagePlatform: 'Web'
+      page_type: hashPath.id ? 'edit_post' : 'Post',
+      page_platform: 'Web',
+      user_id: self?.id ?? null
     });
     // lấy thông tin Tin đăng
     if (hashPath.id) {

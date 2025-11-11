@@ -136,7 +136,8 @@ const ListingBase = props => {
       event: 'page_view',
       page_type: 'Listing',
       page_platform: 'Web',
-      page_category: 'Jobs'
+      page_category: 'Jobs',
+      user_id: self?.id ?? null
     });
   }, []);
 
@@ -191,7 +192,8 @@ const ListingBase = props => {
     if (classifiedList?.items?.length === 0) {
       dataLayer.push({
         event: 'search_no_result',
-        search_term: filters.q
+        search_term: filters.q,
+        user_id: self?.id ?? null
       });
     }
   }, [classifiedList]);
@@ -278,14 +280,15 @@ const ListingBase = props => {
       dataLayer.push({
         event: 'view_search_result',
         search_term: filters.q,
-        location: location.join(', ')
+        location: location.join(', '),
+        user_id: self?.id ?? null
       });
     }
   };
 
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
-    dataLayer.push({ ...data, post_listing });
+    dataLayer.push({ ...data, user_id: self?.id ?? null, post_listing });
   };
 
   const handleClose = () => {

@@ -87,7 +87,8 @@ const Jobseeker = props => {
     dataLayer.push({
       event: 'page_view',
       page_type: 'Profile',
-      page_platform: 'Web'
+      page_platform: 'Web',
+      user_id: self?.id ?? null
     });
   }, []);
 
@@ -207,7 +208,8 @@ const Jobseeker = props => {
   const onClickEdit = () => {
     setOpenEdit(true);
     dataLayer.push({
-      event: 'edit_profile'
+      event: 'edit_profile',
+      user_id: self?.id ?? null
     });
   };
 

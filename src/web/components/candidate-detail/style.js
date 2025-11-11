@@ -15,6 +15,7 @@ import { Fragment } from 'react';
 import { getCandidateGA } from '@/utils/ga';
 import { Resources } from '@/resources';
 import ResumeForm from '../common/resume-form';
+import { useAppContext } from '@/context';
 
 const StyledFontSize = css`
   font-size: 14px;
@@ -466,6 +467,11 @@ export const LeftColumn = ({
   totalView,
   isMobile
 }) => {
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
   const candidateStatus = getCandidateStatus(detail.is_ready);
 
   const bgColor = getCoverBackgroundColor(detail?.user_id);
@@ -492,6 +498,7 @@ export const LeftColumn = ({
   const trackingChatCandidate = () => {
     dataLayer.push({
       event: 'click_chat_candidate',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail, citiesConfig)
     });
   };

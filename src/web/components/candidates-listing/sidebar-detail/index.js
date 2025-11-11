@@ -31,6 +31,7 @@ import { getCandidateGA } from '@/utils/ga';
 import NotEnoughView from '@/components/view-candidate-payment/not-enought-view';
 import { UpdatedAndLocation } from '../listing/style';
 import { friendlyCandidateUrl } from '@/utils/candidate';
+import { useAppContext } from '@/context';
 
 const SidebarDetail = ({
   user_id,
@@ -43,6 +44,12 @@ const SidebarDetail = ({
   setOpenLogin,
   setReturnUrl
 }) => {
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
+
   const [detail, setDetail] = useState({});
   const [openBuyView, setOpenBuyView] = useState(false);
   const [openConfirmView, setOpenConfirmView] = useState(false);
@@ -74,6 +81,7 @@ const SidebarDetail = ({
   const trackingUnlockCandidate = () => {
     dataLayer.push({
       event: 'unlock_candidate_profile',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail, citiesConfig)
     });
   };
@@ -121,6 +129,7 @@ const SidebarDetail = ({
   const trackingViewCandidate = () => {
     dataLayer.push({
       event: 'view_candidate',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail, citiesConfig)
     });
   };

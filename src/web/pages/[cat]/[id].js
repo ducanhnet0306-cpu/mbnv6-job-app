@@ -21,10 +21,16 @@ import { trackingView } from '@/utils/listing';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { getViewJobGA } from '@/utils/ga';
 import { handleRedirect } from '@/utils/redirect';
+import { useAppContext } from '@/context';
 
 const Detail = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
 
   const [detail, setDetail] = useState(props.detail ?? {});
   const refTooltip = useRef(null);
@@ -39,7 +45,8 @@ const Detail = props => {
     dataLayer.push({
       event: 'page_view',
       page_type: 'Job Detail',
-      page_platform: 'Web'
+      page_platform: 'Web',
+      user_id: self?.id ?? null
     });
   }, []);
 
@@ -68,7 +75,7 @@ const Detail = props => {
 
   const viewJobGA = detail => {
     const data = getViewJobGA(detail, props.categoryConfig);
-    dataLayer.push(data);
+    dataLayer.push({ ...data, user_id: self?.id ?? null });
   };
 
   if (props.notFound) {

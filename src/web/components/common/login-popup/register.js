@@ -172,8 +172,8 @@ const validationsRole = {
 };
 
 const roleOptions = [
-  { id: 1, name: 'Nhà tuyển dụng', userRole: 'Nhà tuyển dụng' },
-  { id: 2, name: 'Người tìm việc', userRole: 'Ứng viên' }
+  { id: 1, name: 'Nhà tuyển dụng', userRole: 'recruiter' },
+  { id: 2, name: 'Người tìm việc', userRole: 'jobseeker' }
 ];
 
 const StepRegister = ({ onClose, onResolved, onSetStep }) => {
@@ -294,11 +294,10 @@ const StepRegister = ({ onClose, onResolved, onSetStep }) => {
     if (resp.success) {
       const { access_token, message } = resp.data;
       dataLayer.push({
-        event: 'userRegister',
-        userId: resp.data.id ?? null,
-        userType: 'New user',
-        siteName: 'vieclam.net',
-        userRole: getUserRole(getValues(fields.role)) || null
+        event: 'signup',
+        user_id: resp.data.id ?? null,
+        user_role: getUserRole(getValues(fields.role)),
+        method: 'phone'
       });
       setStep(steps.success);
       toast.success(message || 'Đăng ký tài khoản thành công');

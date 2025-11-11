@@ -209,7 +209,8 @@ const JobApplyInfoAI = props => {
 
   const checkPhoneExist = async phone => {
     dataLayer.push({
-      event: 'verified_phone_number'
+      event: 'verified_phone_number',
+      user_id: self?.id ?? null
     });
     setDisableButton(true);
     const resp = await userServices.checkPhoneExist({ phone });

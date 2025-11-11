@@ -59,10 +59,11 @@ const StepChangePassword = ({ onClose, onSetStep }) => {
   useEffect(() => {
     dataLayer.push({
       event: 'PageView',
-      pageType: 'Dashboard',
-      pagePlatform: 'Web',
-      pageCategoryLv1: 'Thông tin tài khoản',
-      pageCategoryLv2: 'Đổi mật khẩu'
+      page_type: 'Dashboard',
+      page_platform: 'Web',
+      page_category_lv1: 'Thông tin tài khoản',
+      page_category_lv2: 'Đổi mật khẩu',
+      user_id: self?.id ?? null
     });
   }, []);
 

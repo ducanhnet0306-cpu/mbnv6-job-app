@@ -124,7 +124,8 @@ const CandidatesListing = props => {
       event: 'page_view',
       page_type: 'Listing',
       page_platform: 'Web',
-      page_category: 'Candidates'
+      page_category: 'Candidates',
+      user_id: self?.id ?? null
     });
   }, []);
 
@@ -287,6 +288,7 @@ const CandidatesListing = props => {
     if (item) {
       dataLayer.push({
         event: 'select_candidate',
+        user_id: self?.id ?? null,
         ...getCandidateGA(item, citiesConfig)
       });
     }

@@ -59,7 +59,8 @@ const Home = props => {
     state: {
       common: {
         commonData: { cities, categories }
-      }
+      },
+      user: { self }
     }
   } = useAppContext();
 
@@ -144,7 +145,8 @@ const Home = props => {
     dataLayer.push({
       event: 'page_view',
       page_type: 'Home',
-      page_platform: 'Web'
+      page_platform: 'Web',
+      user_id: self?.id ?? null
     });
   }, []);
 

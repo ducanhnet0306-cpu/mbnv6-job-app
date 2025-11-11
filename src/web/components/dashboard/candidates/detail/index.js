@@ -126,6 +126,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const trackingViewCandidate = detail => {
     dataLayer.push({
       event: 'view_candidate',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail.jobseeker, citiesConfig)
     });
   };
@@ -133,6 +134,7 @@ const CandidateDetailContent = ({ jobConfig, self, citiesConfig }) => {
   const trackingCallCandidate = () => {
     dataLayer.push({
       event: 'click_call_candidate',
+      user_id: self?.id ?? null,
       ...getCandidateGA(candidateDetail.jobseeker, citiesConfig)
     });
   };

@@ -150,13 +150,16 @@ const PopupDescribe = ({
       event: 'purchase',
       ecommerce: {
         transaction_id: invoice.code,
+        affiliation: null,
         value: invoice.amount / 1000,
+        tax: null,
+        shipping: null,
         currency: 'VND',
         coupon: '',
         service_type: Constant.upService.name, // Cannot null or not set, need to use this value to differentiate orders
         current_service: getServiceName(classified.service_id), // Cannot null or not set, need to use this value to differentiate orders
-        userId: self.id,
-        userType: RankInfo[loyalty?.loyalty_id]?.title || '',
+        user_id: self?.id ?? null,
+        user_type: RankInfo[loyalty?.loyalty_id]?.title || '',
         discount,
         number_of_push_posting: 1,
         number_of_day_push_posting: 1,
@@ -164,13 +167,20 @@ const PopupDescribe = ({
           {
             item_id: Constant.upService.id,
             item_name: Constant.upService.name,
+            affiliation: null,
+            coupon: '',
+            currency: 'VND',
+            index: 0,
             item_category: categoryConfig[classified.category_id]?.name,
             item_category2: categoryConfig[classified.subcategory_id]?.name,
             item_variant: null,
+            item_brand: null,
             discount,
             item_list_id: null,
             item_list_name: null,
-            price: invoice.amount
+            price: invoice.amount,
+            quantity: 1,
+            location_id: null
           }
         ]
       }

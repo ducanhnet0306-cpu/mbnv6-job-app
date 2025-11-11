@@ -131,10 +131,10 @@ const Layout = props => {
       // Gửi sự kiện đăng ký tài khoản.
       if (return_from) {
         dataLayer.push({
-          event: 'userRegister',
-          userId: resp.data.id ?? null,
-          userType: 'New User',
-          siteName: 'vieclam.net'
+          event: 'signup',
+          user_id: resp?.data?.id ?? null,
+          user_role: null,
+          method: 'phone'
         });
       }
       actionsAfterLoginSuccess(resp.data);

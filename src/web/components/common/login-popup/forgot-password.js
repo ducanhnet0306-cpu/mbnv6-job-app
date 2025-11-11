@@ -16,6 +16,7 @@ import {
 } from './style';
 import { Button, ButtonVariant } from '../form';
 import { AccountOtp } from './common/otp';
+import { storage } from '@/browser/storage';
 
 const InputGroupItem = styled.div`
   position: relative;
@@ -147,15 +148,21 @@ const StepForgotPassword = ({ onClose, onSetNewStep }) => {
       phone: data.phone
     });
 
+    const tokens = storage.getCache('tokens') || {};
+    const token = tokens[data.phone];
+
     if (resp.success) {
       const respOtp = await sendOtp();
       if (respOtp.success) {
-        toast.success(respOtp.data.message);
+        if (token) {
+          setStepChild(steps.password);
+        } else {
+          toast.success(respOtp.data.message);
+          setStepChild(steps.otp);
+        }
       } else {
         toast.error(respOtp.error.message);
       }
-
-      setStepChild(steps.otp);
     } else {
       reset(data);
       setError(fields.phone, { type: 'custom', message: resp.error.message });

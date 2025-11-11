@@ -58,7 +58,8 @@ const Candidates = ({ citiesConfig }) => {
       event: 'page_view',
       page_type: 'Profile Employer',
       page_platform: 'Web',
-      page_category: 'Quản lý ứng viên'
+      page_category: 'Quản lý ứng viên',
+      user_id: self?.id ?? null
     });
   }, []);
 

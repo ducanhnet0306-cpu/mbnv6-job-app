@@ -8,6 +8,7 @@ import { editExistInfoConfig } from '../../data';
 import { Constant } from '@/resources';
 import { InputRender } from '@/components/common/recruit/input-render';
 import Popup, { PopupType } from '@/components/common/popup';
+import { useAppContext } from '@/context';
 
 const ModalInputWrapper = styled.div`
   padding: 24px 16px;
@@ -52,6 +53,11 @@ export const EditExistInfoModal = ({
   loading,
   categoryConfig
 }) => {
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
   const [itemActive, setItemActive] = useState({ name: '' });
   const [activeOption, setActiveOption] = useState(false);
   // Thông tin field bị ẩn, option bị ẩn. { key: [id array] }.
@@ -80,7 +86,8 @@ export const EditExistInfoModal = ({
       company_id: detail.business?.user_id || null,
       company_name: detail.business?.name || null,
       salary: detail.price_display,
-      location: detail.location
+      location: detail.location,
+      user_id: self?.id ?? null
     });
   }, []);
 

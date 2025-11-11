@@ -19,7 +19,7 @@ const Candidate = props => {
   const route = useRouter();
   const {
     state: {
-      user: { authorized }
+      user: { authorized, self }
     }
   } = useAppContext();
 
@@ -52,7 +52,8 @@ const Candidate = props => {
     dataLayer.push({
       event: 'page_view',
       page_type: 'Candidate detail',
-      page_platform: 'Web'
+      page_platform: 'Web',
+      user_id: self?.id ?? null
     });
   }, []);
 

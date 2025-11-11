@@ -312,8 +312,8 @@ const ButtonsClassified = ({
         post_category3: classified.job_types
           ? catConfig[classified.job_types[0]]?.name || ''
           : '',
-        userId: self.id,
-        userType: RankInfo[loyalty?.loyalty_id]?.title || ''
+        user_id: self?.id ?? null,
+        user_type: RankInfo[loyalty?.loyalty_id]?.title || ''
       })
     );
   };
