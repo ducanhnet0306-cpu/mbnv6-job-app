@@ -7,6 +7,8 @@ import { device } from '@/styles/break-points';
 import { Button, ButtonVariant } from '../common/form';
 import { candidatesData, recruitmentSolutions, serviceData } from './data';
 import { useAppContext } from '@/context';
+import { useState } from 'react';
+import LoginPopup from '../common/login-popup';
 
 const styleResponse = css`
   &.desktop {
@@ -515,11 +517,18 @@ const PromoComponent = () => {
     }
   } = useAppContext();
 
+  const [openLogin, setOpenLogin] = useState(false);
+  const [loginData, setLoginData] = useState({
+    step: 'login',
+    returnUrl: ''
+  });
+
   const onChangeRouter = (path, isPublic = false) => {
     if (isPublic || authorized) {
       router.push(path);
     } else {
-      router.push(Resources.mbnPages.login(path));
+      setOpenLogin(true);
+      setLoginData({ step: 'login', returnUrl: path });
     }
   };
 
@@ -541,6 +550,7 @@ const PromoComponent = () => {
                     src={`/images/promo/${item.image}.png`}
                     alt={item.image}
                     className="desktop"
+                    quality={100}
                   />
                   <Image
                     width={70}
@@ -548,6 +558,7 @@ const PromoComponent = () => {
                     src={`/images/promo/${item.image}.png`}
                     alt={item.image}
                     className="mobile"
+                    quality={100}
                   />
                 </div>
                 <div className="item">
@@ -582,6 +593,7 @@ const PromoComponent = () => {
                       src={`/images/promo/${item.image}.png`}
                       alt={item.image}
                       className="desktop"
+                      quality={100}
                     />
                     <Image
                       width={92}
@@ -589,6 +601,7 @@ const PromoComponent = () => {
                       src={`/images/promo/${item.image}.png`}
                       alt={item.image}
                       className="mobile"
+                      quality={100}
                     />
                   </div>
                 </div>
@@ -619,6 +632,7 @@ const PromoComponent = () => {
           sizes="(max-width: 1024px) 100% ,746px "
           className="background desktop"
           priority={true}
+          quality={100}
         />
         <Image
           src="/images/promo/bg-banner-mobile.png"
@@ -627,6 +641,7 @@ const PromoComponent = () => {
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="background mobile"
           priority={true}
+          quality={100}
         />
 
         <MainBanner>
@@ -653,6 +668,7 @@ const PromoComponent = () => {
               className="main desktop"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               priority={true}
+              quality={100}
             />
 
             <Image
@@ -662,6 +678,7 @@ const PromoComponent = () => {
               className="main mobile"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               priority={true}
+              quality={100}
             />
           </BannerBg>
         </MainBanner>
@@ -710,6 +727,7 @@ const PromoComponent = () => {
             alt="service"
             className="desktop"
             sizes="(max-width: 768px) 100vw, (max-width: 1366px) 70vw, 33vw"
+            quality={100}
           />
           <Image
             src="/images/promo/service-mobile.png"
@@ -717,6 +735,7 @@ const PromoComponent = () => {
             alt="service"
             className="mobile"
             sizes="(max-width: 768px) 100vw, (max-width: 1366px) 70vw, 33vw"
+            quality={100}
           />
         </div>
       </ContentServiceBlock>
@@ -726,6 +745,15 @@ const PromoComponent = () => {
         list={candidatesData}
         type="candidate"
       />
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={loginData.returnUrl}
+          currentStep={loginData.step}
+        />
+      )}
     </ContainerPage>
   );
 };

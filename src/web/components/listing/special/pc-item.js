@@ -67,6 +67,9 @@ const ShrinkTitleWrapper = styled.div`
     font-size: 14px;
     line-height: 21px;
     color: #64646d;
+    &.level3 {
+      width: auto;
+    }
   }
 `;
 
@@ -154,6 +157,16 @@ const TitleWrapper = styled.div`
     font-size: 14px;
     line-height: 21px;
     color: #64646d;
+    &.level3 {
+      width: unset;
+    }
+  }
+  .icon-verify {
+    margin-bottom: 2px;
+    background: url(/icons/16/verify-green.svg) center center no-repeat;
+    width: 16px;
+    min-width: 16px;
+    height: 16px;
   }
 `;
 
@@ -325,6 +338,11 @@ export const ShrinkSpecialJobItem = ({ item, onClick, isActive }) => {
 
     return classNames.join(' ');
   };
+  const orgType = item?.org?.is_partner
+    ? 'partner'
+    : item?.org?.org_level == 3
+    ? 'level3'
+    : '';
 
   return (
     <ShrinkItemWrapper className={getWrapperClasses()}>
@@ -342,9 +360,12 @@ export const ShrinkSpecialJobItem = ({ item, onClick, isActive }) => {
               <ShrinkTitle className="classified-title">
                 {item.title}
               </ShrinkTitle>
-              <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
+              <PartnerBadgeWrapper
+                isVerifiedPartner={item?.org?.is_partner}
+                orgType={orgType}
+              >
                 {item.org?.name && (
-                  <span className="organization-name">
+                  <span className={`organization-name ${orgType}`}>
                     {item.org?.name?.toUpperCase()}
                   </span>
                 )}
@@ -462,6 +483,11 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
   };
 
   const defaultLogo = '/images/post/default-logo-business.png';
+  const orgType = item?.org?.is_partner
+    ? 'partner'
+    : item?.org?.org_level == 3
+    ? 'level3'
+    : '';
 
   return (
     <ItemWrapper className={getWrapperClasses()}>
@@ -484,12 +510,18 @@ export const SpecialJobItemPC = ({ item, jobConfig, onClick }) => {
                 {item.title}
               </Link>
             </Title>
-
-            <PartnerBadgeWrapper isVerifiedPartner={item?.org?.is_partner}>
+            <PartnerBadgeWrapper
+              isVerifiedPartner={item?.org?.is_partner}
+              orgType={orgType}
+              isListing={true}
+            >
               {item.org?.name && (
-                <span className="organization-name">
-                  {item.org?.name?.toUpperCase()}
-                </span>
+                <>
+                  <span className={`organization-name ${orgType}`}>
+                    {item.org?.name?.toUpperCase()}
+                  </span>
+                  {orgType == 'level3' && <span className="icon-verify" />}
+                </>
               )}
             </PartnerBadgeWrapper>
 

@@ -1,9 +1,14 @@
 import { storage } from '@/browser/storage';
 import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import { Constant, Resources } from '@/resources';
 import { userServices } from '@/services';
-import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
+import {
+  isAccountHasDeposit,
+  MBN_VLN_MAPPINGS,
+  toastUnimplementFeature
+} from '@/utils/common';
 import { useRouter } from 'next/router';
 import styled, { css } from 'styled-components';
 
@@ -73,6 +78,22 @@ const SaleWrapper = styled.div`
   }
 `;
 
+const DepositBadge = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5px 5.5px;
+  height: 16px;
+  background-color: #ef4444;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  text-transform: capitalize;
+  color: var(--state-white);
+  border-radius: 8px;
+`;
+
 const UNIMPLEMENT_MENUS = ['saved_favorites', 'saved_searches'];
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -84,12 +105,15 @@ export const MenuItem = ({
   authorized,
   authType,
   config,
-  isSidebar
+  isSidebar,
+  setOpenLogin,
+  setStep,
+  setReturnUrl
 }) => {
   const router = useRouter();
   const {
     state: {
-      user: { self }
+      user: { self, loginInfo }
     },
     dispatch
   } = useAppContext();
@@ -120,26 +144,26 @@ export const MenuItem = ({
       toastUnimplementFeature();
       return;
     }
+    const mbnUrl = MBN_VLN_MAPPINGS[item.code];
 
     if (item.is_anonymous === false && !authorized) {
-      router.push(Resources.mbnPages.login(router.asPath));
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(window.location.href);
     } else {
       if (Object.keys(MBN_VLN_MAPPINGS).includes(item.code)) {
-        const mbnUrl = MBN_VLN_MAPPINGS[item.code];
         if (typeof mbnUrl === 'function') {
-          const url = mbnUrl({
-            returnUrl: `${Resources.url.rootUrl}${router.asPath}`
-          });
+          const url = mbnUrl();
           if (isOpenNewTab) {
-            window.open(url, '_blank');
+            redirectToMBN(url, authorized, true);
           } else {
-            router.push(url);
+            redirectToMBN(url, authorized, false);
           }
         } else {
           if (isOpenNewTab) {
-            window.open(mbnUrl, '_blank');
+            redirectToMBN(mbnUrl, authorized, true);
           } else {
-            router.push(mbnUrl);
+            redirectToMBN(mbnUrl, authorized, false);
           }
         }
 
@@ -148,6 +172,12 @@ export const MenuItem = ({
 
       if (item.code === 'sign_out') {
         onLogout();
+        return;
+      }
+
+      if (item.code == 'change_password') {
+        setOpenLogin(true);
+        setStep('change_password');
         return;
       }
 
@@ -173,6 +203,8 @@ export const MenuItem = ({
     return null;
   }
 
+  const isDeposit = isAccountHasDeposit(self, loginInfo);
+
   return (
     <MenuItemContentWrapper
       isSidebar={isSidebar}
@@ -190,10 +222,16 @@ export const MenuItem = ({
         </ContentRight>
       )}
 
-      {item.code === 'deposit' && self?.has_deposit_reward && (
-        <SaleWrapper>
-          <span>Tặng 15%</span>
-        </SaleWrapper>
+      {item.code === 'deposit' && (
+        <>
+          {self?.has_deposit_reward ? (
+            <SaleWrapper>
+              <span>Tặng 15%</span>
+            </SaleWrapper>
+          ) : (
+            isDeposit && <DepositBadge>Tặng thêm 50%</DepositBadge>
+          )}
+        </>
       )}
     </MenuItemContentWrapper>
   );

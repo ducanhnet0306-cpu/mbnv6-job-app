@@ -15,8 +15,7 @@ import {
 } from './style';
 import { jobseekerServices, recruiterServices } from '@/services';
 import { storage } from '@/browser/storage';
-import { Constant, Resources } from '@/resources';
-import { useRouter } from 'next/router';
+import { Constant } from '@/resources';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
 import { Button, ButtonVariant } from '@/components/common/form';
@@ -32,6 +31,7 @@ import { getCandidateGA } from '@/utils/ga';
 import NotEnoughView from '@/components/view-candidate-payment/not-enought-view';
 import { UpdatedAndLocation } from '../listing/style';
 import { friendlyCandidateUrl } from '@/utils/candidate';
+import { useAppContext } from '@/context';
 
 const SidebarDetail = ({
   user_id,
@@ -40,9 +40,15 @@ const SidebarDetail = ({
   authorized,
   onReload,
   totalView,
-  isMobile
+  isMobile,
+  setOpenLogin,
+  setReturnUrl
 }) => {
-  const router = useRouter();
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
 
   const [detail, setDetail] = useState({});
   const [openBuyView, setOpenBuyView] = useState(false);
@@ -75,6 +81,7 @@ const SidebarDetail = ({
   const trackingUnlockCandidate = () => {
     dataLayer.push({
       event: 'unlock_candidate_profile',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail, citiesConfig)
     });
   };
@@ -96,7 +103,8 @@ const SidebarDetail = ({
         setIsNotEnoughView(true);
       }
     } else {
-      router.push(Resources.mbnPages.login(router.asPath));
+      setOpenLogin(true);
+      setReturnUrl(window.location.href);
     }
   };
 
@@ -121,6 +129,7 @@ const SidebarDetail = ({
   const trackingViewCandidate = () => {
     dataLayer.push({
       event: 'view_candidate',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail, citiesConfig)
     });
   };

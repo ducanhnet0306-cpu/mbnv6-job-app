@@ -619,14 +619,11 @@ export const CompanyInfo = styled.div`
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 
   ${device.down.md`
     padding-left: 44px;
-    flex-direction: column;
     gap: 2px;
-    justify-content: flex-end;
-    align-items: flex-start;
     height: 38px;
   `}
 
@@ -641,6 +638,10 @@ export const CompanyInfo = styled.div`
     text-overflow: ellipsis;
     width: 100%;
     overflow-wrap: break-word;
+    position: relative;
+    &.level3 {
+      width: auto;
+    }
 
     ${props =>
       !props.isPartner &&
@@ -656,5 +657,11 @@ export const CompanyInfo = styled.div`
          overflow-wrap: break-word; 
        `}
       `}
+  }
+  .icon-verify {
+    width: 16px;
+    height: 16px;
+    background: url('/icons/16/verify-green.svg') center/contain no-repeat;
+    z-index: 3;
   }
 `;

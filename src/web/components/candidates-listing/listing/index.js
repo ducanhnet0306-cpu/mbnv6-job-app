@@ -36,7 +36,9 @@ const CandidateListing = ({
   quantity,
   setQuantity,
   params,
-  linkToPageDetail
+  linkToPageDetail,
+  setOpenLogin,
+  setReturnUrl
 }) => {
   loadFavoriteCandidates();
 
@@ -93,6 +95,8 @@ const CandidateListing = ({
                           key={CREATE_JOBSEEKER_FORM}
                           isListing={true}
                           isOpenDetail={isOpenDetail}
+                          setOpenLogin={setOpenLogin}
+                          setReturnUrl={setReturnUrl}
                         />
                       );
                     }
@@ -151,6 +155,8 @@ const CandidateListing = ({
               user_id={selectedUserId}
               onReload={onPaymentSuccess}
               isMobile={isMobile}
+              setOpenLogin={setOpenLogin}
+              setReturnUrl={setReturnUrl}
             />
           )}
         </StyledCandidateListing>

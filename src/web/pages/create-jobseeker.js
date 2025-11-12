@@ -3,6 +3,7 @@ import { Container, PageLoader } from '@/components/common';
 import Meta from '@/components/common/seo/meta';
 import CreateJobseekerStep from '@/components/create-jobseeker';
 import CreateJobseekerStepAI from '@/components/create-jobseeker/create-ai';
+import { useAppContext } from '@/context';
 
 import { Constant, Resources } from '@/resources';
 import {
@@ -19,6 +20,11 @@ import { useEffect, useState } from 'react';
 
 const CreateJobseeker = ({ citiesConfig = {}, jobConfig = {}, seo }) => {
   const router = useRouter();
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
   const [checkingJobseeker, setCheckingJobseeker] = useState(true);
 
   useEffect(() => {
@@ -26,7 +32,7 @@ const CreateJobseeker = ({ citiesConfig = {}, jobConfig = {}, seo }) => {
   }, []);
 
   useEffect(() => {
-    gaPageView('Candidate-Create Profile');
+    gaPageView('Candidate-Create Profile', null, self);
   }, []);
 
   const getJobseeker = async () => {

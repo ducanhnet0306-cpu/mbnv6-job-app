@@ -2,7 +2,6 @@ import { Resources } from '@/resources';
 import {
   Avatar,
   CardTitle,
-  JobseekerMenuItem,
   JobseekerUserInfo,
   JobseekerWrapper,
   NoProfile,
@@ -20,7 +19,10 @@ export const JobseekerCard = ({
   self,
   jobConfig,
   citiesConfig,
-  isMenu = false
+  isMenu = false,
+  setOpenLogin,
+  setStep,
+  setReturnUrl
 }) => {
   const router = useRouter();
 
@@ -53,28 +55,29 @@ export const JobseekerCard = ({
     isMobile ? switchMobile() : switchDesktop();
   };
 
+  const onLogin = () => {
+    setOpenLogin(true);
+    setStep('login');
+    setReturnUrl(window.location.href);
+  };
+
+  const onCreateJobseeker = () => {
+    setOpenLogin(true);
+    setStep('login');
+    setReturnUrl(`${Resources.pages.createJobseeker}?is_reader=true`);
+  };
+
   return (
     <JobseekerWrapper auth={authorized}>
       {!authorized && (
         <>
-          <Button
-            variant={ButtonVariant.solidBlue}
-            onClick={() => {
-              router.push(Resources.mbnPages.login(router.asPath));
-            }}
-          >
+          <Button variant={ButtonVariant.solidBlue} onClick={onLogin}>
             <span>Đăng nhập</span>
           </Button>
 
           <Button
             variant={ButtonVariant.outlineGray}
-            onClick={() => {
-              router.push(
-                Resources.mbnPages.login(
-                  `${Resources.pages.createJobseeker}?is_reader=true`
-                )
-              );
-            }}
+            onClick={onCreateJobseeker}
           >
             <span>Tạo hồ sơ</span>
           </Button>
@@ -138,7 +141,10 @@ const PersonalMenu = ({
   menuConfig,
   config,
   authType,
-  isSidebar
+  isSidebar,
+  setOpenLogin,
+  setStep,
+  setReturnUrl
 }) => {
   return (
     <div>
@@ -160,6 +166,9 @@ const PersonalMenu = ({
         authType={authType}
         config={config}
         isSidebar={isSidebar}
+        setOpenLogin={setOpenLogin}
+        setStep={setStep}
+        setReturnUrl={setReturnUrl}
       />
     </div>
   );

@@ -54,7 +54,7 @@ const Candidates = ({ citiesConfig }) => {
   }, []);
 
   useEffect(() => {
-    gaPageView('Dashboard-Candidate');
+    gaPageView('Dashboard-Candidate', null, self);
   }, []);
 
   useEffect(() => {

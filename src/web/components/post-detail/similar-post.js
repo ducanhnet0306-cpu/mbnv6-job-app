@@ -8,9 +8,15 @@ import {
 import { Constant } from '@/resources';
 import { useEffect, useState } from 'react';
 import CommonJobItemHome from '../common/common-job-item-home';
+import { useAppContext } from '@/context';
 
 const OFFSET = 4;
 const SimilarPost = ({ items = [], categoryConfig }) => {
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
   const getTotalPage = () => {
     const delta = Math.floor(items.length / OFFSET);
     return items.length % OFFSET === 0 ? delta : delta + 1;
@@ -30,6 +36,7 @@ const SimilarPost = ({ items = [], categoryConfig }) => {
     const data = getSelectJobGA(item, categoryConfig);
     dataLayer.push({
       ...data,
+      user_id: self?.id ?? null,
       post_listing
     });
   };

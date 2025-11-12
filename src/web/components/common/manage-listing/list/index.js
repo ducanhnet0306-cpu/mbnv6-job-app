@@ -7,6 +7,7 @@ import { toast } from 'react-toastify';
 import { manageServices } from '@/services/manage-services';
 import { useRouter } from 'next/router';
 import { Constant } from '@/resources';
+import { isAccountHasDeposit } from '@/utils/common';
 
 const defaultConfirmBox = {
   image: '',
@@ -20,12 +21,13 @@ const ManageListingList = ({
   onPageChange,
   pagination,
   loading,
+  setLoading,
   categoryConfig
 }) => {
   const {
     state: {
       common: { isMobile },
-      user: { authorized }
+      user: { authorized, self, loginInfo }
     }
   } = useAppContext();
   const router = useRouter();
@@ -40,6 +42,7 @@ const ManageListingList = ({
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
   const [warningJobType, setWarningJobType] = useState(false);
+  const [showBoxPromotion, setShowBoxPromotion] = useState(false);
 
   useEffect(() => {
     if (authorized && location.hash) {
@@ -48,7 +51,7 @@ const ManageListingList = ({
 
       // Nạp tiền thành công cần mở lại popup đẩy tin.
       if (classified_id && action && payment_success === 1) {
-        toast.success('Nạp tiền thành công, tiếp tục chọn để mua dịch vụ');
+        toast.success('Nạp tiền thành công, tiếp tục chọn để mua dịch vụ');
 
         openModalUpJob(classified_id, action);
 
@@ -63,6 +66,11 @@ const ManageListingList = ({
       }
     }
   }, [authorized, location.hash]);
+
+  useEffect(() => {
+    const isDeposit = isAccountHasDeposit(self, loginInfo);
+    setShowBoxPromotion(isDeposit);
+  }, [self, loginInfo]);
 
   const openModalUpJob = async (classified_id, action) => {
     const resp = await manageServices.getClassifieds({
@@ -120,9 +128,12 @@ const ManageListingList = ({
           infoConfirmBox={infoConfirmBox}
           setInfoConfirmBox={setInfoConfirmBox}
           loading={loading}
+          setLoading={setLoading}
           categoryConfig={categoryConfig}
           warningJobType={warningJobType}
           setWarningJobType={setWarningJobType}
+          showBoxPromotion={showBoxPromotion}
+          setShowBoxPromotion={setShowBoxPromotion}
         />
       ) : (
         <ManageListingListPC
@@ -149,9 +160,12 @@ const ManageListingList = ({
           infoConfirmBox={infoConfirmBox}
           setInfoConfirmBox={setInfoConfirmBox}
           loading={loading}
+          setLoading={setLoading}
           categoryConfig={categoryConfig}
           warningJobType={warningJobType}
           setWarningJobType={setWarningJobType}
+          showBoxPromotion={showBoxPromotion}
+          setShowBoxPromotion={setShowBoxPromotion}
         />
       )}
     </>

@@ -37,7 +37,16 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
           <img src={data.logo || defaultLogo} alt="" />
         </OrganizationLogo>
         <OrganizationName>
-          <span className="name">{data.name?.toUpperCase()}</span>
+          <span className="name">
+            {data.name?.toUpperCase()}
+            {data?.org_level == 3 && (
+              <img
+                className="icon-verify"
+                src="/icons/16/verify-green.svg"
+                alt=""
+              />
+            )}
+          </span>
           <span className="link" onClick={handleToOrganizationDetail}>
             <span>Xem công ty</span>
             <img

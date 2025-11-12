@@ -6,8 +6,9 @@ export const ManageListingFilterContainer = styled.div`
   flex-direction: column;
   gap: 16px;
   padding: 16px 24px;
-  border-radius: 4px;
+  border-radius: 4px 4px 0 0;
   background-color: #fff;
+  border-bottom: 1px solid var(--cement-light);
 `;
 
 export const TitleFilter = styled.div`
@@ -27,7 +28,7 @@ export const FilterContentContainer = styled.div`
 
 export const FilterTabs = styled.div`
   display: flex;
-  gap: 8px;
+  gap: 16px;
   align-items: center;
 `;
 

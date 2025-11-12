@@ -368,7 +368,16 @@ const BuyService = () => {
         item_list_id: null,
         item_list_name: getServiceName(item.service_id),
         quantity: item.quantity,
-        price: item.price
+        price: item.price,
+        item_name: null,
+        affiliation: null,
+        currency: 'VND',
+        coupon: null,
+        index: 0,
+        item_brand: null,
+        item_category: null,
+        item_variant: null,
+        location_id: null
       });
     });
 
@@ -381,9 +390,12 @@ const BuyService = () => {
         currency: 'VND',
         coupon: cart?.coupon ?? null,
         service_type: 'Mua dịch vụ giỏ hàng',
-        userId: classified.user_id ?? self.id,
-        userType: RankInfo[loyalty?.loyalty_id]?.title || '',
+        user_id: classified.user_id ?? self.id ?? null,
+        user_type: RankInfo[loyalty?.loyalty_id]?.title || '',
         discount: `${cart?.discount_amount}`,
+        affiliation: null,
+        tax: null,
+        shipping: null,
         items: items
       }
     });

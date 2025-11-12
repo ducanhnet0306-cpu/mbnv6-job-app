@@ -79,6 +79,7 @@ export const BusinessName = styled(DisplayFlex)`
 
     ${device.down.md`
       -webkit-line-clamp: 3;
+      width: calc(100% - 16px);
     `}
   }
 
@@ -199,5 +200,57 @@ export const ContentNotFound = styled(DisplayFlex)`
       font-size: 15px;
       line-height: 22.5px;
     `}
+  }
+`;
+
+export const BusinessNameMobile = styled.span`
+  z-index: 2;
+  position: relative;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #000000;
+
+  .partner {
+    color: #f85f18;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .line {
+    display: inline-block;
+    width: 0.5px;
+    height: 16px;
+    background: #64646d;
+    margin: 0 4px 2px 4px;
+    vertical-align: middle;
+  }
+  .title-org {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #000000;
+
+    &.level3 {
+      ${device.down.lg`
+        width: calc(100% - 16px);
+      `}
+    }
+    .icon-verify {
+      margin-left: 4px;
+      position: relative;
+      top: 2px;
+    }
   }
 `;

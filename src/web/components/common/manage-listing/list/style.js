@@ -206,7 +206,8 @@ const ButtonsClassified = ({
   setIsOpenConfirmBox,
   setInfoConfirmBox,
   categoryConfig,
-  setWarningJobType
+  setWarningJobType,
+  setLoading
 }) => {
   const {
     state: {
@@ -282,12 +283,17 @@ const ButtonsClassified = ({
     fetchAfterAction,
     updateDataTracking
   ) => {
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+    }, 10000);
+
     const resp = await manageServices.showClassified(classified.id);
 
     if (resp.success) {
+      await fetchAfterAction(true);
+      await updateDataTracking(classified.id);
       toast.success(`${item.label} thành công`);
-      fetchAfterAction();
-      updateDataTracking(classified.id);
     } else {
       toast.error(resp.error.message);
     }
@@ -306,8 +312,8 @@ const ButtonsClassified = ({
         post_category3: classified.job_types
           ? catConfig[classified.job_types[0]]?.name || ''
           : '',
-        userId: self.id,
-        userType: RankInfo[loyalty?.loyalty_id]?.title || ''
+        user_id: self?.id ?? null,
+        user_type: RankInfo[loyalty?.loyalty_id]?.title || ''
       })
     );
   };
@@ -385,7 +391,8 @@ export const RenderButtonsClassified = ({
   setIsOpenConfirmBox,
   setInfoConfirmBox,
   categoryConfig,
-  setWarningJobType
+  setWarningJobType,
+  setLoading
 }) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.inline);
@@ -408,6 +415,7 @@ export const RenderButtonsClassified = ({
               setInfoConfirmBox={setInfoConfirmBox}
               categoryConfig={categoryConfig}
               setWarningJobType={setWarningJobType}
+              setLoading={setLoading}
             />
           ))}
         </>

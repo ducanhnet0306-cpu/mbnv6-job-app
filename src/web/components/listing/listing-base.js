@@ -11,7 +11,7 @@ import {
 } from '@/utils/common';
 import { loadFavoriteClassifieds } from '@/utils/favorites';
 import { getSelectJobGA } from '@/utils/ga';
-import { trackingImpression } from '@/utils/listing';
+import { trackingContact, trackingImpression } from '@/utils/listing';
 import { filterServices, getApiResp } from '@/services';
 import Meta from '../common/seo/meta';
 import ClassifiedNote from './note';
@@ -32,6 +32,11 @@ import {
   SuggestPosting
 } from './style';
 import { CloseIcon } from '../common/popup/style';
+import dynamic from 'next/dynamic';
+
+const LoginPopup = dynamic(() => import('../common/login-popup'), {
+  ssr: false
+});
 import { gaPageView } from '@/utils/ga-pageview';
 
 const trackingIds = [];
@@ -116,16 +121,18 @@ const ListingBase = props => {
       breadcrumbs: []
     }
   );
-
   const [detail, setDetail] = useState(null);
   const [isShowSuggestPosting, setIsShowSuggestPosting] = useState(false);
-
   const [sortValue, setSortValue] = useState(
     +query?.job_sort || Constant.sort_type_latest
   );
+  const [openLogin, setOpenLogin] = useState(false);
+  const [step, setStep] = useState('');
+  const [returnUrl, setReturnUrl] = useState('');
+  const [isTracking, setIsTracking] = useState(false);
 
   useEffect(() => {
-    gaPageView('Listing');
+    gaPageView('Listing', null, self);
   }, []);
 
   useEffect(() => {
@@ -179,7 +186,8 @@ const ListingBase = props => {
     if (classifiedList?.items?.length === 0) {
       dataLayer.push({
         event: 'search_no_result',
-        search_term: filters.q
+        search_term: filters.q,
+        user_id: self?.id ?? null
       });
     }
   }, [classifiedList]);
@@ -266,19 +274,31 @@ const ListingBase = props => {
       dataLayer.push({
         event: 'view_search_result',
         search_term: filters.q,
-        location: location.join(', ')
+        location: location.join(', '),
+        user_id: self?.id ?? null
       });
     }
   };
 
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
-    dataLayer.push({ ...data, post_listing });
+    dataLayer.push({ ...data, user_id: self?.id ?? null, post_listing });
   };
 
   const handleClose = () => {
     setIsShowSuggestPosting(false);
     sessionStorage.setItem('is_show_once', true);
+  };
+
+  const handlePosting = e => {
+    e.preventDefault();
+
+    if (!authorized) {
+      setOpenLogin(true);
+      setReturnUrl(Resources.pages.postingFlow);
+      setStep('login');
+      setIsTracking(false);
+    }
   };
 
   const isEmpty = classifiedList?.items?.length === 0;
@@ -327,6 +347,10 @@ const ListingBase = props => {
                   citiesConfig={citiesConfig}
                   jobConfig={jobConfig}
                   sourceCode="vln-listing"
+                  setOpenLogin={setOpenLogin}
+                  setStep={setStep}
+                  setReturnUrl={setReturnUrl}
+                  setIsTracking={setIsTracking}
                 />
               </div>
             )}
@@ -350,6 +374,10 @@ const ListingBase = props => {
               sortValue={sortValue}
               setSortValue={setSortValue}
               currentFilterValues={currentFilterValues}
+              setOpenLogin={setOpenLogin}
+              setStep={setStep}
+              setReturnUrl={setReturnUrl}
+              setIsTracking={setIsTracking}
             />
           </ListingMain>
 
@@ -362,6 +390,10 @@ const ListingBase = props => {
                 citiesConfig={citiesConfig}
                 jobConfig={jobConfig}
                 sourceCode="vln-listing"
+                setOpenLogin={setOpenLogin}
+                setStep={setStep}
+                setReturnUrl={setReturnUrl}
+                setIsTracking={setIsTracking}
               />
 
               <ListingQuickLink quicklink={quickLinks} />
@@ -381,9 +413,26 @@ const ListingBase = props => {
       {isShowSuggestPosting && (
         <SuggestPosting slideUp={isShowSuggestPosting}>
           <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
-          <a href={Resources.pages.postingFlow}>Đăng tin miễn phí</a>
+          <a href={Resources.pages.postingFlow} onClick={handlePosting}>
+            Đăng tin miễn phí
+          </a>
           <CloseIcon onClick={handleClose} />
         </SuggestPosting>
+      )}
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+          currentStep={step}
+          isTracking={isTracking}
+          tracking={trackingContact(
+            detail?.id,
+            detail?.user_id,
+            Constant.tracking_contact_type.chat
+          )}
+        />
       )}
     </>
   );

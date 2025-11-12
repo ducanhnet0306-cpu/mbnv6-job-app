@@ -20,7 +20,7 @@ const Candidate = props => {
   const route = useRouter();
   const {
     state: {
-      user: { authorized }
+      user: { authorized, self }
     }
   } = useAppContext();
 
@@ -49,7 +49,7 @@ const Candidate = props => {
   }, []);
 
   useEffect(() => {
-    gaPageView('Candidate-Detail');
+    gaPageView('Candidate-Detail', null, self);
   }, []);
 
   const getDetail = async (id, returnData) => {

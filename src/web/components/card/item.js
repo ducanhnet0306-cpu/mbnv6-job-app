@@ -316,6 +316,9 @@ const Title = styled.div`
     text-overflow: ellipsis;
     width: 100%;
     overflow-wrap: break-word;
+    &.level3 {
+      width: unset;
+    }
   }
 `;
 
@@ -350,6 +353,11 @@ export const CardItem = ({
     }
     return classNames.join(' ');
   };
+  const orgType = item?.is_partner
+    ? 'partner'
+    : item?.org_level == 3
+    ? 'level3'
+    : '';
 
   return (
     <JobItemWrapper
@@ -407,9 +415,10 @@ export const CardItem = ({
               <PartnerBadgeWrapper
                 hidePartnerBadge={hidePartnerBadge}
                 isVerifiedPartner={item?.is_partner}
+                orgType={orgType}
               >
                 {item.company_name && (
-                  <span className="company-name">
+                  <span className={`company-name ${orgType}`}>
                     {item.company_name?.toUpperCase()}
                   </span>
                 )}

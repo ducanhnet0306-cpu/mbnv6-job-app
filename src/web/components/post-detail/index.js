@@ -37,7 +37,9 @@ import {
   ArrowButtons,
   BannerPosting,
   Banner,
-  Click
+  Click,
+  BoxSuggests,
+  BoxSuggestContent
 } from './style';
 import {
   bodyOverflow,
@@ -74,6 +76,7 @@ import Link from 'next/link';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import CommonJobItemHome from '../common/common-job-item-home';
+import LoginPopup from '../common/login-popup';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -145,7 +148,8 @@ const PostDetail = ({
   citiesConfig,
   refTooltip,
   openTooltip,
-  jobConfig
+  jobConfig,
+  suggests
 }) => {
   const {
     state: {
@@ -174,6 +178,10 @@ const PostDetail = ({
   const [expand, setExpand] = useState(false);
   const [showShareMethod, setShowShareMethod] = useState(false);
   const [showTooltipCopy, setShowTooltipCopy] = useState(false);
+  const [openLogin, setOpenLogin] = useState(false);
+  const [step, setStep] = useState('');
+  const [returnUrl, setReturnUrl] = useState('');
+  const [isTracking, setIsTracking] = useState(false);
 
   const pinnedRef = useRef();
   const expandRef = useRef();
@@ -389,6 +397,7 @@ const PostDetail = ({
   const pushApplyGA = () => {
     const data = {
       event: 'click_apply_job',
+      user_id: self?.id ?? null,
       ...getDetailListingGA(detail, categoryConfig)
     };
     dataLayer.push(data);
@@ -424,11 +433,24 @@ const PostDetail = ({
   };
 
   const pushChatGA = () => {
-    const data = {
-      event: 'click_chat',
-      ...getDetailListingGA(detail, categoryConfig)
-    };
-    dataLayer.push(data);
+    dataLayer.push({
+      event: 'apply_success',
+      jobseeker_id: jobseeker?.user_id ?? null,
+      jobseeker_g: jobseeker?.gender ?? null,
+      jobseeker_a: jobseeker?.age ?? null,
+      user_id: self?.id ?? null,
+      post_id: detail?.id ?? null,
+      title: detail?.title ?? null,
+      jobtype_id: detail?.job_types[0] ?? null,
+      city_id: detail?.city_id ?? null,
+      ward_id: detail?.ward_id ?? null,
+      org_id: detail?.organization ? detail?.organization?.id : null,
+      org_name: detail?.organization ? detail?.organization?.name : null,
+      position: 0,
+      services: [detail.service_id],
+      days: calculateDaysDifference(detail?.service_start),
+      action: 'message'
+    });
   };
 
   const onClickChat = () => {
@@ -436,6 +458,17 @@ const PostDetail = ({
       if (!onShowContact()) {
         return;
       }
+
+      const chatUrl = Resources.pages.chat({
+        user_id: detail.user_id,
+        classified_id: detail.id
+      });
+
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(chatUrl);
+      setIsTracking(true);
+      return;
     }
 
     trackingContact(
@@ -447,11 +480,37 @@ const PostDetail = ({
   };
 
   const pushCallGA = () => {
-    const data = {
-      event: 'click_call',
-      ...getDetailListingGA(detail, categoryConfig)
-    };
-    dataLayer.push(data);
+    dataLayer.push({
+      event: 'apply_success',
+      jobseeker_id: jobseeker?.user_id ?? null,
+      jobseeker_g: jobseeker?.gender ?? null,
+      jobseeker_a: jobseeker?.age ?? null,
+      user_id: self?.id ?? null,
+      post_id: detail?.id ?? null,
+      title: detail?.title ?? null,
+      jobtype_id: detail?.job_types[0] ?? null,
+      city_id: detail?.city_id ?? null,
+      ward_id: detail?.ward_id ?? null,
+      org_id: detail?.organization ? detail?.organization?.id : null,
+      org_name: detail?.organization ? detail?.organization?.name : null,
+      position: 0,
+      services: [detail.service_id],
+      days: calculateDaysDifference(detail?.service_start),
+      action: 'call'
+    });
+  };
+
+  const calculateDaysDifference = dateString => {
+    const target = new Date(dateString);
+    const now = new Date();
+
+    // Tính chênh lệch milliseconds
+    const diffInMs = now - target;
+
+    // Convert sang ngày
+    const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+
+    return diffInDays;
   };
 
   const onClickPhone = async () => {
@@ -499,6 +558,23 @@ const PostDetail = ({
     return v;
   };
 
+  const onAddPosting = async e => {
+    e.preventDefault();
+    if (!authorized) {
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(Resources.pages.postingFlow);
+      setIsTracking(false);
+    } else {
+      const resp = await classifiedServices.postingCheckBlock({ site_id: 3 });
+      if (resp.success) {
+        router.push(Resources.pages.postingFlow);
+      } else {
+        toast.error(resp.error?.message || Resources.generalError);
+      }
+    }
+  };
+
   const LIST_TIME = [
     { label: 'Ngày bắt đầu', field: 'service_start_display' },
     { label: 'Ngày hết hạn', field: 'service_end_display' },
@@ -523,6 +599,7 @@ const PostDetail = ({
     const data = getSelectJobGA(item, categoryConfig);
     dataLayer.push({
       ...data,
+      user_id: self?.id ?? null,
       post_listing
     });
   };
@@ -542,11 +619,24 @@ const PostDetail = ({
             <JobHeaderInfo>
               <PostTitle>{detail.title}</PostTitle>
 
-              <DetailCompany>
+              <DetailCompany
+                className={`${
+                  detail.organization?.org_level == 3 ? 'level3' : ''
+                } `}
+              >
                 {detail?.organization?.name && (
-                  <span className="company-name">
-                    {detail.organization?.name}
-                  </span>
+                  <>
+                    <span className="company-name">
+                      {detail.organization?.name}
+                    </span>
+                    {detail?.organization?.org_level == 3 && (
+                      <img
+                        className="icon-verify"
+                        src="/icons/16/verify-green.svg"
+                        alt=""
+                      />
+                    )}
+                  </>
                 )}
               </DetailCompany>
 
@@ -831,7 +921,9 @@ const PostDetail = ({
 
           <BannerPosting className="pc-only">
             <Banner />
-            <Click href={Resources.pages.postingFlow}>Đăng tin miễn phí</Click>
+            <Click href={Resources.pages.postingFlow} onClick={onAddPosting}>
+              Đăng tin miễn phí
+            </Click>
           </BannerPosting>
 
           {/* <SplitLine heightDesktop={16} heightMobile={0} /> */}
@@ -841,6 +933,7 @@ const PostDetail = ({
               <PostDetailWarning data={detail.seo_meta.footer} />
             </div>
           )} */}
+          <ViewBoxSuggest suggests={suggests} />
         </MainInfo>
 
         <PostSidebar
@@ -849,7 +942,9 @@ const PostDetail = ({
           similars={similars}
           userInfo={userInfo}
           jobConfig={jobConfig}
+          onAddPosting={onAddPosting}
         />
+        <ViewBoxSuggest suggests={suggests} isDesktop={false} />
       </PostInfoWrapper>
 
       {openApply && (
@@ -878,6 +973,21 @@ const PostDetail = ({
 
       {showLogin && (
         <LoginModal onClose={() => setShowLogin(false)} detail={detail} />
+      )}
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+          currentStep={step}
+          isTracking={isTracking}
+          tracking={trackingContact(
+            detail?.id,
+            detail?.user_id,
+            Constant.tracking_contact_type.chat
+          )}
+        />
       )}
     </Container>
   );
@@ -982,3 +1092,33 @@ const ViewNotifyExpired = ({ topText, bottomText, action, isOver30 }) => (
     </NoticeContent>
   </WrapperExpire>
 );
+
+const ViewBoxSuggest = ({ suggests, isDesktop = true }) => {
+  return (
+    <>
+      {suggests?.length > 0 ? (
+        <BoxSuggests>
+          <SplitLine heightDesktop={24} heightMobile={8} />
+          <div
+            className={`box-suggest ${isDesktop ? 'pc-only' : 'mobile-only'}`}
+          >
+            <div className="description">Từ khoá tìm kiếm</div>
+            <BoxSuggestContent
+              className={`${isDesktop ? 'pc-only' : 'mobile-only'}`}
+            >
+              {suggests.map((item, index) => {
+                const limit = isDesktop ? 10 : 8;
+                const cls = index + 1 > limit ? 'out-limit' : '';
+                return (
+                  <li key={index} className={cls}>
+                    <Link href={item.url}>{item.name}</Link>
+                  </li>
+                );
+              })}
+            </BoxSuggestContent>
+          </div>
+        </BoxSuggests>
+      ) : null}
+    </>
+  );
+};

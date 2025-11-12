@@ -78,8 +78,7 @@ const PostingLayout = props => {
   }, []);
 
   useEffect(() => {
-    gaPageView(hashPath.id ? 'Post-Edit' : 'Post');
-
+    gaPageView(hashPath.id ? 'Post-Edit' : 'Post', null, self);
     // lấy thông tin Tin đăng
     if (hashPath.id) {
       editClassifiedFunc();

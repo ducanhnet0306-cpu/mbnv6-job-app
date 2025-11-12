@@ -28,6 +28,7 @@ import { device } from '@/styles/break-points';
 import queryString from 'query-string';
 import PerformanceAndAutoApply from './performance-and-auto-apply';
 import dynamic from 'next/dynamic';
+import LoginPopup from '../login-popup';
 import { gaPageView } from '@/utils/ga-pageview';
 
 const InfoAutoApplyPopup = dynamic(
@@ -78,9 +79,12 @@ const Jobseeker = props => {
   const [returnUrl, setReturnUrl] = useState('');
   const [isOpenEmailPopup, setIsOpenEmailPopup] = useState(false);
   const [isOpenTurnOffPopup, setIsOpenTurnOffPopup] = useState(false);
+  const [openLogin, setOpenLogin] = useState(false);
+  const [step, setStep] = useState('');
+  const [url, setUrl] = useState('');
 
   useEffect(() => {
-    gaPageView('Candidate-Profile');
+    gaPageView('Candidate-Profile', null, self);
   }, []);
 
   useEffect(() => {
@@ -199,7 +203,8 @@ const Jobseeker = props => {
   const onClickEdit = () => {
     setOpenEdit(true);
     dataLayer.push({
-      event: 'edit_profile'
+      event: 'edit_profile',
+      user_id: self?.id ?? null
     });
   };
 
@@ -228,14 +233,15 @@ const Jobseeker = props => {
               citiesConfig={citiesConfig}
               jobConfig={jobConfig}
               authType={authType}
+              setOpenLogin={setOpenLogin}
+              setStep={setStep}
+              setReturnUrl={setUrl}
             />
-
             <AccountNavigator
               title="Hồ sơ của tôi"
               btnLeft={false}
               onPress={onPress}
             />
-
             <AccountContentMain>
               {openAddPassword && (
                 <ResetPasswordModal
@@ -325,6 +331,15 @@ const Jobseeker = props => {
           </AccountContentWrapper>
         </AccountContainer>
       </AccountWrapper>
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+          currentStep={step}
+        />
+      )}
     </>
   );
 };
