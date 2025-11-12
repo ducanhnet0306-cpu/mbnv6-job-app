@@ -6,15 +6,15 @@ import {
   CardJobTypes,
   CardTitle,
   Content,
-  Profile
+  Profile,
+  UpdateField
 } from './style';
-import { Constant, Resources } from '@/resources';
+import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
 import { Switch } from '../common/form';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { toast } from 'react-toastify';
-import RecommendAutoApply from '../common/auto-apply/recommend-auto-apply';
 import { useAppContext } from '@/context';
 import { jobseekerServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
@@ -49,8 +49,6 @@ export const JobseekerBox = ({
   const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
   const [isOpenEmailPopup, setIsOpenEmailPopup] = useState(false);
   const [isOpenTurnOffPopup, setIsOpenTurnOffPopup] = useState(false);
-  const [isRecommendAutoApply, setIsRecommendAutoApply] = useState(false);
-  const [isHideAutoApply, setIsHideAutoApply] = useState(false);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
@@ -63,32 +61,6 @@ export const JobseekerBox = ({
     },
     dispatch
   } = useAppContext();
-
-  useEffect(() => {
-    if (
-      isMobile &&
-      jobseeker &&
-      !jobseeker?.apply_auto &&
-      isRecommendAutoApply &&
-      isListing &&
-      !isHideAutoApply
-    ) {
-      scrollToId();
-    }
-  }, [
-    isMobile,
-    jobseeker,
-    jobseeker?.apply_auto,
-    isRecommendAutoApply,
-    isHideAutoApply
-  ]);
-
-  useEffect(() => {
-    setIsHideAutoApply(
-      sessionStorage.getItem(Constant.storageKey.hidden_auto_apply)
-    );
-    setIsRecommendAutoApply(true);
-  }, []);
 
   const scrollToId = () => {
     const targetElement = document.getElementById('jobseeker-box');
@@ -103,7 +75,7 @@ export const JobseekerBox = ({
   const onClickCard = () => {
     const redirect =
       authorized && jobseeker
-        ? isJobTypeDelete
+        ? isJobTypeDelete || isUpdateLocation
           ? `${Resources.pages.jobseeker}#open_edit=1`
           : Resources.pages.jobseeker
         : `${Resources.pages.createJobseeker}?is_reader=true`;
@@ -116,6 +88,7 @@ export const JobseekerBox = ({
     ) || [];
 
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
+  const isUpdateLocation = jobseeker?.locations?.length <= 1;
 
   const handleAutoApply = async email => {
     setLoading(true);
@@ -169,11 +142,24 @@ export const JobseekerBox = ({
           <CardInfo>
             <span className="title">{jobseeker?.full_name}</span>
             <CardJobTypes>
-              <img alt="" src="/icons/job-icon-grey.svg" />
+              {isUpdateLocation && isJobTypeDelete ? null : (
+                <img alt="" src="/icons/job-icon-grey.svg" />
+              )}
+
               <span className={isJobTypeDelete ? 'update' : 'job-type'}>
                 {isJobTypeDelete ? (
                   <>
-                    Cần cập nhật ngành nghề <span className="icon" />
+                    {isJobTypeDelete && !isUpdateLocation && (
+                      <span className="error">
+                        Cần cập nhật ngành nghề <span className="icon" />
+                      </span>
+                    )}
+                    {isJobTypeDelete && isUpdateLocation && (
+                      <span className="error">
+                        <img alt="" src="/icons/16/lineal-error.svg" />
+                        Cần cập nhật thông tin ngành nghề, quận/huyện
+                      </span>
+                    )}
                   </>
                 ) : (
                   jobTypes.join(', ')
@@ -183,7 +169,11 @@ export const JobseekerBox = ({
           </CardInfo>
         </CardInfoWrapper>
       </div>
-
+      {!isJobTypeDelete && isUpdateLocation && (
+        <UpdateField>
+          <span className="icon" /> Cần cập nhật thông tin quận/huyện
+        </UpdateField>
+      )}
       {!isMenuMobile && (
         <AutoApplyJobWrapper>
           <AutoApplyTitle>
@@ -215,19 +205,6 @@ export const JobseekerBox = ({
             isAutoApply={true}
             isDisable={isJobTypeDelete}
           />
-          {jobseeker &&
-            !jobseeker?.apply_auto &&
-            isRecommendAutoApply &&
-            !isHideAutoApply &&
-            isListing &&
-            !isJobTypeDelete && (
-              <RecommendAutoApply
-                top="54px"
-                right="12px"
-                active={isRecommendAutoApply}
-                setActive={setIsRecommendAutoApply}
-              />
-            )}
         </AutoApplyJobWrapper>
       )}
     </div>
@@ -261,7 +238,6 @@ export const JobseekerBox = ({
         <TurnOffPopup
           onClose={() => {
             setIsOpenTurnOffPopup(false);
-            setIsRecommendAutoApply(false);
           }}
           jobseeker={jobseeker}
           sourceCode={sourceCode}

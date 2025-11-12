@@ -66,6 +66,9 @@ export const OrganizationName = styled.div`
     line-height: 30px;
     color: #38383d;
     text-align: center;
+    .icon-verify {
+      margin-left: 4px;
+    }
   }
 
   .link {

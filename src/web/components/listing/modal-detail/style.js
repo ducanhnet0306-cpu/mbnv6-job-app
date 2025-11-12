@@ -41,6 +41,12 @@ export const DetailCompany = styled.div`
     text-overflow: ellipsis;
     width: 100%;
   }
+  &.level3 {
+    justify-content: flex-start;
+    span.company-name {
+      width: auto;
+    }
+  }
 `;
 
 export const BodyWrapper = styled.div`

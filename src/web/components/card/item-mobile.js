@@ -292,6 +292,9 @@ const Title = styled.div`
       text-overflow: ellipsis;
       width: 100%;
       overflow-wrap: break-word;
+      &.level3{
+       width: unset;
+      }
     }
   `}
 
@@ -312,6 +315,9 @@ const Title = styled.div`
       text-overflow: ellipsis;
       width: 100%;
       overflow-wrap: break-word;
+      &.level3{
+       width: unset;
+      }
     }
   `}
 `;
@@ -351,6 +357,11 @@ export const CardItemMobile = ({
 }) => {
   const isUrgent = isListing && isPostingUrgent(item);
   const defaultLogo = '/images/post/default-logo-business.png';
+  const orgType = item?.is_partner
+    ? 'partner'
+    : item?.org_level == 3
+    ? 'level3'
+    : '';
   return (
     <JobItemWrapper id={item.id} isUrgent={isUrgent} className={className}>
       <JobItemContent>
@@ -395,8 +406,9 @@ export const CardItemMobile = ({
               <PartnerBadgeWrapper
                 hidePartnerBadge={hidePartnerBadge}
                 isVerifiedPartner={item?.is_partner}
+                orgType={orgType}
               >
-                <span className="company-name">
+                <span className={`company-name ${orgType}`}>
                   {item.company_name?.toUpperCase()}
                 </span>
               </PartnerBadgeWrapper>

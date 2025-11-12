@@ -6,7 +6,12 @@ import {
   ValueContainer
 } from '@/components/candidate-detail/style';
 import { device } from '@/styles/break-points';
-import { formatDate, readSalary } from '@/utils/common';
+import {
+  formatDate,
+  getCandidateLocationDetail,
+  getCandidatesLocation,
+  readSalary
+} from '@/utils/common';
 import { Fragment, useEffect, useRef } from 'react';
 import styled, { css } from 'styled-components';
 
@@ -382,11 +387,15 @@ const TagDisplayWrapper = styled.div`
   }
 `;
 
-const TagDisplay = ({ label, values }) => (
+const TagDisplay = ({ label, values, string = '' }) => (
   <TagDisplayWrapper>
     <div className="label">{label}</div>
     <ValueContainer>
-      {values?.map(v => v && <TagItem key={v}>{v}</TagItem>)}
+      {string ? (
+        <TagItem>{string}</TagItem>
+      ) : (
+        <> {values?.map(v => v && <TagItem key={v}>{v}</TagItem>)}</>
+      )}
     </ValueContainer>
   </TagDisplayWrapper>
 );
@@ -443,6 +452,20 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
     (detail.has_experience &&
       (detail.old_company || old_position || detail.old_job_description));
 
+  let locationName = '';
+  if (detail?.locations?.length > 0) {
+    const locationsDistrict = getCandidateLocationDetail(
+      detail.locations,
+      citiesConfig
+    );
+    const locationsCity = getCandidatesLocation(detail.locations, citiesConfig);
+    if (detail.locations.length == 1) {
+      locationName = locationsCity;
+    } else {
+      locationName = `${locationsDistrict.join(' / ')} (${locationsCity})`;
+    }
+  }
+
   return (
     <MainInfoWrapper className="mb-scroll-y" ref={infoRef}>
       <MainInfoBlock>
@@ -463,7 +486,7 @@ export const MainInfo = ({ detail, citiesConfig, jobConfig }) => {
         )}
 
         {detail.locations?.length > 0 && (
-          <TagDisplay label="Khu vực muốn làm việc" values={locations} />
+          <TagDisplay label="Khu vực muốn làm việc" string={locationName} />
         )}
 
         <TagDisplay label="Ngành nghề ứng tuyển" values={jobTypes} />

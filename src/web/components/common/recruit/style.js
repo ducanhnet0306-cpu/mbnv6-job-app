@@ -252,6 +252,9 @@ export const SpecialLabel = styled.div`
   font-size: 14px;
   font-weight: 700;
   line-height: 21px;
+  .required {
+    color: #bf1d28;
+  }
 `;
 
 const TooltipWrapper = styled.div`

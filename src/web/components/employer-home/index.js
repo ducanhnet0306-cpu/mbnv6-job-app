@@ -17,11 +17,16 @@ import {
   UnauthorizeContent,
   UnauthorizeMBPayContent,
   UserInfo,
-  EmployerRankInfo
+  EmployerRankInfo,
+  DepositBadge
 } from './style';
 import { EmployerLogo } from '../common/logo';
 import { Button, ButtonVariant } from '../common/form';
-import { MBN_VLN_MAPPINGS, numberWithDots } from '@/utils/common';
+import {
+  isAccountHasDeposit,
+  MBN_VLN_MAPPINGS,
+  numberWithDots
+} from '@/utils/common';
 import { Constant, Resources } from '@/resources';
 import { classifiedServices, jobServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
@@ -55,6 +60,8 @@ const EmployerHome = ({ menuConfig }) => {
   const [openLogin, setOpenLogin] = useState(false);
   const [step, setStep] = useState('');
   const [returnUrl, setReturnUrl] = useState('');
+
+  const isDeposit = isAccountHasDeposit(self);
 
   useEffect(() => {
     // Nếu có key (login key) cần chờ valid token xong mới check redirect.
@@ -241,8 +248,14 @@ const EmployerHome = ({ menuConfig }) => {
         >
           <img alt="" src={menu.icon_url} />
           <span>{menu.name}</span>
-          {menu.code === 'deposit' && self?.has_deposit_reward && (
-            <div className="sale">Tặng 15%</div>
+          {menu.code === 'deposit' && (
+            <>
+              {self?.has_deposit_reward ? (
+                <div className="sale">Tặng 15%</div>
+              ) : (
+                isDeposit && <DepositBadge>Tặng 50%</DepositBadge>
+              )}
+            </>
           )}
         </div>
       ))}

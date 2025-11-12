@@ -75,7 +75,7 @@ export const ProfileInfo = styled.div`
   `}
 
   ${device.up.lg`
-    margin-top: 65px;
+    margin-top: 31px;
   `}
 `;
 
@@ -83,7 +83,7 @@ export const BadgeWrapper = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-
+  align-items: center;
   .satisfied-wrapper {
     width: ${props => (!props.hasProgressBar ? 'fit-content' : '100%')};
     max-width: 328px;
@@ -91,13 +91,13 @@ export const BadgeWrapper = styled.div`
   }
 
   ${device.down.lg`
-    flex-direction: column;
-    gap: 8px;
+    gap: 16px;
+ 
   `}
 `;
 
 export const JobStatus = styled.div`
-  height: 24px;
+  height: 22px;
   display: flex;
   gap: 4px;
   align-items: center;
@@ -161,10 +161,116 @@ export const ProfileBadgeWrapper = styled.div`
 export const ButtonWrapper = styled.div`
   display: flex;
   gap: 24px;
-  margin-top: 16px;
+  align-items: flex-end;
+  flex-direction: column;
+  justify-content: flex-end;
 
   ${device.down.md`
     justify-content: space-between;
     width: 100%;
   `}
+  .content-button {
+    display: flex;
+    gap: 8px;
+  }
+`;
+
+export const Tooltip = styled.div`
+  position: absolute;
+  width: 177px;
+  height: auto;
+  padding: 6px;
+  border-radius: 4px;
+  background-color: #001018;
+  text-align: center;
+  bottom: 38px;
+  left: -66px;
+
+  .tooltip {
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14px;
+    color: var(--state-white);
+  }
+
+  &::before {
+    content: ' ';
+    left: 50%;
+    border: solid transparent;
+    height: 0;
+    width: 0;
+    position: absolute;
+    pointer-events: none;
+    border-width: 8px;
+    margin-left: calc(9px * -1);
+    top: 100%;
+    border-top-color: #001018;
+    ${device.down.md`
+       left: 90%;
+  `}
+  }
+  ${device.down.md`
+       left: unset;
+       right: 0px;
+  `}
+`;
+
+export const WarningWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 48px 16px 24px;
+  position: relative;
+
+  .close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 24px;
+    height: 24px;
+    background: url('/icons/x-button.svg') center no-repeat;
+  }
+
+  p {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #000;
+  }
+`;
+
+export const UpdateStatus = styled.div`
+  display: flex;
+  gap: 16px;
+  position: relative;
+
+  span {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #000000;
+  }
+
+  .flex {
+    display: flex;
+    gap: 4px;
+
+    > img {
+      cursor: pointer;
+    }
+  }
+
+  ${device.down.md`
+    gap: 8px;
+    justify-content: space-between;
+    padding-top: 11px;
+    border-top: 1px solid #E4E8EA;
+    margin-top: 8px;
+     align-items: center;
+  `}
+  .status-action {
+    position: relative;
+  }
 `;

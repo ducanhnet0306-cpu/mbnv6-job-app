@@ -34,6 +34,11 @@ export const DetailHeader = styled.div`
     &:hover {
       text-decoration: underline;
     }
+    .icon-verify {
+      margin-left: 4px;
+      position: relative;
+      top: 3px;
+    }
   }
 `;
 
@@ -361,6 +366,9 @@ export const OrganizationName = styled.div`
     font-weight: 700;
     line-height: 30px;
     color: #38383d;
+    .icon-verify {
+      margin-left: 4px;
+    }
   }
 
   .link {

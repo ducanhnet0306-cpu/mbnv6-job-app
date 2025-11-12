@@ -17,6 +17,7 @@ import { PopupDescribe, PopupPushAuto } from '../../push-popup';
 import ClassifiedCardSkeleton from '../../skeleton';
 import dynamic from 'next/dynamic';
 import { ListingNotFound } from '../not-found';
+import BoxDeposit from '../box-deposit';
 const ModalWarningJob = dynamic(() => import('../modal/modal-warning-job'), {
   ssr: false
 });
@@ -48,7 +49,9 @@ const ManageListingListMobile = ({
   loading,
   setLoading,
   warningJobType,
-  setWarningJobType
+  setWarningJobType,
+  showBoxPromotion,
+  setShowBoxPromotion
 }) => {
   const [dataTracking, setDataTracking] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
@@ -139,7 +142,14 @@ const ManageListingListMobile = ({
   }
 
   if (!loading && classifieds.length == 0) {
-    return <ListingNotFound minHeight="calc(559px + 150px)" />;
+    return (
+      <ListingNotFound
+        minHeight="calc(559px + 150px)"
+        showBoxPromotion={showBoxPromotion}
+        setShowBoxPromotion={setShowBoxPromotion}
+        isEmptyClassifieds={true}
+      />
+    );
   }
 
   return (
@@ -176,6 +186,10 @@ const ManageListingListMobile = ({
           isChangeColor={true}
         />
       </PaginationWrapper>
+
+      {showBoxPromotion && (
+        <BoxDeposit setShowBoxPromotion={setShowBoxPromotion} />
+      )}
 
       {activePushAuto && (
         <PopupPushAuto

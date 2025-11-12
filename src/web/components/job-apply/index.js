@@ -142,13 +142,20 @@ const JobApply = ({
   const onApplyJob = async data => {
     setLoading(true);
     const jobseeker = await getJobSeeker();
-
     let applyParams = {
       ...data,
       classified_id: detail.id,
       recruiter_id: detail.user_id,
       user_id: self.id
     };
+    if (data?.cities) {
+      applyParams = {
+        ...applyParams,
+        locations: [...data.cities, ...data.districts]
+      };
+    }
+    delete applyParams?.cities;
+    delete applyParams?.districts;
 
     const resp = await jobServices.jobApply(applyParams);
     if (resp.success) {
@@ -262,6 +269,7 @@ const JobApply = ({
           openEditInfo={openEditInfo}
           loading={loading}
           categoryConfig={categoryConfig}
+          citiesConfig={citiesConfig}
         />
       )}
 

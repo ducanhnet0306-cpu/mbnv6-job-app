@@ -331,6 +331,13 @@ export const SidebarDetail = ({
             <Link href={urlLinkOrganization} target="_blank">
               {detail.organization?.name?.toUpperCase()}
             </Link>
+            {detail?.organization?.org_level == 3 && (
+              <img
+                className="icon-verify"
+                src="/icons/16/verify-green.svg"
+                alt=""
+              />
+            )}
           </span>
         )}
 

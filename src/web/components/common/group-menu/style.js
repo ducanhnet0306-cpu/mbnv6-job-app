@@ -4,7 +4,11 @@ import { userAction } from '@/context/actions/user-action';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import { Constant, Resources } from '@/resources';
 import { userServices } from '@/services';
-import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
+import {
+  isAccountHasDeposit,
+  MBN_VLN_MAPPINGS,
+  toastUnimplementFeature
+} from '@/utils/common';
 import { useRouter } from 'next/router';
 import styled, { css } from 'styled-components';
 
@@ -72,6 +76,22 @@ const SaleWrapper = styled.div`
     line-height: 18px;
     color: #ffffff;
   }
+`;
+
+const DepositBadge = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5px 5.5px;
+  height: 16px;
+  background-color: #ef4444;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  text-transform: capitalize;
+  color: var(--state-white);
+  border-radius: 8px;
 `;
 
 const UNIMPLEMENT_MENUS = ['saved_favorites', 'saved_searches'];
@@ -183,6 +203,8 @@ export const MenuItem = ({
     return null;
   }
 
+  const isDeposit = isAccountHasDeposit(self);
+
   return (
     <MenuItemContentWrapper
       isSidebar={isSidebar}
@@ -200,10 +222,16 @@ export const MenuItem = ({
         </ContentRight>
       )}
 
-      {item.code === 'deposit' && self?.has_deposit_reward && (
-        <SaleWrapper>
-          <span>Tặng 15%</span>
-        </SaleWrapper>
+      {item.code === 'deposit' && (
+        <>
+          {self?.has_deposit_reward ? (
+            <SaleWrapper>
+              <span>Tặng 15%</span>
+            </SaleWrapper>
+          ) : (
+            isDeposit && <DepositBadge>Tặng thêm 50%</DepositBadge>
+          )}
+        </>
       )}
     </MenuItemContentWrapper>
   );

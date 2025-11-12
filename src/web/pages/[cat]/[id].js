@@ -183,6 +183,7 @@ const Detail = props => {
         refTooltip={refTooltip}
         openTooltip={openTooltip}
         jobConfig={props.jobConfig}
+        suggests={detail?.suggests || []}
       />
 
       <SplitLine heightDesktop={32} heightMobile={18} />

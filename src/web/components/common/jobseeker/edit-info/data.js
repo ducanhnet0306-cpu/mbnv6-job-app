@@ -76,16 +76,7 @@ export const editInfoConfig = [
         message: 'ngành nghề bạn quan tâm',
         maxOptions: 5
       },
-      {
-        id: 2,
-        label: 'Khu vực muốn làm việc',
-        input_type: 'location',
-        is_required: false,
-        name: 'locations',
-        multiple: true,
-        message: 'khu vực muốn làm việc',
-        satisfiedRequired: true
-      },
+
       {
         id: 3,
         label: 'Loại hình công việc',
@@ -96,6 +87,30 @@ export const editInfoConfig = [
         message: 'loại hình công việc',
         satisfiedRequired: true
       },
+      {
+        id: 4,
+        specialLabel: 'Khu vực muốn làm việc',
+        label: 'Tỉnh/thành',
+        input_type: 'location',
+        is_required: true,
+        name: 'cities',
+        message: 'Tỉnh/thành',
+        fieldAfter: 'districts'
+      },
+
+      {
+        id: 7,
+        label: 'Quận/huyện',
+        input_type: 'location',
+        is_required: true,
+        name: 'districts',
+        message: 'Quận/huyện',
+        multiple: true,
+        maxOptions: 3,
+        dependOn: 'cities',
+        satisfiedRequired: true
+      },
+
       {
         id: 4,
         specialLabel: 'Mức lương kỳ vọng là? (VND/ tháng)',

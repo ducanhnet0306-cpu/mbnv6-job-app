@@ -91,6 +91,46 @@ const PartnerBadgeStyle = styled.span`
   }
 `;
 
+const BusinessInfoItemNew = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+  .icon-verify {
+    margin-bottom: 2px;
+    background: url(/icons/16/verify-green.svg) center center no-repeat;
+    width: 16px;
+    min-width: 16px;
+    height: 16px;
+  }
+  ${device.down.lg`
+     gap: 0px;
+ `}
+`;
+
+const ContentPartnerBadge = styled.div`
+  display: flex;
+  align-items: center;
+  min-width: 52px;
+  cursor: pointer;
+  color: #f85f18;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+  ${device.down.md`
+      padding: 0;
+      height: 18px;
+      min-width: 55px;
+    `}
+  .line {
+    position: relative;
+    margin-left: 4px;
+    width: 0.5px;
+    height: 16px;
+    background: #64646d;
+  }
+`;
+
 const PartnerData = {
   title: 'Đối tác tuyển dụng',
   items: [
@@ -109,18 +149,27 @@ const PartnerData = {
   ]
 };
 
+export const BusinessPartnerBadge = () => {
+  return (
+    <ContentPartnerBadge>
+      Đối tác <span className="line" />
+    </ContentPartnerBadge>
+  );
+};
+
 export const PartnerBadgeWrapper = ({
   children,
   hidePartnerBadge = false,
-  isVerifiedPartner = false
+  isVerifiedPartner = false,
+  orgType = '',
+  isListing = false
 }) => {
   return (
-    <BusinessInfoItem>
-      {!hidePartnerBadge && isVerifiedPartner && (
-        <div className="partner-badge">Đối tác</div>
-      )}
+    <BusinessInfoItemNew>
+      {!hidePartnerBadge && isVerifiedPartner && <BusinessPartnerBadge />}
       {children}
-    </BusinessInfoItem>
+      {orgType == 'level3' && !isListing && <span className="icon-verify" />}
+    </BusinessInfoItemNew>
   );
 };
 

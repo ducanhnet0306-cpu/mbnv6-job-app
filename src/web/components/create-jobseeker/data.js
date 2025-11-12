@@ -76,14 +76,7 @@ export const createJobseekerConfig = [
           multiple: true,
           maxOptions: 5
         },
-        {
-          id: 3,
-          label: 'Khu vực muốn làm việc',
-          input_type: 'location',
-          is_required: true,
-          name: 'locations',
-          message: 'khu vực muốn làm việc'
-        },
+
         {
           id: 2,
           label: 'Loại hình công việc',
@@ -95,6 +88,28 @@ export const createJobseekerConfig = [
             name: 'job_contract_type'
           },
           message: 'loại hình công việc'
+        },
+        {
+          id: 3,
+          specialLabel: 'Khu vực muốn làm việc',
+          label: 'Tỉnh/thành',
+          input_type: 'location',
+          is_required: true,
+          name: 'cities',
+          message: 'Tỉnh/thành',
+          fieldAfter: 'districts'
+        },
+
+        {
+          id: 7,
+          label: 'Quận/huyện',
+          input_type: 'location',
+          is_required: true,
+          name: 'districts',
+          message: 'Quận/huyện',
+          multiple: true,
+          maxOptions: 3,
+          dependOn: 'cities'
         },
         {
           id: 4,
