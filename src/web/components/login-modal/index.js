@@ -149,22 +149,22 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
     const token = tokens[data.phone];
 
     if (resp.success) {
-      const respOtp = await otpServices.send({
-        captcha,
-        phone: data.phone,
-        is_register: false
-      });
-      if (respOtp.success) {
-        if (token) {
-          setStep(Step.password);
-        } else {
+      if (token) {
+        setStep(Step.password);
+      } else {
+        const respOtp = await otpServices.send({
+          captcha,
+          phone: data.phone,
+          is_register: false
+        });
+        if (respOtp.success) {
           toast.success(respOtp.data.message);
           setValue('otp', '');
           resetCounter(60);
           setStep(Step.otp);
+        } else {
+          toast.error(respOtp.error.message);
         }
-      } else {
-        toast.error(respOtp.error.message);
       }
     } else {
       reset(data);

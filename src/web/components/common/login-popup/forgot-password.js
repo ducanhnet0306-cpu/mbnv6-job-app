@@ -158,16 +158,16 @@ const StepForgotPassword = ({ onClose, onSetNewStep }) => {
     const token = tokens[data.phone];
 
     if (resp.success) {
-      const respOtp = await sendOtp();
-      if (respOtp.success) {
-        if (token) {
-          setStepChild(steps.password);
-        } else {
+      if (token) {
+        setStepChild(steps.password);
+      } else {
+        const respOtp = await sendOtp();
+        if (respOtp.success) {
           toast.success(respOtp.data.message);
           setStepChild(steps.otp);
+        } else {
+          toast.error(respOtp.error.message);
         }
-      } else {
-        toast.error(respOtp.error.message);
       }
     } else {
       reset(data);
