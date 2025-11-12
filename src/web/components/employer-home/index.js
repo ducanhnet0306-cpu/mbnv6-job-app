@@ -229,7 +229,7 @@ const EmployerHome = ({ menuConfig }) => {
           {menu.code === 'deposit' && (
             <>
               {self?.has_deposit_reward ? (
-                <div className="sale">Tặng 20%</div>
+                <div className="sale">Tặng 15%</div>
               ) : (
                 isDeposit && <DepositBadge>Tặng 50%</DepositBadge>
               )}

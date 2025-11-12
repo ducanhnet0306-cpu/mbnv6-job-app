@@ -216,7 +216,7 @@ export const MenuItem = ({
         <>
           {self?.has_deposit_reward ? (
             <SaleWrapper>
-              <span>Tặng 20%</span>
+              <span>Tặng 15%</span>
             </SaleWrapper>
           ) : (
             isDeposit && <DepositBadge>Tặng thêm 50%</DepositBadge>
