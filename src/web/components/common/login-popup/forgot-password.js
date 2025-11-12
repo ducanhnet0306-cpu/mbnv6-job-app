@@ -206,9 +206,9 @@ const StepForgotPassword = ({ onClose, onSetNewStep }) => {
   };
 
   return (
-    <Container>
+    <Container id="forgot-password">
       <ModalHeader label={titles[stepChild]} onClose={onClose} />
-      <StepWrapper id="forgot-password">
+      <StepWrapper>
         <LoginHeader>
           <span className="title">Xin chào bạn!</span>
           <span className="subtitle">{titles[stepChild]}</span>

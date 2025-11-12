@@ -319,7 +319,7 @@ const StepRegister = ({ onClose, onResolved, onSetStep }) => {
   };
 
   return (
-    <Container>
+    <Container id="account-register">
       <ModalHeader label={titles[step]} onClose={onClose} />
       <StepWrapper>
         <LoginHeader>

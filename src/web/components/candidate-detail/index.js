@@ -20,6 +20,7 @@ import { getCandidateGA } from '@/utils/ga';
 import { AccountNavigator } from '../account/style';
 import ResumeForm from '../common/resume-form';
 import { friendlyCandidateUrl } from '@/utils/candidate';
+import { toast } from 'react-toastify';
 
 const CandidateDetail = ({
   citiesConfig,

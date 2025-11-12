@@ -127,8 +127,6 @@ const StepLogin = ({ onClose, onResolved, onSetStep }) => {
   const refCaptcha = useRef();
 
   useEffect(() => {
-    setValue(fields.accepted, true);
-
     let timer = setInterval(() => {
       const v = !!document.querySelector(
         '#account-login input:-webkit-autofill'
@@ -139,12 +137,6 @@ const StepLogin = ({ onClose, onResolved, onSetStep }) => {
       clearInterval(timer);
     };
   }, []);
-
-  useEffect(() => {
-    try {
-      setFocus(fields.phone);
-    } catch {}
-  }, [step]);
 
   const getPhone = () => getValues(fields.phone);
 
@@ -228,9 +220,9 @@ const StepLogin = ({ onClose, onResolved, onSetStep }) => {
   };
 
   return (
-    <Container>
+    <Container id="account-login">
       <ModalHeader label={'Đăng nhập tài khoản'} onClose={onClose} />
-      <StepWrapper id="account-login">
+      <StepWrapper>
         <LoginHeader>
           <span className="title">Xin chào bạn!</span>
           <span className="subtitle">Đăng nhập tài khoản</span>
