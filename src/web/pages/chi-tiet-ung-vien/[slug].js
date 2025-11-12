@@ -10,6 +10,7 @@ import {
 } from '@/services';
 import { seoCandidateDetail } from '@/utils/candidate';
 import { getIdFromUrl } from '@/utils/common';
+import { gaPageView } from '@/utils/ga-pageview';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -48,13 +49,7 @@ const Candidate = props => {
   }, []);
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Candidate detail',
-      page_platform: 'Web',
-      user_id: self?.id ?? null
-    });
+    gaPageView('Candidate-Detail', null, self);
   }, []);
 
   const getDetail = async (id, returnData) => {

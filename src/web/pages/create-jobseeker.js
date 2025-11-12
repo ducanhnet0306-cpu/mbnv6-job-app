@@ -13,6 +13,7 @@ import {
   jobseekerServices,
   seoServices
 } from '@/services';
+import { gaPageView } from '@/utils/ga-pageview';
 
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -31,13 +32,7 @@ const CreateJobseeker = ({ citiesConfig = {}, jobConfig = {}, seo }) => {
   }, []);
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Create profile',
-      page_platform: 'Web',
-      user_id: self?.id ?? null
-    });
+    gaPageView('Candidate-Create Profile', null, self);
   }, []);
 
   const getJobseeker = async () => {

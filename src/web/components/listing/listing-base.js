@@ -37,6 +37,7 @@ import dynamic from 'next/dynamic';
 const LoginPopup = dynamic(() => import('../common/login-popup'), {
   ssr: false
 });
+import { gaPageView } from '@/utils/ga-pageview';
 
 const trackingIds = [];
 
@@ -131,14 +132,7 @@ const ListingBase = props => {
   const [isTracking, setIsTracking] = useState(false);
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Listing',
-      page_platform: 'Web',
-      page_category: 'Jobs',
-      user_id: self?.id ?? null
-    });
+    gaPageView('Listing', null, self);
   }, []);
 
   useEffect(() => {

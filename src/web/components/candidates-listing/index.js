@@ -44,6 +44,7 @@ import {
 } from '@/utils/candidate';
 import { AddPhone, CandidateTotalView, UpdateInfo } from './listing/style';
 import { useCountdown } from '@/hooks/use-countdown';
+import { gaPageView } from '@/utils/ga-pageview';
 import LoginPopup from '../common/login-popup';
 
 const defaultQuantity = 5;
@@ -119,14 +120,7 @@ const CandidatesListing = props => {
   const refCaptcha = useRef();
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Listing',
-      page_platform: 'Web',
-      page_category: 'Candidates',
-      user_id: self?.id ?? null
-    });
+    gaPageView('Candidate-Listing', null, self);
   }, []);
 
   useEffect(() => {

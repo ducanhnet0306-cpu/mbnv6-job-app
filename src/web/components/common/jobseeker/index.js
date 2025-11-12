@@ -29,6 +29,7 @@ import queryString from 'query-string';
 import PerformanceAndAutoApply from './performance-and-auto-apply';
 import dynamic from 'next/dynamic';
 import LoginPopup from '../login-popup';
+import { gaPageView } from '@/utils/ga-pageview';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../auto-apply/info-auto-apply'),
@@ -83,13 +84,7 @@ const Jobseeker = props => {
   const [url, setUrl] = useState('');
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Profile',
-      page_platform: 'Web',
-      user_id: self?.id ?? null
-    });
+    gaPageView('Candidate-Profile', null, self);
   }, []);
 
   useEffect(() => {

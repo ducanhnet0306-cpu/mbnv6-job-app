@@ -216,6 +216,7 @@ const ListingPosting = ({
       setDetail(resp.data);
       trackingView(id, resp.data?.user_id);
       viewJobGA(resp.data);
+
       setOpenTooltip(
         isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)
       );
