@@ -21,6 +21,7 @@ import { trackingView } from '@/utils/listing';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { getViewJobGA } from '@/utils/ga';
 import { handleRedirect } from '@/utils/redirect';
+import { gaPageView } from '@/utils/ga-pageview';
 
 const Detail = props => {
   loadFavoriteClassifieds();
@@ -35,12 +36,7 @@ const Detail = props => {
   });
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Job Detail',
-      page_platform: 'Web'
-    });
+    gaPageView('Post-Detail');
   }, []);
 
   useEffect(() => {

@@ -32,6 +32,7 @@ import {
   SuggestPosting
 } from './style';
 import { CloseIcon } from '../common/popup/style';
+import { gaPageView } from '@/utils/ga-pageview';
 
 const trackingIds = [];
 
@@ -124,13 +125,7 @@ const ListingBase = props => {
   );
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Listing',
-      page_platform: 'Web',
-      page_category: 'Jobs'
-    });
+    gaPageView('Listing');
   }, []);
 
   useEffect(() => {
