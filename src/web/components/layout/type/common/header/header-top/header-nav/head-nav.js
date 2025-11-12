@@ -314,7 +314,7 @@ const HeadNav = ({ menuConfig, config }) => {
         <ButtonSale onClick={onDeposit}>
           {/* <img src="/images/newyear/gold.png" alt="" /> */}
           <span>Nạp tiền</span>
-          <Badge>+20%</Badge>
+          <Badge>+15%</Badge>
         </ButtonSale>
       )}
 

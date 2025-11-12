@@ -202,7 +202,7 @@ export const MenuItem = ({
 
       {item.code === 'deposit' && self?.has_deposit_reward && (
         <SaleWrapper>
-          <span>Tặng 20%</span>
+          <span>Tặng 15%</span>
         </SaleWrapper>
       )}
     </MenuItemContentWrapper>

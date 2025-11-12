@@ -79,7 +79,7 @@ const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
             </SidebarItemWrapper>
 
             {item.code === 'deposit' && self?.has_deposit_reward && (
-              <Badge>Tặng 20%</Badge>
+              <Badge>Tặng 15%</Badge>
             )}
           </SidebarOptions>
         ))}
