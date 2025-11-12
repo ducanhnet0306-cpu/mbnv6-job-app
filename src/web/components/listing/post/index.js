@@ -16,7 +16,7 @@ import { SidebarDetail } from '../sidebar-detail';
 import { allowShowContact, classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '@/components/job-apply';
-import { getDetailListingGA, getViewJobGA } from '@/utils/ga';
+import { getDetailListingGA } from '@/utils/ga';
 import { ModalDetail } from '../modal-detail';
 import SpecialJob from '../special';
 
@@ -31,6 +31,7 @@ import { useRouter } from 'next/router';
 import { CardItem } from '@/components/card/item';
 import { CardItemMobile } from '@/components/card/item-mobile';
 import dynamic from 'next/dynamic';
+import { gaViewJob } from '@/utils/ga-post-event';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('@/components/common/auto-apply/info-auto-apply'),
@@ -199,11 +200,6 @@ const ListingPosting = ({
     }
   };
 
-  const viewJobGA = detail => {
-    const data = getViewJobGA(detail, categoryConfig);
-    dataLayer.push(data);
-  };
-
   const showDetail = async id => {
     setLoadingDetail(true);
 
@@ -211,7 +207,8 @@ const ListingPosting = ({
     if (resp.success) {
       setDetail(resp.data);
       trackingView(id, resp.data?.user_id);
-      viewJobGA(resp.data);
+      gaViewJob(resp.data, categoryConfig);
+
       setOpenTooltip(
         isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)
       );
