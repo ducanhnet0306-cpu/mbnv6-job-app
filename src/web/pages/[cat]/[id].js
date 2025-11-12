@@ -19,8 +19,9 @@ import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
 import { trackingView } from '@/utils/listing';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import { getViewJobGA } from '@/utils/ga';
 import { handleRedirect } from '@/utils/redirect';
+import { gaPageView } from '@/utils/ga-pageview';
+import { gaViewJob } from '@/utils/ga-post-event';
 
 const Detail = props => {
   loadFavoriteClassifieds();
@@ -35,12 +36,7 @@ const Detail = props => {
   });
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Job Detail',
-      page_platform: 'Web'
-    });
+    gaPageView('Post-Detail');
   }, []);
 
   useEffect(() => {
@@ -52,8 +48,7 @@ const Detail = props => {
 
   useEffect(() => {
     if (Object.keys(detail).length > 0) {
-      viewJobGA(detail);
-
+      gaViewJob(detail, props.categoryConfig);
       trackingView(detail.id, detail.user_id);
     }
   }, [detail]);
@@ -65,11 +60,6 @@ const Detail = props => {
       );
     }
   }, [detail]);
-
-  const viewJobGA = detail => {
-    const data = getViewJobGA(detail, props.categoryConfig);
-    dataLayer.push(data);
-  };
 
   if (props.notFound) {
     return null;

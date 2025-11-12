@@ -50,18 +50,6 @@ export const getDetailListingGA = (detail, categoryConfig) => ({
   job_types: categoryConfig[detail.job_types[0]]?.name
 });
 
-export const getViewJobGA = (detail, categoryConfig) => ({
-  event: 'view_job',
-  post_id: detail.id,
-  post_category: categoryConfig[detail.category_id]?.name,
-  post_category2: categoryConfig[detail.subcategory_id]?.name,
-  company_id: detail.business?.user_id || null,
-  company_name: detail.business?.name || null,
-  salary: detail.price_display,
-  location: detail.location,
-  job_types: categoryConfig[detail.job_types[0]]?.name
-});
-
 export const getCategoryList = (config, id) => {
   let catid = id;
   let list = [];

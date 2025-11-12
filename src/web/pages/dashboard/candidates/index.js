@@ -5,6 +5,7 @@ import { ButtonSearchWhite } from '@/components/dashboard/candidates/style';
 import { useAppContext } from '@/context';
 import { Constant, Resources } from '@/resources';
 import { commonServices, getCommonConfig, jobServices } from '@/services';
+import { gaPageView } from '@/utils/ga-pageview';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import { useEffect, useState } from 'react';
@@ -53,13 +54,7 @@ const Candidates = ({ citiesConfig }) => {
   }, []);
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Profile Employer',
-      page_platform: 'Web',
-      page_category: 'Quản lý ứng viên'
-    });
+    gaPageView('Dashboard-Candidate');
   }, []);
 
   useEffect(() => {

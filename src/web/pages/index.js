@@ -31,6 +31,7 @@ import Recruiter from '@/components/home/recruiter';
 import { getPopularSearches } from '@/components/home/search/data';
 import { useCommon, UseCommonType } from '@/hooks/use-common';
 import { useAppContext } from '@/context';
+import { gaPageView } from '@/utils/ga-pageview';
 
 const trackingIds = [];
 
@@ -131,12 +132,7 @@ const Home = props => {
   useCommon(UseCommonType.Cities);
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Home',
-      page_platform: 'Web'
-    });
+    gaPageView('Home');
   }, []);
 
   useEffect(() => {
