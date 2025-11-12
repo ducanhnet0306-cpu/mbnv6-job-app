@@ -45,10 +45,10 @@ const LineDash = styled.div`
 const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
   const {
     state: {
-      user: { self }
+      user: { self, loginInfo }
     }
   } = useAppContext();
-  const isDeposit = isAccountHasDeposit(self);
+  const isDeposit = isAccountHasDeposit(self, loginInfo);
 
   return (
     <SidebarItemsWrapper>

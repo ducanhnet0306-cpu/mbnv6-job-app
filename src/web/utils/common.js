@@ -840,8 +840,12 @@ export const isServiceExpired = datetimeString => {
  * @param {*} created
  * @returns true - Tk user từ sau 20/12/2024, chưa phát sinh giao dịch nạp tiền
  */
-export const isAccountHasDeposit = self => {
-  if (self?.is_deposit || !self?.id || !Object.hasOwn(self, 'is_deposit')) {
+export const isAccountHasDeposit = (self, loginInfo = {}) => {
+  if (
+    !self?.id ||
+    !Object.hasOwn(loginInfo, 'is_deposit') ||
+    loginInfo?.is_deposit
+  ) {
     return false;
   }
   const dateCheck = new Date(2024, 11, 20);

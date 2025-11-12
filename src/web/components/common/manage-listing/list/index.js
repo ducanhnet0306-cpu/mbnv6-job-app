@@ -27,7 +27,7 @@ const ManageListingList = ({
   const {
     state: {
       common: { isMobile },
-      user: { authorized, self }
+      user: { authorized, self, loginInfo }
     }
   } = useAppContext();
   const router = useRouter();
@@ -68,9 +68,9 @@ const ManageListingList = ({
   }, [authorized, location.hash]);
 
   useEffect(() => {
-    const isDeposit = isAccountHasDeposit(self);
+    const isDeposit = isAccountHasDeposit(self, loginInfo);
     setShowBoxPromotion(isDeposit);
-  }, [self]);
+  }, [self, loginInfo]);
 
   const openModalUpJob = async (classified_id, action) => {
     const resp = await manageServices.getClassifieds({

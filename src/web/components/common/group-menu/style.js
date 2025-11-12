@@ -113,7 +113,7 @@ export const MenuItem = ({
   const router = useRouter();
   const {
     state: {
-      user: { self }
+      user: { self, loginInfo }
     },
     dispatch
   } = useAppContext();
@@ -203,7 +203,7 @@ export const MenuItem = ({
     return null;
   }
 
-  const isDeposit = isAccountHasDeposit(self);
+  const isDeposit = isAccountHasDeposit(self, loginInfo);
 
   return (
     <MenuItemContentWrapper
