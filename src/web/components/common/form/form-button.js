@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components';
 import PropTypes from 'prop-types';
-import { device, size } from '@/styles/break-points';
+import { size } from '@/styles/break-points';
 
 const largeCss = css`
   height: 40px;
@@ -79,10 +79,6 @@ const StyledButton = styled.button`
 
   &.button-spinner {
     position: relative;
-  }
-
-  &.button-spinner * {
-    visibility: hidden;
   }
 
   &.button-spinner::after {

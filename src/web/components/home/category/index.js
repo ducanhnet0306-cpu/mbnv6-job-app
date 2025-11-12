@@ -11,7 +11,7 @@ import { Resources } from '@/resources';
 import { useRouter } from 'next/navigation';
 import { useAppContext } from '@/context';
 
-const Category = () => {
+const Category = ({ setOpenLogin, setStep, setReturnUrl }) => {
   const router = useRouter();
 
   const {
@@ -23,7 +23,9 @@ const Category = () => {
 
   const redirectDesktop = (url, isNeedLogin) => {
     if (isNeedLogin && !authorized) {
-      router.push(Resources.mbnPages.login(url));
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(url);
     } else {
       router.push(url);
     }
@@ -32,7 +34,9 @@ const Category = () => {
   const redirectMobile = (url, isNeedLogin) => {
     if (isNeedLogin && !authorized) {
       const returnUrl = `${Resources.pages.employer}?redirectUrl=${url}`;
-      router.push(Resources.mbnPages.login(returnUrl));
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(returnUrl);
     } else {
       router.push({
         pathname: Resources.pages.employer,

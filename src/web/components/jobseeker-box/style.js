@@ -280,7 +280,34 @@ export const CardJobTypes = styled.div`
         position: relative;
         margin-left: 4px;
       }
+      .error {
+        > img {
+          position: relative;
+          top: 4px;
+          padding-right: 2px;
+        }
+      }
     }
+  }
+`;
+
+export const UpdateField = styled.div`
+  overflow: hidden;
+  color: #bf1d28;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 18px;
+  align-items: center;
+  padding: 0 12px 6px;
+  display: flex;
+  .icon {
+    background: url(/icons/16/lineal-error.svg) center center no-repeat;
+    width: 20px;
+    height: 20px;
+    position: relative;
+    margin-left: 4px;
   }
 `;
 

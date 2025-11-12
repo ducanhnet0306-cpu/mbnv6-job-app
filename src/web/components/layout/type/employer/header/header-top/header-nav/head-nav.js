@@ -24,6 +24,7 @@ import {
   locationServices
 } from '@/services';
 import { toast } from 'react-toastify';
+import LoginPopup from '@/components/common/login-popup';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -35,7 +36,10 @@ const TopbarUser = ({
   config,
   jobConfig,
   citiesConfig,
-  authType
+  authType,
+  setOpenLogin,
+  setStep,
+  setReturnUrl
 }) => {
   const router = useRouter();
   const [showMenu, setShowMenu] = useState(false);
@@ -103,6 +107,9 @@ const TopbarUser = ({
                 menuConfig={menuConfig}
                 config={config}
                 authType={authType}
+                setOpenLogin={setOpenLogin}
+                setStep={setStep}
+                setReturnUrl={setReturnUrl}
               />
             </div>
           ) : (
@@ -133,7 +140,9 @@ const TopbarUser = ({
   }
 
   const onLogin = () => {
-    router.push(Resources.mbnPages.login(router.asPath));
+    setOpenLogin(true);
+    setStep('login');
+    setReturnUrl(window.location.href);
   };
 
   return (
@@ -155,6 +164,9 @@ const HeadNav = ({ menuConfig, config }) => {
 
   const [jobConfig, setJobConfig] = useState({});
   const [citiesConfig, setCitiesConfig] = useState({});
+  const [openLogin, setOpenLogin] = useState(false);
+  const [step, setStep] = useState('');
+  const [returnUrl, setReturnUrl] = useState('');
 
   //** Effects */
   useEffect(() => {
@@ -183,7 +195,14 @@ const HeadNav = ({ menuConfig, config }) => {
   };
 
   const chatHandler = () => {
-    window.open(Resources.pages.chat({ user_id: 0, classified_id: 0 }));
+    const chatUrl = Resources.pages.chat({ user_id: 0, classified_id: 0 });
+    if (!authorized) {
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(chatUrl);
+    } else {
+      window.open(chatUrl);
+    }
   };
 
   const onSwitch = () => {
@@ -192,7 +211,9 @@ const HeadNav = ({ menuConfig, config }) => {
 
   const redirectToPosting = async () => {
     if (!authorized) {
-      router.push(Resources.mbnPages.login(router.asPath));
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(Resources.pages.postingFlow);
       return;
     }
     const resp = await classifiedServices.postingCheckBlock({ site_id: 3 });
@@ -264,12 +285,24 @@ const HeadNav = ({ menuConfig, config }) => {
             citiesConfig={citiesConfig}
             config={config}
             authType={authType}
+            setOpenLogin={setOpenLogin}
+            setStep={setStep}
+            setReturnUrl={setReturnUrl}
           />
         </>
       )}
 
       {config.desktop.header.showToFindJob === false ? null : (
         <UnderlineButton onClick={onSwitch} content="Xem & Tìm kiếm tin đăng" />
+      )}
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+          currentStep={step}
+        />
       )}
     </MenuWrapper>
   );

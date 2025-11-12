@@ -7,6 +7,8 @@ import { otpServices, userServices } from '@/services';
 import { device, size } from '@/styles/break-points';
 import {
   getCandidateCoverLetter,
+  getCandidateLocationDetail,
+  getCandidatesLocation,
   getCandidateStatus,
   getCoverBackgroundColor,
   numberWithDots,
@@ -480,23 +482,36 @@ export const UpdatedAndLocation = ({
   citiesConfig,
   locations,
   isListing = false
-}) => (
-  <LocationAndUpdatedWrapper isListing={isListing}>
-    <Item>
-      <span>Khu vực: </span>
-      <span>
-        {locations && locations.length > 0 && citiesConfig[locations[0]]?.name}
-      </span>
-    </Item>
-
-    {updated && (
+}) => {
+  let locationName = '';
+  if (locations?.length > 0) {
+    const locationsDistrict = getCandidateLocationDetail(
+      locations,
+      citiesConfig
+    );
+    const locationsCity = getCandidatesLocation(locations, citiesConfig);
+    if (locations.length == 1) {
+      locationName = locationsCity;
+    } else {
+      locationName = `${locationsDistrict.join(' / ')} (${locationsCity})`;
+    }
+  }
+  return (
+    <LocationAndUpdatedWrapper isListing={isListing}>
       <Item>
-        <span>Cập nhật: </span>
-        <span>{toVnDate(updated)}</span>
+        <span>Khu vực: </span>
+        <span>{locationName}</span>
       </Item>
-    )}
-  </LocationAndUpdatedWrapper>
-);
+
+      {updated && (
+        <Item>
+          <span>Cập nhật: </span>
+          <span>{toVnDate(updated)}</span>
+        </Item>
+      )}
+    </LocationAndUpdatedWrapper>
+  );
+};
 
 export const CandidateItem = ({
   item,

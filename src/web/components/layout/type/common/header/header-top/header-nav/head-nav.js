@@ -23,6 +23,7 @@ import { NotifyDropDown } from '@/components/common/notify-dropdown';
 import { Button, ButtonVariant } from '@/components/common/form';
 import GroupMenu from '@/components/common/group-menu';
 import { UnderlineButton } from '../../../style';
+import LoginPopup from '@/components/common/login-popup';
 
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -38,7 +39,10 @@ const TopbarUser = ({
   config,
   jobConfig,
   citiesConfig,
-  authType
+  authType,
+  setOpenLogin,
+  setStep,
+  setReturnUrl
 }) => {
   const router = useRouter();
   const [showMenu, setShowMenu] = useState(false);
@@ -105,6 +109,9 @@ const TopbarUser = ({
                 menuConfig={menuConfig}
                 config={config}
                 authType={authType}
+                setOpenLogin={setOpenLogin}
+                setStep={setStep}
+                setReturnUrl={setReturnUrl}
               />
             </div>
           ) : (
@@ -134,7 +141,9 @@ const TopbarUser = ({
   }
 
   const onLogin = () => {
-    router.push(Resources.mbnPages.login(router.asPath));
+    setOpenLogin(true);
+    setStep('login');
+    setReturnUrl(window.location.href);
   };
 
   return (
@@ -155,6 +164,9 @@ const HeadNav = ({ menuConfig, config }) => {
 
   const refTooltip = useRef();
   const [openTooltip, setOpenTooltip] = useState(true);
+  const [openLogin, setOpenLogin] = useState(false);
+  const [step, setStep] = useState('');
+  const [returnUrl, setReturnUrl] = useState('');
 
   //** Effects */
   useEffect(() => {
@@ -190,7 +202,14 @@ const HeadNav = ({ menuConfig, config }) => {
   };
 
   const chatHandler = () => {
-    window.open(Resources.pages.chat({ user_id: 0, classified_id: 0 }));
+    const chatUrl = Resources.pages.chat({ user_id: 0, classified_id: 0 });
+    if (!authorized) {
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(chatUrl);
+    } else {
+      window.open(chatUrl);
+    }
   };
 
   const onSwitch = () => {
@@ -221,9 +240,17 @@ const HeadNav = ({ menuConfig, config }) => {
   };
 
   const redirectToManageListing = () => {
-    router.push(
-      `${Resources.pages.createJobseeker}?code=jobseeker&is_reader=true`
-    );
+    if (!authorized) {
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(
+        `${Resources.pages.createJobseeker}?code=jobseeker&is_reader=true`
+      );
+    } else {
+      router.push(
+        `${Resources.pages.createJobseeker}?code=jobseeker&is_reader=true`
+      );
+    }
   };
 
   return (
@@ -278,6 +305,9 @@ const HeadNav = ({ menuConfig, config }) => {
         citiesConfig={citiesConfig}
         config={config}
         authType={authType}
+        setOpenLogin={setOpenLogin}
+        setStep={setStep}
+        setReturnUrl={setReturnUrl}
       />
 
       {self?.has_deposit_reward && (
@@ -298,6 +328,15 @@ const HeadNav = ({ menuConfig, config }) => {
           onClick={onSwitch}
           content="Dành cho nhà tuyển dụng"
           isCampaign={self?.has_deposit_reward}
+        />
+      )}
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+          currentStep={step}
         />
       )}
     </MenuWrapper>

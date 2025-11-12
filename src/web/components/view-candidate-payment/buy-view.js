@@ -8,6 +8,7 @@ import styled, { css } from 'styled-components';
 import { useRouter } from 'next/router';
 import { device } from '@/styles/break-points';
 import Popup, { PopupType } from '../common/popup';
+import { useAppContext } from '@/context';
 
 const CloseIcon = styled.button`
   background: url('/icons/x-button.svg') center no-repeat;
@@ -254,6 +255,11 @@ export const BuyViewModal = ({
   setQuantity
 }) => {
   const router = useRouter();
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
 
   const [services, setServices] = useState([]);
   // displayServices là danh sách service có khuyến mãi.
@@ -282,6 +288,7 @@ export const BuyViewModal = ({
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'add_to_card',
+      user_id: self?.id ?? null,
       ecommerce: {
         currency: 'VND',
         value: 0,
@@ -314,6 +321,7 @@ export const BuyViewModal = ({
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'begin_checkout',
+      user_id: self?.id ?? null,
       ecommerce: {
         currency: 'VND',
         value: 0,
@@ -347,8 +355,12 @@ export const BuyViewModal = ({
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'purchase',
+      user_id: self?.id ?? null,
       ecommerce: {
         transaction_id: data.id,
+        affiliation: null,
+        tax: null,
+        shipping: null,
         currency: 'VND',
         value: data.amount / 1000,
         coupon: null,
@@ -360,10 +372,18 @@ export const BuyViewModal = ({
             item_name: 'Mua hồ sơ',
             item_category: 'Việc làm',
             item_category2: `${quantity} lượt`,
+            affiliation: null,
             coupon: null,
+            currency: 'VND',
+            index: 0,
+            item_brand: null,
             price: 0,
             quantity: data.quantity,
-            discount
+            discount,
+            location_id: null,
+            item_variant: null,
+            item_list_id: null,
+            item_list_name: null
           }
         ]
       }

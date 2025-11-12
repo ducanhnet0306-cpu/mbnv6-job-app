@@ -17,7 +17,8 @@ const PostSidebar = ({
   categoryConfig,
   similars,
   userInfo,
-  jobConfig
+  jobConfig,
+  onAddPosting
 }) => {
   const userAvatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
@@ -75,7 +76,9 @@ const PostSidebar = ({
 
       <BannerPosting className="mobile-only">
         <Banner />
-        <Click href={Resources.pages.postingFlow}>Đăng tin miễn phí</Click>
+        <Click href={Resources.pages.postingFlow} onClick={onAddPosting}>
+          Đăng tin miễn phí
+        </Click>
       </BannerPosting>
 
       {similars?.length > 0 && !detail?.expired_over_30d && (

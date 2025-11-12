@@ -59,14 +59,26 @@ const Title = styled.span`
   color: #000;
 `;
 
-const FooterMenuItem = item => {
+const EXCEPT_ID = [29, 35, 36];
+
+const FooterMenuItem = (item, setReturnUrl, setOpenLogin) => {
   const att = {};
   if (item.target_blank) att.target = '_blank';
   if (item.no_follow) att.rel = 'noreferrer';
 
+  const onClickItem = e => {
+    e.preventDefault();
+    if (EXCEPT_ID.includes(item.id)) {
+      if (setOpenLogin) setOpenLogin(true);
+      if (setReturnUrl) setReturnUrl(item.url);
+    } else {
+      window.open(item.url);
+    }
+  };
+
   return (
     <FooterRightMenuItemWrapper key={item.id}>
-      <a href={item.url} {...att}>
+      <a href={item.url} {...att} onClick={onClickItem}>
         <Title>{item.name}</Title>
       </a>
     </FooterRightMenuItemWrapper>
@@ -79,9 +91,9 @@ const FooterMenuListWrapper = styled.ul`
   gap: 8px;
 `;
 
-const FooterMenuList = ({ items }) => (
+const FooterMenuList = ({ items, setReturnUrl, setOpenLogin }) => (
   <FooterMenuListWrapper>
-    {items.map(item => FooterMenuItem(item))}
+    {items.map(item => FooterMenuItem(item, setReturnUrl, setOpenLogin))}
   </FooterMenuListWrapper>
 );
 
@@ -366,7 +378,14 @@ const AppAndConnectionColumn = styled.div`
   `}
 `;
 
-export const FooterContent = ({ support, candidate, employer, about }) => (
+export const FooterContent = ({
+  support,
+  candidate,
+  employer,
+  about,
+  setReturnUrl,
+  setOpenLogin
+}) => (
   <FooterContentWrapper>
     <WrapperLogo>
       <FooterLogo />
@@ -418,12 +437,24 @@ export const FooterContent = ({ support, candidate, employer, about }) => (
 
           <div className="flex_column right">
             <ColumnTitle>Dành cho ứng viên</ColumnTitle>
-            {candidate?.length > 0 && <FooterMenuList items={candidate} />}
+            {candidate?.length > 0 && (
+              <FooterMenuList
+                items={candidate}
+                setReturnUrl={setReturnUrl}
+                setOpenLogin={setOpenLogin}
+              />
+            )}
           </div>
 
           <div className="flex_column right">
             <ColumnTitle>Dành cho nhà tuyển dụng</ColumnTitle>
-            {employer?.length > 0 && <FooterMenuList items={employer} />}
+            {employer?.length > 0 && (
+              <FooterMenuList
+                items={employer}
+                setReturnUrl={setReturnUrl}
+                setOpenLogin={setOpenLogin}
+              />
+            )}
           </div>
 
           <AppAndConnectionColumn className="right">

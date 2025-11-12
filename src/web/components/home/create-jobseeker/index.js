@@ -9,19 +9,32 @@ import {
   CreateJobseekerHomeWrapper
 } from './style';
 import { dataContentCreateJobseekerHome } from './data';
+import { useAppContext } from '@/context';
 
-const CreateJobseekerHome = () => {
+const CreateJobseekerHome = ({ setOpenLogin, setStep, setReturnUrl }) => {
+  const {
+    state: {
+      user: { authorized, self }
+    }
+  } = useAppContext();
   const router = useRouter();
 
   const pushClickCreateProfileGA = () => {
     dataLayer.push({
-      event: 'click_create_profile'
+      event: 'click_create_profile',
+      user_id: self?.id ?? null
     });
   };
 
   const onClickCreateJobseeker = () => {
+    if (!authorized) {
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(`${Resources.pages.createJobseeker}?is_reader=true`);
+    } else {
+      router.push(`${Resources.pages.createJobseeker}?is_reader=true`);
+    }
     pushClickCreateProfileGA();
-    router.push(`${Resources.pages.createJobseeker}?is_reader=true`);
   };
 
   return (

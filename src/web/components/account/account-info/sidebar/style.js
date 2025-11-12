@@ -164,7 +164,10 @@ export const JobseekerInfo = ({
   authorized,
   self,
   jobConfig,
-  citiesConfig
+  citiesConfig,
+  setOpenLogin,
+  setStep,
+  setReturnUrl
 }) => {
   const router = useRouter();
 
@@ -175,6 +178,12 @@ export const JobseekerInfo = ({
   } = useAppContext();
 
   const avatar = self?.image_url || Resources.images.defaultAvatar;
+
+  const onLogin = () => {
+    setOpenLogin(true);
+    setStep('login');
+    setReturnUrl(window.location.href);
+  };
 
   return (
     <JobseekerWrapper>

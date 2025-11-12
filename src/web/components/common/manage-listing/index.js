@@ -67,7 +67,6 @@ const ManageListingClassified = ({ filters }) => {
   });
   const [categoryConfig, setCategoryConfig] = useState(null);
   const [banners, setBanners] = useState([]);
-  const [showBoxPromotion, setShowBoxPromotion] = useState(false);
 
   //-------------Effects----------------------
   useEffect(() => {
@@ -111,10 +110,6 @@ const ManageListingClassified = ({ filters }) => {
     }
   }, [params, filterTabs]);
 
-  useEffect(() => {
-    setShowBoxPromotion(account?.is_deposit ? false : true);
-  }, [account]);
-
   //-------------Functions----------------------
   const onBack = () => {
     // mobile về home employer.
@@ -150,17 +145,14 @@ const ManageListingClassified = ({ filters }) => {
         }
         return { ...tab, status_id: tab.id, total: 0 };
       });
-
-      arrMerge[0].total = arrMerge
-        .map(item => item.total)
-        .reduce((a, b) => a + b);
-
+      const indexAll = arrMerge.findIndex(i => i.id == 0);
+      const totalAll = arrMerge.reduce((acc, item) => acc + item.total, 0);
+      arrMerge[indexAll] = { ...arrMerge[indexAll], total: totalAll };
       setFilterTabs(arrMerge);
     } else {
       const arrMerge = filters.data.tabs.map(tab => {
         return { ...tab, status_id: tab.id, total: 0 };
       });
-
       setFilterTabs(arrMerge);
     }
   };
@@ -175,11 +167,22 @@ const ManageListingClassified = ({ filters }) => {
     setLoading(false);
   };
 
-  const fetchAfterAction = () => {
+  const fetchAfterAction = async (isDelay = false) => {
     const pageNum = params.page ?? 0;
     const offset = pageNum > 1 ? (pageNum - 1) * defaultLimit : 0;
-    getClassifieds({ ...params, offset: offset, limit: defaultLimit });
-    getClassifiedStatistic({ ...params });
+    if (isDelay) {
+      setTimeout(async () => {
+        await getClassifieds({
+          ...params,
+          offset: offset,
+          limit: defaultLimit
+        });
+        await getClassifiedStatistic({ ...params });
+      }, 7000);
+    } else {
+      getClassifieds({ ...params, offset: offset, limit: defaultLimit });
+      getClassifiedStatistic({ ...params });
+    }
   };
 
   const onPageChange = newPage => {
@@ -216,7 +219,7 @@ const ManageListingClassified = ({ filters }) => {
 
   return (
     <>
-      <Meta title="Quản lý tin" />
+      <Meta title="Quản lý tin" />
 
       <SlickStyle />
 
@@ -266,24 +269,9 @@ const ManageListingClassified = ({ filters }) => {
           pagination={pagination}
           onPageChange={onPageChange}
           loading={loading}
+          setLoading={setLoading}
           categoryConfig={categoryConfig}
         />
-
-        {showBoxPromotion && (
-          <BoxDescriptionPromotion>
-            <ButtonClose onClick={() => setShowBoxPromotion(false)} />
-            <span className="content">
-              <b>Tặng bạn mới 50% giá trị nạp </b>(tối đa 50.000đ) cho lần nạp
-              đầu tiên từ 50.000đ.
-            </span>
-            <span className="link-deposit">
-              <a href={Resources.mbnPages.deposit()} target="_blank">
-                Nạp tiền ngay
-              </a>
-              <img src="/icons/quick-view-blue.svg" alt="" />
-            </span>
-          </BoxDescriptionPromotion>
-        )}
       </ManageListingContainer>
     </>
   );

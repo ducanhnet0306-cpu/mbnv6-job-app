@@ -59,6 +59,7 @@ export const UnauthorizeContent = styled.div`
     line-height: 23px;
     color: var(--default);
     text-decoration: underline;
+    width: fit-content;
   }
 `;
 
@@ -268,6 +269,21 @@ export const PersonalMenu = styled.div`
     width: 16px;
     height: 16px;
   }
+`;
+export const DepositBadge = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5px 5.5px;
+  height: 16px;
+  background-color: #ef4444;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  text-transform: capitalize;
+  color: var(--state-white);
+  border-radius: 8px;
 `;
 
 // Rank info. //

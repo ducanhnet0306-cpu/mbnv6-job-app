@@ -213,7 +213,8 @@ const RenderPhone = ({ item, moveBack, self, dispatch, successToast }) => {
         setIsCandidate(resp.data);
       } else {
         dataLayer.push({
-          event: 'verified_phone_number_error'
+          event: 'verified_phone_number_error',
+          user_id: self?.id ?? null
         });
 
         setError('phone', {

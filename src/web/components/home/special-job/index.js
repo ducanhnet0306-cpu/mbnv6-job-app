@@ -26,7 +26,8 @@ const SpecialJob = ({
 }) => {
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self }
     }
   } = useAppContext();
 
@@ -67,7 +68,7 @@ const SpecialJob = ({
 
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
-    dataLayer.push({ ...data, post_listing });
+    dataLayer.push({ ...data, user_id: self?.id ?? null, post_listing });
   };
 
   const getKey = item => `${page}_${item.id}`;

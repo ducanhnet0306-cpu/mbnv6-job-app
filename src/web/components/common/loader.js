@@ -14,6 +14,18 @@ const PageLoadingWrapper = styled.div`
   justify-content: center;
 `;
 
+const ModalLoadingWrapper = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 280;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
 const LoaderIconWrapper = styled.div`
   display: flex;
   align-items: center;
@@ -125,5 +137,13 @@ export const SpinnerLoading = ({ onContinue = () => {}, itemsLoad = 16 }) => {
         ))}
       </div>
     </LoaderIconWrapper>
+  );
+};
+
+export const ModalLoader = () => {
+  return (
+    <ModalLoadingWrapper>
+      <div className="block-spinner"></div>
+    </ModalLoadingWrapper>
   );
 };

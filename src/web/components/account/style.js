@@ -1,6 +1,58 @@
+import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import { useRouter } from 'next/router';
 import styled from 'styled-components';
+
+const SocialLogin = styled.div`
+  display: flex;
+  align-items: center;
+  margin-right: 32px;
+  position: relative;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  &:last-child {
+    margin-right: 0px;
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+`;
+
+export const SocialLoginFacebook = styled(SocialLogin)`
+  &::after {
+    background: url('${Resources.icon.staticUrl}/images/login/facebook.svg')
+      no-repeat center;
+    background-size: contain;
+  }
+`;
+
+export const SocialLoginGoogle = styled(SocialLogin)`
+  &::after {
+    background: url('${Resources.icon.staticUrl}/images/login/google.svg')
+      no-repeat center;
+    background-size: contain;
+  }
+`;
+
+export const SocialLoginZalo = styled(SocialLogin)`
+  &::after {
+    background: url('${Resources.icon.staticUrl}/images/login/zalo.svg')
+      no-repeat center;
+    background-size: contain;
+  }
+`;
+
+export const SocialLoginYahoo = styled(SocialLogin)`
+  &::after {
+    background: url('${Resources.icon.staticUrl}/images/login/yahoo.svg')
+      no-repeat center;
+    background-size: contain;
+  }
+`;
 
 const bgWhite = `
   ${device.down.lg`

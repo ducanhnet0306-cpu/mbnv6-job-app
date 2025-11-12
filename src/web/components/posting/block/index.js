@@ -156,6 +156,15 @@ const BlockPosting = props => {
         let res = await classifiedServices.putClassified(recordTemp);
         if (res.success) {
           toast.success(res.data.message);
+          dataLayer.push({
+            event: 'edit_post',
+            user_id: user?.id ?? null,
+            post_id: recordTemp?.id ?? null,
+            title: recordTemp[Constant.posting.title] ?? null,
+            jobtype_id: recordTemp?.job_types[0] ?? null,
+            city_id: recordTemp?.city_id ?? null,
+            ward_id: recordTemp?.ward_id ?? null
+          });
           router.push(Resources.pages.manageListing);
         } else {
           setIsLoading(false);
@@ -182,13 +191,12 @@ const BlockPosting = props => {
           window.dataLayer = window.dataLayer || [];
           dataLayer.push({
             event: 'post',
-            post_name: recordTemp[Constant.posting.title],
-            post_id: result.id,
-            post_category: list_category[0],
-            post_category2: list_category[1] ?? '',
-            post_category3: list_category[2] ?? '',
-            userId: user.id,
-            userType: Constant.ga.user_type[user.user_type_id]
+            user_id: user?.id ?? null,
+            post_id: result?.id ?? null,
+            title: recordTemp[Constant.posting.title] ?? null,
+            jobtype_id: recordTemp?.job_types[0] ?? null,
+            city_id: recordTemp?.city_id ?? null,
+            ward_id: recordTemp?.ward_id ?? null
           });
           const buyServiceUrl = Resources.pages.buyService;
           const url = `${buyServiceUrl}#id=${result.id}`;

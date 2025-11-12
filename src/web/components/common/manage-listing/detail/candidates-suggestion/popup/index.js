@@ -30,7 +30,8 @@ const SuggestionCandidateInfo = ({
   const router = useRouter();
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self }
     }
   } = useAppContext();
 
@@ -66,6 +67,7 @@ const SuggestionCandidateInfo = ({
   const trackingUnlockCandidate = () => {
     dataLayer.push({
       event: 'unlock_candidate_profile',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail, citiesConfig)
     });
   };
@@ -112,6 +114,7 @@ const SuggestionCandidateInfo = ({
   const trackingViewCandidate = () => {
     dataLayer.push({
       event: 'view_candidate',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail, citiesConfig)
     });
   };
@@ -119,6 +122,7 @@ const SuggestionCandidateInfo = ({
   const trackingCallCandidate = () => {
     dataLayer.push({
       event: 'click_call_candidate',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail, citiesConfig)
     });
   };
@@ -131,6 +135,7 @@ const SuggestionCandidateInfo = ({
   const trackingChatCandidate = () => {
     dataLayer.push({
       event: 'click_chat_candidate',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail, citiesConfig)
     });
   };

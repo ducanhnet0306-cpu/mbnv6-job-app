@@ -2,6 +2,7 @@ import { JobseekerBox } from '@/components/jobseeker-box';
 import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 const NoProfile = styled.div`
@@ -51,14 +52,34 @@ export const Jobseeker = ({
   authorized,
   citiesConfig,
   jobConfig,
-  sourceCode = ''
+  sourceCode = '',
+  setOpenLogin,
+  setStep,
+  setReturnUrl,
+  setIsTracking
 }) => {
+  const router = useRouter();
+  const onClickCreateJobseeker = e => {
+    e.preventDefault();
+    if (!authorized) {
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(
+        `${Resources.pages.createJobseeker}?code=vln_listing&is_reader=true`
+      );
+      setIsTracking(false);
+    } else {
+      router.push(
+        `${Resources.pages.createJobseeker}?code=vln_listing&is_reader=true`
+      );
+    }
+  };
   const renderNoneJobseeker = () => (
     <CardTitle>
       <TitleNoProfile>Hồ sơ xin việc</TitleNoProfile>
       <Link
         href={`${Resources.pages.createJobseeker}?code=vln_listing&is_reader=true`}
-        passHref
+        onClick={onClickCreateJobseeker}
       >
         <img src="/icons/plus-blue.svg" alt="" width={20} height={20} />
         <span>Tạo hồ sơ mới</span>

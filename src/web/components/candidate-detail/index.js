@@ -31,7 +31,8 @@ const CandidateDetail = ({
   const router = useRouter();
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self }
     }
   } = useAppContext();
 
@@ -113,6 +114,7 @@ const CandidateDetail = ({
   const trackingViewCandidate = () => {
     dataLayer.push({
       event: 'view_candidate',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail, citiesConfig)
     });
   };

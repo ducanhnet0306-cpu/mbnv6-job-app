@@ -44,6 +44,8 @@ import {
 } from '@/utils/candidate';
 import { AddPhone, CandidateTotalView, UpdateInfo } from './listing/style';
 import { useCountdown } from '@/hooks/use-countdown';
+import { gaPageView } from '@/utils/ga-pageview';
+import LoginPopup from '../common/login-popup';
 
 const defaultQuantity = 5;
 
@@ -100,6 +102,8 @@ const CandidatesListing = props => {
   const [openUpdateInfo, setOpenUpdateInfo] = useState(false);
   const [openOtp, setOpenOtp] = useState(false);
   const [phone, setPhone] = useState('');
+  const [openLogin, setOpenLogin] = useState(false);
+  const [returnUrl, setReturnUrl] = useState('');
 
   const [seoData, setSeoData] = useState(seo || null);
   const [currentFilterValues, setCurrentFilterValues] = useState(
@@ -116,13 +120,7 @@ const CandidatesListing = props => {
   const refCaptcha = useRef();
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Listing',
-      page_platform: 'Web',
-      page_category: 'Candidates'
-    });
+    gaPageView('Candidate-Listing', null, self);
   }, []);
 
   useEffect(() => {
@@ -246,7 +244,8 @@ const CandidatesListing = props => {
         setOpenBuyView(true);
       }
     } else {
-      window.location.href = Resources.mbnPages.login(router.asPath);
+      setOpenLogin(true);
+      setReturnUrl(window.location.href);
     }
   };
 
@@ -283,6 +282,7 @@ const CandidatesListing = props => {
     if (item) {
       dataLayer.push({
         event: 'select_candidate',
+        user_id: self?.id ?? null,
         ...getCandidateGA(item, citiesConfig)
       });
     }
@@ -448,6 +448,8 @@ const CandidatesListing = props => {
                 setQuantity={setQuantity}
                 params={params}
                 linkToPageDetail={linkToPageDetail}
+                setOpenLogin={setOpenLogin}
+                setReturnUrl={setReturnUrl}
               />
             </ListingMain>
           </ListingContent>
@@ -489,6 +491,14 @@ const CandidatesListing = props => {
           counter={counter}
           resetCounter={resetCounter}
           refCaptcha={refCaptcha}
+        />
+      )}
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
         />
       )}
     </>

@@ -463,7 +463,6 @@ export const MBN_VLN_MAPPINGS = {
   invoice: Resources.mbnPages.invoices,
   transaction: Resources.mbnPages.transactions,
   profile: Resources.mbnPages.profile,
-  change_password: Resources.mbnPages.changePassword,
   manage_wallet: Resources.mbnPages.mbpay
 };
 
@@ -835,4 +834,21 @@ export const isServiceExpired = datetimeString => {
   } catch (error) {
     return false;
   }
+};
+
+/**
+ * @param {*} created
+ * @returns true - Tk user từ sau 20/12/2024, chưa phát sinh giao dịch nạp tiền
+ */
+export const isAccountHasDeposit = (self, loginInfo = {}) => {
+  if (
+    !self?.id ||
+    !Object.hasOwn(loginInfo, 'is_deposit') ||
+    loginInfo?.is_deposit
+  ) {
+    return false;
+  }
+  const dateCheck = new Date(2024, 11, 20);
+  const createdDate = new Date(self.created);
+  return createdDate >= dateCheck;
 };

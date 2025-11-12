@@ -41,7 +41,7 @@ const OrganizationDetail = ({
 }) => {
   const {
     state: {
-      common: { isMobile }
+      user: { self }
     }
   } = useAppContext();
   const router = useRouter();
@@ -92,6 +92,7 @@ const OrganizationDetail = ({
     const data = getSelectJobGA(item, categoryConfig);
     dataLayer.push({
       ...data,
+      user_id: self?.id ?? null,
       post_listing
     });
   };

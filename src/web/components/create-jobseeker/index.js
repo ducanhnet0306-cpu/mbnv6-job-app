@@ -251,7 +251,13 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
     }
   };
 
-  const onSubmit = async data => {
+  const onSubmit = async values => {
+    const data = {
+      ...values,
+      locations: [...values.cities, ...values.districts]
+    };
+    delete data?.cities;
+    delete data?.districts;
     const isAdd = !!jobseeker;
     let resp = null;
     if (isAdd) {
@@ -263,7 +269,8 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
 
     if (resp.success) {
       dataLayer.push({
-        event: 'create_profile_success'
+        event: 'create_profile_success',
+        user_id: self?.id ?? null
       });
 
       setAddSuccess(true);

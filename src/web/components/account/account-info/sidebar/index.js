@@ -16,7 +16,10 @@ const AccountInfoSidebar = ({
   config,
   citiesConfig,
   jobConfig,
-  authType
+  authType,
+  setOpenLogin,
+  setStep,
+  setReturnUrl
 }) => {
   return (
     <>
@@ -30,6 +33,9 @@ const AccountInfoSidebar = ({
             citiesConfig={citiesConfig}
             jobConfig={jobConfig}
             self={data}
+            setOpenLogin={setOpenLogin}
+            setStep={setStep}
+            setReturnUrl={setReturnUrl}
           />
           <AccountInfoDetailMenuWrapper>
             <PersonalMenu
@@ -39,6 +45,9 @@ const AccountInfoSidebar = ({
               config={config}
               authType={authType}
               isSidebar={true}
+              setOpenLogin={setOpenLogin}
+              setStep={setStep}
+              setReturnUrl={setReturnUrl}
             />
           </AccountInfoDetailMenuWrapper>
           {data?.manage_by > 0 && (

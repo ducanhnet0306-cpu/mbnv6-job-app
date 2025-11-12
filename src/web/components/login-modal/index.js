@@ -1,30 +1,35 @@
 import {
+  ActionWrapper,
+  AnotherLogin,
   BackButton,
   Button,
-  Content,
-  DotWrapper,
+  ContactInfo,
+  ContentForm,
+  ContentWrapper,
+  FooterWrapper,
+  ForgotPasswordWrapper,
   Form,
-  HeaderMobile,
-  HeaderPC,
-  ImageContent,
-  InputWrapper,
-  LeftContent,
+  Header,
+  HighlightPhone,
+  LoginByGoogle,
   LoginWrapper,
+  LogoWrapper,
   OTPButtons,
   OTPCountdown,
   OtpWrapper,
+  PasswordWrapper,
   PhoneInfo,
   PhoneStep,
-  RightContent
+  PhoneWrapper,
+  SubTitle,
+  Title
 } from './style';
-import { Constant, Resources } from 'resources';
+import { Constant, MBNUrl, Resources } from 'resources';
 import { useForm } from 'react-hook-form';
-import { validationsPhone } from 'utils/validation';
 import { useRef, useState } from 'react';
 import OTPInput from 'components/common/otp-input';
 import GoogleRecaptcha from 'components/common/captcha/google-recaptcha';
 import { toast } from 'react-toastify';
-import { numberOnly } from '@/utils/common';
 import { jobseekerServices, otpServices, userServices } from '@/services';
 import { useCountdown } from '@/hooks/use-countdown';
 import { userAction } from '@/context/actions/user-action';
@@ -32,21 +37,47 @@ import { useAppContext } from '@/context';
 import Popup, { PopupType } from '../common/popup';
 import { trackingContact } from '@/utils/listing';
 import { storage } from '@/browser/storage';
+import { InputPasswordItem, InputPhoneItem } from '../common/login-popup/style';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
+import { useRouter } from 'next/router';
+import { signIn } from 'next-auth/react';
 
-const defaultValues = { phone: '', captcha: '', otp: '' };
+const defaultValues = { phone: '', captcha: '', otp: '', password: '' };
 
-const Step = { phone: 'phone', otp: 'otp' };
+const Step = {
+  phone: 'phone',
+  otp: 'otp',
+  password: 'password',
+  forgot_password: 'forgot_password',
+  update_password: 'update_password'
+};
+
+const titles = {
+  phone: 'Đăng nhập tài khoản',
+  otp: 'Xác thực số điện thoại',
+  password: 'Nhập mật khẩu',
+  forgot_password: 'Quên mật khẩu',
+  update_password: 'Tạo mật khẩu mới'
+};
+
+const validationPhone = {
+  required: 'Nhập số điện thoại hoặc đăng nhập với Google để tiếp tục',
+  validate: value => /^0\d{9,10}$/.test(value) || 'Số điện thoại phải đủ 10 số.'
+};
 
 const LoginModal = ({ detail, onClose, isSubModal }) => {
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { authorized }
     },
     dispatch
   } = useAppContext();
+  const router = useRouter();
 
   const [step, setStep] = useState(Step.phone);
-
+  const [isUpdatePassword, setIsUpdatePassword] = useState(false);
+  const [dataOtp, setDataOtp] = useState({});
   const [loading, setLoading] = useState(false);
   const { counter, resetCounter } = useCountdown(0);
 
@@ -55,27 +86,111 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
 
   const {
     register,
-    setError,
-    setValue,
     getValues,
+    setValue,
+    setFocus,
     handleSubmit,
+    trigger,
     formState: { errors }
   } = useForm({ defaultValues, mode: 'onBlur' });
 
-  const onSubmit = data => {
+  const onSubmit = async data => {
     if (step === Step.phone) {
+      try {
+        const tokens = storage.getCache('tokens') || {};
+        const token = tokens[data.phone];
+        if (token) {
+          const resp = await userServices.loginLatest({ phone, token });
+          if (resp.success) {
+            onLoginSuccess(resp.data.access_token);
+            return;
+          }
+        }
+      } catch {}
       sendOtp(data);
     } else if (step === Step.otp) {
       onVerify(data);
+    } else if (step === Step.password) {
+      onLogin(data);
+    } else if (step === Step.forgot_password) {
+      onForgotPassword(data);
+      setIsUpdatePassword(true);
+    } else if (step === Step.update_password) {
+      onUpdatePassword(data);
     }
   };
 
-  const onChangePhone = e => {
-    const value = numberOnly(e.target.value);
-    setValue('phone', value);
+  const onLogin = async data => {
+    setLoading(true);
+    const captcha = await refCaptcha.current.execute();
+    const resp = await userServices.login({
+      phone: data.phone,
+      password: data.password,
+      captcha: captcha
+    });
+
+    if (resp.success) {
+      onLoginSuccess(resp.data.access_token);
+    } else {
+      toast.error(resp.error.message);
+    }
+    setLoading(false);
+  };
+
+  const onForgotPassword = async data => {
+    setLoading(true);
+    const captcha = await refCaptcha.current.execute();
+    const resp = await userServices.forgotPasswordValid({
+      turnstile: '',
+      phone: data.phone
+    });
+
+    const tokens = storage.getCache('tokens') || {};
+    const token = tokens[data.phone];
+
+    if (resp.success) {
+      if (token) {
+        setStep(Step.password);
+      } else {
+        const respOtp = await otpServices.send({
+          captcha,
+          phone: data.phone,
+          is_register: false
+        });
+        if (respOtp.success) {
+          toast.success(respOtp.data.message);
+          setValue('otp', '');
+          resetCounter(60);
+          setStep(Step.otp);
+        } else {
+          toast.error(respOtp.error.message);
+        }
+      }
+    } else {
+      reset(data);
+      setError('phone', { type: 'custom', message: resp.error.message });
+    }
+    setLoading(false);
+  };
+
+  const onUpdatePassword = async data => {
+    const resp = await userServices.resetPassword({
+      phone: data.phone,
+      password: data.password,
+      otp: dataOtp.otp,
+      otp_verify: dataOtp.otp_verify
+    });
+
+    if (resp.success) {
+      toast.success('Cập nhật mật khẩu thành công');
+      setStep(Step.phone);
+    } else {
+      toast.error(resp.error.message);
+    }
   };
 
   const sendOtp = async data => {
+    setLoading(true);
     const captcha = await refCaptcha.current.execute();
     const res = await otpServices.send({
       captcha,
@@ -89,8 +204,13 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
       setValue('otp', '');
       resetCounter(60);
     } else {
-      toast.error(res.error.message);
+      if (res.error.code == 'phone_is_existed') {
+        setStep(Step.password);
+      } else {
+        toast.error(res.error.message);
+      }
     }
+    setLoading(false);
   };
 
   const reSendOTP = async () => {
@@ -98,9 +218,7 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
     const res = await otpServices.send({
       captcha,
       phone: getValues('phone'),
-      is_register: true,
-      is_candidate: false,
-      is_reader: true
+      is_register: true
     });
     if (res.success) {
       resetCounter(60);
@@ -118,7 +236,12 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
     const resp = await otpServices.verify({ captcha, phone, otp });
 
     if (resp.success) {
-      await loginByOtp(data, resp.data.otp_verify);
+      if (isUpdatePassword) {
+        setStep(Step.update_password);
+      } else {
+        await loginByOtp(data, resp.data.otp_verify);
+      }
+      setDataOtp({ ...resp.data, otp, phone });
     } else {
       setError('otp', { type: 'custom', message: resp.error.message });
     }
@@ -188,55 +311,59 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
     }
   };
 
+  const loginSocial = async provider => {
+    // Xử lý trường hợp page không phải là Muaban
+    const sessionObject = {
+      site_id: router.query.siteId,
+      returnUrl: router.query.returnUrl
+    };
+    sessionStorage.setItem('sessionLogin', JSON.stringify(sessionObject));
+
+    signIn(provider);
+  };
+
   const renderPhone = () => (
-    <>
-      <ImageContent className="mobile-only">
-        <img
-          alt="login"
-          src="/images/detail/login.png"
-          width={140}
-          height={143}
-        />
-        <span>
-          Chúng tôi có thể hỗ trợ bạn tốt hơn khi đăng nhập. Đừng lo, thông tin
-          của bạn sẽ được bảo mật
-        </span>
-      </ImageContent>
-
+    <PhoneWrapper>
+      <LoginByGoogle onClick={() => loginSocial('google')}>
+        <img src="/images/login/google.svg" alt="" width={24} height={24} />
+        <span>Đăng nhập với Google</span>
+      </LoginByGoogle>
+      <AnotherLogin>
+        <hr />
+        <span>Hoặc</span>
+        <hr />
+      </AnotherLogin>
       <PhoneStep>
-        <InputWrapper>
-          <span className="label" htmlFor="phone">
-            Số điện thoại
-          </span>
-          <input
-            {...register('phone', validationsPhone())}
-            onChange={onChangePhone}
-            type="tel"
-            placeholder="Nhập số điện thoại bạn muốn sử dụng"
-            maxLength="10"
-            aria-invalid={!!errors.phone}
-          />
-          {errors.phone && (
-            <span className="error">{errors.phone.message}</span>
-          )}
-        </InputWrapper>
-
+        <InputPhoneItem
+          {...{
+            register,
+            getValues,
+            setValue,
+            setFocus,
+            errors,
+            autoFill: false,
+            trigger
+          }}
+          validationCustom={validationPhone}
+        />
         <Button type="submit" disabled={loading}>
           Tiếp tục
         </Button>
       </PhoneStep>
-    </>
+    </PhoneWrapper>
   );
 
   const renderOtp = () => (
     <>
       <PhoneInfo>
-        Một mã xác thực gồm 6 chữ số đã được gửi tới số điện thoại{' '}
-        <b>{getValues('phone')}</b>
+        Bạn hãy
+        <HighlightPhone> nhận cuộc gọi </HighlightPhone>đến số
+        <HighlightPhone>{' ' + getValues('phone') + ' '}</HighlightPhone>hoặc
+        kiểm tra tin nhắn <HighlightPhone>SMS, Zalo</HighlightPhone> để lấy mã
+        xác thực OTP
       </PhoneInfo>
 
       <OtpWrapper>
-        <div className="label">Nhập mã OTP</div>
         <OTPInput
           onChange={v => setValue('otp', v)}
           value={getValues('otp')}
@@ -251,8 +378,7 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
 
       <OTPCountdown>
         <span>
-          Không nhận được mã?
-          {counter > 0 && <span> Gửi lại sau {counter} giây</span>}{' '}
+          {counter > 0 && <span> Gửi lại mã sau {counter} giây</span>}{' '}
         </span>
         {counter === 0 && (
           <button
@@ -261,7 +387,7 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
               reSendOTP();
             }}
           >
-            Gửi lại
+            Gửi lại mã
           </button>
         )}
       </OTPCountdown>
@@ -275,84 +401,170 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
     </>
   );
 
+  const renderPassword = () => (
+    <PasswordWrapper>
+      <InputPasswordItem
+        {...{
+          register,
+          getValues,
+          setValue,
+          setFocus,
+          errors,
+          autoFill: false,
+          trigger
+        }}
+      />
+
+      <ForgotPasswordWrapper>
+        <span onClick={() => setStep(Step.forgot_password)}>
+          Quên mật khẩu?
+        </span>
+      </ForgotPasswordWrapper>
+      <div style={{ marginTop: '24px' }}>
+        <Button type="submit" disabled={loading}>
+          <span>Đăng nhập</span>
+        </Button>
+        <BackButton onClick={() => setStep(Step.phone)}>Quay lại</BackButton>
+      </div>
+    </PasswordWrapper>
+  );
+
+  const renderUpdatePassword = () => (
+    <PasswordWrapper>
+      <InputPasswordItem
+        {...{
+          register,
+          getValues,
+          setValue,
+          setFocus,
+          errors,
+          autoFill: false,
+          trigger
+        }}
+      />
+
+      <div style={{ marginTop: '24px' }}>
+        <Button type="submit" disabled={loading}>
+          <span>Cập nhật</span>
+        </Button>
+        <BackButton
+          onClick={() => {
+            setStep(Step.phone);
+            setIsUpdatePassword(false);
+          }}
+        >
+          Đăng nhập bằng tài khoản khác
+        </BackButton>
+      </div>
+    </PasswordWrapper>
+  );
+
+  const renderForgotPassword = () => (
+    <PhoneStep>
+      <InputPhoneItem
+        {...{
+          register,
+          getValues,
+          setValue,
+          setFocus,
+          errors,
+          autoFill: false,
+          trigger
+        }}
+      />
+      <Button type="submit" disabled={loading}>
+        <span>Tiếp tục</span>
+      </Button>
+      <BackButton
+        onClick={() => {
+          setStep(Step.phone);
+          setIsUpdatePassword(false);
+        }}
+      >
+        Đăng nhập bằng tài khoản khác
+      </BackButton>
+    </PhoneStep>
+  );
+
+  const descriptions = {
+    phone: 'Đăng nhập ngay để liên hệ với người đăng tin',
+    opt: '',
+    password: `Nhập mật khẩu để đăng nhập tài khoản <b>${getValues(
+      'phone'
+    )}</b>`,
+    forgot_password: 'Nhập số điện thoại để nhận mã OTP khôi phục mật khẩu.',
+    update_password: 'Hãy đặt một mật khẩu mới mạnh và dễ nhớ cho bạn.'
+  };
+
   const renderContent = () => (
     <LoginWrapper>
-      <Content>
-        <LeftContent className="pc-only">
-          <div className="logo-wrapper">
-            <img alt="logo" src={Resources.icon.logo} width={161} height={24} />
-          </div>
-
-          <ImageContent>
-            <img
-              alt="login"
-              src="/images/detail/login.png"
-              width={195}
-              height={198}
+      <ContentWrapper>
+        <Header>
+          <ActionWrapper>
+            <span>Xin chào bạn!</span>
+            <img src="/icons/24/x-button.svg" alt="" onClick={onClose} />
+          </ActionWrapper>
+          <Title>{titles[step]}</Title>
+          {descriptions[step] && (
+            <SubTitle
+              dangerouslySetInnerHTML={{ __html: descriptions[step] }}
             />
-            <span>
-              Chúng tôi có thể hỗ trợ bạn tốt hơn khi đăng nhập. Đừng lo, thông
-              tin của bạn sẽ được bảo mật
-            </span>
-          </ImageContent>
-        </LeftContent>
+          )}
+        </Header>
 
-        <RightContent>
-          <HeaderPC className="pc-only">
-            <div className="title">
-              {step === Step.phone
-                ? 'Đăng nhập để tiếp tục'
-                : 'Xác thực số điện thoại'}
-            </div>
-            <button
-              className="close-icon "
-              type="button"
-              onClick={onCloseWithAnimation}
-            />
-          </HeaderPC>
-
-          <HeaderMobile className="mobile-only">
-            <button
-              className="close-icon "
-              type="button"
-              onClick={onCloseWithAnimation}
-            >
-              <img
-                alt="close"
-                src="/icons/x-button.svg"
-                width={24}
-                height={24}
-              />
-            </button>
-
-            <span className="title">
-              {step === Step.phone
-                ? 'Đăng nhập để tiếp tục'
-                : 'Xác thực số điện thoại'}
-            </span>
-          </HeaderMobile>
-
+        <ContentForm>
           <Form onSubmit={handleSubmit(onSubmit)}>
-            {step === Step.phone ? renderPhone() : renderOtp()}
+            {step === Step.phone
+              ? renderPhone()
+              : step === Step.password
+              ? renderPassword()
+              : step === Step.forgot_password
+              ? renderForgotPassword()
+              : step === Step.update_password
+              ? renderUpdatePassword()
+              : renderOtp()}
 
             <GoogleRecaptcha ref={refCaptcha} />
           </Form>
-        </RightContent>
-      </Content>
+        </ContentForm>
+      </ContentWrapper>
 
-      <Content>
-        <LeftContent className="pc-only" />
-        <RightContent>
-          <DotWrapper>
-            {Object.keys(Step).map(key => (
-              <span
-                key={key}
-                className={'dot' + (Step[key] === step ? ' active' : '')}
-              />
-            ))}
-          </DotWrapper>
-        </RightContent>
-      </Content>
+      <FooterWrapper>
+        {step === Step.otp && (
+          <ContactInfo>
+            <span>
+              <a
+                href={Resources.mbnPages.contact}
+                onClick={e => {
+                  e.preventDefault();
+                  router.push(Resources.mbnPages.contact);
+                  onClose();
+                }}
+              >
+                Liên hệ ngay
+              </a>
+              &nbsp;với chúng tôi nếu bạn cần hỗ trợ.
+            </span>
+          </ContactInfo>
+        )}
+        <LogoWrapper>
+          <img
+            src="/logo/mbn.png"
+            className="mbn"
+            onClick={() => {
+              redirectToMBN(MBNUrl, authorized, true);
+            }}
+          />
+          <img src="/logo/vieclam.svg" className="vln" />
+          <img
+            src="/logo/mogi.png"
+            className="mogi"
+            onClick={() => {
+              window.open('https://mogi.vn/');
+            }}
+          />
+        </LogoWrapper>
+      </FooterWrapper>
     </LoginWrapper>
   );
 
@@ -361,9 +573,9 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
       open
       onClose={onClose}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
-      width="704px"
-      height={isMobile ? '100%' : '500px'}
-      pinMarginTop="99px"
+      width="420px"
+      height={isMobile ? '100%' : '650px'}
+      pinMarginTop="66px"
       body={renderContent()}
       isSubModal={isSubModal}
       hasAnimation={isMobile}

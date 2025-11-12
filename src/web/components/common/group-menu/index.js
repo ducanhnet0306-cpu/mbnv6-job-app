@@ -8,7 +8,10 @@ const GroupMenu = ({
   authorized,
   authType,
   isSidebar = false,
-  config
+  config,
+  setOpenLogin,
+  setStep,
+  setReturnUrl
 }) => {
   return (
     <GroupMenuWrapper>
@@ -27,6 +30,9 @@ const GroupMenu = ({
           authType={authType}
           isSidebar={isSidebar}
           config={config}
+          setOpenLogin={setOpenLogin}
+          setStep={setStep}
+          setReturnUrl={setReturnUrl}
         />
       ))}
     </GroupMenuWrapper>

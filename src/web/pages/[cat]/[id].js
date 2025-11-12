@@ -19,12 +19,19 @@ import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
 import { trackingView } from '@/utils/listing';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import { getViewJobGA } from '@/utils/ga';
 import { handleRedirect } from '@/utils/redirect';
+import { useAppContext } from '@/context';
+import { gaPageView } from '@/utils/ga-pageview';
+import { gaViewJob } from '@/utils/ga-post-event';
 
 const Detail = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
 
   const [detail, setDetail] = useState(props.detail ?? {});
   const refTooltip = useRef(null);
@@ -35,12 +42,7 @@ const Detail = props => {
   });
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Job Detail',
-      page_platform: 'Web'
-    });
+    gaPageView('Post-Detail', null, self);
   }, []);
 
   useEffect(() => {
@@ -53,7 +55,6 @@ const Detail = props => {
   useEffect(() => {
     if (Object.keys(detail).length > 0) {
       viewJobGA(detail);
-
       trackingView(detail.id, detail.user_id);
     }
   }, [detail]);
@@ -68,7 +69,7 @@ const Detail = props => {
 
   const viewJobGA = detail => {
     const data = getViewJobGA(detail, props.categoryConfig);
-    dataLayer.push(data);
+    dataLayer.push({ ...data, user_id: self?.id ?? null });
   };
 
   if (props.notFound) {
@@ -176,6 +177,7 @@ const Detail = props => {
         refTooltip={refTooltip}
         openTooltip={openTooltip}
         jobConfig={props.jobConfig}
+        suggests={detail?.suggests || []}
       />
 
       <SplitLine heightDesktop={32} heightMobile={18} />
