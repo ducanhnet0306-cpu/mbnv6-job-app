@@ -68,7 +68,7 @@ const Detail = props => {
   }, [detail]);
 
   const viewJobGA = detail => {
-    const data = getViewJobGA(detail, props.categoryConfig);
+    const data = gaViewJob(detail, props.categoryConfig);
     dataLayer.push({ ...data, user_id: self?.id ?? null });
   };
 

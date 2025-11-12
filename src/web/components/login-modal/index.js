@@ -554,14 +554,16 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
             onClick={() => {
               redirectToMBN(MBNUrl, authorized, true);
             }}
+            alt=""
           />
-          <img src="/logo/vieclam.svg" className="vln" />
+          <img src="/logo/vieclam.svg" className="vln" alt="" />
           <img
             src="/logo/mogi.png"
             className="mogi"
             onClick={() => {
               window.open('https://mogi.vn/');
             }}
+            alt=""
           />
         </LogoWrapper>
       </FooterWrapper>
