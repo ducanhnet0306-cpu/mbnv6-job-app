@@ -43,6 +43,10 @@ const OTPInput = ({ length, error, onChange, register, disabledOTP }) => {
   const [otp, setOtp] = useState(Array(length).fill(''));
   const inputs = useRef([]);
 
+  useEffect(() => {
+    if (disabledOTP) setOtp(Array(length).fill(''));
+  }, [disabledOTP]);
+
   const handleChange = (e, index) => {
     const { value } = e.target;
     if (value.match(/^\d$/)) {
