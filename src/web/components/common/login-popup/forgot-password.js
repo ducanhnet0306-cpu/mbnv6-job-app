@@ -8,15 +8,20 @@ import { toast } from 'react-toastify';
 import styled from 'styled-components';
 import { STEP } from '.';
 import {
+  ContactInfo,
+  FooterWrapper,
   InputPasswordItem,
   InputPhoneItem,
   LoginHeader,
+  LogoWrapper,
   ModalHeader,
   StepWrapper
 } from './style';
 import { Button, ButtonVariant } from '../form';
 import { AccountOtp } from './common/otp';
 import { storage } from '@/browser/storage';
+import { device } from '@/styles/break-points';
+import { MBNUrl } from '@/resources';
 
 const InputGroupItem = styled.div`
   position: relative;
@@ -36,12 +41,35 @@ const Container = styled.div`
   display: flex;
   flex-direction: column;
   width: 100%;
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+  }
+
+  ${device.down.lg`
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+  `}
+`;
+
+const ContentHeader = styled.div`
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 `;
 
 const SubTitle = styled.div`
   color: #000;
   font-size: 14px;
   line-height: 21px;
+
+  ${device.down.lg`
+    margin-top: 16px;
+  `}
 `;
 
 const steps = { phone: 'phone', otp: 'otp', password: 'password' };
@@ -207,87 +235,134 @@ const StepForgotPassword = ({ onClose, onSetNewStep }) => {
 
   return (
     <Container id="forgot-password">
-      <ModalHeader label={titles[stepChild]} onClose={onClose} />
-      <StepWrapper>
-        <LoginHeader>
-          <span className="title">Xin chào bạn!</span>
-          <span className="subtitle">{titles[stepChild]}</span>
-          <img
-            src="/icons/24/x-button.svg"
-            alt=""
-            width={24}
-            height={24}
-            onClick={onClose}
-          />
-        </LoginHeader>
-        {descriptions[stepChild] && (
-          <SubTitle
-            dangerouslySetInnerHTML={{ __html: descriptions[stepChild] }}
-          />
+      <ContentHeader>
+        <ModalHeader label={titles[stepChild]} onClose={onClose} />
+        <StepWrapper>
+          <LoginHeader>
+            <span className="title">Xin chào bạn!</span>
+            <span className="subtitle">{titles[stepChild]}</span>
+            <img
+              src="/icons/24/x-button.svg"
+              alt=""
+              width={24}
+              height={24}
+              onClick={onClose}
+            />
+          </LoginHeader>
+          {descriptions[stepChild] && (
+            <SubTitle
+              dangerouslySetInnerHTML={{ __html: descriptions[stepChild] }}
+            />
+          )}
+          {stepChild === steps.phone ? (
+            <form onSubmit={handleSubmit(handlePhoneSubmit)}>
+              <InputPhoneItem
+                {...{
+                  register,
+                  getValues,
+                  setValue,
+                  setFocus,
+                  errors,
+                  autoFill,
+                  trigger
+                }}
+              />
+              <InputGroupItem>
+                <Button
+                  type="submit"
+                  variant={ButtonVariant.solidBlue}
+                  spinner={isSubmitting}
+                >
+                  <span>Tiếp tục</span>
+                </Button>
+              </InputGroupItem>
+
+              <ReturnLogin onClick={onBackLogin}>
+                Đăng nhập bằng tài khoản khác
+              </ReturnLogin>
+            </form>
+          ) : null}
+
+          {stepChild === steps.otp ? (
+            <AccountOtp
+              phone={getPhone()}
+              typeOtp={'sms'}
+              sendOtp={sendOtp}
+              submitOtp={verifyOtp}
+              onResolved={verifyOtpResolved}
+              onCancel={() => setStepChild(steps.phone)}
+              cancel="Quay lại"
+            />
+          ) : null}
+
+          {stepChild === steps.password ? (
+            <form onSubmit={handleSubmit(handlePasswordSubmit)}>
+              <InputPasswordItem
+                {...{
+                  register,
+                  getValues,
+                  setValue,
+                  errors,
+                  autoFill,
+                  trigger
+                }}
+              />
+              <InputGroupItem>
+                <Button
+                  type="submit"
+                  variant={ButtonVariant.solidBlue}
+                  spinner={isSubmitting}
+                >
+                  <span>Cập nhật</span>
+                </Button>
+              </InputGroupItem>
+              <ReturnLogin onClick={onBackLogin}>
+                Đăng nhập bằng tài khoản khác
+              </ReturnLogin>
+            </form>
+          ) : null}
+
+          <ReCaptcha ref={refReCaptcha} />
+        </StepWrapper>
+      </ContentHeader>
+      <FooterWrapper>
+        {stepChild === steps.otp && (
+          <ContactInfo>
+            <span>
+              <a
+                href={Resources.mbnPages.contact}
+                onClick={e => {
+                  e.preventDefault();
+                  router.push(Resources.mbnPages.contact);
+                  onClose();
+                }}
+              >
+                Liên hệ ngay
+              </a>
+              &nbsp;với chúng tôi nếu bạn cần hỗ trợ.
+            </span>
+          </ContactInfo>
         )}
-        {stepChild === steps.phone ? (
-          <form onSubmit={handleSubmit(handlePhoneSubmit)}>
-            <InputPhoneItem
-              {...{
-                register,
-                getValues,
-                setValue,
-                setFocus,
-                errors,
-                autoFill,
-                trigger
-              }}
-            />
-            <InputGroupItem>
-              <Button
-                type="submit"
-                variant={ButtonVariant.solidBlue}
-                spinner={isSubmitting}
-              >
-                <span>Tiếp tục</span>
-              </Button>
-            </InputGroupItem>
-
-            <ReturnLogin onClick={onBackLogin}>
-              Đăng nhập bằng tài khoản khác
-            </ReturnLogin>
-          </form>
-        ) : null}
-
-        {stepChild === steps.otp ? (
-          <AccountOtp
-            phone={getPhone()}
-            typeOtp={'sms'}
-            sendOtp={sendOtp}
-            submitOtp={verifyOtp}
-            onResolved={verifyOtpResolved}
-            onCancel={() => setStepChild(steps.phone)}
-            cancel="Quay lại"
+        <LogoWrapper>
+          <img
+            src="/logo/mbn.png"
+            className="mbn"
+            onClick={() => {
+              redirectToMBN(MBNUrl, authorized, true);
+            }}
+            alt=""
           />
-        ) : null}
-
-        {stepChild === steps.password ? (
-          <form onSubmit={handleSubmit(handlePasswordSubmit)}>
-            <InputPasswordItem
-              {...{ register, getValues, setValue, errors, autoFill, trigger }}
-            />
-            <InputGroupItem>
-              <Button
-                type="submit"
-                variant={ButtonVariant.solidBlue}
-                spinner={isSubmitting}
-              >
-                <span>Cập nhật</span>
-              </Button>
-            </InputGroupItem>
-            <ReturnLogin onClick={onBackLogin}>
-              Đăng nhập bằng tài khoản khác
-            </ReturnLogin>
-          </form>
-        ) : null}
-
-        <ReCaptcha ref={refReCaptcha} />
-      </StepWrapper>
+          <img src="/logo/vieclam.svg" className="vln" alt="" />
+          <img
+            src="/logo/mogi.png"
+            className="mogi"
+            onClick={() => {
+              window.open('https://mogi.vn/');
+            }}
+            alt=""
+          />
+        </LogoWrapper>
+      </FooterWrapper>
     </Container>
   );
 };

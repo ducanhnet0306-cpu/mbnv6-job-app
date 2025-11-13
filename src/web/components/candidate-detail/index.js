@@ -21,6 +21,7 @@ import { AccountNavigator } from '../account/style';
 import ResumeForm from '../common/resume-form';
 import { friendlyCandidateUrl } from '@/utils/candidate';
 import { toast } from 'react-toastify';
+import LoginPopup from '../common/login-popup';
 
 const CandidateDetail = ({
   citiesConfig,
@@ -42,6 +43,8 @@ const CandidateDetail = ({
   const [availableQuantity, setAvailableQuantity] = useState(0);
   const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
   const [quantity, setQuantity] = useState(5);
+  const [openLogin, setOpenLogin] = useState(false);
+  const [returnUrl, setReturnUrl] = useState('');
 
   useEffect(() => {
     const hash = queryString.parse(location.hash, { parseNumbers: true });
@@ -84,7 +87,8 @@ const CandidateDetail = ({
         setOpenBuyView(true);
       }
     } else {
-      router.push(Resources.mbnPages.login(router.asPath));
+      setOpenLogin(true);
+      setReturnUrl(window.location.href);
     }
   };
 
@@ -157,6 +161,8 @@ const CandidateDetail = ({
               onUnlockCandidate={onUnlockCandidate}
               totalView={availableQuantity}
               isMobile={isMobile}
+              setOpenLogin={setOpenLogin}
+              setReturnUrl={setReturnUrl}
             />
 
             <RightColumn
@@ -165,7 +171,12 @@ const CandidateDetail = ({
               jobConfig={jobConfig}
             />
           </CandidateContent>
-          {isMobile && <ResumeForm />}
+          {isMobile && (
+            <ResumeForm
+              setOpenLogin={setOpenLogin}
+              setReturnUrl={setReturnUrl}
+            />
+          )}
 
           <SplitLine heightMobile={16} heightDesktop={24} />
         </CandidateDetailWrapper>
@@ -194,6 +205,14 @@ const CandidateDetail = ({
           <PaidInvoiceSuccessModal
             onClose={() => setOpenPaidInvoiceSuccess(false)}
             isMobile={isMobile}
+          />
+        )}
+
+        {openLogin && (
+          <LoginPopup
+            open={openLogin}
+            setOpen={setOpenLogin}
+            returnUrl={returnUrl}
           />
         )}
       </CandidateDetailContainer>

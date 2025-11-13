@@ -5,6 +5,7 @@ import { Button, ButtonVariant } from 'components/common/form';
 import { toast } from 'react-toastify';
 import OTPInput from './otp-input';
 import { OtpCountdown } from '../../otp-countdown';
+import { useState } from 'react';
 
 const AccountOtpContainer = styled.div`
   display: flex;
@@ -92,6 +93,8 @@ export const AccountOtp = props => {
     formState: { errors, isSubmitting }
   } = useForm({ mode: 'onBlur' });
 
+  const [disabledOTP, setDisabledOTP] = useState(false);
+
   const handleSendOtp = async () => {
     const resp = await sendOtp();
     if (resp.success) {
@@ -105,7 +108,13 @@ export const AccountOtp = props => {
     const resp = await submitOtp(data);
     if (resp.success) {
       if (onResolved) onResolved({ ...resp.data, otp: data.otp, phone: phone });
+      setDisabledOTP(false);
     } else {
+      if (resp.error.code == 'otp_is_limited') {
+        setDisabledOTP(true);
+      } else {
+        setDisabledOTP(false);
+      }
       setError('otp', { type: 'custom', message: resp.error.message });
     }
   };
@@ -128,6 +137,7 @@ export const AccountOtp = props => {
             required: 'Bạn chưa nhập mã xác thực OTP.',
             validate: value => value.length == 6 || 'Mã OTP phải bao gồm 6 số.'
           })}
+          disabledOTP={disabledOTP}
         />
 
         <OtpCountdown

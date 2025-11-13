@@ -124,11 +124,10 @@ export const MenuItem = ({
     storage.removeCache(Constant.storageKey.posting);
     storage.removeCache(Constant.storageKey.manage_business);
 
-    // Redirect MB để logout, sau đó return VLN tùy theo config.auth:
     // config.auth = true --> về home,
     // config.auth != true --> về trang hiện tại.
-    const returnPath = config?.auth ? '' : router.asPath;
-    router.push(Resources.mbnPages.logout(returnPath));
+    const returnPath = config?.auth ? '/' : router.asPath;
+    window.location.href = returnPath;
   };
 
   const chatHandler = () => {

@@ -10,18 +10,23 @@ import { Button, ButtonVariant } from '../form';
 import { signIn } from 'next-auth/react';
 import ReCaptcha from 'components/common/captcha/google-recaptcha';
 import { toast } from 'react-toastify';
-import { ModalLoader } from '../loader';
 import { STEP } from '.';
 import { AccountOtp } from './common/otp';
 import { otpServices, userServices } from '@/services';
 import { useRouter } from 'next/router';
 import {
+  FooterWrapper,
   InputPasswordItem,
   InputPhoneItem,
   LoginHeader,
+  LogoWrapper,
   ModalHeader,
   StepWrapper
 } from './style';
+import { device } from '@/styles/break-points';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
+import { MBNUrl } from '@/resources';
+import { useAppContext } from '@/context';
 
 const LoginContent = styled.form`
   display: flex;
@@ -95,6 +100,25 @@ const Container = styled.div`
   display: flex;
   flex-direction: column;
   width: 100%;
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+  }
+
+  ${device.down.lg`
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+  `}
+`;
+
+const ContentHeader = styled.div`
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 `;
 
 const steps = { phone: 'phone', otp: 'otp', success: 'success' };
@@ -123,8 +147,12 @@ const StepLogin = ({ onClose, onResolved, onSetStep }) => {
     formState: { errors, isSubmitting }
   } = useForm({ mode: 'onBlur' });
   const router = useRouter();
-
   const refCaptcha = useRef();
+  const {
+    state: {
+      user: { authorized }
+    }
+  } = useAppContext();
 
   useEffect(() => {
     let timer = setInterval(() => {
@@ -221,94 +249,126 @@ const StepLogin = ({ onClose, onResolved, onSetStep }) => {
 
   return (
     <Container id="account-login">
-      <ModalHeader label={'Đăng nhập tài khoản'} onClose={onClose} />
-      <StepWrapper>
-        <LoginHeader>
-          <span className="title">Xin chào bạn!</span>
-          <span className="subtitle">Đăng nhập tài khoản</span>
+      <ContentHeader>
+        <ModalHeader label={'Đăng nhập tài khoản'} onClose={onClose} />
+        <StepWrapper>
+          <LoginHeader>
+            <span className="title">Xin chào bạn!</span>
+            <span className="subtitle">Đăng nhập tài khoản</span>
+            <img
+              src="/icons/24/x-button.svg"
+              alt=""
+              width={24}
+              height={24}
+              onClick={onClose}
+            />
+          </LoginHeader>
+          {step === steps.phone && (
+            <LoginContent onSubmit={handleSubmit(onSubmitHandler)}>
+              <InputPhoneItem
+                {...{
+                  register,
+                  getValues,
+                  setValue,
+                  setFocus,
+                  errors,
+                  autoFill,
+                  trigger
+                }}
+              />
+              <InputPasswordItem
+                {...{
+                  register,
+                  getValues,
+                  setValue,
+                  errors,
+                  autoFill,
+                  trigger
+                }}
+              />
+
+              <ForgotPasswordWrapper>
+                <span onClick={() => onSetStep(STEP.FORGOT_PASSWORD)}>
+                  Quên mật khẩu?
+                </span>
+              </ForgotPasswordWrapper>
+
+              <InputGroupItem>
+                <Button
+                  type="submit"
+                  variant={ButtonVariant.solidBlue}
+                  spinner={isSubmitting}
+                >
+                  <span>Đăng nhập</span>
+                </Button>
+                <input
+                  {...register(fields.is_2fa_sms)}
+                  type="hidden"
+                  name={fields.is_2fa_sms}
+                />
+                <input
+                  {...register(fields.is_2fa_app)}
+                  type="hidden"
+                  name={fields.is_2fa_app}
+                />
+                <input
+                  {...register(fields.mac)}
+                  type="hidden"
+                  name={fields.mac}
+                />
+              </InputGroupItem>
+
+              <AnotherLogin>
+                <hr />
+                <span>Đăng nhập nhanh bằng</span>
+                <hr />
+              </AnotherLogin>
+              <LoginSocial>
+                <SocialLoginGoogle onClick={() => loginSocial('google')} />
+                <SocialLoginZalo onClick={() => loginSocial('zalo')} />
+                <SocialLoginYahoo onClick={() => loginSocial('yahoo')} />
+              </LoginSocial>
+              <FormBottom>
+                Bạn chưa có tài khoản?{' '}
+                <span onClick={() => onSetStep(STEP.REGISTER)}>
+                  Đăng ký ngay
+                </span>
+              </FormBottom>
+            </LoginContent>
+          )}
+
+          {step == steps.otp ? (
+            <AccountOtp
+              phone={getPhone()}
+              sendOtp={sendOtp}
+              submitOtp={handleLoginOtp}
+            />
+          ) : null}
+
+          <ReCaptcha ref={refCaptcha} />
+        </StepWrapper>
+      </ContentHeader>
+      <FooterWrapper>
+        <LogoWrapper>
           <img
-            src="/icons/24/x-button.svg"
+            src="/logo/mbn.png"
+            className="mbn"
+            onClick={() => {
+              redirectToMBN(MBNUrl, authorized, true);
+            }}
             alt=""
-            width={24}
-            height={24}
-            onClick={onClose}
           />
-        </LoginHeader>
-        {step === steps.phone && (
-          <LoginContent onSubmit={handleSubmit(onSubmitHandler)}>
-            <InputPhoneItem
-              {...{
-                register,
-                getValues,
-                setValue,
-                setFocus,
-                errors,
-                autoFill,
-                trigger
-              }}
-            />
-            <InputPasswordItem
-              {...{ register, getValues, setValue, errors, autoFill, trigger }}
-            />
-
-            <ForgotPasswordWrapper>
-              <span onClick={() => onSetStep(STEP.FORGOT_PASSWORD)}>
-                Quên mật khẩu?
-              </span>
-            </ForgotPasswordWrapper>
-
-            <InputGroupItem>
-              <Button
-                type="submit"
-                variant={ButtonVariant.solidBlue}
-                spinner={isSubmitting}
-              >
-                <span>Đăng nhập</span>
-              </Button>
-              <input
-                {...register(fields.is_2fa_sms)}
-                type="hidden"
-                name={fields.is_2fa_sms}
-              />
-              <input
-                {...register(fields.is_2fa_app)}
-                type="hidden"
-                name={fields.is_2fa_app}
-              />
-              <input
-                {...register(fields.mac)}
-                type="hidden"
-                name={fields.mac}
-              />
-            </InputGroupItem>
-
-            <AnotherLogin>
-              <hr />
-              <span>Đăng nhập nhanh bằng</span>
-              <hr />
-            </AnotherLogin>
-            <LoginSocial>
-              <SocialLoginGoogle onClick={() => loginSocial('google')} />
-              <SocialLoginZalo onClick={() => loginSocial('zalo')} />
-              <SocialLoginYahoo onClick={() => loginSocial('yahoo')} />
-            </LoginSocial>
-            <FormBottom>
-              Bạn chưa có tài khoản?{' '}
-              <span onClick={() => onSetStep(STEP.REGISTER)}>Đăng ký ngay</span>
-            </FormBottom>
-          </LoginContent>
-        )}
-
-        {step == steps.otp ? (
-          <AccountOtp
-            phone={getPhone()}
-            sendOtp={sendOtp}
-            submitOtp={handleLoginOtp}
+          <img src="/logo/vieclam.svg" className="vln" alt="" />
+          <img
+            src="/logo/mogi.png"
+            className="mogi"
+            onClick={() => {
+              window.open('https://mogi.vn/');
+            }}
+            alt=""
           />
-        ) : null}
-
-        <ReCaptcha ref={refCaptcha} />
-      </StepWrapper>
+        </LogoWrapper>
+      </FooterWrapper>
     </Container>
   );
 };

@@ -513,7 +513,6 @@ export const StepWrapper = styled.div`
 
   ${device.down.lg`
     padding: 0 16px 16px;
-    height: calc(100vh - 116px);
   `}
 `;
 
@@ -542,4 +541,71 @@ export const LoginHeader = styled.div`
   ${device.down.lg`
       display: none;
     `}
+`;
+
+export const FooterWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  ${device.up.lg`
+    display: none;
+  `}
+`;
+
+export const ContactInfo = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  span {
+    font-size: 14px;
+    line-height: 21px;
+
+    a {
+      color: #0671ca;
+    }
+  }
+`;
+
+export const LogoWrapper = styled.div`
+  display: flex;
+  gap: 46px;
+  align-items: center;
+  justify-content: center;
+
+  > img {
+    cursor: pointer;
+  }
+
+  .mbn {
+    width: 80px;
+    height: 12px;
+  }
+
+  .vln {
+    width: 70px;
+    height: 12px;
+  }
+
+  .mogi {
+    width: 40px;
+    height: 12px;
+  }
+
+  ${device.down.lg`
+    .mbn {
+      width: 93px;
+      height: 16px;
+    }
+
+    .vln {
+      width: 93px;
+      height: 16px;
+    }
+
+    .mogi {
+      width: 48px;
+      height: 16px;
+    }
+  `}
 `;
