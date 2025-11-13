@@ -4,7 +4,6 @@ import StepLogin from './login';
 import { useEffect, useState } from 'react';
 import { Resources } from 'resources';
 import { Constant } from 'resources/constant';
-import { trackingContact } from 'utils/listing';
 import { useAppContext } from '@/context';
 import Popup, { PopupType } from '../popup';
 import { storage } from '@/browser/storage';
@@ -30,8 +29,14 @@ const LoginPopupWrapper = styled.div`
   }
 
   ${device.down.lg`
+    height: 100%;
+    background: url('/images/login/bg-login-mobile.png') center center no-repeat;
+    background-size: cover;
+    flex-direction: column;
+    padding-bottom: 16px;
     >img {
-      display: none;}
+      display: none;
+    }
   `}
 `;
 
@@ -187,9 +192,8 @@ const LoginPopup = ({
     <Popup
       open={open}
       width={!isMobile && '752px'}
-      height={!isMobile && '650px'}
+      height={!isMobile ? '650px' : null}
       onClose={() => setOpen(false)}
-      scrollBody={false}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       pinMarginTop="66px"
       body={body}

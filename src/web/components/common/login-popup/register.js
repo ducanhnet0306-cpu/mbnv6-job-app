@@ -6,10 +6,13 @@ import { useForm } from 'react-hook-form';
 import { otpServices, userServices } from '@/services';
 import { toast } from 'react-toastify';
 import {
+  ContactInfo,
+  FooterWrapper,
   InputCheckboxItem,
   InputPasswordItem,
   InputPhoneItem,
   LoginHeader,
+  LogoWrapper,
   ModalHeader,
   StepWrapper
 } from './style';
@@ -23,6 +26,9 @@ import {
 } from '@/components/account/style';
 import { AccountOtp } from './common/otp';
 import { signIn } from 'next-auth/react';
+import { device } from '@/styles/break-points';
+import { MBNUrl, Resources } from '@/resources';
+import { useAppContext } from '@/context';
 
 const AccountRegisterLegal = styled.div`
   display: flex;
@@ -135,6 +141,25 @@ const Container = styled.div`
   display: flex;
   flex-direction: column;
   width: 100%;
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+  }
+
+  ${device.down.lg`
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+  `}
+`;
+
+const ContentHeader = styled.div`
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 `;
 
 const blogConst = {
@@ -183,6 +208,11 @@ const StepRegister = ({ onClose, onResolved, onSetStep }) => {
 
   const refReCaptcha = useRef();
   const router = useRouter();
+  const {
+    state: {
+      user: { authorized }
+    }
+  } = useAppContext();
 
   const phone = router.query.phone;
 
@@ -319,116 +349,166 @@ const StepRegister = ({ onClose, onResolved, onSetStep }) => {
   };
 
   return (
-    <Container>
-      <ModalHeader label={titles[step]} onClose={onClose} />
-      <StepWrapper>
-        <LoginHeader>
-          <span className="title">Xin chào bạn!</span>
-          <span className="subtitle">{titles[step]}</span>
-          <img
-            src="/icons/24/x-button.svg"
-            alt=""
-            width={24}
-            height={24}
-            onClick={onClose}
-          />
-        </LoginHeader>
-        {step == steps.phone && (
-          <LoginContent onSubmit={handleSubmit(handlePhoneSubmit)}>
-            <InputCheckboxItem
-              {...{
-                register,
-                getValues,
-                setValue,
-                errors
-              }}
-              roleOptions={roleOptions}
-              fieldName={fields.role}
-              label="Bạn là:"
-              validation={validationsRole}
+    <Container id="account-register">
+      <ContentHeader>
+        <ModalHeader label={titles[step]} onClose={onClose} />
+        <StepWrapper>
+          <LoginHeader>
+            <span className="title">Xin chào bạn!</span>
+            <span className="subtitle">{titles[step]}</span>
+            <img
+              src="/icons/24/x-button.svg"
+              alt=""
+              width={24}
+              height={24}
+              onClick={onClose}
             />
-            <InputPhoneItem
-              {...{
-                register,
-                getValues,
-                setValue,
-                setFocus,
-                errors,
-                autoFill,
-                trigger
-              }}
-            />
-            <InputPasswordItem
-              {...{ register, getValues, setValue, errors, autoFill, trigger }}
-            />
-
-            <AccountRegisterLegal>
-              <CheckBoxPolicy
-                {...register(fields.accepted, validationsAccepted)}
-                defaultChecked={false}
-                type="checkbox"
-                name={fields.accepted}
-                id={fields.accepted}
+          </LoginHeader>
+          {step == steps.phone && (
+            <LoginContent onSubmit={handleSubmit(handlePhoneSubmit)}>
+              <InputCheckboxItem
+                {...{
+                  register,
+                  getValues,
+                  setValue,
+                  errors
+                }}
+                roleOptions={roleOptions}
+                fieldName={fields.role}
+                label="Bạn là:"
+                validation={validationsRole}
               />
-              <div>
-                <label htmlFor={fields.accepted}>
-                  Bạn đã đọc và đồng ý với&nbsp;
-                  <Link href={blogConst.policy} target="_blank">
-                    điều khoản sử dụng
-                  </Link>{' '}
-                  và{' '}
-                  <Link href={blogConst.secure} target="_blank">
-                    chính sách bảo mật
-                  </Link>
-                  &nbsp;của chúng tôi.
-                </label>
-              </div>
-            </AccountRegisterLegal>
+              <InputPhoneItem
+                {...{
+                  register,
+                  getValues,
+                  setValue,
+                  setFocus,
+                  errors,
+                  autoFill: false,
+                  trigger
+                }}
+              />
+              <InputPasswordItem
+                {...{
+                  register,
+                  getValues,
+                  setValue,
+                  errors,
+                  autoFill: false,
+                  trigger
+                }}
+              />
 
-            {errors.accepted && (
-              <LabelError left="23px">{errors.accepted.message}</LabelError>
-            )}
+              <AccountRegisterLegal>
+                <CheckBoxPolicy
+                  {...register(fields.accepted, validationsAccepted)}
+                  defaultChecked={false}
+                  type="checkbox"
+                  name={fields.accepted}
+                  id={fields.accepted}
+                />
+                <div>
+                  <label htmlFor={fields.accepted}>
+                    Bạn đã đọc và đồng ý với&nbsp;
+                    <Link href={blogConst.policy} target="_blank">
+                      điều khoản sử dụng
+                    </Link>{' '}
+                    và{' '}
+                    <Link href={blogConst.secure} target="_blank">
+                      chính sách bảo mật
+                    </Link>
+                    &nbsp;của chúng tôi.
+                  </label>
+                </div>
+              </AccountRegisterLegal>
 
-            <InputGroupItem>
-              <Button
-                type="submit"
-                variant={ButtonVariant.solidBlue}
-                spinner={isSubmitting}
+              {errors.accepted && (
+                <LabelError left="23px">{errors.accepted.message}</LabelError>
+              )}
+
+              <InputGroupItem>
+                <Button
+                  type="submit"
+                  variant={ButtonVariant.solidBlue}
+                  spinner={isSubmitting}
+                >
+                  <span>Đăng ký</span>
+                </Button>
+              </InputGroupItem>
+
+              <AnotherRegister>
+                <hr />
+                <span>Đăng ký nhanh bằng</span>
+                <hr />
+              </AnotherRegister>
+              <LoginSocial>
+                <SocialLoginGoogle onClick={() => loginSocial('google')} />
+                <SocialLoginZalo onClick={() => loginSocial('zalo')} />
+                <SocialLoginYahoo onClick={() => loginSocial('yahoo')} />
+              </LoginSocial>
+              <FormBottom>
+                Bạn đã có tài khoản?{' '}
+                <span onClick={() => onSetStep(STEP.LOGIN)}>
+                  Đăng nhập ngay
+                </span>
+              </FormBottom>
+            </LoginContent>
+          )}
+
+          {step == steps.otp ? (
+            <AccountOtp
+              phone={getPhone()}
+              sendOtp={sendOtp}
+              submitOtp={verifyOtp}
+              onResolved={setDataOtp}
+              onCancel={() => setStep(steps.phone)}
+              cancel="Quay lại"
+            />
+          ) : null}
+
+          <ReCaptcha ref={refReCaptcha} />
+        </StepWrapper>
+      </ContentHeader>
+
+      <FooterWrapper>
+        {step === steps.otp && (
+          <ContactInfo>
+            <span>
+              <a
+                href={Resources.mbnPages.contact}
+                onClick={e => {
+                  e.preventDefault();
+                  router.push(Resources.mbnPages.contact);
+                  onClose();
+                }}
               >
-                <span>Đăng ký</span>
-              </Button>
-            </InputGroupItem>
-
-            <AnotherRegister>
-              <hr />
-              <span>Đăng ký nhanh bằng</span>
-              <hr />
-            </AnotherRegister>
-            <LoginSocial>
-              <SocialLoginGoogle onClick={() => loginSocial('google')} />
-              <SocialLoginZalo onClick={() => loginSocial('zalo')} />
-              <SocialLoginYahoo onClick={() => loginSocial('yahoo')} />
-            </LoginSocial>
-            <FormBottom>
-              Bạn đã có tài khoản?{' '}
-              <span onClick={() => onSetStep(STEP.LOGIN)}>Đăng nhập ngay</span>
-            </FormBottom>
-          </LoginContent>
+                Liên hệ ngay
+              </a>
+              &nbsp;với chúng tôi nếu bạn cần hỗ trợ.
+            </span>
+          </ContactInfo>
         )}
-
-        {step == steps.otp ? (
-          <AccountOtp
-            phone={getPhone()}
-            sendOtp={sendOtp}
-            submitOtp={verifyOtp}
-            onResolved={setDataOtp}
-            onCancel={() => setStep(steps.phone)}
-            cancel="Quay lại"
+        <LogoWrapper>
+          <img
+            src="/logo/mbn.png"
+            className="mbn"
+            onClick={() => {
+              redirectToMBN(MBNUrl, authorized, true);
+            }}
+            alt=""
           />
-        ) : null}
-
-        <ReCaptcha ref={refReCaptcha} />
-      </StepWrapper>
+          <img src="/logo/vieclam.svg" className="vln" alt="" />
+          <img
+            src="/logo/mogi.png"
+            className="mogi"
+            onClick={() => {
+              window.open('https://mogi.vn/');
+            }}
+            alt=""
+          />
+        </LogoWrapper>
+      </FooterWrapper>
     </Container>
   );
 };

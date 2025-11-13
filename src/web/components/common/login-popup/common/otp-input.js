@@ -39,9 +39,13 @@ const BACKSPACE = 8,
   RIGHT_ARROW = 39,
   DELETE = 46;
 
-const OTPInput = ({ length, error, onChange, register }) => {
+const OTPInput = ({ length, error, onChange, register, disabledOTP }) => {
   const [otp, setOtp] = useState(Array(length).fill(''));
   const inputs = useRef([]);
+
+  useEffect(() => {
+    if (disabledOTP) setOtp(Array(length).fill(''));
+  }, [disabledOTP]);
 
   const handleChange = (e, index) => {
     const { value } = e.target;
@@ -141,6 +145,7 @@ const OTPInput = ({ length, error, onChange, register }) => {
             onPaste={e => handlePaste(e, index)}
             ref={el => (inputs.current[index] = el)}
             placeholder="-"
+            disabled={disabledOTP}
           />
         ))}
       </OTPInputContainer>

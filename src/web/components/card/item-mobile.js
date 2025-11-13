@@ -319,6 +319,9 @@ const Title = styled.div`
        width: unset;
       }
     }
+     .icon-verify{
+        margin-left: 4px;
+    }
   `}
 `;
 

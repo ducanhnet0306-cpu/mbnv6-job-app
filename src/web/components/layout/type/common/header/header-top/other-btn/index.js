@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import { useEffect, useState } from 'react';
+import LoginPopup from '@/components/common/login-popup';
 
 const maxBadge = 99;
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
@@ -19,6 +20,8 @@ const OtherBtn = ({ config }) => {
   const router = useRouter();
 
   const [hasNewNotify, setHasNewNotify] = useState(false);
+  const [openLogin, setOpenLogin] = useState(false);
+  const [returnUrl, setReturnUrl] = useState('');
 
   useEffect(() => {
     setHasNewNotify(hasNewInbox);
@@ -26,7 +29,12 @@ const OtherBtn = ({ config }) => {
 
   const chatHandler = () => {
     if (allowChat) {
-      window.open(Resources.pages.chat({ user_id: 0, classified_id: 0 }));
+      if (!authorized) {
+        setOpenLogin(true);
+        setReturnUrl(Resources.pages.chat({ user_id: 0, classified_id: 0 }));
+      } else {
+        window.open(Resources.pages.chat({ user_id: 0, classified_id: 0 }));
+      }
     } else {
       toastUnimplementFeature();
     }
@@ -34,7 +42,8 @@ const OtherBtn = ({ config }) => {
 
   const redirectNotifyPage = () => {
     if (!authorized) {
-      router.push(Resources.mbnPages.login(router.asPath));
+      setOpenLogin(true);
+      setReturnUrl(Resources.pages.notify);
     } else {
       router.push(Resources.pages.notify);
     }
@@ -58,6 +67,14 @@ const OtherBtn = ({ config }) => {
         )}
         <Image width={16} height={16} alt="Menu" src="/icons/message.svg" />
       </OtherBtnWrapper>
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+        />
+      )}
     </>
   );
 };

@@ -48,3 +48,28 @@ export const LineGrey = styled.div`
   height: ${props => props.height};
   background-color: #ecedef;
 `;
+
+export const WarningWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 48px 16px 24px;
+  position: relative;
+
+  .close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 24px;
+    height: 24px;
+    background: url('/icons/x-button.svg') center no-repeat;
+  }
+
+  p {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: #000;
+  }
+`;
