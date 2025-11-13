@@ -147,6 +147,12 @@ const TitleWrapper = styled.div`
       text-overflow: ellipsis;
       width: 100%;
       overflow-wrap: break-word;
+      &.level3{
+        width: auto;
+      }
+    }
+    .icon-verify{
+        margin-left: 4px;
     }
   `}
 `;
@@ -342,7 +348,7 @@ export const SpecialJobItemMobile = ({ item, jobConfig, onClick }) => {
               orgType={orgType}
             >
               {item.org?.name && (
-                <span className="organization-name">
+                <span className={`organization-name ${orgType}`}>
                   {item.org?.name?.toUpperCase()}
                 </span>
               )}
