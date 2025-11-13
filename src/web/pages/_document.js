@@ -4,6 +4,8 @@ import { ServerStyleSheet } from 'styled-components';
 
 const API_ROOT = process.env.NEXT_PUBLIC_API_ROOT || '';
 const CDN_URL = process.env.NEXT_PUBLIC_CDN_URL || '';
+const oneSignalAppId = process.env.NEXT_PUBLIC_ONESIGNAL_APPID;
+const oneSignalConfig = `(window.OneSignal = window.OneSignal || []);OneSignal.push(function() {OneSignal.init({appId: "${oneSignalAppId}",safari_web_id: "web.onesignal.auto.27841aa0-90c9-472e-b116-e68b5f82c9c6",notifyButton: {enable: false },});});`;
 
 class MyDocument extends Document {
   // static getInitialProps({ renderPage }) {
@@ -103,12 +105,29 @@ class MyDocument extends Document {
             crossOrigin=""
           />
           <link rel="dns-prefetch" href="https://bid.g.doubleclick.net" />
-          {/* <script
-            id="adsense-id"
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(w,d,a){w[d]=w[d]||[];w[a]=w[a]||[];})(window,'dataLayer','adsbygoogle');`
+            }}
+          />
+          <script
+            id="gtm"
+            dangerouslySetInnerHTML={{
+              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KFP6KV');`
+            }}
+          />
+          <script
+            id="adsense"
             data-ad-client="ca-pub-3000426983537206"
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3000426983537206"
+            crossOrigin="anonymous"
             defer
-          /> */}
+          />
+          <script
+            id="lazysizes"
+            src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.2/lazysizes.min.js"
+            defer
+          />
         </Head>
         <body>
           <Main />
