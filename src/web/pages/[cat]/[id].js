@@ -54,23 +54,14 @@ const Detail = props => {
 
   useEffect(() => {
     if (Object.keys(detail).length > 0) {
-      viewJobGA(detail);
+      gaViewJob(detail, props.categoryConfig);
       trackingView(detail.id, detail.user_id);
-    }
-  }, [detail]);
 
-  useEffect(() => {
-    if (Object.keys(detail).length > 0) {
       setOpenTooltip(
         isShowTooltipApply(detail.service_end, detail.subcategory_id)
       );
     }
   }, [detail]);
-
-  const viewJobGA = detail => {
-    const data = getViewJobGA(detail, props.categoryConfig);
-    dataLayer.push({ ...data, user_id: self?.id ?? null });
-  };
 
   if (props.notFound) {
     return null;
