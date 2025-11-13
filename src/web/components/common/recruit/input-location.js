@@ -354,13 +354,13 @@ export const LocationModal = ({
 
   const onSelectCity = city => {
     if (city.id === 0) {
-      setValue(item.name, [0]);
+      setValue(item.name, [0], { shouldValidate: true });
       onCloseModal();
       return;
     }
 
     if (city.id !== selectedCity.id) {
-      setValue(item.name, [city.id]);
+      setValue(item.name, [city.id], { shouldValidate: true });
       if (item?.fieldAfter) {
         setValue(item.fieldAfter, '');
       }
@@ -386,7 +386,7 @@ export const LocationModal = ({
         newValues = [...newValues, district.id];
       }
 
-      setValue(item.name, newValues);
+      setValue(item.name, newValues, { shouldValidate: true });
     } else {
       setIsShowTooltip(true);
       setDistrictId(district.id);
