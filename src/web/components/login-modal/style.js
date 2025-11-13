@@ -12,7 +12,7 @@ export const LoginWrapper = styled.div`
 
   ${device.down.lg`
     padding: 16px;
-    height: calc(100vh - 66px);
+    height: 100%;
     background: url('/images/login/bg-login-mobile.png') center center no-repeat;
     background-size: cover;
   `}

@@ -18,8 +18,6 @@ const RenderTypeCheckbox = ({
   jobConfig,
   onClickJobType
 }) => {
-  console.log('optionsJobType: ', optionsJobType);
-
   return (
     <OptionsWrapper>
       <CheckboxItemWrapper onClick={onClickJobTypeAll}>

@@ -450,6 +450,8 @@ const CandidatesListing = props => {
                 linkToPageDetail={linkToPageDetail}
                 setOpenLogin={setOpenLogin}
                 setReturnUrl={setReturnUrl}
+                setOpenUpdateInfo={setOpenUpdateInfo}
+                hasNoInfo={hasNoInfo}
               />
             </ListingMain>
           </ListingContent>

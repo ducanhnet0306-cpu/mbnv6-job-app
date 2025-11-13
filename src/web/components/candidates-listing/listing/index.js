@@ -38,7 +38,9 @@ const CandidateListing = ({
   params,
   linkToPageDetail,
   setOpenLogin,
-  setReturnUrl
+  setReturnUrl,
+  setOpenUpdateInfo,
+  hasNoInfo
 }) => {
   loadFavoriteCandidates();
 
@@ -157,6 +159,8 @@ const CandidateListing = ({
               isMobile={isMobile}
               setOpenLogin={setOpenLogin}
               setReturnUrl={setReturnUrl}
+              setOpenUpdateInfo={setOpenUpdateInfo}
+              hasNoInfo={hasNoInfo}
             />
           )}
         </StyledCandidateListing>

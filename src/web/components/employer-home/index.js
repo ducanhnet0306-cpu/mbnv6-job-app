@@ -296,7 +296,7 @@ const EmployerHome = ({ menuConfig }) => {
     storage.removeCache(Constant.storageKey.posting);
     storage.removeCache(Constant.storageKey.manage_business);
 
-    router.push(Resources.mbnPages.logout(router.asPath));
+    window.location.href = router.asPath;
   };
 
   const renderLogout = menu =>

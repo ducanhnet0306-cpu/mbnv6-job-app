@@ -6,8 +6,10 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import styled from 'styled-components';
 import {
+  FooterWrapper,
   InputPasswordItem,
   LoginHeader,
+  LogoWrapper,
   ModalHeader,
   StepWrapper
 } from './style';
@@ -15,6 +17,8 @@ import { ModalLoader } from '../loader';
 import { Button, ButtonVariant } from '../form';
 import { userAction } from '@/context/actions/user-action';
 import { STEP } from '.';
+import { device } from '@/styles/break-points';
+import { MBNUrl } from '@/resources';
 
 const LoginContent = styled.form`
   display: flex;
@@ -27,6 +31,18 @@ const InputGroupItem = styled.div`
 `;
 
 const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  ${device.down.lg`
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+  `}
+`;
+
+const ContentHeader = styled.div`
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -108,55 +124,79 @@ const StepChangePassword = ({ onClose, onSetStep }) => {
   }
 
   return (
-    <Container>
-      <ModalHeader label={'Đổi mật khẩu'} onClose={onClose} />
-      <StepWrapper id="account-change-password">
-        <LoginHeader>
-          <span className="title">Xin chào bạn!</span>
-          <span className="subtitle">{'Đổi mật khẩu'}</span>
-          <img
-            src="/icons/24/x-button.svg"
-            alt=""
-            width={24}
-            height={24}
-            onClick={onClose}
-          />
-        </LoginHeader>
-        <LoginContent onSubmit={handleSubmit(onSubmitHandler)}>
-          <InputPasswordItem
-            {...{
-              register,
-              getValues,
-              setValue,
-              errors,
-              field: fieldNames.oldPassword,
-              trigger,
-              label: 'Mật khẩu cũ'
-            }}
-          />
+    <Container id="account-change-password">
+      <ContentHeader>
+        <ModalHeader label={'Đổi mật khẩu'} onClose={onClose} />
+        <StepWrapper>
+          <LoginHeader>
+            <span className="title">Xin chào bạn!</span>
+            <span className="subtitle">{'Đổi mật khẩu'}</span>
+            <img
+              src="/icons/24/x-button.svg"
+              alt=""
+              width={24}
+              height={24}
+              onClick={onClose}
+            />
+          </LoginHeader>
+          <LoginContent onSubmit={handleSubmit(onSubmitHandler)}>
+            <InputPasswordItem
+              {...{
+                register,
+                getValues,
+                setValue,
+                errors,
+                field: fieldNames.oldPassword,
+                trigger,
+                label: 'Mật khẩu cũ'
+              }}
+            />
 
-          <InputPasswordItem
-            {...{
-              register,
-              getValues,
-              setValue,
-              errors,
-              field: fieldNames.newPassword,
-              trigger,
-              label: 'Mật khẩu mới'
+            <InputPasswordItem
+              {...{
+                register,
+                getValues,
+                setValue,
+                errors,
+                field: fieldNames.newPassword,
+                trigger,
+                label: 'Mật khẩu mới'
+              }}
+            />
+            <InputGroupItem>
+              <Button
+                type="submit"
+                variant={ButtonVariant.solidBlue}
+                spinner={isSubmitting}
+              >
+                <span>Đổi mật khẩu</span>
+              </Button>
+            </InputGroupItem>
+          </LoginContent>
+        </StepWrapper>
+      </ContentHeader>
+
+      <FooterWrapper>
+        <LogoWrapper>
+          <img
+            src="/logo/mbn.png"
+            className="mbn"
+            onClick={() => {
+              redirectToMBN(MBNUrl, authorized, true);
             }}
+            alt=""
           />
-          <InputGroupItem>
-            <Button
-              type="submit"
-              variant={ButtonVariant.solidBlue}
-              spinner={isSubmitting}
-            >
-              <span>Đổi mật khẩu</span>
-            </Button>
-          </InputGroupItem>
-        </LoginContent>
-      </StepWrapper>
+          <img src="/logo/vieclam.svg" className="vln" alt="" />
+          <img
+            src="/logo/mogi.png"
+            className="mogi"
+            onClick={() => {
+              window.open('https://mogi.vn/');
+            }}
+            alt=""
+          />
+        </LogoWrapper>
+      </FooterWrapper>
     </Container>
   );
 };

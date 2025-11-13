@@ -467,7 +467,9 @@ export const LeftColumn = ({
   citiesConfig,
   onUnlockCandidate,
   totalView,
-  isMobile
+  isMobile,
+  setOpenLogin,
+  setReturnUrl
 }) => {
   const {
     state: {
@@ -601,7 +603,9 @@ export const LeftColumn = ({
           )}
         </div>
       </ContactWrapper>
-      {!isMobile && <ResumeForm />}
+      {!isMobile && (
+        <ResumeForm setOpenLogin={setOpenLogin} setReturnUrl={setReturnUrl} />
+      )}
     </LeftColumnWrapper>
   );
 };

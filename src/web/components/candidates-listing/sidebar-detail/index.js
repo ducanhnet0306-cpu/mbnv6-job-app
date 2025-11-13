@@ -42,7 +42,9 @@ const SidebarDetail = ({
   totalView,
   isMobile,
   setOpenLogin,
-  setReturnUrl
+  setReturnUrl,
+  setOpenUpdateInfo,
+  hasNoInfo
 }) => {
   const {
     state: {
@@ -140,8 +142,12 @@ const SidebarDetail = ({
   };
 
   const handleOpenNotEnoughView = () => {
-    setIsNotEnoughView(false);
-    setOpenBuyView(true);
+    if (hasNoInfo()) {
+      setOpenUpdateInfo(true);
+    } else {
+      setIsNotEnoughView(false);
+      setOpenBuyView(true);
+    }
   };
 
   const renderButton = () => (
