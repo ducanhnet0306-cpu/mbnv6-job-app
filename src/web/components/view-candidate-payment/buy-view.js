@@ -330,7 +330,7 @@ export const BuyViewModal = ({
         discount,
         items: [
           {
-            item_id: service.id,
+            item_id: service.service_id,
             item_name: 'Mua hồ sơ',
             item_category: 'Việc làm',
             item_category2: `${quantity} lượt`,
