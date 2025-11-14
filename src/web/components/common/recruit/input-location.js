@@ -480,23 +480,6 @@ export const LocationModal = ({
         )}
 
         <OptionsWrapper className="mb-scroll-y">
-          {isShowAll && (
-            <>
-              <ListItemWrapper
-                // onClick={onClickAll}
-                className={isAll ? 'activated' : 'disabled'}
-              >
-                <ListItem>Tất cả Quận/Huyện</ListItem>
-                {/* <IconActiveAll
-                  isActive={isAll}
-                  isOverMaxOption={isOverMaxOption}
-                /> */}
-              </ListItemWrapper>
-
-              <LineHR />
-            </>
-          )}
-
           {listFindDistricts.map(item => (
             <>
               <ListItemWrapper
