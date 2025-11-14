@@ -10,21 +10,16 @@ const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL || '';
 export const redirectToMBN = async (url, authorized, blank) => {
   try {
     const newUrl = url?.startsWith('https') ? url : `${MBNUrl}${url}`;
-    const target = new URL(newUrl);
-
+    const target = new URL(decodeURIComponent(newUrl));
+    const tab = window.open('about:blank', blank ? '_blank' : '_self');
+    if (!tab) return;
     if (authorized) {
       const key = await getTokenRequest();
       if (key) {
         target.searchParams.append('key', key);
       }
     }
-    const finalUrl = target.toString();
-
-    if (blank) {
-      window.open(finalUrl, '_blank', 'noopener,noreferrer');
-    } else {
-      window.location.href = finalUrl;
-    }
+    tab.location.href = target.toString();
   } catch (error) {
     window.location.href = MBNUrl;
   }
