@@ -814,7 +814,7 @@ const PostDetail = ({
 
           <SplitLine heightDesktop={16} heightMobile={0} />
 
-          <JobBodyWrapper>
+          <JobBodyWrapper className={suggests?.length > 0 ? 'suggest' : ''}>
             {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
             <JobBodyMain>
               <ParameterWrapper>
@@ -917,7 +917,9 @@ const PostDetail = ({
 
               {/* Báo cáo vi phạm */}
               <ReportViolation detail={detail || {}} />
-              <ViewBoxSuggest suggests={suggests} isDesktop={false} />
+              {isMobile && (
+                <ViewBoxSuggest suggests={suggests} isDesktop={false} />
+              )}
             </JobBodyMain>
           </JobBodyWrapper>
           <SplitLine heightDesktop={16} heightMobile={0} />
@@ -936,7 +938,7 @@ const PostDetail = ({
               <PostDetailWarning data={detail.seo_meta.footer} />
             </div>
           )} */}
-          <ViewBoxSuggest suggests={suggests} />
+          {!isMobile && <ViewBoxSuggest suggests={suggests} />}
         </MainInfo>
 
         <PostSidebar
@@ -1095,12 +1097,27 @@ const ViewNotifyExpired = ({ topText, bottomText, action, isOver30 }) => (
   </WrapperExpire>
 );
 
-const ViewBoxSuggest = ({ suggests, isDesktop = true }) => {
+export const ViewBoxSuggest = ({
+  suggests,
+  isDesktop = true,
+  isListing = false
+}) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
   return (
     <>
       {suggests?.length > 0 ? (
-        <BoxSuggests>
-          <SplitLine heightDesktop={24} heightMobile={2} />
+        <BoxSuggests isListing={isListing}>
+          {!isListing && (
+            <SplitLine
+              heightDesktop={24}
+              heightMobile={1}
+              bgrcolor={isMobile ? '#ecedef' : ''}
+            />
+          )}
           <div
             className={`box-suggest ${isDesktop ? 'pc-only' : 'mobile-only'}`}
           >
@@ -1119,6 +1136,13 @@ const ViewBoxSuggest = ({ suggests, isDesktop = true }) => {
               })}
             </BoxSuggestContent>
           </div>
+          {isListing && (
+            <SplitLine
+              heightDesktop={24}
+              heightMobile={1}
+              bgrcolor={isMobile ? '#ecedef' : ''}
+            />
+          )}
         </BoxSuggests>
       ) : null}
     </>

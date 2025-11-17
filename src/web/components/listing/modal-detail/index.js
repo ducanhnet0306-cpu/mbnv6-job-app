@@ -62,6 +62,7 @@ import OrganizationInfo from '@/components/common/organization-info';
 import { getEncryptedPhone } from '@/utils/detail';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import Link from 'next/link';
+import { ViewBoxSuggest } from '@/components/post-detail';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -497,7 +498,7 @@ export const ModalDetail = ({
         <div ref={pinnedRef} />
       </DetailHeader>
       <SplitLine heightDesktop={0} heightMobile={0} bgrcolor="transparent" />
-      <DetailBody>
+      <DetailBody className={detail?.suggests?.length > 0 ? 'suggest' : ''}>
         {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
         <DetailBodyMain>
           {!detail.allow_apply && !detail.expired_over_30d && (
@@ -609,6 +610,12 @@ export const ModalDetail = ({
             </div>
           ))}
         </BlockTime>
+
+        <ViewBoxSuggest
+          suggests={detail?.suggests}
+          isDesktop={false}
+          isListing={true}
+        />
       </DetailBody>
 
       {detail.is_verify && detail.organization ? (

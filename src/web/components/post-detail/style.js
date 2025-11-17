@@ -346,6 +346,9 @@ export const JobBodyWrapper = styled.div`
   ${device.down.lg`
     padding: 16px 16px 24px;
     border-radius: 0;
+    &.suggest{
+      padding: 16px 16px 0px;
+    }
   `}
 `;
 
@@ -951,6 +954,25 @@ export const BoxSuggests = styled.div`
     `}
     }
   }
+
+  ${props =>
+    props.isListing
+      ? css`
+          ${device.down.lg`
+          padding-top: 8px;
+        .box-suggest {
+         padding: 0px 0 24px 0;
+        }
+      `}
+        `
+      : css`
+          ${device.down.md`
+          .box-suggest {
+            padding-bottom:24px;
+            border-bottom: 1px solid #ecedef;
+          }
+        `}
+        `}
 `;
 export const BoxSuggestContent = styled.ul`
   width: 100%;
