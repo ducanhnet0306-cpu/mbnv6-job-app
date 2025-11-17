@@ -502,13 +502,7 @@ export const WrapperTopLogo = styled.div`
         font-size: 24px;
         color: #000000;
         line-height: 36px;
-        max-height: 160px;
-        text-overflow: ellipsis;
-        -webkit-line-clamp: 3;
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
         text-transform: capitalize;
-        overflow: hidden;
         ${device.down.md`  
           font-size: 15px;
           line-height: 23px;  
