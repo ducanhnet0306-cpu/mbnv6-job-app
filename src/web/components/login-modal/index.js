@@ -65,7 +65,7 @@ const validationPhone = {
   validate: value => /^0\d{9,10}$/.test(value) || 'Số điện thoại phải đủ 10 số.'
 };
 
-const LoginModal = ({ detail, onClose, isSubModal }) => {
+const LoginModal = ({ detail, onClose, open }) => {
   const {
     state: {
       common: { isMobile },
@@ -572,14 +572,13 @@ const LoginModal = ({ detail, onClose, isSubModal }) => {
 
   return (
     <Popup
-      open
+      open={open}
       onClose={onClose}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       width="420px"
       height={isMobile ? '100%' : '650px'}
       pinMarginTop="66px"
       body={renderContent()}
-      isSubModal={isSubModal}
       hasAnimation={isMobile}
       callbackRef={popupRef}
     />

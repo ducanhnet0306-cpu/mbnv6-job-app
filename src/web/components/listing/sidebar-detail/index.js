@@ -68,16 +68,13 @@ export const SidebarDetail = ({
   pushApplyGA,
   onChat,
   pushChatGA,
-  categoryConfig,
   loadingApply,
   refTooltip,
   openTooltip,
   onOpenFormReport,
   jobConfig,
-  isShowPhoneTooltip,
   setIsShowPhoneTooltip,
-  phoneRef,
-  onShowContact
+  setShowLogin
 }) => {
   const {
     state: {
@@ -155,11 +152,10 @@ export const SidebarDetail = ({
   };
 
   const showPhoneHandle = child => {
-    // if (!authorized) {
-    //   if (!onShowContact()) {
-    //     return;
-    //   }
-    // }
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
 
     child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {
@@ -242,11 +238,10 @@ export const SidebarDetail = ({
   };
 
   const onClickPhone = async () => {
-    // if (!authorized) {
-    //   if (!onShowContact()) {
-    //     return;
-    //   }
-    // }
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
 
     if (!phoneDetail) {
       trackingContact(
