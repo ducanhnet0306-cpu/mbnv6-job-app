@@ -22,12 +22,17 @@ const PostSidebar = ({
 }) => {
   const userAvatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
+  const orgType = detail?.organization?.is_partner
+    ? 'partner'
+    : detail?.organization?.org_level == 3
+    ? 'level3'
+    : '';
   return (
     <PostSidebarWrapper>
       {detail.is_verify && detail.organization ? (
         <>
           <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
-          {detail?.organization?.is_partner && (
+          {orgType == 'partner' && (
             <PartnerDescriptionCard className="box-partner" />
           )}
         </>

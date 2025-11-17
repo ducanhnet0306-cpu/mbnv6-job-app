@@ -1,36 +1,6 @@
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
-const BusinessInfoItem = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: 8px;
-  align-items: center;
-  .partner-badge {
-    min-width: 72px;
-    height: 24px;
-    padding: 3px 0px;
-    background-color: #f26622;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 18px;
-    border-radius: 5.5px;
-    text-align: center;
-    cursor: pointer;
-
-    ${device.down.md`
-      min-width: 60px;
-      padding: 0;
-      height: 18px;
-    `}
-  }
-
-  ${device.down.lg`
-     gap: 4px;
- `}
-`;
-
 const PartnerCard = styled.div`
   display: flex;
   flex-direction: column;
@@ -42,14 +12,25 @@ const PartnerCard = styled.div`
 
   .top {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 4px;
-    align-items: flex-start;
+    align-items: center;
+    .badge {
+      color: #f85f18;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+    }
 
     .title {
       font-weight: 700;
       line-height: 24px;
       font-size: 16px;
+    }
+    .line {
+      width: 0.5px;
+      height: 16px;
+      background: #64646d;
     }
   }
 
@@ -70,25 +51,6 @@ const PartnerCard = styled.div`
   ${device.down.md`
      margin: 0  16px  16px 16px;
   `}
-`;
-
-const PartnerBadgeStyle = styled.span`
-  min-width: 72px;
-  padding: 3px 16px;
-  border-radius: 5.5px;
-  background: #f26622;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 18px;
-
-  &.small {
-    ${device.down.md`
-   width: 57px;
-   min-width: 57px;
-   padding: 0 8px;
-  `}
-  }
 `;
 
 const BusinessInfoItemNew = styled.div`
@@ -132,7 +94,7 @@ const ContentPartnerBadge = styled.div`
 `;
 
 const PartnerData = {
-  title: 'Đối tác tuyển dụng',
+  title: 'Tuyển dụng',
   items: [
     {
       id: 1,
@@ -177,7 +139,8 @@ export const PartnerDescriptionCard = ({ className }) => {
   return (
     <PartnerCard className={className}>
       <div className="top">
-        <PartnerBadge />
+        <div className="badge">Đối tác</div>
+        <span className="line" />
         <h3 className="title">{PartnerData.title}</h3>
       </div>
 
@@ -190,15 +153,5 @@ export const PartnerDescriptionCard = ({ className }) => {
         ))}
       </div>
     </PartnerCard>
-  );
-};
-
-export const PartnerBadge = ({ isSmallSize = false }) => {
-  return (
-    <PartnerBadgeStyle
-      className={`partner-badge-label ${isSmallSize ? 'small' : ''}`}
-    >
-      Đối tác
-    </PartnerBadgeStyle>
   );
 };

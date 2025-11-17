@@ -604,6 +604,12 @@ const PostDetail = ({
     });
   };
 
+  const orgType = detail?.organization?.is_partner
+    ? 'partner'
+    : detail?.organization?.org_level == 3
+    ? 'level3'
+    : '';
+
   return (
     <Container>
       <PostInfoWrapper>
@@ -619,17 +625,13 @@ const PostDetail = ({
             <JobHeaderInfo>
               <PostTitle>{detail.title}</PostTitle>
 
-              <DetailCompany
-                className={`${
-                  detail.organization?.org_level == 3 ? 'level3' : ''
-                } `}
-              >
+              <DetailCompany className={`${orgType} `}>
                 {detail?.organization?.name && (
                   <>
                     <span className="company-name">
                       {detail.organization?.name}
                     </span>
-                    {detail?.organization?.org_level == 3 && (
+                    {orgType == 'level3' && (
                       <img
                         className="icon-verify"
                         src="/icons/16/verify-green.svg"

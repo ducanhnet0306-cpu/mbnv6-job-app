@@ -40,7 +40,11 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
-import { PartnerDescriptionCard, SplitLine } from '@/components/common';
+import {
+  PartnerBadgeWrapper,
+  PartnerDescriptionCard,
+  SplitLine
+} from '@/components/common';
 import { Constant, Resources } from '@/resources';
 import Popup, { PopupType } from '@/components/common/popup';
 import ShareButton from '@/components/common/share-button';
@@ -331,6 +335,12 @@ export const ModalDetail = ({
     { label: 'Mã tin', field: 'id' }
   ];
 
+  const orgType = detail?.organization?.is_partner
+    ? 'partner'
+    : detail?.organization?.org_level == 3
+    ? 'level3'
+    : '';
+
   const renderDetail = () => (
     <BodyWrapper isButtonFixed={scrollOver}>
       <CloseButton type="button" onClick={onClose}>
@@ -339,23 +349,26 @@ export const ModalDetail = ({
       <DetailHeader>
         <DetailOverview>
           <DetailTitle>{detail.title}</DetailTitle>
-
-          {detail.organization?.name && (
-            <DetailCompany
-              className={`${
-                detail.organization?.org_level == 3 ? 'level3' : ''
-              } `}
-            >
-              <span className="company-name">{detail.organization?.name}</span>
-              {detail.organization?.org_level == 3 && (
-                <img
-                  className="icon-verify"
-                  src="/icons/16/verify-green.svg"
-                  alt=""
-                />
-              )}
-            </DetailCompany>
-          )}
+          <PartnerBadgeWrapper
+            isVerifiedPartner={detail?.organization?.is_partner}
+            orgType={orgType}
+            isListing={true}
+          >
+            {detail.organization?.name && (
+              <DetailCompany className={`${orgType}`}>
+                <span className={`company-name ${orgType}`}>
+                  {detail.organization?.name}
+                </span>
+                {orgType == 'level3' && (
+                  <img
+                    className="icon-verify"
+                    src="/icons/16/verify-green.svg"
+                    alt=""
+                  />
+                )}
+              </DetailCompany>
+            )}
+          </PartnerBadgeWrapper>
 
           <DetailSalary>{detail.price_display}</DetailSalary>
 
@@ -602,7 +615,7 @@ export const ModalDetail = ({
         <>
           <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
 
-          {detail?.organization?.is_partner && (
+          {orgType == 'partner' && (
             <ContentBoxPartner>
               <PartnerDescriptionCard className="box-partner" />
             </ContentBoxPartner>

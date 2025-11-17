@@ -26,6 +26,13 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
     const url = friendlyOrgUrl(data.name, data.id);
     window.open(url);
   };
+
+  const orgType = data?.is_partner
+    ? 'partner'
+    : data?.org_level == 3
+    ? 'level3'
+    : '';
+
   return (
     <OrganizationWrapper>
       <OrganizationCover>
@@ -39,7 +46,7 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
         <OrganizationName>
           <span className="name">
             {data.name?.toUpperCase()}
-            {data?.org_level == 3 && (
+            {orgType == 'level3' && (
               <img
                 className="icon-verify"
                 src="/icons/16/verify-green.svg"
