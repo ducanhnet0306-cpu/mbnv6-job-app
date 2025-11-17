@@ -229,10 +229,30 @@ const StepRegister = ({ onClose, onResolved, onSetStep }) => {
   useEffect(() => {
     setValue(fields.accepted, true);
     let timer = setInterval(() => {
-      const v = !!document.querySelector(
+      const autofillInputs = document.querySelectorAll(
         '#account-register input:-webkit-autofill'
       );
-      if (v !== autoFill) setAutoFill(v);
+      const hasAutofill = autofillInputs.length > 0;
+
+      if (hasAutofill !== autoFill) {
+        setAutoFill(hasAutofill);
+      }
+
+      autofillInputs.forEach(input => {
+        const name = input.name; // 'phone', 'password', etc.
+        const domValue = input.value;
+
+        // Lấy giá trị hiện tại từ React form state
+        const currentValue = getValues(name); // hoặc fields[name]?.value
+
+        // Nếu DOM có value nhưng state rỗng → sync
+        if (domValue && !currentValue) {
+          setValue(name, domValue, {
+            shouldValidate: true,
+            shouldDirty: true
+          });
+        }
+      });
     }, 200);
     return () => {
       if (timer) clearInterval(timer);
