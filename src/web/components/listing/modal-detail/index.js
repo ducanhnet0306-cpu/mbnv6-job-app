@@ -80,7 +80,6 @@ export const ModalDetail = ({
   pushApplyGA,
   onChat,
   pushChatGA,
-  categoryConfig,
   loadingApply,
   openApply,
   openWarningInvalidInfo,
@@ -88,7 +87,7 @@ export const ModalDetail = ({
   openTooltip,
   onOpenFormReport,
   jobConfig,
-  onShowContact
+  setShowLogin
 }) => {
   const {
     state: {
@@ -194,11 +193,10 @@ export const ModalDetail = ({
   };
 
   const showPhoneHandle = child => {
-    // if (!authorized) {
-    //   if (!onShowContact()) {
-    //     return;
-    //   }
-    // }
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
 
     child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {
@@ -281,11 +279,10 @@ export const ModalDetail = ({
   };
 
   const onClickPhone = async () => {
-    // if (!authorized) {
-    //   if (!onShowContact()) {
-    //     return;
-    //   }
-    // }
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
 
     if (!phoneDetail) {
       trackingContact(

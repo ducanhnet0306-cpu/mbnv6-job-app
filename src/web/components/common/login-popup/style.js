@@ -7,6 +7,7 @@ import { validationPassword } from '@/utils/validations/validation-password';
 import { validationPhone } from '@/utils/validations/validation-phone';
 import PropTypes from 'prop-types';
 import { Input } from '../form';
+import { useAppContext } from '@/context';
 
 export const staticUrl = process.env.NEXT_PUBLIC_STATIC_URL;
 
@@ -183,6 +184,12 @@ export const InputPhoneItem = props => {
     trigger,
     validationCustom = null
   } = props;
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const [focused, setFocused] = useState(false);
   const [validation, setValidation] = useState(validationPhone);
   const field = 'phone';
@@ -200,7 +207,9 @@ export const InputPhoneItem = props => {
 
   useEffect(() => {
     try {
-      setFocus(field);
+      if (!isMobile) {
+        setFocus(field);
+      }
     } catch {}
   }, []);
 

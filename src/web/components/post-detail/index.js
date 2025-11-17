@@ -455,19 +455,7 @@ const PostDetail = ({
 
   const onClickChat = () => {
     if (!authorized) {
-      if (!onShowContact()) {
-        return;
-      }
-
-      const chatUrl = Resources.pages.chat({
-        user_id: detail.user_id,
-        classified_id: detail.id
-      });
-
-      setOpenLogin(true);
-      setStep('login');
-      setReturnUrl(chatUrl);
-      setIsTracking(true);
+      setShowLogin(true);
       return;
     }
 
@@ -514,11 +502,10 @@ const PostDetail = ({
   };
 
   const onClickPhone = async () => {
-    // if (!authorized) {
-    //   if (!onShowContact()) {
-    //     return;
-    //   }
-    // }
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
 
     if (!phoneDetail) {
       trackingContact(
@@ -974,7 +961,11 @@ const PostDetail = ({
       )}
 
       {showLogin && (
-        <LoginModal onClose={() => setShowLogin(false)} detail={detail} />
+        <LoginModal
+          onClose={() => setShowLogin(false)}
+          detail={detail}
+          open={showLogin}
+        />
       )}
 
       {openLogin && (

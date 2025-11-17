@@ -331,7 +331,7 @@ const StepRegister = ({ onClose, onResolved, onSetStep }) => {
       });
       setStep(steps.success);
       toast.success(message || 'Đăng ký tài khoản thành công');
-      onResolved(access_token);
+      onResolved(access_token, phone);
     } else {
       toast.error(resp.error.message);
     }
