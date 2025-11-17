@@ -1102,13 +1102,11 @@ export const ViewBoxSuggest = ({
     <>
       {suggests?.length > 0 ? (
         <BoxSuggests isListing={isListing}>
-          {!isListing && (
-            <SplitLine
-              heightDesktop={24}
-              heightMobile={1}
-              bgrcolor={isMobile ? '#ecedef' : ''}
-            />
-          )}
+          <SplitLine
+            heightDesktop={24}
+            heightMobile={1}
+            bgrcolor={isMobile ? '#ecedef' : ''}
+          />
           <div
             className={`box-suggest ${isDesktop ? 'pc-only' : 'mobile-only'}`}
           >
@@ -1127,13 +1125,6 @@ export const ViewBoxSuggest = ({
               })}
             </BoxSuggestContent>
           </div>
-          {isListing && (
-            <SplitLine
-              heightDesktop={24}
-              heightMobile={1}
-              bgrcolor={isMobile ? '#ecedef' : ''}
-            />
-          )}
         </BoxSuggests>
       ) : null}
     </>
