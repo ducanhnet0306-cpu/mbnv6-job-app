@@ -72,10 +72,16 @@ const LoginPopup = ({
     setStep(currentStep);
   }, [currentStep]);
 
-  const onResolvedHandler = async token => {
+  const onResolvedHandler = async (token, phone) => {
     setLoading(true);
     storage.setCache(Constant.storageKey.token, token);
     const isMBNPage = returnUrl.includes(MBNUrl);
+
+    if (phone) {
+      const tokens = storage.getCache('tokens') || {};
+      tokens[phone] = token;
+      storage.setCache('tokens', tokens);
+    }
 
     const resp = await userServices.getSelf();
     if (resp.success) {

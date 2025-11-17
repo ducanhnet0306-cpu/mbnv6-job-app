@@ -455,19 +455,7 @@ const PostDetail = ({
 
   const onClickChat = () => {
     if (!authorized) {
-      if (!onShowContact()) {
-        return;
-      }
-
-      const chatUrl = Resources.pages.chat({
-        user_id: detail.user_id,
-        classified_id: detail.id
-      });
-
-      setOpenLogin(true);
-      setStep('login');
-      setReturnUrl(chatUrl);
-      setIsTracking(true);
+      setShowLogin(true);
       return;
     }
 
@@ -514,11 +502,10 @@ const PostDetail = ({
   };
 
   const onClickPhone = async () => {
-    // if (!authorized) {
-    //   if (!onShowContact()) {
-    //     return;
-    //   }
-    // }
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
 
     if (!phoneDetail) {
       trackingContact(
@@ -604,6 +591,12 @@ const PostDetail = ({
     });
   };
 
+  const orgType = detail?.organization?.is_partner
+    ? 'partner'
+    : detail?.organization?.org_level == 3
+    ? 'level3'
+    : '';
+
   return (
     <Container>
       <PostInfoWrapper>
@@ -619,17 +612,13 @@ const PostDetail = ({
             <JobHeaderInfo>
               <PostTitle>{detail.title}</PostTitle>
 
-              <DetailCompany
-                className={`${
-                  detail.organization?.org_level == 3 ? 'level3' : ''
-                } `}
-              >
+              <DetailCompany className={`${orgType} `}>
                 {detail?.organization?.name && (
                   <>
                     <span className="company-name">
                       {detail.organization?.name}
                     </span>
-                    {detail?.organization?.org_level == 3 && (
+                    {orgType == 'level3' && (
                       <img
                         className="icon-verify"
                         src="/icons/16/verify-green.svg"
@@ -812,7 +801,7 @@ const PostDetail = ({
 
           <SplitLine heightDesktop={16} heightMobile={0} />
 
-          <JobBodyWrapper>
+          <JobBodyWrapper className={suggests?.length > 0 ? 'suggest' : ''}>
             {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
             <JobBodyMain>
               <ParameterWrapper>
@@ -915,6 +904,9 @@ const PostDetail = ({
 
               {/* Báo cáo vi phạm */}
               <ReportViolation detail={detail || {}} />
+              {isMobile && (
+                <ViewBoxSuggest suggests={suggests} isDesktop={false} />
+              )}
             </JobBodyMain>
           </JobBodyWrapper>
           <SplitLine heightDesktop={16} heightMobile={0} />
@@ -933,7 +925,7 @@ const PostDetail = ({
               <PostDetailWarning data={detail.seo_meta.footer} />
             </div>
           )} */}
-          <ViewBoxSuggest suggests={suggests} />
+          {!isMobile && <ViewBoxSuggest suggests={suggests} />}
         </MainInfo>
 
         <PostSidebar
@@ -944,7 +936,6 @@ const PostDetail = ({
           jobConfig={jobConfig}
           onAddPosting={onAddPosting}
         />
-        <ViewBoxSuggest suggests={suggests} isDesktop={false} />
       </PostInfoWrapper>
 
       {openApply && (
@@ -972,7 +963,11 @@ const PostDetail = ({
       )}
 
       {showLogin && (
-        <LoginModal onClose={() => setShowLogin(false)} detail={detail} />
+        <LoginModal
+          onClose={() => setShowLogin(false)}
+          detail={detail}
+          open={showLogin}
+        />
       )}
 
       {openLogin && (
@@ -1093,12 +1088,27 @@ const ViewNotifyExpired = ({ topText, bottomText, action, isOver30 }) => (
   </WrapperExpire>
 );
 
-const ViewBoxSuggest = ({ suggests, isDesktop = true }) => {
+export const ViewBoxSuggest = ({
+  suggests,
+  isDesktop = true,
+  isListing = false
+}) => {
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
   return (
     <>
       {suggests?.length > 0 ? (
-        <BoxSuggests>
-          <SplitLine heightDesktop={24} heightMobile={8} />
+        <BoxSuggests isListing={isListing}>
+          {!isListing && (
+            <SplitLine
+              heightDesktop={24}
+              heightMobile={1}
+              bgrcolor={isMobile ? '#ecedef' : ''}
+            />
+          )}
           <div
             className={`box-suggest ${isDesktop ? 'pc-only' : 'mobile-only'}`}
           >
@@ -1117,6 +1127,13 @@ const ViewBoxSuggest = ({ suggests, isDesktop = true }) => {
               })}
             </BoxSuggestContent>
           </div>
+          {isListing && (
+            <SplitLine
+              heightDesktop={24}
+              heightMobile={1}
+              bgrcolor={isMobile ? '#ecedef' : ''}
+            />
+          )}
         </BoxSuggests>
       ) : null}
     </>

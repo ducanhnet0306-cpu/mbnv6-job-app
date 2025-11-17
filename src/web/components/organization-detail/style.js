@@ -502,16 +502,24 @@ export const WrapperTopLogo = styled.div`
         font-size: 24px;
         color: #000000;
         line-height: 36px;
-        max-height: 160px;
-        text-overflow: ellipsis;
-        -webkit-line-clamp: 3;
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
         text-transform: capitalize;
-        overflow: hidden;
         ${device.down.md`  
           font-size: 15px;
           line-height: 23px;  
+       `}
+      }
+      .icon-verify {
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        background: url('/icons/24/verify-green.svg') center/contain no-repeat;
+        margin-top: 5px;
+        margin-left: 8px;
+        ${device.down.lg`  
+        width: 16px;
+        height: 16px;
+        margin-top: 4px;
+        margin-left: 4px;
        `}
       }
     }
