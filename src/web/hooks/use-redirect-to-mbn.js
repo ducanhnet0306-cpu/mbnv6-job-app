@@ -11,15 +11,21 @@ export const redirectToMBN = async (url, authorized, blank) => {
   try {
     const newUrl = url?.startsWith('https') ? url : `${MBNUrl}${url}`;
     const target = new URL(decodeURIComponent(newUrl));
-    const tab = window.open('about:blank', blank ? '_blank' : '_self');
-    if (!tab) return;
+    let tab = null;
+    if (blank) {
+      tab = window.open('about:blank', '_blank');
+    }
     if (authorized) {
       const key = await getTokenRequest();
       if (key) {
         target.searchParams.append('key', key);
       }
     }
-    tab.location.href = target.toString();
+    if (blank) {
+      tab.location.href = target.toString();
+      return;
+    }
+    window.location.href = target.toString();
   } catch (error) {
     window.location.href = MBNUrl;
   }
