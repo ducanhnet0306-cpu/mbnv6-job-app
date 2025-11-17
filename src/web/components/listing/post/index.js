@@ -311,19 +311,7 @@ const ListingPosting = ({
 
   const onClickChat = () => {
     if (!authorized) {
-      if (!onShowContact()) {
-        return;
-      }
-
-      const chatUrl = Resources.pages.chat({
-        user_id: detail.user_id,
-        classified_id: detail.id
-      });
-
-      setOpenLogin(true);
-      setStep('login');
-      setReturnUrl(chatUrl);
-      setIsTracking(true);
+      setShowLogin(true);
       return;
     }
 
@@ -481,16 +469,13 @@ const ListingPosting = ({
           pushApplyGA={pushApplyGA}
           onChat={onClickChat}
           pushChatGA={pushChatGA}
-          categoryConfig={categoryConfig}
           loadingApply={loadingApply}
           refTooltip={refTooltip}
           openTooltip={openTooltip}
           onOpenFormReport={onOpenFormReport}
           jobConfig={jobConfig}
-          phoneRef={phoneRef}
-          isShowPhoneTooltip={isShowPhoneTooltip}
           setIsShowPhoneTooltip={setIsShowPhoneTooltip}
-          onShowContact={onShowContact}
+          setShowLogin={setShowLogin}
         />
       )}
 
@@ -503,7 +488,6 @@ const ListingPosting = ({
           pushApplyGA={pushApplyGA}
           onChat={onClickChat}
           pushChatGA={pushChatGA}
-          categoryConfig={categoryConfig}
           loadingApply={loadingApply}
           openApply={openApply}
           openWarningInvalidInfo={openWarnInvalidProfile}
@@ -511,7 +495,7 @@ const ListingPosting = ({
           openTooltip={openTooltip}
           onOpenFormReport={onOpenFormReport}
           jobConfig={jobConfig}
-          onShowContact={onShowContact}
+          setShowLogin={setShowLogin}
         />
       )}
 
@@ -550,8 +534,8 @@ const ListingPosting = ({
       {showLogin && (
         <LoginModal
           onClose={() => setShowLogin(false)}
-          isSubModal={isMobile}
           detail={detail}
+          open={showLogin}
         />
       )}
     </JobListingContainer>

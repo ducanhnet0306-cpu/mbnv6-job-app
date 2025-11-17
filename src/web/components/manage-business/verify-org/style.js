@@ -121,6 +121,22 @@ export const OrgName = styled.div`
   .icon {
     margin-left: 4px;
   }
+
+  .partner {
+    color: #f85f18;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+  }
+
+  .line {
+    display: inline-block;
+    width: 0.5px;
+    height: 16px;
+    background: #64646d;
+    margin: 0 4px 2px 4px;
+    vertical-align: middle;
+  }
 `;
 
 export const OrgAddress = styled.div`

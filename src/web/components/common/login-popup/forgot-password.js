@@ -21,7 +21,7 @@ import { Button, ButtonVariant } from '../form';
 import { AccountOtp } from './common/otp';
 import { storage } from '@/browser/storage';
 import { device } from '@/styles/break-points';
-import { MBNUrl } from '@/resources';
+import { MBNUrl, Resources } from '@/resources';
 
 const InputGroupItem = styled.div`
   position: relative;

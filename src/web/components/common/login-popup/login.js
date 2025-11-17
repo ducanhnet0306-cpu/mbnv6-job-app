@@ -191,7 +191,7 @@ const StepLogin = ({ onClose, onResolved, onSetStep }) => {
       if (access_token) {
         setStep(steps.success);
         toast.success(message || 'Đăng nhập thành công');
-        onResolved(access_token);
+        onResolved(access_token, data.phone);
       }
       // 2fa : otp by google authenticate
       else if (is_2fa_app) {
@@ -230,7 +230,7 @@ const StepLogin = ({ onClose, onResolved, onSetStep }) => {
 
       const { access_token } = resp.response;
       if (access_token) {
-        onResolved(access_token);
+        onResolved(access_token, phone);
       }
     }
     return resp;

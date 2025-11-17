@@ -40,7 +40,11 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
-import { PartnerDescriptionCard, SplitLine } from '@/components/common';
+import {
+  PartnerBadgeWrapper,
+  PartnerDescriptionCard,
+  SplitLine
+} from '@/components/common';
 import { Constant, Resources } from '@/resources';
 import Popup, { PopupType } from '@/components/common/popup';
 import ShareButton from '@/components/common/share-button';
@@ -58,6 +62,7 @@ import OrganizationInfo from '@/components/common/organization-info';
 import { getEncryptedPhone } from '@/utils/detail';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import Link from 'next/link';
+import { ViewBoxSuggest } from '@/components/post-detail';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -76,7 +81,6 @@ export const ModalDetail = ({
   pushApplyGA,
   onChat,
   pushChatGA,
-  categoryConfig,
   loadingApply,
   openApply,
   openWarningInvalidInfo,
@@ -84,7 +88,7 @@ export const ModalDetail = ({
   openTooltip,
   onOpenFormReport,
   jobConfig,
-  onShowContact
+  setShowLogin
 }) => {
   const {
     state: {
@@ -190,11 +194,10 @@ export const ModalDetail = ({
   };
 
   const showPhoneHandle = child => {
-    // if (!authorized) {
-    //   if (!onShowContact()) {
-    //     return;
-    //   }
-    // }
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
 
     child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {
@@ -277,11 +280,10 @@ export const ModalDetail = ({
   };
 
   const onClickPhone = async () => {
-    // if (!authorized) {
-    //   if (!onShowContact()) {
-    //     return;
-    //   }
-    // }
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
 
     if (!phoneDetail) {
       trackingContact(
@@ -331,6 +333,12 @@ export const ModalDetail = ({
     { label: 'Mã tin', field: 'id' }
   ];
 
+  const orgType = detail?.organization?.is_partner
+    ? 'partner'
+    : detail?.organization?.org_level == 3
+    ? 'level3'
+    : '';
+
   const renderDetail = () => (
     <BodyWrapper isButtonFixed={scrollOver}>
       <CloseButton type="button" onClick={onClose}>
@@ -339,23 +347,26 @@ export const ModalDetail = ({
       <DetailHeader>
         <DetailOverview>
           <DetailTitle>{detail.title}</DetailTitle>
-
-          {detail.organization?.name && (
-            <DetailCompany
-              className={`${
-                detail.organization?.org_level == 3 ? 'level3' : ''
-              } `}
-            >
-              <span className="company-name">{detail.organization?.name}</span>
-              {detail.organization?.org_level == 3 && (
-                <img
-                  className="icon-verify"
-                  src="/icons/16/verify-green.svg"
-                  alt=""
-                />
-              )}
-            </DetailCompany>
-          )}
+          <PartnerBadgeWrapper
+            isVerifiedPartner={detail?.organization?.is_partner}
+            orgType={orgType}
+            isListing={true}
+          >
+            {detail.organization?.name && (
+              <DetailCompany className={`${orgType}`}>
+                <span className={`company-name ${orgType}`}>
+                  {detail.organization?.name}
+                </span>
+                {orgType == 'level3' && (
+                  <img
+                    className="icon-verify"
+                    src="/icons/16/verify-green.svg"
+                    alt=""
+                  />
+                )}
+              </DetailCompany>
+            )}
+          </PartnerBadgeWrapper>
 
           <DetailSalary>{detail.price_display}</DetailSalary>
 
@@ -484,7 +495,7 @@ export const ModalDetail = ({
         <div ref={pinnedRef} />
       </DetailHeader>
       <SplitLine heightDesktop={0} heightMobile={0} bgrcolor="transparent" />
-      <DetailBody>
+      <DetailBody className={detail?.suggests?.length > 0 ? 'suggest' : ''}>
         {/* Mobile hiển thị kiểu khác desktop nên k render từ api resp được. */}
         <DetailBodyMain>
           {!detail.allow_apply && !detail.expired_over_30d && (
@@ -596,13 +607,19 @@ export const ModalDetail = ({
             </div>
           ))}
         </BlockTime>
+
+        <ViewBoxSuggest
+          suggests={detail?.suggests}
+          isDesktop={false}
+          isListing={true}
+        />
       </DetailBody>
 
       {detail.is_verify && detail.organization ? (
         <>
           <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
 
-          {detail?.organization?.is_partner && (
+          {orgType == 'partner' && (
             <ContentBoxPartner>
               <PartnerDescriptionCard className="box-partner" />
             </ContentBoxPartner>
