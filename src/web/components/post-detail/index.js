@@ -915,6 +915,7 @@ const PostDetail = ({
 
               {/* Báo cáo vi phạm */}
               <ReportViolation detail={detail || {}} />
+              <ViewBoxSuggest suggests={suggests} isDesktop={false} />
             </JobBodyMain>
           </JobBodyWrapper>
           <SplitLine heightDesktop={16} heightMobile={0} />
@@ -944,7 +945,6 @@ const PostDetail = ({
           jobConfig={jobConfig}
           onAddPosting={onAddPosting}
         />
-        <ViewBoxSuggest suggests={suggests} isDesktop={false} />
       </PostInfoWrapper>
 
       {openApply && (
@@ -1098,7 +1098,7 @@ const ViewBoxSuggest = ({ suggests, isDesktop = true }) => {
     <>
       {suggests?.length > 0 ? (
         <BoxSuggests>
-          <SplitLine heightDesktop={24} heightMobile={8} />
+          <SplitLine heightDesktop={24} heightMobile={2} />
           <div
             className={`box-suggest ${isDesktop ? 'pc-only' : 'mobile-only'}`}
           >

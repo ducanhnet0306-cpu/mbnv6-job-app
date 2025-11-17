@@ -937,6 +937,10 @@ export const BoxSuggests = styled.div`
     ${device.down.lg`
      border-radius: 0px;
    `}
+
+    ${device.down.sm`
+     padding: 24px 0px 0px;
+   `}
     .description {
       font-size: 18px;
       font-weight: 700;
