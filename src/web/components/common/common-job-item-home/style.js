@@ -67,10 +67,16 @@ export const JobCardInfo = styled.div`
   flex-direction: column;
   gap: 12px;
   width: calc(100% - 96px);
-
   ${device.down.md`
     width: calc(100% - 72px);
     gap: 4px;
+
+  `}
+  ${device.down.lg`
+      .icon-verify {
+       margin-left: 4px;
+     }
+
   `}
 `;
 
