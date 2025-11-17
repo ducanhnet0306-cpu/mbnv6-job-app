@@ -131,7 +131,7 @@ const StepForgotPassword = ({ onClose, onSetNewStep }) => {
 
   useEffect(() => {
     let timer = setInterval(() => {
-      const autofillInputs = !!document.querySelector(
+      const autofillInputs = document.querySelectorAll(
         '#forgot-password input:-webkit-autofill'
       );
       const hasAutofill = autofillInputs.length > 0;

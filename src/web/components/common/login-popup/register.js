@@ -229,7 +229,7 @@ const StepRegister = ({ onClose, onResolved, onSetStep }) => {
   useEffect(() => {
     setValue(fields.accepted, true);
     let timer = setInterval(() => {
-      const autofillInputs = !!document.querySelector(
+      const autofillInputs = document.querySelectorAll(
         '#account-register input:-webkit-autofill'
       );
       const hasAutofill = autofillInputs.length > 0;

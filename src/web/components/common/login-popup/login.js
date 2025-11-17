@@ -156,10 +156,10 @@ const StepLogin = ({ onClose, onResolved, onSetStep }) => {
 
   useEffect(() => {
     let timer = setInterval(() => {
-      const autofillInputs = !!document.querySelector(
+      const autofillInputs = document.querySelectorAll(
         '#account-login input:-webkit-autofill'
       );
-      const hasAutofill = autofillInputs.length > 0;
+      const hasAutofill = autofillInputs?.length > 0;
 
       if (hasAutofill !== autoFill) {
         setAutoFill(hasAutofill);
