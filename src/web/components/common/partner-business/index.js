@@ -8,7 +8,7 @@ const PartnerCard = styled.div`
   background-color: #fff8e7;
   border: 1px solid #fad48d;
   border-radius: 8px;
-  gap: 8px;
+  gap: 12px;
 
   .top {
     display: flex;
