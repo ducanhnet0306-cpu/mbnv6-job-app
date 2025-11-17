@@ -44,11 +44,6 @@ const Candidate = props => {
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Candidate detail',
-      page_platform: 'Web'
-    });
     gaPageView('Candidate-Detail', null, self);
   }, []);
 

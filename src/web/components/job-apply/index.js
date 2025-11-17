@@ -183,7 +183,7 @@ const JobApply = ({
       jobseeker_id: data?.user_id ?? null,
       jobseeker_g: data?.gender ?? null,
       jobseeker_a: data?.age ?? null,
-      user_id: self?.id ?? null,
+      user_id: detail?.user_id ?? null,
       post_id: detail?.id ?? null,
       title: detail?.title ?? null,
       jobtype_id: detail?.job_types[0] ?? null,

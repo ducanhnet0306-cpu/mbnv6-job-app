@@ -204,7 +204,8 @@ const JobApplyInfoAI = props => {
     delete applyParams?.districts;
     const res = await jobServices.jobApply(applyParams);
     if (res.success) {
-      pushApplySuccessGA(data);
+      pushApplySuccessGA(data, 'apply_start');
+      pushApplySuccessGA(data, 'apply_success');
       toast.success(res.data.message);
       successCallback();
     } else {

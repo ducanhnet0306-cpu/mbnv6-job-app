@@ -83,6 +83,8 @@ const LoginPopup = ({
       storage.setCache('tokens', tokens);
     }
 
+    getLoginInfo();
+
     const resp = await userServices.getSelf();
     if (resp.success) {
       dispatch({ type: userAction.LOGIN, payload: { self: { ...resp.data } } });
@@ -137,6 +139,16 @@ const LoginPopup = ({
     }
 
     setLoading(false);
+  };
+
+  const getLoginInfo = async () => {
+    const resp = await userServices.getLoginInfo();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_LOGIN_INFO,
+        payload: { loginInfo: { ...resp.data } }
+      });
+    }
   };
 
   const onSetStep = step => {
