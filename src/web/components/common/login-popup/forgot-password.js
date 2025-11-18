@@ -178,7 +178,7 @@ const StepForgotPassword = ({ onClose, onSetNewStep, parentStep }) => {
     return otpServices.send({
       captcha,
       phone: getPhone(),
-      is_register: true
+      is_register: false
     });
   };
 
