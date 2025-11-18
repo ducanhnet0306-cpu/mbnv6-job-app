@@ -100,7 +100,10 @@ const LoginModal = ({ detail, onClose, open }) => {
         const tokens = storage.getCache('tokens') || {};
         const token = tokens[data.phone];
         if (token) {
-          const resp = await userServices.loginLatest({ phone, token });
+          const resp = await userServices.loginLatest({
+            phone: data.phone,
+            token
+          });
           if (resp.success) {
             onLoginSuccess(resp.data.access_token);
             return;

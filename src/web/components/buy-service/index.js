@@ -403,7 +403,7 @@ const BuyService = () => {
             currency: 'VND',
             value: resp?.data?.amount ?? 0,
             customer_type: null,
-            transaction_id: resp?.data?.id,
+            transaction_id: resp?.tran_code ?? null,
             coupon: cart?.coupon ?? null,
             shipping: null,
             tax: null,

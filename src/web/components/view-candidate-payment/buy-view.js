@@ -355,35 +355,31 @@ export const BuyViewModal = ({
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'purchase',
-      user_id: self?.id ?? null,
       ecommerce: {
-        transaction_id: data.id,
-        affiliation: null,
+        currency: 'VND',
+        value: data.amount,
+        customer_type: null,
+        transaction_id: data?.tran_code ?? null,
+        coupon: null,
         tax: null,
         shipping: null,
-        currency: 'VND',
-        value: data.amount / 1000,
-        coupon: null,
-        service_type: 'Mua hồ sơ',
-        discount,
         items: [
           {
             item_id: service.id,
             item_name: 'Mua hồ sơ',
-            item_category: 'Việc làm',
-            item_category2: `${quantity} lượt`,
             affiliation: null,
             coupon: null,
-            currency: 'VND',
+            discount,
             index: 0,
             item_brand: null,
-            price: 0,
-            quantity: data.quantity,
-            discount,
-            location_id: null,
-            item_variant: null,
+            item_category: 'Việc làm',
+            item_category2: `${quantity} lượt`,
             item_list_id: null,
-            item_list_name: null
+            item_list_name: null,
+            item_variant: null,
+            location_id: null,
+            price: 0,
+            quantity: data.quantity
           }
         ]
       }
