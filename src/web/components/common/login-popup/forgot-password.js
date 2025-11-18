@@ -229,9 +229,12 @@ const StepForgotPassword = ({ onClose, onSetNewStep, parentStep }) => {
   };
 
   const handlePasswordSubmit = async data => {
-    const resp = await userServices.changePassword({
+    const tokens = storage.getCache('tokens') || {};
+    const token = tokens[data.phone];
+    const resp = await userServices.changePasswordToken({
       user_phone: data.phone,
-      password: data.password
+      password: data.password,
+      token: token
     });
 
     if (resp.success) {
