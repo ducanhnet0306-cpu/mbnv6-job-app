@@ -18,6 +18,7 @@ import { useState } from 'react';
 
 import Link from 'next/link';
 import { numberWithDots } from '@/utils/common';
+import { useAppContext } from '@/context';
 
 const limitMobile = 6;
 
@@ -35,6 +36,11 @@ const LatestJob = ({
   trackingIds = [],
   typeItem = ''
 }) => {
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
   const [latestJobItems, setLatestJobItems] = useState(() => {
     if (items?.length > 0) {
       return items.map((item, index) => ({
@@ -50,6 +56,7 @@ const LatestJob = ({
     const data = getSelectJobGA(item, categoryConfig);
     dataLayer.push({
       ...data,
+      user_id: self?.id ?? null,
       post_listing
     });
   };

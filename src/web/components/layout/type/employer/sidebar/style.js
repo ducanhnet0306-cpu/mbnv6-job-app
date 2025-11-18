@@ -242,3 +242,19 @@ export const Badge = styled.div`
   color: #ffffff;
   margin-right: 8px;
 `;
+
+export const DepositBadge = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5px 5.5px;
+  height: 16px;
+  background-color: #ef4444;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  text-transform: capitalize;
+  color: var(--state-white);
+  border-radius: 8px;
+`;

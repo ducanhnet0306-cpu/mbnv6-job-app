@@ -58,7 +58,11 @@ const JobApply = ({
   useEffect(() => {
     if (categoryConfig) {
       const data = getDetailListingGA(detail, categoryConfig);
-      dataLayer.push({ event: 'form_view', ...data });
+      dataLayer.push({
+        event: 'form_view',
+        user_id: self?.id ?? null,
+        ...data
+      });
     }
   }, [categoryConfig]);
 
@@ -138,17 +142,25 @@ const JobApply = ({
   const onApplyJob = async data => {
     setLoading(true);
     const jobseeker = await getJobSeeker();
-
     let applyParams = {
       ...data,
       classified_id: detail.id,
       recruiter_id: detail.user_id,
       user_id: self.id
     };
+    if (data?.cities) {
+      applyParams = {
+        ...applyParams,
+        locations: [...data.cities, ...data.districts]
+      };
+    }
+    delete applyParams?.cities;
+    delete applyParams?.districts;
 
     const resp = await jobServices.jobApply(applyParams);
     if (resp.success) {
-      pushApplySuccessGA(data);
+      pushApplyGA(data, 'apply_start');
+      pushApplyGA(data, 'apply_success');
       toast.success(resp.data.message);
       await reloadJobseeker();
       setActive(false);
@@ -165,21 +177,39 @@ const JobApply = ({
   const getJobConfigValue = (key, id) =>
     jobConfig[key]?.find(i => i.id === id)?.name || '';
 
-  const pushApplySuccessGA = data => {
+  const pushApplyGA = (data, event) => {
     const item = {
-      event: 'apply_success',
-      post_id: detail.id,
-      post_category: categoryConfig[detail.category_id]?.name || null,
-      post_category2: categoryConfig[detail.subcategory_id]?.name || null,
-      company_id: detail.business?.user_id || null,
-      company_name: detail.business?.name || null,
-      salary: detail.price_display,
-      location: detail.location,
-      experience: getJobConfigValue('experience', data.experience),
-      study: getJobConfigValue('education', data.education),
-      job_types: categoryConfig[detail.job_types[0]]?.name
+      event: event,
+      jobseeker_id: data?.user_id ?? null,
+      jobseeker_g: data?.gender ?? null,
+      jobseeker_a: data?.age ?? null,
+      user_id: detail?.user_id ?? null,
+      post_id: detail?.id ?? null,
+      title: detail?.title ?? null,
+      jobtype_id: detail?.job_types[0] ?? null,
+      city_id: detail?.city_id ?? null,
+      ward_id: detail?.ward_id ?? null,
+      org_id: detail?.organization ? detail?.organization?.id : null,
+      org_name: detail?.organization ? detail?.organization?.name : null,
+      position: 0,
+      services: [detail.service_id],
+      days: calculateDaysDifference(detail?.service_start),
+      action: 'apply'
     };
     dataLayer.push(item);
+  };
+
+  const calculateDaysDifference = dateString => {
+    const target = new Date(dateString);
+    const now = new Date();
+
+    // Tính chênh lệch milliseconds
+    const diffInMs = now - target;
+
+    // Convert sang ngày
+    const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+
+    return diffInDays;
   };
 
   const onOpenCreateNewInfo = () => {
@@ -199,7 +229,7 @@ const JobApply = ({
           setDataAddPassword={setDataPassword}
           dispatch={dispatch}
           filterConfig={filterConfig}
-          pushApplySuccessGA={pushApplySuccessGA}
+          pushApplySuccessGA={pushApplyGA}
           citiesConfig={citiesConfig}
           setJobseekerStatus={setJobseekerStatus}
           jobseekerStatus={jobseekerStatus}
@@ -239,6 +269,7 @@ const JobApply = ({
           openEditInfo={openEditInfo}
           loading={loading}
           categoryConfig={categoryConfig}
+          citiesConfig={citiesConfig}
         />
       )}
 

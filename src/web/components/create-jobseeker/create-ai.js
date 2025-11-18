@@ -179,7 +179,8 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
 
       if (resp.success) {
         dataLayer.push({
-          event: 'create_profile_success'
+          event: 'create_profile_success',
+          user_id: self?.id ?? null
         });
 
         setAddSuccess(true);
@@ -411,7 +412,8 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
 
   const checkPhoneExist = async phone => {
     dataLayer.push({
-      event: 'verified_phone_number'
+      event: 'verified_phone_number',
+      user_id: self?.id ?? null
     });
     setDisableButton(true);
     const resp = await userServices.checkPhoneExist({ phone });

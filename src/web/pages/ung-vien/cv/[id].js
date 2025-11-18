@@ -8,18 +8,18 @@ import {
   jobseekerServices
 } from '@/services';
 import { seoCandidateDetail } from '@/utils/candidate';
-
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import CandidateDetail from '@/components/candidate-detail';
 import { useRouter } from 'next/router';
+import { gaPageView } from '@/utils/ga-pageview';
 
 const Candidate = props => {
   const { citiesConfig, jobConfig, id } = props;
   const route = useRouter();
   const {
     state: {
-      user: { authorized }
+      user: { authorized, self }
     }
   } = useAppContext();
   const [detailData, setDetailData] = useState({});
@@ -44,11 +44,7 @@ const Candidate = props => {
 
   useEffect(() => {
     window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'page_view',
-      page_type: 'Candidate detail',
-      page_platform: 'Web'
-    });
+    gaPageView('Candidate-Detail', null, self);
   }, []);
 
   const getDetail = async (id, returnData) => {

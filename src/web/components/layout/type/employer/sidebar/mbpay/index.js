@@ -1,12 +1,13 @@
 import {
   Badge,
+  DepositBadge,
   SidebarItemWrapper,
   SidebarItemsContent,
   SidebarItemsWrapper,
   SidebarOptions
 } from '../style';
 import styled from 'styled-components';
-import { numberWithDots } from '@/utils/common';
+import { isAccountHasDeposit, numberWithDots } from '@/utils/common';
 import MBPayRankInfo from './rank-info';
 import { useAppContext } from '@/context';
 
@@ -44,9 +45,10 @@ const LineDash = styled.div`
 const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
   const {
     state: {
-      user: { self }
+      user: { self, loginInfo }
     }
   } = useAppContext();
+  const isDeposit = isAccountHasDeposit(self, loginInfo);
 
   return (
     <SidebarItemsWrapper>
@@ -78,8 +80,14 @@ const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
               <span className="content">{item.name}</span>
             </SidebarItemWrapper>
 
-            {item.code === 'deposit' && self?.has_deposit_reward && (
-              <Badge>Tặng 15%</Badge>
+            {item.code === 'deposit' && (
+              <>
+                {self?.has_deposit_reward ? (
+                  <Badge>Tặng 15%</Badge>
+                ) : (
+                  isDeposit && <DepositBadge>Tặng thêm 50%</DepositBadge>
+                )}
+              </>
             )}
           </SidebarOptions>
         ))}

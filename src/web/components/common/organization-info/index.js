@@ -26,6 +26,13 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
     const url = friendlyOrgUrl(data.name, data.id);
     window.open(url);
   };
+
+  const orgType = data?.is_partner
+    ? 'partner'
+    : data?.org_level == 3
+    ? 'level3'
+    : '';
+
   return (
     <OrganizationWrapper>
       <OrganizationCover>
@@ -37,7 +44,16 @@ const OrganizationInfo = ({ data = {}, jobConfig }) => {
           <img src={data.logo || defaultLogo} alt="" />
         </OrganizationLogo>
         <OrganizationName>
-          <span className="name">{data.name?.toUpperCase()}</span>
+          <span className="name">
+            {data.name?.toUpperCase()}
+            {orgType == 'level3' && (
+              <img
+                className="icon-verify"
+                src="/icons/16/verify-green.svg"
+                alt=""
+              />
+            )}
+          </span>
           <span className="link" onClick={handleToOrganizationDetail}>
             <span>Xem công ty</span>
             <img

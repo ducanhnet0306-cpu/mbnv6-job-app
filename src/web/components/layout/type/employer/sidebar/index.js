@@ -15,33 +15,38 @@ import { MBN_VLN_MAPPINGS } from '@/utils/common';
 import { useRouter } from 'next/router';
 import { classifiedServices } from '@/services';
 import { toast } from 'react-toastify';
+import { useState } from 'react';
+import LoginPopup from '@/components/common/login-popup';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 
 const Sidebar = ({ account, data, authorized, menuConfig }) => {
   const router = useRouter();
+  const [openLogin, setOpenLogin] = useState(false);
+  const [step, setStep] = useState('');
 
   const onClickMenuItem = item => {
     const isMBNPage = Object.keys(MBN_VLN_MAPPINGS).includes(item.code);
+    const mbnUrl = MBN_VLN_MAPPINGS[item.code];
 
     if (item.is_anonymous === false && !authorized) {
-      // Nếu là page của MBN thì cần returnUrl là page hiện tại.
-      if (isMBNPage) {
-        router.push(Resources.mbnPages.login(router.asPath));
-      } else {
-        router.push(Resources.mbnPages.login(item.url));
-      }
+      setOpenLogin(true);
+      setStep('login');
     } else {
       if (isMBNPage) {
-        const mbnUrl = MBN_VLN_MAPPINGS[item.code];
         if (typeof mbnUrl === 'function') {
-          const url = mbnUrl({
-            returnUrl: `${Resources.url.rootUrl}${router.asPath}`
-          });
-          router.push(url);
+          const url = mbnUrl();
+          redirectToMBN(url, authorized, true);
         } else {
-          router.push(mbnUrl);
+          redirectToMBN(mbnUrl, authorized, true);
         }
 
         return;
+      } else {
+        if (item.code == 'change_password') {
+          setOpenLogin(true);
+          setStep('change_password');
+          return;
+        }
       }
 
       router.push(item.url);
@@ -120,6 +125,15 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
           authorized={authorized}
         />
       </SidebarFlex>
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={window.location.href}
+          currentStep={step}
+        />
+      )}
     </SidebarWrapper>
   );
 };

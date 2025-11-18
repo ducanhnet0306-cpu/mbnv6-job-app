@@ -502,16 +502,24 @@ export const WrapperTopLogo = styled.div`
         font-size: 24px;
         color: #000000;
         line-height: 36px;
-        max-height: 160px;
-        text-overflow: ellipsis;
-        -webkit-line-clamp: 3;
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
         text-transform: capitalize;
-        overflow: hidden;
         ${device.down.md`  
           font-size: 15px;
           line-height: 23px;  
+       `}
+      }
+      .icon-verify {
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        background: url('/icons/24/verify-green.svg') center/contain no-repeat;
+        margin-top: 5px;
+        margin-left: 8px;
+        ${device.down.lg`  
+        width: 16px;
+        height: 16px;
+        margin-top: 4px;
+        margin-left: 4px;
        `}
       }
     }
@@ -619,14 +627,11 @@ export const CompanyInfo = styled.div`
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 
   ${device.down.md`
     padding-left: 44px;
-    flex-direction: column;
     gap: 2px;
-    justify-content: flex-end;
-    align-items: flex-start;
     height: 38px;
   `}
 
@@ -641,6 +646,10 @@ export const CompanyInfo = styled.div`
     text-overflow: ellipsis;
     width: 100%;
     overflow-wrap: break-word;
+    position: relative;
+    &.level3 {
+      width: auto;
+    }
 
     ${props =>
       !props.isPartner &&
@@ -656,5 +665,11 @@ export const CompanyInfo = styled.div`
          overflow-wrap: break-word; 
        `}
       `}
+  }
+  .icon-verify {
+    width: 16px;
+    height: 16px;
+    background: url('/icons/16/verify-green.svg') center/contain no-repeat;
+    z-index: 3;
   }
 `;

@@ -127,6 +127,12 @@ const VerifyOrg = ({
     e => e.id == data.org_email_status
   );
 
+  const orgType = data?.org?.is_partner
+    ? 'partner'
+    : data?.org_level == 3
+    ? 'level3'
+    : '';
+
   /**
    * Điều kiện để hiện text Gửi lại link xác thực
    *  + có email api trả về
@@ -227,7 +233,28 @@ const VerifyOrg = ({
                     : 'Chưa xác minh'}
                 </Badge>
               </BadgeWrapper>
-              <OrgName>{data.org.name}</OrgName>
+
+              <OrgName className={orgType}>
+                {orgType == 'partner' ? (
+                  <>
+                    <span className="partner">Đối tác</span>
+                    <span className="line" />
+                    <span> {data.org.name}</span>
+                  </>
+                ) : (
+                  <>
+                    <span> {data.org.name}</span>
+                    {orgType == 'level3' && (
+                      <img
+                        className="icon"
+                        src="/icons/16/verify-green.svg"
+                        alt=""
+                      />
+                    )}
+                  </>
+                )}
+              </OrgName>
+
               <OrgAddress>{data.org.address}</OrgAddress>
             </InfoContent>
           </InfoContentWrapper>

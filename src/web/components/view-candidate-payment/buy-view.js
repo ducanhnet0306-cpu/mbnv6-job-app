@@ -8,6 +8,7 @@ import styled, { css } from 'styled-components';
 import { useRouter } from 'next/router';
 import { device } from '@/styles/break-points';
 import Popup, { PopupType } from '../common/popup';
+import { useAppContext } from '@/context';
 
 const CloseIcon = styled.button`
   background: url('/icons/x-button.svg') center no-repeat;
@@ -254,6 +255,11 @@ export const BuyViewModal = ({
   setQuantity
 }) => {
   const router = useRouter();
+  const {
+    state: {
+      user: { self }
+    }
+  } = useAppContext();
 
   const [services, setServices] = useState([]);
   // displayServices là danh sách service có khuyến mãi.
@@ -282,6 +288,7 @@ export const BuyViewModal = ({
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'add_to_card',
+      user_id: self?.id ?? null,
       ecommerce: {
         currency: 'VND',
         value: 0,
@@ -314,6 +321,7 @@ export const BuyViewModal = ({
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'begin_checkout',
+      user_id: self?.id ?? null,
       ecommerce: {
         currency: 'VND',
         value: 0,
@@ -322,7 +330,7 @@ export const BuyViewModal = ({
         discount,
         items: [
           {
-            item_id: service.id,
+            item_id: service.service_id,
             item_name: 'Mua hồ sơ',
             item_category: 'Việc làm',
             item_category2: `${quantity} lượt`,
@@ -348,22 +356,30 @@ export const BuyViewModal = ({
     dataLayer.push({
       event: 'purchase',
       ecommerce: {
-        transaction_id: data.id,
         currency: 'VND',
-        value: data.amount / 1000,
+        value: data.amount,
+        customer_type: null,
+        transaction_id: data?.tran_code ?? null,
         coupon: null,
-        service_type: 'Mua hồ sơ',
-        discount,
+        tax: null,
+        shipping: null,
         items: [
           {
             item_id: service.id,
             item_name: 'Mua hồ sơ',
+            affiliation: null,
+            coupon: null,
+            discount,
+            index: 0,
+            item_brand: null,
             item_category: 'Việc làm',
             item_category2: `${quantity} lượt`,
-            coupon: null,
+            item_list_id: null,
+            item_list_name: null,
+            item_variant: null,
+            location_id: null,
             price: 0,
-            quantity: data.quantity,
-            discount
+            quantity: data.quantity
           }
         ]
       }

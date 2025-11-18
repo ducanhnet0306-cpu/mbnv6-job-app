@@ -286,7 +286,8 @@ const RenderPhone = ({
 
   const checkPhoneExist = async phone => {
     dataLayer.push({
-      event: 'verified_phone_number'
+      event: 'verified_phone_number',
+      user_id: self?.id ?? null
     });
 
     setDisableButton(true);
@@ -305,7 +306,8 @@ const RenderPhone = ({
           setIsCandidate(resp.data);
         } else {
           dataLayer.push({
-            event: 'verified_phone_number_error'
+            event: 'verified_phone_number_error',
+            user_id: self?.id ?? null
           });
 
           setError('phone', {

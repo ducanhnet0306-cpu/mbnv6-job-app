@@ -78,6 +78,17 @@ export const privateApi = async (path, method, body = null) => {
   return await callApi(path, method, headers, body);
 };
 
+export const privateToken = async (path, method, body = null, accToken) => {
+  const headers = { 'Content-Type': 'application/json' };
+  if (isBrowser) {
+    const token = accToken
+      ? accToken
+      : storage.getCache(Constant.storageKey.token);
+    headers['Authorization'] = `Bearer ${token}`;
+  }
+  return await callApi(path, method, headers, body);
+};
+
 export const uploadApi = async (prefix, body = null) => {
   const headers = {};
   const url = cdnUrlUpload(prefix) + '/' + prefix;

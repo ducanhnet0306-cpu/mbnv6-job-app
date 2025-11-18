@@ -41,7 +41,7 @@ const OrganizationDetail = ({
 }) => {
   const {
     state: {
-      common: { isMobile }
+      user: { self }
     }
   } = useAppContext();
   const router = useRouter();
@@ -64,6 +64,12 @@ const OrganizationDetail = ({
       ?.map(i => getJobConfigValue('org_industries', i))
       .join(', ') || [];
   const defaultLogo = '/images/post/default-logo-business.png';
+
+  const orgType = data?.is_partner
+    ? 'partner'
+    : data?.org_level == 3
+    ? 'level3'
+    : '';
 
   //-------------------------Effects-----------------------------
   useEffect(() => {
@@ -92,6 +98,7 @@ const OrganizationDetail = ({
     const data = getSelectJobGA(item, categoryConfig);
     dataLayer.push({
       ...data,
+      user_id: self?.id ?? null,
       post_listing
     });
   };
@@ -167,7 +174,10 @@ const OrganizationDetail = ({
                 />
               </WrapperLogo>
               <div className="title-content">
-                <h1 className="top-right">{data.name?.toUpperCase()}</h1>
+                <h1 className="top-right">
+                  {data.name?.toUpperCase()}
+                  {orgType == 'level3' && <span className="icon-verify" />}
+                </h1>
               </div>
             </div>
           </WrapperTopLogo>
@@ -259,7 +269,7 @@ const OrganizationDetail = ({
                   <ItemInfo title="Mã số thuế" value={data.tax_code ?? ''} />
                 </GeneralContent>
               </General>
-              {data?.is_partner && <PartnerDescriptionCard />}
+              {orgType == 'partner' && <PartnerDescriptionCard />}
             </OrganizationGeneralInfo>
           </OrganizationContent>
         </OrganizationDetailInfo>

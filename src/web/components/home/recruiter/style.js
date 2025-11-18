@@ -84,16 +84,18 @@ const Avatar = styled.img`
 `;
 
 const RecruiterName = styled.span`
+  display: flex;
+  z-index: 2;
+  position: relative;
   font-size: 14px;
   line-height: 21px;
-  font-weight: 700;
+  font-weight: 600;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
   color: #000000;
-  z-index: 2;
 `;
 
 const RecruiterNameWrapper = styled.div`
@@ -102,7 +104,7 @@ const RecruiterNameWrapper = styled.div`
   flex-direction: column;
   flex: 1;
   gap: 4px;
-  padding: 2px 8px;
+  padding: 4px 8px;
   background-color: #dcf9f7;
   border-radius: 8px;
 
@@ -114,7 +116,6 @@ const RecruiterNameWrapper = styled.div`
     top: 0;
     right: 0;
     bottom: 0;
-
     opacity: 0.4;
     z-index: 1;
     object-fit: cover;
@@ -130,6 +131,9 @@ const RecruiterNameWrapper = styled.div`
     overflow: hidden;
     text-overflow: ellipsis;
     width: 100%;
+    &.level3 {
+      width: calc(100% - 10px);
+    }
   }
 `;
 
@@ -159,19 +163,29 @@ const RecruiterItemFooter = styled.div`
   align-items: center;
 `;
 
-const RecruiterBadge = styled.div`
-  position: relative;
-  background-color: #f26622;
-  border-radius: 6px;
-  padding: 3px 16px;
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 18px;
-  color: #ffffff;
+const LevelContent = styled.div`
+  display: flex;
+  .partner {
+    color: #f85f18;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 21px;
+  }
+  .icon-verify {
+    width: 16px;
+    height: 16px;
+    background: url('/icons/16/verify-green.svg') center/contain no-repeat;
+  }
 `;
 
 export const RecruiterItem = (item = {}) => {
   const [openTooltip, setOpenTooltip] = useState(false);
+
+  const orgType = item?.is_partner
+    ? 'partner'
+    : item?.org_level == 3
+    ? 'level3'
+    : '';
 
   const onActionTooltip = () => {
     setOpenTooltip(!openTooltip);
@@ -188,8 +202,10 @@ export const RecruiterItem = (item = {}) => {
 
         <RecruiterNameWrapper>
           <img className="bg-cover" src="/images/bg-org-card.png" alt="" />
-          <RecruiterName>{item.name.toUpperCase()}</RecruiterName>
-          <span className="field">{item.industries}</span>
+          <RecruiterName className={orgType}>
+            {item.name.toUpperCase()}
+          </RecruiterName>
+          <span className={`field ${orgType}`}>{item.industries}</span>
         </RecruiterNameWrapper>
       </RecruiterItemName>
 
@@ -205,9 +221,10 @@ export const RecruiterItem = (item = {}) => {
           </Link>
         </RecruiterItemJobs>
 
-        {item.is_partner && (
-          <RecruiterBadge onClick={onActionTooltip}>Đối tác</RecruiterBadge>
-        )}
+        <LevelContent>
+          {orgType == 'partner' && <span className="partner">Đối tác</span>}
+          {orgType == 'level3' && <span className="icon-verify" />}
+        </LevelContent>
       </RecruiterItemFooter>
     </RecruiterItemWrapper>
   );

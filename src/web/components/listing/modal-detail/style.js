@@ -41,6 +41,12 @@ export const DetailCompany = styled.div`
     text-overflow: ellipsis;
     width: 100%;
   }
+  &.level3 {
+    justify-content: flex-start;
+    span.company-name {
+      width: auto;
+    }
+  }
 `;
 
 export const BodyWrapper = styled.div`
@@ -161,6 +167,12 @@ export const DetailBody = styled.div`
   flex-direction: column;
   gap: 16px;
   padding: 0 16px 24px;
+
+  ${device.down.lg`
+    &.suggest{
+     padding: 0 16px 0 16px;
+    }
+  `}
 `;
 
 export const DetailBodyMain = styled.div`

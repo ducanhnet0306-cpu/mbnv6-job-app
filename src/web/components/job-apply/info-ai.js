@@ -28,6 +28,7 @@ import {
 } from './style';
 import { ContentAI } from './info-apply/content-ai';
 import { stepApplyJobConfigAI } from './info-apply/data-ai';
+import { LocationModal } from '../common/recruit-ai';
 
 const MessageAddPhoneSuccess = () => {
   return (
@@ -86,6 +87,7 @@ const JobApplyInfoAI = props => {
     names: [],
     disable: false
   });
+  const [openLocation, setOpenLocation] = useState(false);
 
   const {
     state: {
@@ -182,7 +184,7 @@ const JobApplyInfoAI = props => {
   const onApplyJobWithData = async data => {
     const phone = self?.phone ?? getValues('phone');
     const email = getValues('email') ?? '';
-    const applyParams = {
+    let applyParams = {
       ...data,
       classified_id: detail.id,
       recruiter_id: detail.user_id,
@@ -191,9 +193,19 @@ const JobApplyInfoAI = props => {
       phone,
       email
     };
+
+    if (data?.cities) {
+      applyParams = {
+        ...applyParams,
+        locations: [...data.cities, ...data.districts]
+      };
+    }
+    delete applyParams?.cities;
+    delete applyParams?.districts;
     const res = await jobServices.jobApply(applyParams);
     if (res.success) {
-      pushApplySuccessGA(data);
+      pushApplySuccessGA(data, 'apply_start');
+      pushApplySuccessGA(data, 'apply_success');
       toast.success(res.data.message);
       successCallback();
     } else {
@@ -209,7 +221,8 @@ const JobApplyInfoAI = props => {
 
   const checkPhoneExist = async phone => {
     dataLayer.push({
-      event: 'verified_phone_number'
+      event: 'verified_phone_number',
+      user_id: self?.id ?? null
     });
     setDisableButton(true);
     const resp = await userServices.checkPhoneExist({ phone });
@@ -311,6 +324,10 @@ const JobApplyInfoAI = props => {
       }
     }
   };
+  const onOpenLocation = item => {
+    setItemActive(item);
+    setOpenLocation(true);
+  };
 
   return (
     <>
@@ -353,7 +370,7 @@ const JobApplyInfoAI = props => {
                       <div className="content-item" key={ele.id || index}>
                         <h3 className="label">
                           {ele.label}
-                          {ele.is_required && <span>*</span>}
+                          {ele.is_required && <span> *</span>}
                         </h3>
                         <Stack>
                           {ele.items.map(item => (
@@ -381,6 +398,8 @@ const JobApplyInfoAI = props => {
                                 ...disabledItem,
                                 disable: loading
                               }}
+                              citiesConfig={citiesConfig}
+                              onOpenLocation={onOpenLocation}
                             />
                           ))}
                         </Stack>
@@ -489,6 +508,19 @@ const JobApplyInfoAI = props => {
             setOpenDetail(false), onApplyJobWithData(getValues());
           }}
           dataAI={dataAI}
+        />
+      )}
+
+      {openLocation && (
+        <LocationModal
+          citiesConfig={citiesConfig}
+          setOpenCity={setOpenLocation}
+          item={itemActive}
+          control={control}
+          setValue={setValue}
+          getValues={getValues}
+          onClose={() => setOpenLocation(false)}
+          isActive={openLocation}
         />
       )}
 

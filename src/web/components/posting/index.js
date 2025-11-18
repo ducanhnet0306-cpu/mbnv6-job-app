@@ -14,6 +14,7 @@ import { userAction } from '@/context/actions/user-action';
 import dynamic from 'next/dynamic';
 import { PageLoader } from '../common/loader';
 import { useCommon, UseCommonType } from '@/hooks/use-common';
+import { gaPageView } from '@/utils/ga-pageview';
 const ModalContinue = dynamic(() => import('./modal-continue'));
 const UpdateName = dynamic(() => import('./customer/update-name'));
 
@@ -77,12 +78,7 @@ const PostingLayout = props => {
   }, []);
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-      event: 'PageView',
-      pageType: hashPath.id ? 'edit_post' : 'Post',
-      pagePlatform: 'Web'
-    });
+    gaPageView(hashPath.id ? 'Post-Edit' : 'Post', null, self);
     // lấy thông tin Tin đăng
     if (hashPath.id) {
       editClassifiedFunc();

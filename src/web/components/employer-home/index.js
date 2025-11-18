@@ -17,17 +17,24 @@ import {
   UnauthorizeContent,
   UnauthorizeMBPayContent,
   UserInfo,
-  EmployerRankInfo
+  EmployerRankInfo,
+  DepositBadge
 } from './style';
 import { EmployerLogo } from '../common/logo';
 import { Button, ButtonVariant } from '../common/form';
-import { MBN_VLN_MAPPINGS, numberWithDots } from '@/utils/common';
+import {
+  isAccountHasDeposit,
+  MBN_VLN_MAPPINGS,
+  numberWithDots
+} from '@/utils/common';
 import { Constant, Resources } from '@/resources';
 import { classifiedServices, jobServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import { PageLoader, SplitLine } from '../common';
 import { storage } from '@/browser/storage';
 import { toast } from 'react-toastify';
+import LoginPopup from '../common/login-popup';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 
 const UtilityConfig = {
   candidates: { bgImg: '/images/menus/candidates.png' },
@@ -43,13 +50,18 @@ const EmployerHome = ({ menuConfig }) => {
 
   const {
     state: {
-      user: { account, authorized, self, unread },
+      user: { account, authorized, self, unread, loginInfo },
       common: { isMobile }
     },
     dispatch
   } = useAppContext();
 
   const [loading, setLoading] = useState(true);
+  const [openLogin, setOpenLogin] = useState(false);
+  const [step, setStep] = useState('');
+  const [returnUrl, setReturnUrl] = useState('');
+
+  const isDeposit = isAccountHasDeposit(self, loginInfo);
 
   useEffect(() => {
     // Nếu có key (login key) cần chờ valid token xong mới check redirect.
@@ -106,10 +118,18 @@ const EmployerHome = ({ menuConfig }) => {
   };
 
   const onLogin = () => {
-    router.push(Resources.mbnPages.login(router.asPath));
+    setOpenLogin(true);
+    setStep('login');
+    setReturnUrl(window.location.href);
   };
 
   const onAddPosting = async () => {
+    if (!authorized) {
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(Resources.pages.postingFlow);
+      return;
+    }
     const resp = await classifiedServices.postingCheckBlock({ site_id: 3 });
     if (resp.success) {
       router.push(Resources.pages.postingFlow);
@@ -120,27 +140,36 @@ const EmployerHome = ({ menuConfig }) => {
 
   const onClickMenuItem = item => {
     const isMBNPage = Object.keys(MBN_VLN_MAPPINGS).includes(item.code);
+    const mbnUrl = MBN_VLN_MAPPINGS[item.code];
 
     if (item.is_anonymous === false && !authorized) {
-      // Nếu là page của MBN thì cần returnUrl là page hiện tại (/employer).
+      setOpenLogin(true);
+      setStep('login');
       if (isMBNPage) {
-        router.push(Resources.mbnPages.login(router.asPath));
+        if (typeof mbnUrl === 'function') {
+          const url = mbnUrl();
+          setReturnUrl(url);
+        } else {
+          setReturnUrl(mbnUrl);
+        }
       } else {
-        router.push(Resources.mbnPages.login(item.url));
+        setReturnUrl(item.url);
       }
     } else {
       if (isMBNPage) {
-        const mbnUrl = MBN_VLN_MAPPINGS[item.code];
         if (typeof mbnUrl === 'function') {
-          const url = mbnUrl({
-            returnUrl: `${Resources.url.rootUrl}${router.asPath}`
-          });
-          router.push(url);
+          const url = mbnUrl();
+          redirectToMBN(url, authorized, true);
         } else {
-          router.push(mbnUrl);
+          redirectToMBN(mbnUrl, authorized, true);
         }
-
         return;
+      } else {
+        if (item.code == 'change_password') {
+          setOpenLogin(true);
+          setStep('change_password');
+          return;
+        }
       }
 
       router.push(item.url);
@@ -219,8 +248,14 @@ const EmployerHome = ({ menuConfig }) => {
         >
           <img alt="" src={menu.icon_url} />
           <span>{menu.name}</span>
-          {menu.code === 'deposit' && self?.has_deposit_reward && (
-            <div className="sale">Tặng 15%</div>
+          {menu.code === 'deposit' && (
+            <>
+              {self?.has_deposit_reward ? (
+                <div className="sale">Tặng 15%</div>
+              ) : (
+                isDeposit && <DepositBadge>Tặng 50%</DepositBadge>
+              )}
+            </>
           )}
         </div>
       ))}
@@ -261,7 +296,7 @@ const EmployerHome = ({ menuConfig }) => {
     storage.removeCache(Constant.storageKey.posting);
     storage.removeCache(Constant.storageKey.manage_business);
 
-    router.push(Resources.mbnPages.logout(router.asPath));
+    window.location.href = router.asPath;
   };
 
   const renderLogout = menu =>
@@ -313,6 +348,15 @@ const EmployerHome = ({ menuConfig }) => {
       <SplitLine bgrcolor="#fff" heightMobile={authorized ? 40 : 24} />
 
       {renderPersonal()}
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+          currentStep={step}
+        />
+      )}
     </EmployerWrapper>
   );
 };

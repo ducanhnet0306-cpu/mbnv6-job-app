@@ -17,16 +17,22 @@ const PostSidebar = ({
   categoryConfig,
   similars,
   userInfo,
-  jobConfig
+  jobConfig,
+  onAddPosting
 }) => {
   const userAvatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
+  const orgType = detail?.organization?.is_partner
+    ? 'partner'
+    : detail?.organization?.org_level == 3
+    ? 'level3'
+    : '';
   return (
     <PostSidebarWrapper>
       {detail.is_verify && detail.organization ? (
         <>
           <OrganizationInfo data={detail.organization} jobConfig={jobConfig} />
-          {detail?.organization?.is_partner && (
+          {orgType == 'partner' && (
             <PartnerDescriptionCard className="box-partner" />
           )}
         </>
@@ -75,7 +81,9 @@ const PostSidebar = ({
 
       <BannerPosting className="mobile-only">
         <Banner />
-        <Click href={Resources.pages.postingFlow}>Đăng tin miễn phí</Click>
+        <Click href={Resources.pages.postingFlow} onClick={onAddPosting}>
+          Đăng tin miễn phí
+        </Click>
       </BannerPosting>
 
       {similars?.length > 0 && !detail?.expired_over_30d && (

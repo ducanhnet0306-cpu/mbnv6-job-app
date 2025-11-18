@@ -113,6 +113,11 @@ export const InputLocation = ({
   trigger
 }) => {
   const formValue = useWatch({ name: item.name, control }) || [];
+  const formValueDependOn =
+    useWatch({
+      name: item?.dependOn ? [item.dependOn] : [],
+      control
+    }) || [];
 
   const getValidation = () => {
     const validation = {};
@@ -143,14 +148,32 @@ export const InputLocation = ({
     inputValue = values.join(', ');
   }
 
+  const isDisable = item?.dependOn
+    ? formValueDependOn?.[0] && Array.isArray(formValueDependOn[0])
+      ? formValueDependOn.length <= 0
+      : true
+    : false;
+
   return (
     <InputWrapper>
-      <StyledInput error={!!errors[item.name]}>
-        <InputPlaceholder isShow={inputValue != ''} error={!!errors[item.name]}>
+      <StyledInput
+        error={!!errors[item.name]}
+        className={isDisable ? 'disable' : ''}
+      >
+        <InputPlaceholder
+          isShow={inputValue != ''}
+          error={!!errors[item.name]}
+          isDisable={isDisable}
+        >
           {item.label}
           {item.is_required && <span>*</span>}
         </InputPlaceholder>
-        <InputSelect value={inputValue} handleClick={openLocation} arrowDown />
+        <InputSelect
+          value={inputValue}
+          handleClick={openLocation}
+          arrowDown
+          isDisable={isDisable}
+        />
 
         <input {...register(item.name, getValidation())} type="hidden" />
       </StyledInput>
@@ -162,7 +185,7 @@ export const InputLocation = ({
   );
 };
 
-let MAX_ITEMS = 4;
+let MAX_ITEMS = 3;
 export const LocationModal = ({
   item,
   onClose,
@@ -189,6 +212,14 @@ export const LocationModal = ({
   const [districtId, setDistrictId] = useState();
 
   const formValue = useWatch({ name: item.name, control }) || [];
+  const formValueDependOn =
+    useWatch({
+      name: item?.dependOn ? [item.dependOn] : [],
+      control
+    }) || [];
+
+  const fieldValueDepend =
+    formValueDependOn?.[0] && Array.isArray(formValueDependOn[0]);
 
   const router = useRouter();
   const {
@@ -219,23 +250,21 @@ export const LocationModal = ({
   }, [openCity, cities]);
 
   useEffect(() => {
-    if (isActive) {
-      const value = [...formValue];
-      const city = citiesConfig[value[0]];
-      if (value.length > 1) {
+    //set giá trị cho Quận/huyện dự trên Tỉnh/thành
+    if (isActive && item?.dependOn) {
+      if (fieldValueDepend) {
+        const city = citiesConfig[formValueDependOn[0]];
         let districts = [];
         const districtsId = citiesConfig[city.id]?.childs || [];
         districtsId.forEach(districtId => {
           districts.push(citiesConfig[districtId]);
         });
-
+        setOptionsDistricts(districts);
         setListFindDistricts(districts);
-        setSelectedCity(city);
         setOpenDistrict(true);
       }
     }
-  }, [isActive]);
-
+  }, [isActive, formValueDependOn]);
   // TODO: Hiện tại data chưa đúng. Sau này data đúng thì logic chỉ còn là
   // if (city) {
   //   if (formValue.length > 0) {
@@ -269,16 +298,16 @@ export const LocationModal = ({
   }, [formValue, citiesConfig]);
 
   // TODO: Hiện tại data chưa đúng. Sau này data đúng thì MAX_ITEMS luôn luôn = 4
-  useEffect(() => {
-    const city = citiesConfig[formValue[0]];
-    if (formValue.length > 0) {
-      if (city?.parent == 0) {
-        MAX_ITEMS = 4;
-      } else {
-        MAX_ITEMS = 3;
-      }
-    }
-  }, [formValue]);
+  // useEffect(() => {
+  //   const city = citiesConfig[formValue[0]];
+  //   if (formValue.length > 0) {
+  //     if (city?.parent == 0) {
+  //       MAX_ITEMS = 4;
+  //     } else {
+  //       MAX_ITEMS = 3;
+  //     }
+  //   }
+  // }, [formValue]);
 
   useEffect(() => {
     if (selectedCity) {
@@ -322,30 +351,23 @@ export const LocationModal = ({
 
   const onSelectCity = city => {
     if (city.id === 0) {
-      setValue(item.name, [0]);
+      setValue(item.name, [0], { shouldValidate: true });
       onCloseModal();
       return;
     }
 
-    const districts = [];
-    const districtIds = citiesConfig[city.id]?.childs || [];
-    districtIds.forEach(districtId => {
-      districts.push(citiesConfig[districtId]);
-    });
-
-    setOptionsDistricts(districts);
-    setListFindDistricts(districts);
     if (city.id !== selectedCity.id) {
-      setValue(item.name, [city.id]);
+      setValue(item.name, [city.id], { shouldValidate: true });
+      if (item?.fieldAfter) {
+        setValue(item.fieldAfter, '');
+      }
     }
 
-    setOpenDistrict(true);
-    clearErrors(item.name);
-    trigger(item.name);
+    onClose();
   };
 
   const onSelectDistrict = district => {
-    let newValues = [...formValue];
+    let newValues = formValue?.[0] ? [...formValue] : [];
 
     if (!isOverMaxOption || getIsActiveDistrict(district.id)) {
       // step 1: Remove Tỉnh/Thành
@@ -361,12 +383,7 @@ export const LocationModal = ({
         newValues = [...newValues, district.id];
       }
 
-      // step 3: Nếu không còn Quận/Huyện sẽ set lại Tỉnh/Thành
-      if (newValues.length == 0) {
-        newValues.push(selectedCity.id);
-      }
-
-      setValue(item.name, newValues);
+      setValue(item.name, newValues, { shouldValidate: true });
     } else {
       setIsShowTooltip(true);
       setDistrictId(district.id);
@@ -460,23 +477,6 @@ export const LocationModal = ({
         )}
 
         <OptionsWrapper className="mb-scroll-y">
-          {isShowAll && (
-            <>
-              <ListItemWrapper
-                onClick={onClickAll}
-                className={isAll ? 'activated' : 'disabled'}
-              >
-                <ListItem>Tất cả Quận/Huyện</ListItem>
-                <IconActiveAll
-                  isActive={isAll}
-                  isOverMaxOption={isOverMaxOption}
-                />
-              </ListItemWrapper>
-
-              <LineHR />
-            </>
-          )}
-
           {listFindDistricts.map(item => (
             <>
               <ListItemWrapper
@@ -519,15 +519,7 @@ export const LocationModal = ({
         closeWhenClickOutside={false}
         isSubModal={isSubModal}
         width="490px"
-        headerConfig={
-          openDistrict
-            ? {
-                title: 'Quận/huyện',
-                hasBack: true,
-                onBack: () => handleBack()
-              }
-            : { title: 'Tỉnh/thành' }
-        }
+        headerConfig={{ title: item.label }}
         footer={
           openDistrict && (
             <Button

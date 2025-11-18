@@ -2,10 +2,10 @@ import { inboxServices, jobServices } from '@/services';
 import styled, { css } from 'styled-components';
 import { Button, ButtonVariant } from '../form';
 import { useRouter } from 'next/router';
-import { Constant, Resources } from '@/resources';
+import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
-import { useAppContext } from '@/context';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import LoginPopup from '../login-popup';
 
 export const NotifyContainer = styled.div`
   background-color: #fff;
@@ -340,20 +340,10 @@ const EmptyDescription = styled.div`
   }
 `;
 
-const NeedAuthorized = ({ description }) => {
-  const router = useRouter();
-  const {
-    state: {
-      common: { isMobile }
-    }
-  } = useAppContext();
-
+const NeedAuthorized = ({ description, setOpenLogin, setReturnUrl }) => {
   const onLogin = () => {
-    if (isMobile) {
-      location.replace(Resources.mbnPages.login(router.asPath));
-    } else {
-      location.href = Resources.mbnPages.login(router.asPath);
-    }
+    setOpenLogin(true);
+    setReturnUrl(window.location.href);
   };
 
   return (
@@ -399,6 +389,8 @@ export const TabContent = ({
   data
 }) => {
   const isEmpty = !data || data.items?.length === 0;
+  const [openLogin, setOpenLogin] = useState(false);
+  const [returnUrl, setReturnUrl] = useState('');
 
   return (
     <TabContentWrapper active={id === activeTab}>
@@ -429,7 +421,19 @@ export const TabContent = ({
           )}
         </>
       ) : (
-        <NeedAuthorized description={needAuthDescription} />
+        <NeedAuthorized
+          description={needAuthDescription}
+          setOpenLogin={setOpenLogin}
+          setReturnUrl={setReturnUrl}
+        />
+      )}
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+        />
       )}
     </TabContentWrapper>
   );

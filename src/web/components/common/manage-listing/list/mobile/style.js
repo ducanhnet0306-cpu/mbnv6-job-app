@@ -89,7 +89,8 @@ export const ManageListingListMobileItem = ({
   setIsOpenConfirmBox,
   setInfoConfirmBox,
   categoryConfig,
-  setWarningJobType
+  setWarningJobType,
+  setLoading
 }) => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(true);
@@ -194,6 +195,7 @@ export const ManageListingListMobileItem = ({
             setInfoConfirmBox={setInfoConfirmBox}
             categoryConfig={categoryConfig}
             setWarningJobType={setWarningJobType}
+            setLoading={setLoading}
           />
 
           <RenderButtonsPopupClassified

@@ -167,7 +167,7 @@ export const DetailCompany = styled.div`
   display: flex;
   gap: 8px;
   align-items: center;
-  max-width: calc(100% - 28px);
+  max-width: 100%;
 
   img.avatar {
     border: solid 1px #ecedef;
@@ -180,8 +180,20 @@ export const DetailCompany = styled.div`
     font-weight: 500;
     line-height: 18px;
     color: #212325;
+    color: #212325;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
   }
-
+  &.level3 {
+    justify-content: flex-start;
+    span.company-name {
+      width: auto;
+    }
+  }
   ${device.up.lg`
     display: none;
   `}
@@ -334,6 +346,9 @@ export const JobBodyWrapper = styled.div`
   ${device.down.lg`
     padding: 16px 16px 24px;
     border-radius: 0;
+    &.suggest{
+      padding: 16px 16px 0px;
+    }
   `}
 `;
 
@@ -910,4 +925,97 @@ export const Click = styled.a`
     font-size: 12px;
     border-radius: 6px;
   `}
+`;
+
+export const BoxSuggests = styled.div`
+  width: 100%;
+  .box-suggest {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: var(--state-white);
+    ${device.down.lg`
+     border-radius: 0px;
+   `}
+
+    ${device.down.sm`
+     padding: 24px 0px 0px;
+   `}
+    .description {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 27px;
+      ${device.down.md`
+       font-size: 16px;
+       line-height: 24px;
+    `}
+    }
+  }
+
+  ${props =>
+    props.isListing
+      ? css`
+          ${device.down.lg`
+          padding: 0px 16px 24px 16px;
+        `}
+        `
+      : css`
+          ${device.down.md`
+          .box-suggest {
+            padding-bottom:24px;
+            border-bottom: 1px solid #ecedef;
+          }
+        `}
+        `}
+`;
+export const BoxSuggestContent = styled.ul`
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+  list-style-type: none;
+  &.pc-only {
+    max-height: 131px;
+    overflow: hidden;
+  }
+  &.mobile-only {
+    max-height: 278px;
+    overflow: hidden;
+  }
+  li {
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    border-radius: 8px;
+    padding: 6px 8px;
+    background-color: #f2f2f2;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    letter-spacing: 0.1px;
+    &:hover {
+      background-color: var(--cement-lighter);
+    }
+    a {
+      width: 100%;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0.5px;
+      }
+    }
+    &.out-limit {
+      display: none;
+    }
+  }
 `;

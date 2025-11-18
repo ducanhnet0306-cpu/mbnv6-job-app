@@ -1,36 +1,6 @@
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
-const BusinessInfoItem = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: 8px;
-  align-items: center;
-  .partner-badge {
-    min-width: 72px;
-    height: 24px;
-    padding: 3px 0px;
-    background-color: #f26622;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 18px;
-    border-radius: 5.5px;
-    text-align: center;
-    cursor: pointer;
-
-    ${device.down.md`
-      min-width: 60px;
-      padding: 0;
-      height: 18px;
-    `}
-  }
-
-  ${device.down.lg`
-     gap: 4px;
- `}
-`;
-
 const PartnerCard = styled.div`
   display: flex;
   flex-direction: column;
@@ -38,18 +8,29 @@ const PartnerCard = styled.div`
   background-color: #fff8e7;
   border: 1px solid #fad48d;
   border-radius: 8px;
-  gap: 8px;
+  gap: 12px;
 
   .top {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 4px;
-    align-items: flex-start;
+    align-items: center;
+    .badge {
+      color: #f85f18;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+    }
 
     .title {
       font-weight: 700;
       line-height: 24px;
       font-size: 16px;
+    }
+    .line {
+      width: 0.5px;
+      height: 16px;
+      background: #64646d;
     }
   }
 
@@ -72,27 +53,48 @@ const PartnerCard = styled.div`
   `}
 `;
 
-const PartnerBadgeStyle = styled.span`
-  min-width: 72px;
-  padding: 3px 16px;
-  border-radius: 5.5px;
-  background: #f26622;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 18px;
+const BusinessInfoItemNew = styled.div`
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+  .icon-verify {
+    margin-bottom: 2px;
+    background: url(/icons/16/verify-green.svg) center center no-repeat;
+    width: 16px;
+    min-width: 16px;
+    height: 16px;
+  }
+  ${device.down.lg`
+     gap: 0px;
+ `}
+`;
 
-  &.small {
-    ${device.down.md`
-   width: 57px;
-   min-width: 57px;
-   padding: 0 8px;
-  `}
+const ContentPartnerBadge = styled.div`
+  display: flex;
+  align-items: center;
+  min-width: 52.5px;
+  cursor: pointer;
+  color: #f85f18;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+  ${device.down.md`
+      padding: 0;
+      height: 18px;
+      min-width: 55px;
+    `}
+  .line {
+    position: relative;
+    margin-left: 4px;
+    width: 0.5px;
+    height: 16px;
+    background: #64646d;
   }
 `;
 
 const PartnerData = {
-  title: 'Đối tác tuyển dụng',
+  title: 'Tuyển dụng',
   items: [
     {
       id: 1,
@@ -109,18 +111,27 @@ const PartnerData = {
   ]
 };
 
+export const BusinessPartnerBadge = () => {
+  return (
+    <ContentPartnerBadge>
+      Đối tác <span className="line" />
+    </ContentPartnerBadge>
+  );
+};
+
 export const PartnerBadgeWrapper = ({
   children,
   hidePartnerBadge = false,
-  isVerifiedPartner = false
+  isVerifiedPartner = false,
+  orgType = '',
+  isListing = false
 }) => {
   return (
-    <BusinessInfoItem>
-      {!hidePartnerBadge && isVerifiedPartner && (
-        <div className="partner-badge">Đối tác</div>
-      )}
+    <BusinessInfoItemNew>
+      {!hidePartnerBadge && isVerifiedPartner && <BusinessPartnerBadge />}
       {children}
-    </BusinessInfoItem>
+      {orgType == 'level3' && !isListing && <span className="icon-verify" />}
+    </BusinessInfoItemNew>
   );
 };
 
@@ -128,7 +139,8 @@ export const PartnerDescriptionCard = ({ className }) => {
   return (
     <PartnerCard className={className}>
       <div className="top">
-        <PartnerBadge />
+        <div className="badge">Đối tác</div>
+        <span className="line" />
         <h3 className="title">{PartnerData.title}</h3>
       </div>
 
@@ -141,15 +153,5 @@ export const PartnerDescriptionCard = ({ className }) => {
         ))}
       </div>
     </PartnerCard>
-  );
-};
-
-export const PartnerBadge = ({ isSmallSize = false }) => {
-  return (
-    <PartnerBadgeStyle
-      className={`partner-badge-label ${isSmallSize ? 'small' : ''}`}
-    >
-      Đối tác
-    </PartnerBadgeStyle>
   );
 };

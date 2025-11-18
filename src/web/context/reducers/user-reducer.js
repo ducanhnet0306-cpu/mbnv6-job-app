@@ -42,7 +42,7 @@ function userReducer(state = userInitialState, action) {
     }
 
     case userAction.LOGOUT: {
-      return userInitialState;
+      return { ...userInitialState, ...payload, authorized: false };
     }
 
     case userAction.ADD_FAVORITE_CLASSIFIEDS: {

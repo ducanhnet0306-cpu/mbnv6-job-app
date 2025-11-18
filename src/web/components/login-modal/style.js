@@ -2,12 +2,19 @@ import styled, { css } from 'styled-components';
 import { device } from 'styles/break-points';
 
 export const LoginWrapper = styled.div`
+  display: flex;
+  padding: 24px;
   position: relative;
-  padding: 36px;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: space-between;
+  height: 650px;
 
   ${device.down.lg`
     padding: 16px;
     height: 100%;
+    background: url('/images/login/bg-login-mobile.png') center center no-repeat;
+    background-size: cover;
   `}
 `;
 
@@ -97,14 +104,10 @@ export const HeaderMobile = styled.div`
 `;
 
 export const Form = styled.form`
-  margin-top: 32px;
-
   width: 100%;
-  max-width: 316px;
 
   ${device.down.lg`
     margin-top: 4px;
-    max-width: 100%;
   `}
 `;
 
@@ -112,6 +115,10 @@ export const PhoneStep = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
+
+  > div {
+    margin-top: 0;
+  }
 `;
 
 export const InputWrapper = styled.div`
@@ -190,11 +197,14 @@ export const Button = styled.button`
 export const BackButton = styled(Button)`
   border: none;
   background-color: #fff;
-  color: #27272a;
+  font-size: 14px;
+  line-height: 21px;
+  color: #0671ca;
+  margin-top: 24px;
+`;
 
-  &:hover {
-    border: solid 1px #27272a;
-  }
+export const HighlightPhone = styled.span`
+  color: #078959;
 `;
 
 export const PhoneInfo = styled.p`
@@ -209,6 +219,9 @@ export const PhoneInfo = styled.p`
 
 export const OtpWrapper = styled.div`
   margin-top: 16px;
+  .otp-input {
+    justify-content: space-between;
+  }
 
   .label {
     font-size: 14px;
@@ -218,12 +231,6 @@ export const OtpWrapper = styled.div`
 
     margin-bottom: 4px;
   }
-
-  ${device.down.lg`
-    .otp-input {
-      justify-content: space-between;
-    }
-  `}
 `;
 
 export const OTPCountdown = styled.div`
@@ -280,5 +287,177 @@ export const DotWrapper = styled.div`
     top: 479px;
     left: 50%;
     transform: translateX(-50%);
+  `}
+`;
+
+export const PasswordWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  > div {
+    margin-top: 0;
+  }
+`;
+
+export const ForgotPasswordWrapper = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  > span {
+    font-size: 12px;
+    line-height: 18px;
+    color: #64646d;
+    cursor: pointer;
+  }
+  margin-top: 8px !important;
+`;
+
+export const ContentWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+`;
+
+export const Header = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+export const ActionWrapper = styled.div`
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+
+  > span {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  > img {
+    cursor: pointer;
+  }
+`;
+
+export const Title = styled.div`
+  color: #000;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 30px;
+`;
+
+export const SubTitle = styled.div`
+  color: #000;
+  font-size: 14px;
+  line-height: 21px;
+`;
+
+export const ContentForm = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+export const PhoneWrapper = styled(ContentForm)``;
+
+export const LoginByGoogle = styled.div`
+  width: 100%;
+  display: flex;
+  padding: 8px 16px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+
+  > span {
+    color: #212325;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 22px;
+  }
+`;
+
+export const AnotherLogin = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 16px;
+  color: #b1b3b5;
+  margin: 0 73px;
+  hr {
+    flex-grow: 1;
+    border-top: 1px solid #b1b3b5;
+    border-bottom: none;
+    width: 80px;
+  }
+  span {
+    padding: 0 16px;
+  }
+`;
+
+export const FooterWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+export const ContactInfo = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  span {
+    font-size: 14px;
+    line-height: 21px;
+
+    a {
+      color: #0671ca;
+    }
+  }
+`;
+
+export const LogoWrapper = styled.div`
+  display: flex;
+  gap: 46px;
+  align-items: center;
+  justify-content: center;
+
+  > img {
+    cursor: pointer;
+  }
+
+  .mbn {
+    width: 80px;
+    height: 12px;
+  }
+
+  .vln {
+    width: 70px;
+    height: 12px;
+  }
+
+  .mogi {
+    width: 40px;
+    height: 12px;
+  }
+
+  ${device.down.lg`
+    .mbn {
+      width: 93px;
+      height: 16px;
+    }
+
+    .vln {
+      width: 93px;
+      height: 16px;
+    }
+
+    .mogi {
+      width: 48px;
+      height: 16px;
+    }
   `}
 `;

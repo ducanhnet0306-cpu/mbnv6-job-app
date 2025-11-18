@@ -37,7 +37,11 @@ import { TooltipApply, TooltipCopy, WrapperTooltipApply } from '../style';
 import ReportViolation from '@/components/post-detail/report-violation';
 import OrganizationInfo from './organization-info';
 import { getEncryptedPhone } from '@/utils/detail';
-import { PartnerDescriptionCard, SplitLine } from '@/components/common';
+import {
+  PartnerBadgeWrapper,
+  PartnerDescriptionCard,
+  SplitLine
+} from '@/components/common';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { MoreOptions, Option } from '../post/style';
 import {
@@ -64,16 +68,13 @@ export const SidebarDetail = ({
   pushApplyGA,
   onChat,
   pushChatGA,
-  categoryConfig,
   loadingApply,
   refTooltip,
   openTooltip,
   onOpenFormReport,
   jobConfig,
-  isShowPhoneTooltip,
   setIsShowPhoneTooltip,
-  phoneRef,
-  onShowContact
+  setShowLogin
 }) => {
   const {
     state: {
@@ -151,11 +152,10 @@ export const SidebarDetail = ({
   };
 
   const showPhoneHandle = child => {
-    // if (!authorized) {
-    //   if (!onShowContact()) {
-    //     return;
-    //   }
-    // }
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
 
     child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {
@@ -204,19 +204,44 @@ export const SidebarDetail = ({
   };
 
   const pushCallGA = () => {
-    const data = {
-      event: 'click_call',
-      ...getDetailListingGA(detail, categoryConfig)
-    };
-    dataLayer.push(data);
+    dataLayer.push({
+      event: 'apply_success',
+      jobseeker_id: jobseeker?.user_id ?? null,
+      jobseeker_g: jobseeker?.gender ?? null,
+      jobseeker_a: jobseeker?.age ?? null,
+      user_id: self?.id ?? null,
+      post_id: detail?.id ?? null,
+      title: detail?.title ?? null,
+      jobtype_id: detail?.job_types[0] ?? null,
+      city_id: detail?.city_id ?? null,
+      ward_id: detail?.ward_id ?? null,
+      org_id: detail?.organization ? detail?.organization?.id : null,
+      org_name: detail?.organization ? detail?.organization?.name : null,
+      position: 0,
+      services: [detail.service_id],
+      days: calculateDaysDifference(detail?.service_start),
+      action: 'call'
+    });
+  };
+
+  const calculateDaysDifference = dateString => {
+    const target = new Date(dateString);
+    const now = new Date();
+
+    // Tính chênh lệch milliseconds
+    const diffInMs = now - target;
+
+    // Convert sang ngày
+    const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+
+    return diffInDays;
   };
 
   const onClickPhone = async () => {
-    // if (!authorized) {
-    //   if (!onShowContact()) {
-    //     return;
-    //   }
-    // }
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
 
     if (!phoneDetail) {
       trackingContact(
@@ -285,6 +310,12 @@ export const SidebarDetail = ({
     headerRef.current?.clientHeight || 0
   }px)`;
 
+  const orgType = detail?.organization?.is_partner
+    ? 'partner'
+    : detail?.organization?.org_level == 3
+    ? 'level3'
+    : '';
+
   return (
     <SidebarDetailWrapper>
       <DetailHeader ref={headerRef}>
@@ -300,13 +331,18 @@ export const SidebarDetail = ({
           </button>
         </DetailCompany>
 
-        {detail.organization?.name && (
-          <span className="company-name">
-            <Link href={urlLinkOrganization} target="_blank">
-              {detail.organization?.name?.toUpperCase()}
-            </Link>
-          </span>
-        )}
+        <PartnerBadgeWrapper
+          isVerifiedPartner={detail?.organization?.is_partner}
+          orgType={orgType}
+        >
+          {detail.organization?.name && (
+            <span className={`company-name ${orgType}`}>
+              <Link href={urlLinkOrganization} target="_blank">
+                {detail.organization?.name?.toUpperCase()}
+              </Link>
+            </span>
+          )}
+        </PartnerBadgeWrapper>
 
         <DetailSalary>{detail.price_display}</DetailSalary>
 
@@ -556,7 +592,7 @@ export const SidebarDetail = ({
               jobConfig={jobConfig}
             />
           )}
-          {detail?.organization?.is_partner && <PartnerDescriptionCard />}
+          {orgType == 'partner' && <PartnerDescriptionCard />}
         </DetailBodyMain>
 
         {/* {detail.seo_meta?.footer && (

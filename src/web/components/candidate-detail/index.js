@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Breadcrumb, SplitLine } from '../common';
 import {
   CandidateContent,
@@ -7,7 +7,7 @@ import {
   LeftColumn,
   RightColumn
 } from './style';
-import { invoiceServices, recruiterServices } from '@/services';
+import { invoiceServices, recruiterServices, userServices } from '@/services';
 import { BuyViewModal } from '../view-candidate-payment/buy-view';
 import { storage } from '@/browser/storage';
 import { Constant, Resources } from '@/resources';
@@ -20,6 +20,11 @@ import { getCandidateGA } from '@/utils/ga';
 import { AccountNavigator } from '../account/style';
 import ResumeForm from '../common/resume-form';
 import { friendlyCandidateUrl } from '@/utils/candidate';
+import { toast } from 'react-toastify';
+import LoginPopup from '../common/login-popup';
+import { userAction } from '@/context/actions/user-action';
+import { useCountdown } from '@/hooks/use-countdown';
+import { AddPhone, UpdateInfo } from '../candidates-listing/listing/style';
 
 const CandidateDetail = ({
   citiesConfig,
@@ -31,8 +36,10 @@ const CandidateDetail = ({
   const router = useRouter();
   const {
     state: {
-      common: { isMobile }
-    }
+      common: { isMobile },
+      user: { self }
+    },
+    dispatch
   } = useAppContext();
 
   const [openBuyView, setOpenBuyView] = useState(false);
@@ -40,6 +47,14 @@ const CandidateDetail = ({
   const [availableQuantity, setAvailableQuantity] = useState(0);
   const [openPaidInvoiceSuccess, setOpenPaidInvoiceSuccess] = useState(false);
   const [quantity, setQuantity] = useState(5);
+  const [openLogin, setOpenLogin] = useState(false);
+  const [returnUrl, setReturnUrl] = useState('');
+  const [openUpdateInfo, setOpenUpdateInfo] = useState(false);
+  const [openOtp, setOpenOtp] = useState(false);
+  const [phone, setPhone] = useState('');
+
+  const { counter, resetCounter } = useCountdown(0);
+  const refCaptcha = useRef();
 
   useEffect(() => {
     const hash = queryString.parse(location.hash, { parseNumbers: true });
@@ -79,10 +94,15 @@ const CandidateDetail = ({
           setOpenConfirmView(true);
         }
       } else {
-        setOpenBuyView(true);
+        if (hasNoInfo()) {
+          setOpenUpdateInfo(true);
+        } else {
+          setOpenBuyView(true);
+        }
       }
     } else {
-      router.push(Resources.mbnPages.login(router.asPath));
+      setOpenLogin(true);
+      setReturnUrl(window.location.href);
     }
   };
 
@@ -113,12 +133,30 @@ const CandidateDetail = ({
   const trackingViewCandidate = () => {
     dataLayer.push({
       event: 'view_candidate',
+      user_id: self?.id ?? null,
       ...getCandidateGA(detail, citiesConfig)
     });
   };
 
   const onBack = () => {
     router.push(Resources.pages.candidates);
+  };
+
+  const getSelf = async () => {
+    const resp = await userServices.getSelf();
+    if (resp.success) {
+      dispatch({
+        type: userAction.LOGIN,
+        payload: { self: { ...resp.data } }
+      });
+    }
+  };
+
+  const hasNoInfo = () => {
+    if (!self?.full_name || !self?.phone) {
+      return true;
+    }
+    return false;
   };
 
   return (
@@ -154,6 +192,10 @@ const CandidateDetail = ({
               onUnlockCandidate={onUnlockCandidate}
               totalView={availableQuantity}
               isMobile={isMobile}
+              setOpenLogin={setOpenLogin}
+              setReturnUrl={setReturnUrl}
+              setOpenUpdateInfo={setOpenUpdateInfo}
+              hasNoInfo={hasNoInfo}
             />
 
             <RightColumn
@@ -162,7 +204,12 @@ const CandidateDetail = ({
               jobConfig={jobConfig}
             />
           </CandidateContent>
-          {isMobile && <ResumeForm />}
+          {isMobile && (
+            <ResumeForm
+              setOpenLogin={setOpenLogin}
+              setReturnUrl={setReturnUrl}
+            />
+          )}
 
           <SplitLine heightMobile={16} heightDesktop={24} />
         </CandidateDetailWrapper>
@@ -191,6 +238,40 @@ const CandidateDetail = ({
           <PaidInvoiceSuccessModal
             onClose={() => setOpenPaidInvoiceSuccess(false)}
             isMobile={isMobile}
+          />
+        )}
+
+        {openLogin && (
+          <LoginPopup
+            open={openLogin}
+            setOpen={setOpenLogin}
+            returnUrl={returnUrl}
+          />
+        )}
+
+        {hasNoInfo() && openUpdateInfo && (
+          <UpdateInfo
+            open={openUpdateInfo}
+            setOpenOtp={setOpenOtp}
+            setPhone={setPhone}
+            onClose={() => setOpenUpdateInfo(false)}
+            self={self}
+            reloadSelf={getSelf}
+            resetCounter={resetCounter}
+            refCaptcha={refCaptcha}
+          />
+        )}
+
+        {openOtp && (
+          <AddPhone
+            open={openOtp}
+            phone={phone}
+            onClose={() => setOpenOtp(false)}
+            setOpenUpdateInfo={setOpenUpdateInfo}
+            reloadSelf={getSelf}
+            counter={counter}
+            resetCounter={resetCounter}
+            refCaptcha={refCaptcha}
           />
         )}
       </CandidateDetailContainer>

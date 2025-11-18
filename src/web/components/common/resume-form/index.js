@@ -43,13 +43,17 @@ const initialValues = {
   [fieldNames.email]: ''
 };
 
-const ResumeForm = ({ isListing = false, isOpenDetail = false }) => {
+const ResumeForm = ({
+  isListing = false,
+  isOpenDetail = false,
+  setOpenLogin,
+  setReturnUrl
+}) => {
   const router = useRouter();
   const {
     state: {
-      user: { authorized, jobseeker }
-    },
-    dispatch
+      user: { authorized, jobseeker, self }
+    }
   } = useAppContext();
 
   const {
@@ -81,7 +85,8 @@ const ResumeForm = ({ isListing = false, isOpenDetail = false }) => {
     // Chưa login
     if (!authorized) {
       // Điều hướng đến page Tạo hồ sơ
-      onClickCreateJobseeker();
+      setOpenLogin(true);
+      setReturnUrl(`${Resources.pages.createJobseeker}?is_reader=true`);
     } else {
       if (!jobseeker) {
         // Điều hướng đến page Tạo hồ sơ
@@ -95,7 +100,8 @@ const ResumeForm = ({ isListing = false, isOpenDetail = false }) => {
 
   const pushClickCreateProfileGA = () => {
     dataLayer.push({
-      event: 'click_create_profile'
+      event: 'click_create_profile',
+      user_id: self?.id ?? null
     });
   };
 

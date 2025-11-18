@@ -76,7 +76,8 @@ export const Resources = {
     buyServiceJob: id =>
       `${MBNUrl}/dang-tin#classified_id=${id}&is_buy_service=true`,
     listingJob: `${MBNUrl}/viec-lam/viec-tim-nguoi`,
-    wikiUpdateJobType: `https://muaban.net/wiki/thay-doi-danh-muc-va-nganh-nghe-muabannet`
+    wikiUpdateJobType: `https://muaban.net/wiki/thay-doi-danh-muc-va-nganh-nghe-muabannet`,
+    contact: `${MBNUrl}/contact`
   },
   config: {
     FB_APP_ID: process.env.NEXT_PUBLIC_FB_APP_ID,

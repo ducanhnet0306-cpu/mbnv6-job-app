@@ -5,6 +5,7 @@ import {
   BusinessItemInfo,
   BusinessItemWrapper,
   BusinessName,
+  BusinessNameMobile,
   BusinessSubInfo,
   BusinessWrapper,
   ContentNotFound,
@@ -16,6 +17,7 @@ import { BusinessSubtitle } from '../style';
 import { useAppContext } from '@/context';
 import Link from 'next/link';
 import { friendlyOrgUrl } from '@/utils/organization';
+import { PartnerBadgeWrapper } from '@/components/common';
 
 const DEFAULT_LOGO = '/icons/default-logo-org.svg';
 
@@ -65,81 +67,118 @@ const BusinessListing = ({
 
       <BusinessWrapper>
         {data &&
-          data.map(item => (
-            <BusinessItemWrapper key={item.id}>
-              <BusinessItemInfo>
-                <img src={item.logo || DEFAULT_LOGO} alt="logo" />
-                <BusinessInfo>
-                  <Link href={friendlyOrgUrl(item.name, item.id)}>
-                    <BusinessName>
-                      <span className="name">
-                        {item.is_partner && isMobile && (
-                          <span className="partner">Đối tác</span>
-                        )}{' '}
-                        {item.name.toUpperCase()}
-                      </span>
-                      {item.is_partner && !isMobile && (
-                        <span className="partner">Đối tác</span>
+          data.map(item => {
+            const orgType = item?.is_partner
+              ? 'partner'
+              : item?.org_level == 3
+              ? 'level3'
+              : '';
+            return (
+              <BusinessItemWrapper key={item.id}>
+                <BusinessItemInfo>
+                  <img src={item.logo || DEFAULT_LOGO} alt="logo" />
+                  <BusinessInfo>
+                    <Link href={friendlyOrgUrl(item.name, item.id)}>
+                      {!isMobile && (
+                        <PartnerBadgeWrapper
+                          isVerifiedPartner={item?.is_partner}
+                          orgType={orgType}
+                        >
+                          <BusinessName>
+                            <span className="name">
+                              {item.name?.toUpperCase()}
+                            </span>
+                          </BusinessName>
+                        </PartnerBadgeWrapper>
                       )}
-                    </BusinessName>
-                  </Link>
 
-                  <BusinessSubInfo className="pc-only">
-                    <img
-                      src="/icons/org-size-icon.svg"
-                      alt="size"
-                      width={16}
-                      height={16}
-                    />
-                    <span>Quy mô: {item.org_size_name}</span>
-                  </BusinessSubInfo>
-                  <BusinessSubInfo className="pc-only">
-                    <img
-                      src="/icons/location-icon.svg"
-                      alt="address"
-                      width={16}
-                      height={16}
-                    />
-                    <span>Địa chỉ: {item.address}</span>
-                  </BusinessSubInfo>
-                </BusinessInfo>
-              </BusinessItemInfo>
+                      {isMobile && (
+                        <BusinessNameMobile>
+                          {orgType == 'partner' ? (
+                            <>
+                              {item?.is_partner && (
+                                <>
+                                  <span className="partner">Đối tác</span>
+                                  <span className="line" />
+                                </>
+                              )}
+                              {item.name.toUpperCase()}
+                            </>
+                          ) : (
+                            <>
+                              <span className={`title-org ${orgType}`}>
+                                {item.name.toUpperCase()}
+                                {orgType == 'level3' && (
+                                  <img
+                                    className="icon-verify"
+                                    src="/icons/16/verify-green.svg"
+                                    alt=""
+                                  />
+                                )}
+                              </span>
+                            </>
+                          )}
+                        </BusinessNameMobile>
+                      )}
+                    </Link>
 
-              <BusinessSubInfo className="mobile-only">
-                <img
-                  src="/icons/org-size-icon.svg"
-                  alt="size"
-                  width={16}
-                  height={16}
-                />
-                <span>Quy mô: {item.org_size_name}</span>
-              </BusinessSubInfo>
-              <BusinessSubInfo className="mobile-only">
-                <img
-                  src="/icons/location-icon.svg"
-                  alt="address"
-                  width={16}
-                  height={16}
-                />
-                <span>Địa chỉ: {item.address}</span>
-              </BusinessSubInfo>
+                    <BusinessSubInfo className="pc-only">
+                      <img
+                        src="/icons/org-size-icon.svg"
+                        alt="size"
+                        width={16}
+                        height={16}
+                      />
+                      <span>Quy mô: {item.org_size_name}</span>
+                    </BusinessSubInfo>
+                    <BusinessSubInfo className="pc-only">
+                      <img
+                        src="/icons/location-icon.svg"
+                        alt="address"
+                        width={16}
+                        height={16}
+                      />
+                      <span>Địa chỉ: {item.address}</span>
+                    </BusinessSubInfo>
+                  </BusinessInfo>
+                </BusinessItemInfo>
 
-              <BusinessItemBadge>
-                <BusinessBadge>
-                  <img src="/icons/16/job.svg" alt="job" />
-                  <span>
-                    {item.jobs ? `${item.jobs} Công việc` : 'Chưa có tin'}
-                  </span>
-                </BusinessBadge>
-                {item.industry_names &&
-                  item.industry_names.map((industry, index) => (
-                    <BusinessBadge key={index}>
-                      <span>{industry}</span>
-                    </BusinessBadge>
-                  ))}
-              </BusinessItemBadge>
-            </BusinessItemWrapper>
-          ))}
+                <BusinessSubInfo className="mobile-only">
+                  <img
+                    src="/icons/org-size-icon.svg"
+                    alt="size"
+                    width={16}
+                    height={16}
+                  />
+                  <span>Quy mô: {item.org_size_name}</span>
+                </BusinessSubInfo>
+                <BusinessSubInfo className="mobile-only">
+                  <img
+                    src="/icons/location-icon.svg"
+                    alt="address"
+                    width={16}
+                    height={16}
+                  />
+                  <span>Địa chỉ: {item.address}</span>
+                </BusinessSubInfo>
+
+                <BusinessItemBadge>
+                  <BusinessBadge>
+                    <img src="/icons/16/job.svg" alt="job" />
+                    <span>
+                      {item.jobs ? `${item.jobs} Công việc` : 'Chưa có tin'}
+                    </span>
+                  </BusinessBadge>
+                  {item.industry_names &&
+                    item.industry_names.map((industry, index) => (
+                      <BusinessBadge key={index}>
+                        <span>{industry}</span>
+                      </BusinessBadge>
+                    ))}
+                </BusinessItemBadge>
+              </BusinessItemWrapper>
+            );
+          })}
 
         {pagination.totalRows > params.limit && (
           <PaginationWrapper>
