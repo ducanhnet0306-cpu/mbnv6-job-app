@@ -229,11 +229,9 @@ const StepForgotPassword = ({ onClose, onSetNewStep, parentStep }) => {
   };
 
   const handlePasswordSubmit = async data => {
-    const resp = await userServices.resetPassword({
-      phone: data.phone,
-      password: data.password,
-      otp: dataOtp.otp,
-      otp_verify: dataOtp.otp_verify
+    const resp = await userServices.changePassword({
+      user_phone: data.phone,
+      password: data.password
     });
 
     if (resp.success) {
