@@ -149,38 +149,30 @@ const PopupDescribe = ({
     dataLayer.push({
       event: 'purchase',
       ecommerce: {
-        transaction_id: invoice.code,
-        affiliation: null,
+        currency: 'VND',
         value: invoice.amount / 1000,
+        customer_type: null,
+        transaction_id: invoice.code,
+        coupon: null,
         tax: null,
         shipping: null,
-        currency: 'VND',
-        coupon: '',
-        service_type: Constant.upService.name, // Cannot null or not set, need to use this value to differentiate orders
-        current_service: getServiceName(classified.service_id), // Cannot null or not set, need to use this value to differentiate orders
-        user_id: self?.id ?? null,
-        user_type: RankInfo[loyalty?.loyalty_id]?.title || '',
-        discount,
-        number_of_push_posting: 1,
-        number_of_day_push_posting: 1,
         items: [
           {
             item_id: Constant.upService.id,
             item_name: Constant.upService.name,
             affiliation: null,
-            coupon: '',
-            currency: 'VND',
+            coupon: null,
+            discount,
             index: 0,
+            item_brand: null,
             item_category: categoryConfig[classified.category_id]?.name,
             item_category2: categoryConfig[classified.subcategory_id]?.name,
-            item_variant: null,
-            item_brand: null,
-            discount,
             item_list_id: null,
             item_list_name: null,
+            item_variant: null,
+            location_id: null,
             price: invoice.amount,
-            quantity: 1,
-            location_id: null
+            quantity: 1
           }
         ]
       }

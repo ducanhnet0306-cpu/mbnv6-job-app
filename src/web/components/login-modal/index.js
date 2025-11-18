@@ -100,7 +100,10 @@ const LoginModal = ({ detail, onClose, open }) => {
         const tokens = storage.getCache('tokens') || {};
         const token = tokens[data.phone];
         if (token) {
-          const resp = await userServices.loginLatest({ phone, token });
+          const resp = await userServices.loginLatest({
+            phone: data.phone,
+            token
+          });
           if (resp.success) {
             onLoginSuccess(resp.data.access_token);
             return;
@@ -174,11 +177,9 @@ const LoginModal = ({ detail, onClose, open }) => {
   };
 
   const onUpdatePassword = async data => {
-    const resp = await userServices.resetPassword({
-      phone: data.phone,
-      password: data.password,
-      otp: dataOtp.otp,
-      otp_verify: dataOtp.otp_verify
+    const resp = await userServices.changePassword({
+      user_phone: data.phone,
+      password: data.password
     });
 
     if (resp.success) {
@@ -195,9 +196,7 @@ const LoginModal = ({ detail, onClose, open }) => {
     const res = await otpServices.send({
       captcha,
       phone: data.phone,
-      is_register: true,
-      is_candidate: false,
-      is_reader: true
+      is_register: true
     });
     if (res.success) {
       setStep(Step.otp);

@@ -79,12 +79,15 @@ export const privateApi = async (path, method, body = null) => {
 };
 
 export const privateToken = async (path, method, body = null, accToken) => {
+  console.log('body: ', body);
   const headers = { 'Content-Type': 'application/json' };
   if (isBrowser) {
     const token = accToken
       ? accToken
       : storage.getCache(Constant.storageKey.token);
+    console.log('token: ', token);
     headers['Authorization'] = `Bearer ${token}`;
+    console.log('headers: ', headers);
   }
   return await callApi(path, method, headers, body);
 };

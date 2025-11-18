@@ -88,14 +88,15 @@ const titles = {
   success: ''
 };
 
-const StepForgotPassword = ({ onClose, onSetNewStep }) => {
+const StepForgotPassword = ({ onClose, onSetNewStep, parentStep }) => {
   const [stepChild, setStepChild] = useState(steps.phone);
   const [dataOtp, setDataOtp] = useState({});
   const [autoFill, setAutoFill] = useState(false);
   const refReCaptcha = useRef();
   const {
     state: {
-      user: { authorized, self }
+      user: { authorized, self },
+      common: { isMobile }
     },
     dispatch
   } = useAppContext();
@@ -112,22 +113,12 @@ const StepForgotPassword = ({ onClose, onSetNewStep }) => {
     formState: { errors, isSubmitting }
   } = useForm({ mode: 'onBlur' });
 
-  const stepPhone = stepChild === steps.phone;
-  const stepPassword = stepChild === steps.password;
-
   useEffect(() => {
     if (self?.id > 0 && authorized) {
       getSelf();
       onClose();
     }
   }, [self]);
-
-  useEffect(() => {
-    try {
-      if (stepPhone) setFocus(fields.phone);
-      if (stepPassword) setFocus(fields.password);
-    } catch {}
-  }, [stepChild]);
 
   useEffect(() => {
     let timer = setInterval(() => {
@@ -156,10 +147,19 @@ const StepForgotPassword = ({ onClose, onSetNewStep }) => {
         }
       });
     }, 200);
+    if (!isMobile) {
+      setFocus(fields.phone);
+    }
     return () => {
       clearInterval(timer);
     };
-  }, []);
+  }, [autoFill]);
+
+  useEffect(() => {
+    if (!isMobile) {
+      setFocus(fields.phone);
+    }
+  }, [parentStep]);
 
   const getPhone = () => getValues(fields.phone);
 
@@ -178,7 +178,7 @@ const StepForgotPassword = ({ onClose, onSetNewStep }) => {
     return otpServices.send({
       captcha,
       phone: getPhone(),
-      is_register: false
+      is_register: true
     });
   };
 
@@ -229,11 +229,9 @@ const StepForgotPassword = ({ onClose, onSetNewStep }) => {
   };
 
   const handlePasswordSubmit = async data => {
-    const resp = await userServices.resetPassword({
-      phone: data.phone,
-      password: data.password,
-      otp: dataOtp.otp,
-      otp_verify: dataOtp.otp_verify
+    const resp = await userServices.changePassword({
+      user_phone: data.phone,
+      password: data.password
     });
 
     if (resp.success) {

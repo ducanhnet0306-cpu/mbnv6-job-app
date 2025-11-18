@@ -132,7 +132,7 @@ const fields = {
   apiError: 'apiError'
 };
 
-const StepLogin = ({ onClose, onResolved, onSetStep }) => {
+const StepLogin = ({ onClose, onResolved, onSetStep, parentStep }) => {
   const [step, setStep] = useState(steps.phone);
   const [autoFill, setAutoFill] = useState(false);
 
@@ -150,7 +150,8 @@ const StepLogin = ({ onClose, onResolved, onSetStep }) => {
   const refCaptcha = useRef();
   const {
     state: {
-      user: { authorized }
+      user: { authorized },
+      common: { isMobile }
     }
   } = useAppContext();
 
@@ -181,10 +182,19 @@ const StepLogin = ({ onClose, onResolved, onSetStep }) => {
         }
       });
     }, 200);
+    if (!isMobile) {
+      setFocus(fields.phone);
+    }
     return () => {
       clearInterval(timer);
     };
-  }, []);
+  }, [autoFill]);
+
+  useEffect(() => {
+    if (!isMobile) {
+      setFocus(fields.phone);
+    }
+  }, [parentStep]);
 
   const getPhone = () => getValues(fields.phone);
 
