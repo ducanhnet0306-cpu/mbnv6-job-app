@@ -333,11 +333,10 @@ const PostDetail = ({
   };
 
   const showPhoneHandle = child => {
-    // if (!authorized) {
-    //   if (!onShowContact()) {
-    //     return;
-    //   }
-    // }
+    if (!authorized) {
+      setShowLogin(true);
+      return;
+    }
 
     child.querySelectorAll('span').forEach(async item => {
       if (item.dataset.phone) {

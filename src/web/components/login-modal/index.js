@@ -195,9 +195,7 @@ const LoginModal = ({ detail, onClose, open }) => {
     const res = await otpServices.send({
       captcha,
       phone: data.phone,
-      is_register: true,
-      is_candidate: false,
-      is_reader: true
+      is_register: true
     });
     if (res.success) {
       setStep(Step.otp);

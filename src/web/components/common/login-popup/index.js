@@ -163,6 +163,7 @@ const LoginPopup = ({
             onClose={() => setOpen(false)}
             onResolved={onResolvedHandler}
             onSetStep={onSetStep}
+            parentStep={step}
           />
         );
       case 'forgot_password':
@@ -170,6 +171,7 @@ const LoginPopup = ({
           <StepForgotPassword
             onClose={() => setOpen(false)}
             onSetNewStep={onSetStep}
+            parentStep={step}
           />
         );
       case 'register':
@@ -178,6 +180,7 @@ const LoginPopup = ({
             onClose={() => setOpen(false)}
             onResolved={onResolvedHandler}
             onSetStep={onSetStep}
+            parentStep={step}
           />
         );
       case 'change_password':

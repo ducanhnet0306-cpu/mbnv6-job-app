@@ -201,7 +201,7 @@ const roleOptions = [
   { id: 2, name: 'Người tìm việc', userRole: 'jobseeker' }
 ];
 
-const StepRegister = ({ onClose, onResolved, onSetStep }) => {
+const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
   const [step, setStep] = useState(steps.phone);
   const [autoFill, setAutoFill] = useState(false);
   const [dataOtp, setDataOtp] = useState({ otp: '' });
@@ -210,7 +210,8 @@ const StepRegister = ({ onClose, onResolved, onSetStep }) => {
   const router = useRouter();
   const {
     state: {
-      user: { authorized }
+      user: { authorized },
+      common: { isMobile }
     }
   } = useAppContext();
 
@@ -254,16 +255,19 @@ const StepRegister = ({ onClose, onResolved, onSetStep }) => {
         }
       });
     }, 200);
+    if (!isMobile) {
+      setFocus(fields.phone);
+    }
     return () => {
       if (timer) clearInterval(timer);
     };
-  }, []);
+  }, [autoFill]);
 
   useEffect(() => {
-    try {
+    if (!isMobile) {
       setFocus(fields.phone);
-    } catch {}
-  }, [router]);
+    }
+  }, [parentStep]);
 
   useEffect(() => {
     if (phone) {
