@@ -44,6 +44,8 @@ export const userServices = {
     privateApi(`/identity/v1/users/email/verify`, method.put, p),
   changePassword: p =>
     privateApi(`/identity/v1/users/change-password`, method.put, p),
+  changePasswordToken: p =>
+    privateToken(`/identity/v1/users/change-password`, method.put, p, p.token),
   tokenRequest: () =>
     privateApi('/identity/v1/users/token-request', method.post, {})
 };

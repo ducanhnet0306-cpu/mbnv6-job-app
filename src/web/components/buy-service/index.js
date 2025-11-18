@@ -362,40 +362,29 @@ const BuyService = () => {
     cart?.items.forEach(item => {
       items.push({
         item_id: item.service_id,
-        service_type: item.service_type,
-        item_variant: `${item.quantity} ngày`,
-        discount: `${item.discount}%`,
-        item_list_id: null,
-        item_list_name: getServiceName(item.service_id),
-        quantity: item.quantity ?? null,
-        price: item.amount ?? null,
         item_name: null,
         affiliation: null,
-        currency: 'VND',
-        coupon: null,
-        index: 0,
+        coupon: cart?.coupon ?? null,
+        discount: `${item.discount}%`,
+        index: null,
         item_brand: null,
         item_category: null,
-        item_variant: null,
-        location_id: null
+        item_list_id: null,
+        item_list_name: getServiceName(item.service_id),
+        item_variant: `${item.quantity} ngày`,
+        location_id: null,
+        price: item.amount ?? null,
+        quantity: item.quantity ?? null
       });
     });
 
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
-      event: 'purchase',
+      event: 'begin_checkout',
       ecommerce: {
-        transaction_id: null,
-        value: cart?.total / 1000 ?? 0,
         currency: 'VND',
+        value: cart?.total ?? 0,
         coupon: cart?.coupon ?? null,
-        service_type: 'Mua dịch vụ giỏ hàng',
-        user_id: classified.user_id ?? self.id ?? null,
-        user_type: RankInfo[loyalty?.loyalty_id]?.title || '',
-        discount: `${cart?.discount_amount}`,
-        affiliation: null,
-        tax: null,
-        shipping: null,
         items: items
       }
     });
@@ -406,6 +395,21 @@ const BuyService = () => {
         getAccount();
         setBuySuccess(true);
         setCart(DEFAULT_CART);
+
+        dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
+        dataLayer.push({
+          event: 'purchase',
+          ecommerce: {
+            currency: 'VND',
+            value: resp?.data?.amount ?? 0,
+            customer_type: null,
+            transaction_id: resp?.tran_code ?? null,
+            coupon: cart?.coupon ?? null,
+            shipping: null,
+            tax: null,
+            items: items
+          }
+        });
       } else {
         await processBuyServiceError(resp.data);
       }

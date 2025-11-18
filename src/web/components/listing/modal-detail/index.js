@@ -607,12 +607,6 @@ export const ModalDetail = ({
             </div>
           ))}
         </BlockTime>
-
-        <ViewBoxSuggest
-          suggests={detail?.suggests}
-          isDesktop={false}
-          isListing={true}
-        />
       </DetailBody>
 
       {detail.is_verify && detail.organization ? (
@@ -670,6 +664,11 @@ export const ModalDetail = ({
           openWithContent={onOpenFormReport}
         />
       </WarningContainer>
+      <ViewBoxSuggest
+        suggests={detail?.suggests}
+        isDesktop={false}
+        isListing={true}
+      />
       {/* {detail.seo_meta?.footer && (
         <WarningContainer>
           <PostDetailWarning data={detail.seo_meta.footer} />

@@ -959,11 +959,8 @@ export const BoxSuggests = styled.div`
     props.isListing
       ? css`
           ${device.down.lg`
-          padding-top: 8px;
-        .box-suggest {
-         padding: 0px 0 24px 0;
-        }
-      `}
+          padding: 0px 16px 24px 16px;
+        `}
         `
       : css`
           ${device.down.md`
