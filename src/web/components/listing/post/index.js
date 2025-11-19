@@ -204,11 +204,6 @@ const ListingPosting = ({
     }
   };
 
-  const viewJobGA = detail => {
-    const data = gaViewJob(detail, categoryConfig);
-    dataLayer.push({ ...data, user_id: self?.id ?? null });
-  };
-
   const showDetail = async id => {
     setLoadingDetail(true);
 
@@ -216,7 +211,7 @@ const ListingPosting = ({
     if (resp.success) {
       setDetail(resp.data);
       trackingView(id, resp.data?.user_id);
-      viewJobGA(resp.data, categoryConfig);
+      gaViewJob(resp.data, categoryConfig);
 
       setOpenTooltip(
         isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)
