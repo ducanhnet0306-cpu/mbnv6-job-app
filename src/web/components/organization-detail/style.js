@@ -671,5 +671,6 @@ export const CompanyInfo = styled.div`
     height: 16px;
     background: url('/icons/16/verify-green.svg') center/contain no-repeat;
     z-index: 3;
+    min-width: 16px;
   }
 `;
