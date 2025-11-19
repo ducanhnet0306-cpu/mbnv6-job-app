@@ -473,7 +473,7 @@ export const BuyViewModal = ({
             item_name: 'Mua hồ sơ',
             affiliation: null,
             coupon: null,
-            discount,
+            discount: 0,
             index: 0,
             item_brand: null,
             item_category: 'Việc làm',
