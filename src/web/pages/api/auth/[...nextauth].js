@@ -125,7 +125,7 @@ export default async function auth(req, res) {
           return url;
         }
 
-        return process.env.NEXT_PUBLIC_LOGIN_PAGE;
+        return process.env.NEXT_PUBLIC_BASE_PATH;
       }
       // async redirect({ url, baseUrl }) { return baseUrl },
       // async session({ session, token, user }) {
