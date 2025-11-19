@@ -48,7 +48,7 @@ const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
       user: { self, loginInfo }
     }
   } = useAppContext();
-  const isDeposit = isAccountHasDeposit(self, loginInfo);
+  const isDeposit = isAccountHasDeposit(loginInfo);
 
   return (
     <SidebarItemsWrapper>

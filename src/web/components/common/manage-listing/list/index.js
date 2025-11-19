@@ -68,9 +68,9 @@ const ManageListingList = ({
   }, [authorized, location.hash]);
 
   useEffect(() => {
-    const isDeposit = isAccountHasDeposit(self, loginInfo);
+    const isDeposit = isAccountHasDeposit(loginInfo);
     setShowBoxPromotion(isDeposit);
-  }, [self, loginInfo]);
+  }, [loginInfo]);
 
   const openModalUpJob = async (classified_id, action) => {
     const resp = await manageServices.getClassifieds({

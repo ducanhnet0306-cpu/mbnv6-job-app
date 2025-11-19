@@ -179,17 +179,33 @@ const LoginModal = ({ detail, onClose, open }) => {
   const onUpdatePassword = async data => {
     const tokens = storage.getCache('tokens') || {};
     const token = tokens[data.phone];
-    const resp = await userServices.changePasswordToken({
-      user_phone: data.phone,
-      password: data.password,
-      token: token
-    });
+    if (token) {
+      const resp = await userServices.changePasswordToken({
+        user_phone: data.phone,
+        password: data.password,
+        token: token
+      });
 
-    if (resp.success) {
-      toast.success('Cập nhật mật khẩu thành công');
-      setStep(Step.phone);
+      if (resp.success) {
+        toast.success('Cập nhật mật khẩu thành công');
+        setStep(Step.phone);
+      } else {
+        toast.error(resp.error.message);
+      }
     } else {
-      toast.error(resp.error.message);
+      const resp = await userServices.resetPassword({
+        phone: data.phone,
+        password: data.password,
+        otp: dataOtp.otp,
+        otp_verify: dataOtp.otp_verify
+      });
+
+      if (resp.success) {
+        toast.success('Cập nhật mật khẩu thành công');
+        setStep(Step.phone);
+      } else {
+        toast.error(resp.error.message);
+      }
     }
   };
 

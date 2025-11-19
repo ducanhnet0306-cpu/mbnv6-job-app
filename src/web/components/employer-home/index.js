@@ -61,7 +61,7 @@ const EmployerHome = ({ menuConfig }) => {
   const [step, setStep] = useState('');
   const [returnUrl, setReturnUrl] = useState('');
 
-  const isDeposit = isAccountHasDeposit(self, loginInfo);
+  const isDeposit = isAccountHasDeposit(loginInfo);
 
   useEffect(() => {
     // Nếu có key (login key) cần chờ valid token xong mới check redirect.
