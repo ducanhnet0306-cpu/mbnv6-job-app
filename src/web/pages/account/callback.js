@@ -5,7 +5,7 @@ import { Constant } from '@/resources';
 import { jobseekerServices, userServices } from '@/services';
 import Cookies from 'js-cookie';
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useEffect } from 'react';
 
 const Callback = () => {
   const router = useRouter();
