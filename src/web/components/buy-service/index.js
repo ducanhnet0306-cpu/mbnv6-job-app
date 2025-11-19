@@ -384,7 +384,11 @@ const BuyService = () => {
       ecommerce: {
         currency: 'VND',
         value: cart?.total ?? 0,
+        customer_type: null,
+        transaction_id: null,
         coupon: cart?.coupon ?? null,
+        shipping: null,
+        tax: null,
         items: items
       }
     });

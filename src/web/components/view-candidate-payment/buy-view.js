@@ -456,6 +456,38 @@ export const BuyViewModal = ({
       service_date: new Date(),
       description: 'Mua lượt xem hồ sơ ứng viên'
     };
+
+    dataLayer.push({
+      event: 'begin_checkout',
+      ecommerce: {
+        currency: 'VND',
+        value: result?.totalPrice ?? 0,
+        customer_type: null,
+        transaction_id: null,
+        coupon: null,
+        tax: null,
+        shipping: null,
+        items: [
+          {
+            item_id: body.service_id,
+            item_name: 'Mua hồ sơ',
+            affiliation: null,
+            coupon: null,
+            discount,
+            index: 0,
+            item_brand: null,
+            item_category: 'Việc làm',
+            item_category2: `${quantity} lượt`,
+            item_list_id: null,
+            item_list_name: null,
+            item_variant: null,
+            location_id: null,
+            price: 0,
+            quantity: quantity
+          }
+        ]
+      }
+    });
     const resp = await jobServices.buyJob(body);
     if (resp.success) {
       const paymentResult = resp.data;
