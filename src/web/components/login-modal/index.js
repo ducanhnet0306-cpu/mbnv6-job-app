@@ -30,7 +30,12 @@ import { useRef, useState } from 'react';
 import OTPInput from 'components/common/otp-input';
 import GoogleRecaptcha from 'components/common/captcha/google-recaptcha';
 import { toast } from 'react-toastify';
-import { jobseekerServices, otpServices, userServices } from '@/services';
+import {
+  inboxServices,
+  jobseekerServices,
+  otpServices,
+  userServices
+} from '@/services';
 import { useCountdown } from '@/hooks/use-countdown';
 import { userAction } from '@/context/actions/user-action';
 import { useAppContext } from '@/context';
@@ -179,17 +184,33 @@ const LoginModal = ({ detail, onClose, open }) => {
   const onUpdatePassword = async data => {
     const tokens = storage.getCache('tokens') || {};
     const token = tokens[data.phone];
-    const resp = await userServices.changePasswordToken({
-      user_phone: data.phone,
-      password: data.password,
-      token: token
-    });
+    if (token) {
+      const resp = await userServices.changePasswordToken({
+        user_phone: data.phone,
+        password: data.password,
+        token: token
+      });
 
-    if (resp.success) {
-      toast.success('Cập nhật mật khẩu thành công');
-      setStep(Step.phone);
+      if (resp.success) {
+        toast.success('Cập nhật mật khẩu thành công');
+        setStep(Step.phone);
+      } else {
+        toast.error(resp.error.message);
+      }
     } else {
-      toast.error(resp.error.message);
+      const resp = await userServices.resetPassword({
+        phone: data.phone,
+        password: data.password,
+        otp: dataOtp.otp,
+        otp_verify: dataOtp.otp_verify
+      });
+
+      if (resp.success) {
+        toast.success('Cập nhật mật khẩu thành công');
+        setStep(Step.phone);
+      } else {
+        toast.error(resp.error.message);
+      }
     }
   };
 
@@ -284,6 +305,8 @@ const LoginModal = ({ detail, onClose, open }) => {
     storage.setCache(Constant.storageKey.token, token);
     getSelf();
     getJobSeeker();
+    getLoginInfo();
+    getUnreadInboxesAuthorized();
     trackingContact(
       detail.id,
       detail.user_id,
@@ -311,6 +334,40 @@ const LoginModal = ({ detail, onClose, open }) => {
         payload: { data: { ...resp.data } }
       });
     }
+  };
+
+  const getLoginInfo = async () => {
+    const resp = await userServices.getLoginInfo();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_LOGIN_INFO,
+        payload: { loginInfo: { ...resp.data } }
+      });
+    }
+  };
+
+  const getUnreadInboxesAuthorized = async () => {
+    const resp = await inboxServices.getLatestPrivateInboxes();
+
+    if (resp.success) {
+      dispatchUnreadInbox(resp.data.total_unreads);
+      actionUpdateInbox(resp.data);
+      dispatchSetInboxes(resp.data);
+    }
+  };
+  const dispatchUnreadInbox = unread => {
+    dispatch({ type: userAction.SET_UNREAD_INBOX, payload: { unread } });
+  };
+  const actionUpdateInbox = items => {
+    const { candidate, common } = items;
+    const hasNew = common?.has_new || candidate?.has_new || false;
+    dispatch({
+      type: userAction.SET_HAS_NEW_INBOX,
+      payload: { hasNewInbox: hasNew }
+    });
+  };
+  const dispatchSetInboxes = data => {
+    dispatch({ type: userAction.SET_INBOXES, payload: data });
   };
 
   const loginSocial = async provider => {
