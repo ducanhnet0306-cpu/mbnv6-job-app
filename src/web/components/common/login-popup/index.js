@@ -9,6 +9,7 @@ import Popup, { PopupType } from '../popup';
 import { storage } from '@/browser/storage';
 import {
   classifiedServices,
+  inboxServices,
   jobseekerServices,
   userServices
 } from '@/services';
@@ -83,8 +84,6 @@ const LoginPopup = ({
       storage.setCache('tokens', tokens);
     }
 
-    getLoginInfo();
-
     const resp = await userServices.getSelf();
     if (resp.success) {
       dispatch({ type: userAction.LOGIN, payload: { self: { ...resp.data } } });
@@ -109,6 +108,9 @@ const LoginPopup = ({
         payload: { data: null }
       });
     }
+
+    getLoginInfo();
+    getUnreadInboxesAuthorized();
 
     if (isTracking) {
       tracking();
@@ -149,6 +151,31 @@ const LoginPopup = ({
         payload: { loginInfo: { ...resp.data } }
       });
     }
+  };
+
+  const getUnreadInboxesAuthorized = async () => {
+    const resp = await inboxServices.getLatestPrivateInboxes();
+
+    if (resp.success) {
+      dispatchUnreadInbox(resp.data.total_unreads);
+
+      actionUpdateInbox(resp.data);
+      dispatchSetInboxes(resp.data);
+    }
+  };
+  const dispatchUnreadInbox = unread => {
+    dispatch({ type: userAction.SET_UNREAD_INBOX, payload: { unread } });
+  };
+  const actionUpdateInbox = items => {
+    const { candidate, common } = items;
+    const hasNew = common?.has_new || candidate?.has_new || false;
+    dispatch({
+      type: userAction.SET_HAS_NEW_INBOX,
+      payload: { hasNewInbox: hasNew }
+    });
+  };
+  const dispatchSetInboxes = data => {
+    dispatch({ type: userAction.SET_INBOXES, payload: data });
   };
 
   const onSetStep = step => {
