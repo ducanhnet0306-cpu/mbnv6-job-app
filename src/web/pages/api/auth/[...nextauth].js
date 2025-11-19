@@ -94,17 +94,12 @@ export default async function auth(req, res) {
             p.join_mac = items[1];
           }
         }
-        const cookieOptions = {
+        res.cookie('next-auth-user', '', {
           domain: process.env.NEXT_PUBLIC_DOMAIN_COOKIE,
           path: '/',
           maxAge: 0,
           httpOnly: true
-        };
-
-        res.setHeader(
-          'Set-Cookie',
-          serialize('next-auth-user', '', cookieOptions)
-        );
+        });
 
         const resp = await fetch(
           process.env.NEXT_PUBLIC_IDENTITY_OAUTH_SIGNIN,
