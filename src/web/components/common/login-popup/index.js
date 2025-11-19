@@ -158,7 +158,6 @@ const LoginPopup = ({
 
     if (resp.success) {
       dispatchUnreadInbox(resp.data.total_unreads);
-
       actionUpdateInbox(resp.data);
       dispatchSetInboxes(resp.data);
     }
