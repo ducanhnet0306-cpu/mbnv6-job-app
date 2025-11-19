@@ -202,7 +202,7 @@ export const MenuItem = ({
     return null;
   }
 
-  const isDeposit = isAccountHasDeposit(self, loginInfo);
+  const isDeposit = isAccountHasDeposit(loginInfo);
 
   return (
     <MenuItemContentWrapper
