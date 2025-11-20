@@ -350,7 +350,7 @@ const PopupPushAuto = ({
         tax: null,
         shipping: null,
         user_id: invoice?.user_id ?? null,
-        post_id: invoice?.id ?? null,
+        post_id: invoice?.classified_id ?? null,
         items: [
           {
             item_id: Constant.upService.id,
