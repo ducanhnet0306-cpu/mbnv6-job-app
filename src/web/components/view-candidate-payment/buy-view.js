@@ -368,7 +368,7 @@ export const BuyViewModal = ({
         post_id: null,
         items: [
           {
-            item_id: service.id,
+            item_id: data.service_id,
             item_name: 'Mua hồ sơ',
             affiliation: null,
             coupon: null,
@@ -381,7 +381,7 @@ export const BuyViewModal = ({
             item_list_name: null,
             item_variant: null,
             location_id: null,
-            price: 0,
+            price: data.amount,
             quantity: data.quantity
           }
         ]
