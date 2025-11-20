@@ -414,7 +414,7 @@ const BuyService = () => {
             shipping: null,
             tax: null,
             user_id: resp?.data?.user_id ?? null,
-            post_id: resp?.data?.id ?? null,
+            post_id: resp?.data?.classified_id ?? null,
             items: items
           }
         });
