@@ -348,7 +348,7 @@ const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
     if (resp.success) {
       const { access_token, message } = resp.data;
       dataLayer.push({
-        event: 'signup',
+        event: 'sign_up',
         user_id: resp.data.id ?? null,
         user_role: getUserRole(getValues(fields.role)),
         method: 'phone'
