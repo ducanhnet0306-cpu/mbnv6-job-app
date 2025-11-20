@@ -357,12 +357,14 @@ export const BuyViewModal = ({
       event: 'purchase',
       ecommerce: {
         currency: 'VND',
-        value: data.amount,
+        value: data.amount ?? 0,
         customer_type: null,
         transaction_id: data?.tran_code ?? null,
         coupon: null,
         tax: null,
         shipping: null,
+        user_id: data?.user_id ?? null,
+        post_id: data?.id ?? null,
         items: [
           {
             item_id: service.id,
