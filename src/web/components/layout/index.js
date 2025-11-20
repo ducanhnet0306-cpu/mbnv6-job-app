@@ -131,7 +131,7 @@ const Layout = props => {
       // Gửi sự kiện đăng ký tài khoản.
       if (return_from) {
         dataLayer.push({
-          event: 'signup',
+          event: 'sign_up',
           user_id: resp?.data?.id ?? null,
           user_role: null,
           method: 'phone'
