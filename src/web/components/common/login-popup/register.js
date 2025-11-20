@@ -224,6 +224,7 @@ const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
     setFocus,
     handleSubmit,
     trigger,
+    setError,
     formState: { errors, isSubmitting }
   } = useForm({ mode: 'onSubmit' });
 
@@ -306,18 +307,36 @@ const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
     });
   };
 
-  const handlePhoneSubmit = async data => {
-    const resp = await sendOtp();
-    if (resp.success) {
-      toast.success(resp.data.message);
-      setStep(steps.otp);
-    } else {
-      if (resp.error.code != 'phone_is_existed') {
-        setStep(steps.otp);
+  const handlePhoneSubmit = async () => {
+    const { success, response } = await checkPhoneExist(getPhone());
+    if (success) {
+      if (response?.data) {
+        setError(fields.phone, {
+          type: 'custom',
+          message:
+            'Số điện thoại này đã được đăng ký. Vui lòng sử dụng số điên thoại khác'
+        });
       } else {
-        toast.error(resp.error.message);
+        const resp = await sendOtp();
+        if (resp.success) {
+          toast.success(resp.data.message);
+          setStep(steps.otp);
+        } else {
+          setStep(steps.otp);
+          toast.error(resp.error.message);
+        }
       }
+    } else {
+      toast.error(response.error.message);
     }
+  };
+
+  const checkPhoneExist = async phone => {
+    const resp = await userServices.checkPhoneExist({ phone });
+    return {
+      success: resp.success,
+      response: resp
+    };
   };
 
   const getUserRole = roleId => {

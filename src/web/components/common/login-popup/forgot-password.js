@@ -212,10 +212,10 @@ const StepForgotPassword = ({ onClose, onSetNewStep, parentStep }) => {
         const respOtp = await sendOtp();
         if (respOtp.success) {
           toast.success(respOtp.data.message);
-          setStepChild(steps.otp);
         } else {
           toast.error(respOtp.error.message);
         }
+        setStepChild(steps.otp);
       }
     } else {
       reset(data);
