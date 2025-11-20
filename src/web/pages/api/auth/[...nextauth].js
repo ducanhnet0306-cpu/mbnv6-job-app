@@ -4,6 +4,7 @@ import FacebookProvider from 'next-auth/providers/facebook';
 import ZaloProvider from './provider/zalo-provider';
 import YahooProvider from './provider/yahoo.provider';
 import { createHash } from 'crypto';
+import { serialize } from 'cookie';
 export default async function auth(req, res) {
   // For more information on each option (and a full list of options) go to
   // https://next-auth.js.org/configuration/options

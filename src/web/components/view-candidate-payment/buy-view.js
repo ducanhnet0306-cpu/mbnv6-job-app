@@ -321,11 +321,12 @@ export const BuyViewModal = ({
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'begin_checkout',
-      user_id: self?.id ?? null,
       ecommerce: {
         currency: 'VND',
         value: 0,
         coupon: null,
+        user_id: self.id ?? null,
+        post_id: null,
         service_type: 'Mua hồ sơ',
         discount,
         items: [
@@ -357,12 +358,14 @@ export const BuyViewModal = ({
       event: 'purchase',
       ecommerce: {
         currency: 'VND',
-        value: data.amount,
+        value: data.amount ?? 0,
         customer_type: null,
         transaction_id: data?.tran_code ?? null,
         coupon: null,
         tax: null,
         shipping: null,
+        user_id: data?.user_id ?? null,
+        post_id: data?.id ?? null,
         items: [
           {
             item_id: service.id,
@@ -456,6 +459,7 @@ export const BuyViewModal = ({
       service_date: new Date(),
       description: 'Mua lượt xem hồ sơ ứng viên'
     };
+
     const resp = await jobServices.buyJob(body);
     if (resp.success) {
       const paymentResult = resp.data;

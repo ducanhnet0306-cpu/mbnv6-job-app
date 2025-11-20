@@ -301,6 +301,7 @@ export const InputPasswordItem = props => {
             }
           }}
           autoComplete="off"
+          error={!!error}
         />
         <InputIcon
           iconStyle={showPassword ? 'eye' : 'eyeClose'}

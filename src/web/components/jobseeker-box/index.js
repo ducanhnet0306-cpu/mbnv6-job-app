@@ -170,7 +170,7 @@ export const JobseekerBox = ({
         </CardInfoWrapper>
       </div>
       {!isJobTypeDelete && isUpdateLocation && (
-        <UpdateField>
+        <UpdateField onClick={onClickCard}>
           <span className="icon" /> Cần cập nhật thông tin quận/huyện
         </UpdateField>
       )}

@@ -14,8 +14,7 @@ import {
   numberWithDots,
   toVnDate
 } from '@/utils/common';
-import { validationsFullName } from '@/utils/validation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import styled, { css } from 'styled-components';
@@ -774,6 +773,19 @@ export const UpdateInfo = ({
     }
   };
 
+  const validationsFullName = () => ({
+    required: 'Bạn cần nhập họ và tên',
+    maxLength: { value: 150, message: 'Tối đa 150 ký tự' },
+    validate: value =>
+      /^[a-zA-Z\s\u00C0-\u1EF9]+$/.test(value) ||
+      'Không được nhập số hoặc ký tự đặc biệt vào họ tên'
+  });
+
+  const validationsPhone = () => ({
+    required: 'Vui lòng nhập số điện thoại',
+    validate: value => /^0\d{9}$/.test(value) || 'Số điện thoại không hợp lệ'
+  });
+
   return (
     <>
       <Popup
@@ -786,8 +798,8 @@ export const UpdateInfo = ({
         body={
           <BodyWrapper>
             <BodyTitle>
-              Vui lòng nhập thông tin bên dưới để tiếp tục mua lượt mở khóa hồ
-              sơ
+              Để có thể mở khóa hồ sơ ứng viên, bạn cần bổ sung một số thông tin
+              tài khoản:
             </BodyTitle>
             <form onSubmit={handleSubmit(submitForm)} id="info">
               <InputText
@@ -822,6 +834,7 @@ export const UpdateInfo = ({
                 trigger={trigger}
                 clearErrors={clearErrors}
                 errors={errors}
+                validations={validationsPhone()}
               />
             </form>
           </BodyWrapper>

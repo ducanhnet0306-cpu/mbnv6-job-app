@@ -63,6 +63,7 @@ const StepChangePassword = ({ onClose, onSetStep }) => {
     setValue,
     handleSubmit,
     trigger,
+    setError,
     formState: { errors, isSubmitting }
   } = useForm({ mode: 'onBlur' });
   const {
@@ -101,7 +102,14 @@ const StepChangePassword = ({ onClose, onSetStep }) => {
       onCompleted();
     } else {
       reset(data);
-      toast.error(resp.error.message);
+      if (resp.error.code == 'password_old_is_invalid_times') {
+        setError(fieldNames.oldPassword, {
+          type: 'custom',
+          message: resp.error.message
+        });
+      } else {
+        toast.error(resp.error.message);
+      }
     }
   };
 

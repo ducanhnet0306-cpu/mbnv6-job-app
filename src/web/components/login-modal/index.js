@@ -158,7 +158,7 @@ const LoginModal = ({ detail, onClose, open }) => {
 
     if (resp.success) {
       if (token) {
-        setStep(Step.password);
+        setStep(Step.update_password);
       } else {
         const respOtp = await otpServices.send({
           captcha,
@@ -539,6 +539,7 @@ const LoginModal = ({ detail, onClose, open }) => {
           setStep(Step.phone);
           setIsUpdatePassword(false);
         }}
+        style={{ marginTop: 0 }}
       >
         Đăng nhập bằng tài khoản khác
       </BackButton>

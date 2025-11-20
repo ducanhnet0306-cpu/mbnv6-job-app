@@ -150,12 +150,14 @@ const PopupDescribe = ({
       event: 'purchase',
       ecommerce: {
         currency: 'VND',
-        value: invoice.amount / 1000,
+        value: invoice.amount ?? 0,
         customer_type: null,
-        transaction_id: invoice.code,
+        transaction_id: invoice?.tran_code ?? null,
         coupon: null,
         tax: null,
         shipping: null,
+        user_id: invoice?.user_id ?? null,
+        post_id: invoice?.id ?? null,
         items: [
           {
             item_id: Constant.upService.id,
