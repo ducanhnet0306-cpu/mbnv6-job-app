@@ -100,32 +100,49 @@ const LoginModal = ({ detail, onClose, open }) => {
   } = useForm({ defaultValues, mode: 'onBlur' });
 
   const onSubmit = async data => {
-    if (step === Step.phone) {
-      try {
-        const tokens = storage.getCache('tokens') || {};
-        const token = tokens[data.phone];
-        if (token) {
-          const resp = await userServices.loginLatest({
-            phone: data.phone,
-            token
-          });
-          if (resp.success) {
-            onLoginSuccess(resp.data.access_token);
-            return;
-          }
+    const { success, response } = await checkPhoneExist(data.phone);
+    if (success) {
+      if (step === Step.phone) {
+        if (!response.data) {
+          sendOtp(data);
+          return;
         }
-      } catch {}
-      sendOtp(data);
-    } else if (step === Step.otp) {
-      onVerify(data);
-    } else if (step === Step.password) {
-      onLogin(data);
-    } else if (step === Step.forgot_password) {
-      onForgotPassword(data);
-      setIsUpdatePassword(true);
-    } else if (step === Step.update_password) {
-      onUpdatePassword(data);
+        try {
+          const tokens = storage.getCache('tokens') || {};
+          const token = tokens[data.phone];
+          if (token) {
+            const resp = await userServices.loginLatest({
+              phone: data.phone,
+              token
+            });
+            if (resp.success) {
+              onLoginSuccess(resp.data.access_token);
+              return;
+            }
+          }
+        } catch {}
+        sendOtp(data);
+      } else if (step === Step.otp) {
+        onVerify(data);
+      } else if (step === Step.password) {
+        onLogin(data);
+      } else if (step === Step.forgot_password) {
+        onForgotPassword(data);
+        setIsUpdatePassword(true);
+      } else if (step === Step.update_password) {
+        onUpdatePassword(data);
+      }
+    } else {
+      toast.error(response.error.message);
     }
+  };
+
+  const checkPhoneExist = async phone => {
+    const resp = await userServices.checkPhoneExist({ phone });
+    return {
+      success: resp.success,
+      response: resp
+    };
   };
 
   const onLogin = async data => {
@@ -222,16 +239,12 @@ const LoginModal = ({ detail, onClose, open }) => {
       phone: data.phone,
       is_register: true
     });
+    setStep(Step.otp);
     if (res.success) {
-      setStep(Step.otp);
       setValue('otp', '');
       resetCounter(60);
     } else {
-      if (res.error.code == 'phone_is_existed') {
-        setStep(Step.password);
-      } else {
-        toast.error(res.error.message);
-      }
+      toast.error(res.error.message);
     }
     setLoading(false);
   };
@@ -371,14 +384,10 @@ const LoginModal = ({ detail, onClose, open }) => {
   };
 
   const loginSocial = async provider => {
-    // Xử lý trường hợp page không phải là Muaban
-    const sessionObject = {
-      site_id: router.query.siteId,
-      returnUrl: router.query.returnUrl
-    };
-    sessionStorage.setItem('sessionLogin', JSON.stringify(sessionObject));
-
-    signIn(provider);
+    const returnUrl = encodeURIComponent(window.location.href);
+    router.push(
+      `${MBNUrl}/login-social?returnUrl=${returnUrl}&siteId=3&provider=${provider}`
+    );
   };
 
   const renderPhone = () => (
