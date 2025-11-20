@@ -4,6 +4,7 @@ import FacebookProvider from 'next-auth/providers/facebook';
 import ZaloProvider from './provider/zalo-provider';
 import YahooProvider from './provider/yahoo.provider';
 import { createHash } from 'crypto';
+import { serialize } from 'cookie';
 export default async function auth(req, res) {
   // For more information on each option (and a full list of options) go to
   // https://next-auth.js.org/configuration/options
@@ -94,12 +95,17 @@ export default async function auth(req, res) {
             p.join_mac = items[1];
           }
         }
-        res.cookie('next-auth-user', '', {
+        const cookieOptions = {
           domain: process.env.NEXT_PUBLIC_DOMAIN_COOKIE,
           path: '/',
           maxAge: 0,
           httpOnly: true
-        });
+        };
+
+        res.setHeader(
+          'Set-Cookie',
+          serialize('next-auth-user', '', cookieOptions)
+        );
 
         const resp = await fetch(
           process.env.NEXT_PUBLIC_IDENTITY_OAUTH_SIGNIN,

@@ -389,6 +389,8 @@ const BuyService = () => {
         coupon: cart?.coupon ?? null,
         shipping: null,
         tax: null,
+        user_id: self.id ?? null,
+        post_id: classified.id ?? null,
         items: items
       }
     });

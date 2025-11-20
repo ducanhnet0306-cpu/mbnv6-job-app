@@ -321,11 +321,12 @@ export const BuyViewModal = ({
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'begin_checkout',
-      user_id: self?.id ?? null,
       ecommerce: {
         currency: 'VND',
         value: 0,
         coupon: null,
+        user_id: self.id ?? null,
+        post_id: null,
         service_type: 'Mua hồ sơ',
         discount,
         items: [

@@ -40,6 +40,12 @@ export const Input = styled.input`
   &::-webkit-clear-button {
     display: none;
   }
+
+  ${props =>
+    props.error &&
+    `
+    border: 1px solid var(--state-negative);
+  `}
   ${device.down.lg`
     font-size: 14px;
   `}
