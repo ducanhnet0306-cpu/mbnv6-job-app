@@ -192,37 +192,6 @@ const PopupDescribe = ({
       description: classified.title
     };
 
-    dataLayer.push({
-      event: 'begin_checkout',
-      ecommerce: {
-        currency: 'VND',
-        value: dataDescribe?.amount ?? 0,
-        customer_type: null,
-        transaction_id: null,
-        coupon: null,
-        tax: null,
-        shipping: null,
-        items: [
-          {
-            item_id: Constant.upService.id,
-            item_name: Constant.upService.name,
-            affiliation: null,
-            coupon: null,
-            discount: 0,
-            index: 0,
-            item_brand: null,
-            item_category: categoryConfig[classified.category_id]?.name,
-            item_category2: categoryConfig[classified.subcategory_id]?.name,
-            item_list_id: null,
-            item_list_name: null,
-            item_variant: null,
-            location_id: null,
-            price: dataDescribe?.amount ?? 0,
-            quantity: 1
-          }
-        ]
-      }
-    });
     const resp = await manageServices.buyService(params);
 
     if (resp.success) {
