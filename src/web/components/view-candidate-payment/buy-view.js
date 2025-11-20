@@ -365,7 +365,7 @@ export const BuyViewModal = ({
         tax: null,
         shipping: null,
         user_id: data?.user_id ?? null,
-        post_id: data?.id ?? null,
+        post_id: null,
         items: [
           {
             item_id: service.id,
