@@ -266,9 +266,7 @@ const StepLogin = ({ onClose, onResolved, onSetStep, parentStep }) => {
   };
 
   const loginSocial = async provider => {
-    const returnUrl = encodeURIComponent(
-      `${process.env.NEXT_PUBLIC_ROOT}${window.location.href || ''}`
-    );
+    const returnUrl = encodeURIComponent(window.location.href);
     router.push(
       `${MBNUrl}/login-social?returnUrl=${returnUrl}&siteId=3&provider=${provider}`
     );
