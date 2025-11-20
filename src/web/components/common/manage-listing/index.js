@@ -22,7 +22,7 @@ import { userAction } from '@/context/actions/user-action';
 
 const defaultParams = {
   page: 1,
-  status_id: 0,
+  status_id: 555, //Đang hiển thị
   keyword: '',
   service_id: 0,
   service_ids: [],
@@ -135,7 +135,7 @@ const ManageListingClassified = ({ filters }) => {
 
   const getClassifiedStatistic = async params => {
     const resp = await manageServices.getClassifiedStatistic(
-      cleanQueryString({ ...params, status_id: 0 })
+      cleanQueryString({ ...params })
     );
     if (resp.success) {
       const arrMerge = filters.data.tabs.map(tab => {
