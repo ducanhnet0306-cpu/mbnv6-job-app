@@ -456,6 +456,7 @@ export const BuyViewModal = ({
       service_date: new Date(),
       description: 'Mua lượt xem hồ sơ ứng viên'
     };
+
     const resp = await jobServices.buyJob(body);
     if (resp.success) {
       const paymentResult = resp.data;
