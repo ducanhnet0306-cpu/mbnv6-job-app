@@ -384,14 +384,12 @@ const LoginModal = ({ detail, onClose, open }) => {
   };
 
   const loginSocial = async provider => {
-    // Xử lý trường hợp page không phải là Muaban
-    const sessionObject = {
-      site_id: router.query.siteId,
-      returnUrl: router.query.returnUrl
-    };
-    sessionStorage.setItem('sessionLogin', JSON.stringify(sessionObject));
-
-    signIn(provider);
+    const returnUrl = encodeURIComponent(
+      `${process.env.NEXT_PUBLIC_ROOT}${window.location.href || ''}`
+    );
+    router.push(
+      `${MBNUrl}/login-social?returnUrl=${returnUrl}&siteId=3&provider=${provider}`
+    );
   };
 
   const renderPhone = () => (
