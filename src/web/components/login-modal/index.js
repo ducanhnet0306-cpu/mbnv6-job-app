@@ -100,40 +100,37 @@ const LoginModal = ({ detail, onClose, open }) => {
   } = useForm({ defaultValues, mode: 'onBlur' });
 
   const onSubmit = async data => {
-    const { success, response } = await checkPhoneExist(data.phone);
-    if (success) {
-      if (step === Step.phone) {
-        if (!response.data) {
-          sendOtp(data);
-          return;
-        }
-        try {
-          const tokens = storage.getCache('tokens') || {};
-          const token = tokens[data.phone];
-          if (token) {
-            const resp = await userServices.loginLatest({
-              phone: data.phone,
-              token
-            });
-            if (resp.success) {
-              onLoginSuccess(resp.data.access_token);
-              return;
-            }
+    if (step === Step.phone) {
+      try {
+        const tokens = storage.getCache('tokens') || {};
+        const token = tokens[data.phone];
+        if (token) {
+          const resp = await userServices.loginLatest({
+            phone: data.phone,
+            token
+          });
+          if (resp.success) {
+            onLoginSuccess(resp.data.access_token);
+            return;
           }
-        } catch {}
-        sendOtp(data);
-      } else if (step === Step.otp) {
-        onVerify(data);
-      } else if (step === Step.password) {
-        onLogin(data);
-      } else if (step === Step.forgot_password) {
-        onForgotPassword(data);
-        setIsUpdatePassword(true);
-      } else if (step === Step.update_password) {
-        onUpdatePassword(data);
+        }
+      } catch {}
+
+      const { success, response } = await checkPhoneExist(data.phone);
+      if (success) {
+        response.data ? setStep(Step.password) : sendOtp(data);
+      } else {
+        toast.error(resp.error.message);
       }
-    } else {
-      toast.error(response.error.message);
+    } else if (step === Step.otp) {
+      onVerify(data);
+    } else if (step === Step.password) {
+      onLogin(data);
+    } else if (step === Step.forgot_password) {
+      onForgotPassword(data);
+      setIsUpdatePassword(true);
+    } else if (step === Step.update_password) {
+      onUpdatePassword(data);
     }
   };
 
