@@ -120,7 +120,7 @@ const LoginModal = ({ detail, onClose, open }) => {
       if (success) {
         response.data ? setStep(Step.password) : sendOtp(data);
       } else {
-        toast.error(resp.error.message);
+        toast.error(response.error.message);
       }
     } else if (step === Step.otp) {
       onVerify(data);
