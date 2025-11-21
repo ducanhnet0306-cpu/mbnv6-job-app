@@ -271,14 +271,14 @@ const EmployerHome = ({ menuConfig }) => {
             <div className="balance-item">
               <span className="title">Tài khoản chính</span>
               <h2 className="balance">
-                {numberWithDots(account?.account_amount)} VNĐ
+                {numberWithDots(account?.account_amount)} đ
               </h2>
             </div>
 
             <div className="balance-item bonus">
               <span className="title">Khuyến mãi</span>
               <h2 className="balance">
-                {numberWithDots(account?.account_bonus)} VNĐ
+                {numberWithDots(account?.account_bonus)} đ
               </h2>
             </div>
           </MBPayBalance>

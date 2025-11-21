@@ -45,7 +45,6 @@ import { storage } from '@/browser/storage';
 import { InputPasswordItem, InputPhoneItem } from '../common/login-popup/style';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import { useRouter } from 'next/router';
-import { signIn } from 'next-auth/react';
 
 const defaultValues = { phone: '', captcha: '', otp: '', password: '' };
 
@@ -63,11 +62,6 @@ const titles = {
   password: 'Nhập mật khẩu',
   forgot_password: 'Quên mật khẩu',
   update_password: 'Tạo mật khẩu mới'
-};
-
-const validationPhone = {
-  required: 'Nhập số điện thoại hoặc đăng nhập với Google để tiếp tục',
-  validate: value => /^0\d{9,10}$/.test(value) || 'Số điện thoại phải đủ 10 số.'
 };
 
 const LoginModal = ({ detail, onClose, open }) => {
@@ -96,6 +90,8 @@ const LoginModal = ({ detail, onClose, open }) => {
     setFocus,
     handleSubmit,
     trigger,
+    reset,
+    setError,
     formState: { errors }
   } = useForm({ defaultValues, mode: 'onBlur' });
 
@@ -181,12 +177,12 @@ const LoginModal = ({ detail, onClose, open }) => {
         });
         if (respOtp.success) {
           toast.success(respOtp.data.message);
-          setValue('otp', '');
-          resetCounter(60);
-          setStep(Step.otp);
         } else {
           toast.error(respOtp.error.message);
         }
+        setValue('otp', '');
+        resetCounter(60);
+        setStep(Step.otp);
       }
     } else {
       reset(data);
@@ -236,13 +232,14 @@ const LoginModal = ({ detail, onClose, open }) => {
       phone: data.phone,
       is_register: true
     });
-    setStep(Step.otp);
     if (res.success) {
-      setValue('otp', '');
-      resetCounter(60);
+      toast.success(res.data.message);
     } else {
       toast.error(res.error.message);
     }
+    setStep(Step.otp);
+    setValue('otp', '');
+    resetCounter(60);
     setLoading(false);
   };
 
@@ -409,7 +406,6 @@ const LoginModal = ({ detail, onClose, open }) => {
             autoFill: false,
             trigger
           }}
-          validationCustom={validationPhone}
         />
         <Button type="submit" disabled={loading}>
           Tiếp tục

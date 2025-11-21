@@ -107,7 +107,7 @@ const OrganizationDetail = ({
     const resp = await classifiedServices.getClassifiedsRecruiting({
       offset: offsetCurrent,
       limit,
-      org_id: router.query.org_id
+      org_id: data?.id
     });
 
     if (resp.success) {
