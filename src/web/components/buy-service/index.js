@@ -358,66 +358,61 @@ const BuyService = () => {
     setLoadingPayment(true);
 
     const body = preparePaymentBody();
-    const items = [];
+    const items = [],
+      index = 0;
     cart?.items.forEach(item => {
       items.push({
         item_id: item.service_id,
-        item_name: null,
-        affiliation: null,
-        coupon: cart?.coupon ?? null,
-        discount: `${item.discount}%`,
-        index: null,
-        item_brand: null,
-        item_category: null,
-        item_list_id: null,
-        item_list_name: getServiceName(item.service_id),
-        item_variant: `${item.quantity} ngày`,
-        location_id: null,
-        price: item.amount ?? null,
-        quantity: item.quantity ?? null
+        item_name: getServiceName(item.service_id),
+        coupon: cart.coupon ?? null,
+        discount: item.discount ?? null,
+        index: index++,
+        item_category: 'Dịch vụ đăng tin',
+        price: item.amount ?? 0,
+        quantity: item.quantity ?? 0
       });
     });
+
+    const customerType = self.is_new ? 'new' : 'returning';
 
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'begin_checkout',
       ecommerce: {
         currency: 'VND',
-        value: cart?.total ?? 0,
-        customer_type: null,
-        transaction_id: null,
-        coupon: cart?.coupon ?? null,
-        shipping: null,
-        tax: null,
-        user_id: self.id ?? null,
-        post_id: classified.id ?? null,
+        value: cart.total ?? 0,
+        coupon: cart.coupon ?? null,
+        customer_type: customerType,
         items: items
-      }
+      },
+      customer_type: customerType,
+      user_id: self.id ?? null,
+      post_id: classified.id ?? null
     });
 
     const resp = await serviceServices.buyService(body);
     if (resp.success) {
-      if (resp.data?.is_paid) {
-        getAccount();
-        setBuySuccess(true);
-        setCart(DEFAULT_CART);
-
+      const data = resp.data;
+      if (data?.is_paid) {
         dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
         dataLayer.push({
           event: 'purchase',
           ecommerce: {
+            transaction_id: data.tran_code ?? null,
             currency: 'VND',
-            value: resp?.data?.amount ?? 0,
-            customer_type: null,
-            transaction_id: resp?.data?.tran_code ?? null,
-            coupon: cart?.coupon ?? null,
-            shipping: null,
-            tax: null,
-            user_id: resp?.data?.user_id ?? null,
-            post_id: resp?.data?.classified_id ?? null,
+            value: data.amount ?? 0,
+            coupon: cart.coupon ?? null,
+            customer_type: customerType,
             items: items
-          }
+          },
+          customer_type: customerType,
+          user_id: self.id ?? null,
+          post_id: classified.id ?? null
         });
+
+        getAccount();
+        setBuySuccess(true);
+        setCart(DEFAULT_CART);
       } else {
         await processBuyServiceError(resp.data);
       }
