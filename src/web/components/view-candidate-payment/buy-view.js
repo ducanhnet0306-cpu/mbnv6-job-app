@@ -560,11 +560,11 @@ export const BuyViewModal = ({
 
           <div className="result">
             <span className="total">
-              Giá: {numberWithDots(result.totalPrice)} VNĐ
+              Giá: {numberWithDots(result.totalPrice)} đ
             </span>
             <span className="price">{`( Đơn giá: ${numberWithDots(
               result.price
-            )}VNĐ/ lượt )`}</span>
+            )}đ/ lượt )`}</span>
           </div>
         </InputWrapper>
       </ModalContent>
