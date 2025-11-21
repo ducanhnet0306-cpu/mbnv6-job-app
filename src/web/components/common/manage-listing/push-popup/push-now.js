@@ -142,42 +142,65 @@ const PopupDescribe = ({
   const [loading, setLoading] = useState(false);
   const [dataPayment, setDataPayment] = useState(null);
 
-  const trackingPurchasePush = invoice => {
-    const discount = `${dataDescribe.discount}%`;
+  const gaBeginCheckout = () => {
+    const service = dataDescribe;
+    const discount = service.discount / 100;
+    const amount = service.final_amount * quantity;
+    const customerType = self.is_new ? 'new' : 'returning';
+
+    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
+    dataLayer.push({
+      event: 'begin_checkout',
+      ecommerce: {
+        currency: 'VND',
+        value: amount ?? 0,
+        customer_type: customerType,
+        items: [
+          {
+            item_id: Constant.upService.id,
+            item_name: Constant.upService.name,
+            item_category: categoryConfig[classified.category_id]?.name,
+            item_category2: categoryConfig[classified.subcategory_id]?.name,
+            price: service.amount,
+            quantity: 1,
+            discount: discount
+          }
+        ]
+      },
+      customer_type: customerType,
+      user_id: classified.user_id ?? null,
+      post_id: classified.id ?? null
+    });
+  };
+
+  const gaPurchase = invoice => {
+    const service = dataDescribe;
+    const discount = service.discount / 100;
+    const customerType = self.is_new ? 'new' : 'returning';
 
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'purchase',
       ecommerce: {
+        transaction_id: invoice.tran_code ?? null,
         currency: 'VND',
         value: invoice.amount ?? 0,
-        customer_type: null,
-        transaction_id: invoice?.tran_code ?? null,
-        coupon: null,
-        tax: null,
-        shipping: null,
-        user_id: invoice?.user_id ?? null,
-        post_id: invoice?.classified_id ?? null,
+        customer_type: customerType,
         items: [
           {
             item_id: Constant.upService.id,
             item_name: Constant.upService.name,
-            affiliation: null,
-            coupon: null,
-            discount,
-            index: 0,
-            item_brand: null,
             item_category: categoryConfig[classified.category_id]?.name,
             item_category2: categoryConfig[classified.subcategory_id]?.name,
-            item_list_id: null,
-            item_list_name: null,
-            item_variant: null,
-            location_id: null,
-            price: invoice.amount,
-            quantity: 1
+            price: service.amount,
+            quantity: 1,
+            discount: discount
           }
         ]
-      }
+      },
+      customer_type: customerType,
+      user_id: classified.user_id ?? null,
+      post_id: classified.id ?? null
     });
   };
 
@@ -194,6 +217,8 @@ const PopupDescribe = ({
       description: classified.title
     };
 
+    gaBeginCheckout();
+
     const resp = await manageServices.buyService(params);
 
     if (resp.success) {
@@ -204,7 +229,7 @@ const PopupDescribe = ({
         return;
       }
 
-      trackingPurchasePush(resp.data);
+      gaPurchase(resp.data);
 
       const self = await userServices.getSelf();
 

@@ -309,83 +309,73 @@ export const BuyViewModal = ({
     });
   };
 
-  const trackingCheckout = () => {
-    const service =
+  const getServiceByQuantity = () => {
+    return (
       services.find(
-        service =>
-          service.quantity_from <= quantity && quantity <= service.quantity_to
-      ) || {};
+        x => x.quantity_from <= quantity && quantity <= x.quantity_to
+      ) || {}
+    );
+  };
 
+  const trackingCheckout = () => {
+    const service = getServiceByQuantity();
     const discount = service.discount / 100;
+    const amount = service.final_amount * quantity;
+    const customerType = self.is_new ? 'new' : 'returning';
 
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'begin_checkout',
       ecommerce: {
         currency: 'VND',
-        value: 0,
-        coupon: null,
-        user_id: self.id ?? null,
-        post_id: null,
-        service_type: 'Mua hồ sơ',
-        discount,
+        value: amount,
+        customer_type: customerType,
         items: [
           {
             item_id: service.service_id,
             item_name: 'Mua hồ sơ',
-            item_category: 'Việc làm',
-            item_category2: `${quantity} lượt`,
-            coupon: null,
-            price: 0,
-            quantity: 1,
-            discount
+            item_category: 'Ứng viên',
+            price: service.amount,
+            quantity: quantity,
+            discount: discount
           }
         ]
-      }
+      },
+      customer_type: customerType,
+      service_type: 'Mua hồ sơ',
+      user_id: self.id ?? null
     });
   };
 
   const trackingPurchase = data => {
-    const service =
-      services.find(
-        service =>
-          service.quantity_from <= quantity && quantity <= service.quantity_to
-      ) || {};
+    const service = getServiceByQuantity();
     const discount = service.discount / 100;
+    const customerType = self.is_new ? 'new' : 'returning';
 
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'purchase',
       ecommerce: {
+        transaction_id: data.tran_code ?? null,
         currency: 'VND',
         value: data.amount ?? 0,
-        customer_type: null,
-        transaction_id: data?.tran_code ?? null,
-        coupon: null,
-        tax: null,
-        shipping: null,
-        user_id: data?.user_id ?? null,
-        post_id: null,
+        customer_type: customerType,
         items: [
           {
             item_id: data.service_id,
             item_name: 'Mua hồ sơ',
-            affiliation: null,
-            coupon: null,
-            discount,
             index: 0,
             item_brand: null,
-            item_category: 'Việc làm',
-            item_category2: `${quantity} lượt`,
-            item_list_id: null,
-            item_list_name: null,
-            item_variant: null,
-            location_id: null,
-            price: data.amount,
-            quantity: data.quantity
+            item_category: 'Ứng viên',
+            price: service.amount,
+            quantity: quantity,
+            discount: discount
           }
         ]
-      }
+      },
+      customer_type: customerType,
+      service_type: 'Mua hồ sơ',
+      user_id: self.id ?? null
     });
   };
 
