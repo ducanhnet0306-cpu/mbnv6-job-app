@@ -33,7 +33,7 @@ import {
   toastUnimplementFeature
 } from '@/utils/common';
 import { toast } from 'react-toastify';
-import { getDetailListingGA } from '@/utils/ga';
+import { gaPostItemEvent, getDetailListingGA } from '@/utils/ga';
 import { ImageSlider } from './cover-slider';
 import { useAppContext } from '@/context';
 import {
@@ -88,7 +88,8 @@ export const ModalDetail = ({
   openTooltip,
   onOpenFormReport,
   jobConfig,
-  setShowLogin
+  setShowLogin,
+  categoryConfig
 }) => {
   const {
     state: {
@@ -245,41 +246,29 @@ export const ModalDetail = ({
     return f;
   };
 
-  const pushCallGA = () => {
-    dataLayer.push({
-      event: 'apply_success',
-      jobseeker_id: jobseeker?.user_id ?? null,
-      jobseeker_g: jobseeker?.gender ?? null,
-      jobseeker_a: jobseeker?.age ?? null,
-      user_id: self?.id ?? null,
-      post_id: detail?.id ?? null,
-      title: detail?.title ?? null,
-      jobtype_id: detail?.job_types[0] ?? null,
-      city_id: detail?.city_id ?? null,
-      ward_id: detail?.ward_id ?? null,
-      org_id: detail?.organization ? detail?.organization?.id : null,
-      org_name: detail?.organization ? detail?.organization?.name : null,
-      position: 0,
-      services: [detail.service_id],
-      days: calculateDaysDifference(detail?.service_start),
-      action: 'call'
-    });
+  const gaPostDetail = (event, others) => {
+    gaPostItemEvent(
+      event,
+      categoryConfig,
+      detail,
+      null,
+      self,
+      jobseeker,
+      others
+    );
   };
 
-  const calculateDaysDifference = dateString => {
-    const target = new Date(dateString);
-    const now = new Date();
-
-    // Tính chênh lệch milliseconds
-    const diffInMs = now - target;
-
-    // Convert sang ngày
-    const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
-
-    return diffInDays;
+  const gaContactCall = success => {
+    if (success) {
+      gaPostDetail('contact_call');
+      gaPostDetail('apply_success', { post_action: 'call' });
+    } else {
+      gaPostDetail('contact_call_start');
+    }
   };
 
   const onClickPhone = async () => {
+    gaContactCall(false);
     if (!authorized) {
       setShowLogin(true);
       return;
@@ -298,6 +287,7 @@ export const ModalDetail = ({
       phone = await getPhoneDetail();
     }
 
+    gaContactCall(true);
     copyToClipboard(phone);
     setShowTooltipCopy(true);
 
@@ -417,7 +407,6 @@ export const ModalDetail = ({
             <Button
               variant={ButtonVariant.outlineGreen}
               onClick={() => {
-                pushCallGA();
                 handleWithServiceEnd(onClickPhone);
               }}
               style={{ width: '100%', height: '40px' }}

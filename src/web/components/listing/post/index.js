@@ -471,6 +471,7 @@ const ListingPosting = ({
           jobConfig={jobConfig}
           setIsShowPhoneTooltip={setIsShowPhoneTooltip}
           setShowLogin={setShowLogin}
+          categoryConfig={categoryConfig}
         />
       )}
 
@@ -491,6 +492,7 @@ const ListingPosting = ({
           onOpenFormReport={onOpenFormReport}
           jobConfig={jobConfig}
           setShowLogin={setShowLogin}
+          categoryConfig={categoryConfig}
         />
       )}
 
