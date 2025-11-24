@@ -145,7 +145,7 @@ const PopupDescribe = ({
   const gaBeginCheckout = () => {
     const service = dataDescribe;
     const discount = service.discount / 100;
-    const amount = service.final_amount * quantity;
+    const amount = service.final_amount * service.quantity;
     const customerType = self.is_new ? 'new' : 'returning';
 
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
