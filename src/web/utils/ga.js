@@ -1,4 +1,5 @@
 import { getCandidateStatus } from './common';
+import { getCategoryAncestors } from './ga-category';
 
 export const getSelectJobGA = (item, config = {}) => {
   return {
@@ -63,3 +64,60 @@ export const getCategoryList = (config, id) => {
 
   return list;
 };
+
+export const gaPostItemEvent = (
+  event,
+  categories,
+  item,
+  listName,
+  self,
+  jobSeeker,
+  others
+) => {
+  if (!item || item[event]) return;
+  item[event] = true;
+  others = others || {};
+
+  const subCatId = getSubCategoryId(item);
+  const lst = getCategoryAncestors(categories, subCatId);
+  const data = {
+    event: event,
+    post_id: item.id,
+    post_name: item.title,
+    post_category: lst[0] ?? null,
+    post_category2: lst[1] ?? null,
+    post_category3: lst[2] ?? null,
+    post_list_name: listName || null,
+    post_list_position: item.position || null,
+    post_location: item.location || null,
+    post_user_id: item.user_id,
+    city_id: item.city_id,
+    district_id: item.district_id,
+    ward_id: item.ward_id,
+    user_id: self?.id,
+    services: [item.service_id],
+    service_start: new Date(item.service_start).getTime(),
+    ...others
+  };
+
+  const jobTypes = item.job_types,
+    org = item.organization;
+  if (jobTypes && jobTypes.length > 0) {
+    data.job_type_id = jobTypes[0];
+    data.job_type = categories[jobTypes[0]]?.name;
+  }
+  if (org) {
+    data.org_id = org?.id || null;
+    data.org_name = org?.name || null;
+  }
+  if (jobSeeker) {
+    data.jobseeker_id = jobSeeker?.user_id ?? null;
+    data.jobseeker_g = jobSeeker?.gender ?? null;
+    data.jobseeker_a = jobSeeker?.age ?? null;
+  }
+
+  dataLayer.push(data);
+};
+
+export const getSubCategoryId = item =>
+  item.property_type ? item.property_type : item.subcategory_id;
