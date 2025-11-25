@@ -29,7 +29,7 @@ const Detail = props => {
   const router = useRouter();
   const {
     state: {
-      user: { self }
+      user: { self, jobseeker }
     }
   } = useAppContext();
 
@@ -54,7 +54,7 @@ const Detail = props => {
 
   useEffect(() => {
     if (Object.keys(detail).length > 0) {
-      gaViewJob(detail, props.categoryConfig);
+      gaViewJob(detail, props.categoryConfig, jobseeker);
       trackingView(detail.id, detail.user_id);
 
       setOpenTooltip(

@@ -48,7 +48,8 @@ const Similar = ({
 }) => {
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { jobseeker }
     }
   } = useAppContext();
 
@@ -106,11 +107,7 @@ const ListingPosting = ({
   trackingIds,
   sortValue,
   setSortValue,
-  currentFilterValues,
-  setOpenLogin,
-  setStep,
-  setReturnUrl,
-  setIsTracking
+  currentFilterValues
 }) => {
   const {
     state: {
@@ -211,7 +208,7 @@ const ListingPosting = ({
     if (resp.success) {
       setDetail(resp.data);
       trackingView(id, resp.data?.user_id);
-      gaViewJob(resp.data, categoryConfig);
+      gaViewJob(resp.data, categoryConfig, jobseeker);
 
       setOpenTooltip(
         isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)
@@ -242,6 +239,7 @@ const ListingPosting = ({
   };
 
   const onApply = async () => {
+    gaPostDetail('apply_start');
     if (!authorized) {
       setShowLogin(true);
       return;
@@ -482,6 +480,7 @@ const ListingPosting = ({
           categoryConfig={categoryConfig}
           citiesConfig={citiesConfig}
           onOpenAutoApply={() => setIsOpenInfoAutoApply(true)}
+          gaApplyEvent={gaPostDetail}
         />
       )}
 

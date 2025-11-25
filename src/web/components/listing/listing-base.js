@@ -281,8 +281,12 @@ const ListingBase = props => {
   };
 
   const onTrackingGA = (item, post_listing) => {
-    const data = getSelectJobGA(item, categoryConfig);
-    dataLayer.push({ ...data, user_id: self?.id ?? null, post_listing });
+    const data = getSelectJobGA(item, categoryConfig, jobseeker);
+    dataLayer.push({
+      ...data,
+      user_id: self?.id ?? null,
+      post_listing
+    });
   };
 
   const handleClose = () => {
@@ -374,10 +378,6 @@ const ListingBase = props => {
               sortValue={sortValue}
               setSortValue={setSortValue}
               currentFilterValues={currentFilterValues}
-              setOpenLogin={setOpenLogin}
-              setStep={setStep}
-              setReturnUrl={setReturnUrl}
-              setIsTracking={setIsTracking}
             />
           </ListingMain>
 

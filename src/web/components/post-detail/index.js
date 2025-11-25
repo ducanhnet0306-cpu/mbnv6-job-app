@@ -428,6 +428,7 @@ const PostDetail = ({
   };
 
   const onApply = async () => {
+    gaPostDetail('apply_start');
     if (!authorized) {
       setShowLogin(true);
       return;
@@ -559,7 +560,7 @@ const PostDetail = ({
   };
 
   const onTrackingGA = (item, post_listing) => {
-    const data = getSelectJobGA(item, categoryConfig);
+    const data = getSelectJobGA(item, categoryConfig, jobseeker);
     dataLayer.push({
       ...data,
       user_id: self?.id ?? null,
@@ -919,6 +920,7 @@ const PostDetail = ({
           categoryConfig={categoryConfig}
           citiesConfig={citiesConfig}
           onOpenAutoApply={() => setIsOpenInfoAutoApply(true)}
+          gaApplyEvent={gaPostDetail}
         />
       )}
 
