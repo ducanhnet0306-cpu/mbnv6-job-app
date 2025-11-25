@@ -23,5 +23,5 @@ export const gaPostEvent = (event, post, categoryConfig) => {
 };
 
 export const gaViewJob = (post, categoryConfig) => {
-  gaPostEvent('view_job ', post, categoryConfig);
+  gaPostEvent('view_job', post, categoryConfig);
 };
