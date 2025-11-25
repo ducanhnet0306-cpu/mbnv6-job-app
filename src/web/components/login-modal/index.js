@@ -338,7 +338,7 @@ const LoginModal = ({ detail, onClose, open }) => {
       });
 
       dataLayer.push({
-        event: 'userLogin',
+        event: 'login',
         user_id: resp?.data?.id ?? null,
         user_type: 'Return user',
         login_type: 'phone',

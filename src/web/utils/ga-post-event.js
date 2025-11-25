@@ -18,6 +18,7 @@ export const gaPostEvent = (event, post, categoryConfig, jobseeker) => {
     ward_id: post.ward_id,
     user_id: post.user_id,
     jobseeker_id: jobseeker?.user_id ?? null,
+    job_type_id: post.job_types[0] ?? null,
     org_id: org?.id ?? null,
     org_name: org?.name ?? null
   });

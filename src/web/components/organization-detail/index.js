@@ -95,11 +95,10 @@ const OrganizationDetail = ({
 
   //-------------------------Functions-----------------------------
   const onTrackingGA = (item, post_listing) => {
-    const data = getSelectJobGA(item, categoryConfig);
+    const data = getSelectJobGA(item, categoryConfig, jobseeker);
     dataLayer.push({
       ...data,
       user_id: self?.id ?? null,
-      jobseeker_id: jobseeker?.user_id ?? null,
       post_listing
     });
   };
