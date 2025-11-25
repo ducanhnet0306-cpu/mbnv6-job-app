@@ -330,6 +330,14 @@ const LoginModal = ({ detail, onClose, open }) => {
         type: userAction.LOGIN,
         payload: { self: { ...resp.data } }
       });
+
+      dataLayer.push({
+        event: 'userLogin',
+        user_id: resp?.data?.id ?? null,
+        user_type: 'Return user',
+        login_type: 'phone',
+        user_role: null
+      });
     }
   };
 

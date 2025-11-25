@@ -259,6 +259,7 @@ const ListingPosting = ({
   };
 
   const onApply = async () => {
+    gaPostDetail('apply_start');
     if (!authorized) {
       setShowLogin(true);
       return;
@@ -460,7 +461,6 @@ const ListingPosting = ({
           onClose={onCloseDetail}
           onApply={onApply}
           pushApplyGA={pushApplyGA}
-          gaApplyEvent={gaApplyEvent}
           onChat={onClickChat}
           loadingApply={loadingApply}
           refTooltip={refTooltip}
@@ -480,7 +480,6 @@ const ListingPosting = ({
           onClose={onCloseDetail}
           onApply={onApply}
           pushApplyGA={pushApplyGA}
-          gaApplyEvent={gaApplyEvent}
           onChat={onClickChat}
           loadingApply={loadingApply}
           openApply={openApply}
@@ -501,7 +500,7 @@ const ListingPosting = ({
           categoryConfig={categoryConfig}
           citiesConfig={citiesConfig}
           onOpenAutoApply={() => setIsOpenInfoAutoApply(true)}
-          gaApplyEvent={gaApplyEvent}
+          gaApplyEvent={gaPostDetail}
         />
       )}
 

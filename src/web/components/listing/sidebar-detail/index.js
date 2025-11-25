@@ -66,7 +66,6 @@ export const SidebarDetail = ({
   onClose,
   onApply,
   pushApplyGA,
-  gaApplyEvent,
   onChat,
   loadingApply,
   refTooltip,
@@ -359,7 +358,6 @@ export const SidebarDetail = ({
                 variant={ButtonVariant.solidGreen}
                 onClick={() => {
                   pushApplyGA();
-                  gaApplyEvent('apply_start');
                   handleWithServiceEnd(onApply);
                 }}
                 disabled={loadingApply}
