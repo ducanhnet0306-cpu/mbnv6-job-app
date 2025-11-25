@@ -241,6 +241,7 @@ const LoginPopup = ({
       width={!isMobile && '752px'}
       height={!isMobile ? '650px' : null}
       onClose={() => setOpen(false)}
+      closeWhenClickOutside={false}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       pinMarginTop="66px"
       body={body}

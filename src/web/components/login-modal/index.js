@@ -645,6 +645,7 @@ const LoginModal = ({ detail, onClose, open }) => {
     <Popup
       open={open}
       onClose={onClose}
+      closeWhenClickOutside={false}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       width="420px"
       height={isMobile ? '100%' : '650px'}
