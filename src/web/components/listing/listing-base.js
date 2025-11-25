@@ -282,7 +282,12 @@ const ListingBase = props => {
 
   const onTrackingGA = (item, post_listing) => {
     const data = getSelectJobGA(item, categoryConfig);
-    dataLayer.push({ ...data, user_id: self?.id ?? null, post_listing });
+    dataLayer.push({
+      ...data,
+      user_id: self?.id ?? null,
+      jobseeker_id: jobseeker?.user_id ?? null,
+      post_listing
+    });
   };
 
   const handleClose = () => {

@@ -14,7 +14,7 @@ const OFFSET = 4;
 const SimilarPost = ({ items = [], categoryConfig }) => {
   const {
     state: {
-      user: { self }
+      user: { self, jobseeker }
     }
   } = useAppContext();
   const getTotalPage = () => {
@@ -37,6 +37,7 @@ const SimilarPost = ({ items = [], categoryConfig }) => {
     dataLayer.push({
       ...data,
       user_id: self?.id ?? null,
+      jobseeker_id: jobseeker?.user_id ?? null,
       post_listing
     });
   };

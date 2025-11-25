@@ -48,7 +48,8 @@ const Similar = ({
 }) => {
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { jobseeker }
     }
   } = useAppContext();
 
@@ -207,7 +208,7 @@ const ListingPosting = ({
     if (resp.success) {
       setDetail(resp.data);
       trackingView(id, resp.data?.user_id);
-      gaViewJob(resp.data, categoryConfig);
+      gaViewJob(resp.data, categoryConfig, jobseeker);
 
       setOpenTooltip(
         isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)
@@ -226,27 +227,6 @@ const ListingPosting = ({
 
   const onCloseDetail = () => {
     setDetail(null);
-  };
-
-  const gaApplyEvent = event => {
-    const item = {
-      event: event,
-      jobseeker_id: jobseeker?.user_id ?? null,
-      jobseeker_g: jobseeker?.gender ?? null,
-      jobseeker_a: jobseeker?.age ?? null,
-      user_id: detail?.user_id ?? null,
-      post_id: detail?.id ?? null,
-      title: detail?.title ?? null,
-      jobtype_id: detail?.job_types[0] ?? null,
-      city_id: detail?.city_id ?? null,
-      ward_id: detail?.ward_id ?? null,
-      org_id: detail?.organization ? detail?.organization?.id : null,
-      org_name: detail?.organization ? detail?.organization?.name : null,
-      position: 0,
-      services: [detail.service_id],
-      post_action: 'apply'
-    };
-    dataLayer.push(item);
   };
 
   const pushApplyGA = () => {

@@ -564,6 +564,7 @@ const PostDetail = ({
     dataLayer.push({
       ...data,
       user_id: self?.id ?? null,
+      jobseeker_id: jobseeker?.user_id ?? null,
       post_listing
     });
   };

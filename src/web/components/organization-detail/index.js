@@ -41,7 +41,7 @@ const OrganizationDetail = ({
 }) => {
   const {
     state: {
-      user: { self }
+      user: { self, jobseeker }
     }
   } = useAppContext();
   const router = useRouter();
@@ -99,6 +99,7 @@ const OrganizationDetail = ({
     dataLayer.push({
       ...data,
       user_id: self?.id ?? null,
+      jobseeker_id: jobseeker?.user_id ?? null,
       post_listing
     });
   };
