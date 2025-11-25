@@ -122,7 +122,7 @@ const OTPInput = ({ length, error, onChange, register, disabledOTP }) => {
 
   useEffect(() => {
     const { current } = inputs;
-    if (current.length) {
+    if (current.length > 0) {
       setTimeout(() => {
         current[0].focus();
       }, 200);

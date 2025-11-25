@@ -67,7 +67,6 @@ export const SidebarDetail = ({
   onApply,
   pushApplyGA,
   onChat,
-  pushChatGA,
   loadingApply,
   refTooltip,
   openTooltip,
@@ -412,7 +411,6 @@ export const SidebarDetail = ({
                 {!detail.is_anonymous && allowChat && (
                   <Option
                     onClick={() => {
-                      pushChatGA();
                       handleWithServiceEnd(onChat);
                     }}
                   >
