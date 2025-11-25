@@ -79,6 +79,7 @@ export const ModalDetail = ({
   onClose,
   onApply,
   pushApplyGA,
+  gaApplyEvent,
   onChat,
   loadingApply,
   openApply,
@@ -384,6 +385,7 @@ export const ModalDetail = ({
                 variant={ButtonVariant.solidGreen}
                 onClick={() => {
                   pushApplyGA();
+                  gaApplyEvent('apply_start');
                   handleWithServiceEnd(onApply);
                 }}
                 disabled={loadingApply}

@@ -374,10 +374,6 @@ const ListingBase = props => {
               sortValue={sortValue}
               setSortValue={setSortValue}
               currentFilterValues={currentFilterValues}
-              setOpenLogin={setOpenLogin}
-              setStep={setStep}
-              setReturnUrl={setReturnUrl}
-              setIsTracking={setIsTracking}
             />
           </ListingMain>
 

@@ -22,7 +22,8 @@ const JobApply = ({
   detail,
   categoryConfig,
   citiesConfig,
-  onOpenAutoApply
+  onOpenAutoApply,
+  gaApplyEvent
 }) => {
   const {
     state: {
@@ -159,8 +160,7 @@ const JobApply = ({
 
     const resp = await jobServices.jobApply(applyParams);
     if (resp.success) {
-      pushApplyGA(data, 'apply_start');
-      pushApplyGA(data, 'apply_success');
+      gaApplyEvent('apply_success');
       toast.success(resp.data.message);
       await reloadJobseeker();
       setActive(false);
@@ -176,41 +176,6 @@ const JobApply = ({
 
   const getJobConfigValue = (key, id) =>
     jobConfig[key]?.find(i => i.id === id)?.name || '';
-
-  const pushApplyGA = (data, event) => {
-    const item = {
-      event: event,
-      jobseeker_id: data?.user_id ?? null,
-      jobseeker_g: data?.gender ?? null,
-      jobseeker_a: data?.age ?? null,
-      user_id: detail?.user_id ?? null,
-      post_id: detail?.id ?? null,
-      title: detail?.title ?? null,
-      jobtype_id: detail?.job_types[0] ?? null,
-      city_id: detail?.city_id ?? null,
-      ward_id: detail?.ward_id ?? null,
-      org_id: detail?.organization ? detail?.organization?.id : null,
-      org_name: detail?.organization ? detail?.organization?.name : null,
-      position: 0,
-      services: [detail.service_id],
-      days: calculateDaysDifference(detail?.service_start),
-      action: 'apply'
-    };
-    dataLayer.push(item);
-  };
-
-  const calculateDaysDifference = dateString => {
-    const target = new Date(dateString);
-    const now = new Date();
-
-    // Tính chênh lệch milliseconds
-    const diffInMs = now - target;
-
-    // Convert sang ngày
-    const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
-
-    return diffInDays;
-  };
 
   const onOpenCreateNewInfo = () => {
     setOpenNewForm(true);
@@ -229,7 +194,7 @@ const JobApply = ({
           setDataAddPassword={setDataPassword}
           dispatch={dispatch}
           filterConfig={filterConfig}
-          pushApplySuccessGA={pushApplyGA}
+          pushApplySuccessGA={gaApplyEvent}
           citiesConfig={citiesConfig}
           setJobseekerStatus={setJobseekerStatus}
           jobseekerStatus={jobseekerStatus}

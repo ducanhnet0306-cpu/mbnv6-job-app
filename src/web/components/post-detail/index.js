@@ -418,6 +418,27 @@ const PostDetail = ({
     }
   };
 
+  const gaApplyEvent = event => {
+    const item = {
+      event: event,
+      jobseeker_id: jobseeker?.user_id ?? null,
+      jobseeker_g: jobseeker?.gender ?? null,
+      jobseeker_a: jobseeker?.age ?? null,
+      user_id: detail?.user_id ?? null,
+      post_id: detail?.id ?? null,
+      title: detail?.title ?? null,
+      jobtype_id: detail?.job_types[0] ?? null,
+      city_id: detail?.city_id ?? null,
+      ward_id: detail?.ward_id ?? null,
+      org_id: detail?.organization ? detail?.organization?.id : null,
+      org_name: detail?.organization ? detail?.organization?.name : null,
+      position: 0,
+      services: [detail.service_id],
+      post_action: 'apply'
+    };
+    dataLayer.push(item);
+  };
+
   const pushApplyGA = () => {
     const data = {
       event: 'click_apply_job',
@@ -428,6 +449,7 @@ const PostDetail = ({
   };
 
   const onApply = async () => {
+    gaApplyEvent('apply_start');
     if (!authorized) {
       setShowLogin(true);
       return;
@@ -919,6 +941,7 @@ const PostDetail = ({
           categoryConfig={categoryConfig}
           citiesConfig={citiesConfig}
           onOpenAutoApply={() => setIsOpenInfoAutoApply(true)}
+          gaApplyEvent={gaApplyEvent}
         />
       )}
 
