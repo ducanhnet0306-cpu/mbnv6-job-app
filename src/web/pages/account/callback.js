@@ -24,7 +24,7 @@ const Callback = () => {
 
     const provider = Cookies.get('token_provider');
     dataLayer.push({
-      event: 'userLogin',
+      event: 'login',
       user_id: self?.id ?? null,
       user_type: 'Return user',
       login_type: provider,

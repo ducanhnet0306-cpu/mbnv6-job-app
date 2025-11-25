@@ -1,4 +1,4 @@
-export const gaPostEvent = (event, post, categoryConfig) => {
+export const gaPostEvent = (event, post, categoryConfig, jobseeker) => {
   const k = 'ga_' + event;
   if (!post || post[k]) return;
   post[k] = true;
@@ -17,11 +17,13 @@ export const gaPostEvent = (event, post, categoryConfig) => {
     district_id: post.district_id,
     ward_id: post.ward_id,
     user_id: post.user_id,
+    jobseeker_id: jobseeker?.user_id ?? null,
+    job_type_id: post.job_types[0] ?? null,
     org_id: org?.id ?? null,
     org_name: org?.name ?? null
   });
 };
 
-export const gaViewJob = (post, categoryConfig) => {
-  gaPostEvent('view_job', post, categoryConfig);
+export const gaViewJob = (post, categoryConfig, jobseeker) => {
+  gaPostEvent('view_job', post, categoryConfig, jobseeker);
 };

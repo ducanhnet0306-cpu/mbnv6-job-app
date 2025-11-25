@@ -38,7 +38,7 @@ const LatestJob = ({
 }) => {
   const {
     state: {
-      user: { self }
+      user: { self, jobseeker }
     }
   } = useAppContext();
   const [latestJobItems, setLatestJobItems] = useState(() => {
@@ -53,7 +53,7 @@ const LatestJob = ({
   });
 
   const onClickItem = (item, post_listing) => {
-    const data = getSelectJobGA(item, categoryConfig);
+    const data = getSelectJobGA(item, categoryConfig, jobseeker);
     dataLayer.push({
       ...data,
       user_id: self?.id ?? null,

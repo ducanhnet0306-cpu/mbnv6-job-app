@@ -1,7 +1,7 @@
 import { getCandidateStatus } from './common';
 import { getCategoryAncestors } from './ga-category';
 
-export const getSelectJobGA = (item, config = {}) => {
+export const getSelectJobGA = (item, config = {}, jobseeker = {}) => {
   return {
     event: 'select_job',
     post_id: item.id,
@@ -13,7 +13,9 @@ export const getSelectJobGA = (item, config = {}) => {
     company_name: item.company_name || null,
     salary: item.price_display,
     location: item.location,
-    job_types: config[item.job_types[0]]?.name
+    job_types: config[item.job_types[0]]?.name,
+    job_type_id: item.job_types[0] ?? null,
+    jobseeker_id: jobseeker?.user_id ?? null
   };
 };
 

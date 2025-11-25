@@ -14,7 +14,7 @@ const OFFSET = 4;
 const SimilarPost = ({ items = [], categoryConfig }) => {
   const {
     state: {
-      user: { self }
+      user: { self, jobseeker }
     }
   } = useAppContext();
   const getTotalPage = () => {
@@ -33,7 +33,7 @@ const SimilarPost = ({ items = [], categoryConfig }) => {
   }, [items]);
 
   const onTrackingGA = (item, post_listing) => {
-    const data = getSelectJobGA(item, categoryConfig);
+    const data = getSelectJobGA(item, categoryConfig, jobseeker);
     dataLayer.push({
       ...data,
       user_id: self?.id ?? null,

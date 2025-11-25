@@ -294,6 +294,12 @@ const LoginModal = ({ detail, onClose, open }) => {
       is_reader: true
     });
     if (resp.success) {
+      dataLayer.push({
+        event: 'sign_up',
+        user_id: resp.data.id ?? null,
+        user_role: 'jobseeker',
+        method: 'phone'
+      });
       onLoginSuccess(resp.data.access_token);
     } else {
       toast.error(resp.error.message);
@@ -329,6 +335,14 @@ const LoginModal = ({ detail, onClose, open }) => {
       dispatch({
         type: userAction.LOGIN,
         payload: { self: { ...resp.data } }
+      });
+
+      dataLayer.push({
+        event: 'login',
+        user_id: resp?.data?.id ?? null,
+        user_type: 'Return user',
+        login_type: 'phone',
+        user_role: null
       });
     }
   };
