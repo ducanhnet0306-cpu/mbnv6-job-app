@@ -261,6 +261,7 @@ const StepForgotPassword = ({ onClose, onSetNewStep, parentStep }) => {
   };
 
   const onBackLogin = () => {
+    if (isSubmitting) return;
     onSetNewStep(STEP.LOGIN);
   };
 

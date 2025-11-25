@@ -248,7 +248,7 @@ const LoginModal = ({ detail, onClose, open }) => {
     const res = await otpServices.send({
       captcha,
       phone: getValues('phone'),
-      is_register: true
+      is_register: false
     });
     if (res.success) {
       resetCounter(60);
@@ -485,7 +485,14 @@ const LoginModal = ({ detail, onClose, open }) => {
         <Button type="submit" disabled={loading}>
           <span>Đăng nhập</span>
         </Button>
-        <BackButton onClick={() => setStep(Step.phone)}>Quay lại</BackButton>
+        <BackButton
+          onClick={() => {
+            if (loading) return;
+            setStep(Step.phone);
+          }}
+        >
+          Quay lại
+        </BackButton>
       </div>
     </PasswordWrapper>
   );
@@ -510,6 +517,7 @@ const LoginModal = ({ detail, onClose, open }) => {
         </Button>
         <BackButton
           onClick={() => {
+            if (loading) return;
             setStep(Step.phone);
             setIsUpdatePassword(false);
           }}
@@ -538,6 +546,7 @@ const LoginModal = ({ detail, onClose, open }) => {
       </Button>
       <BackButton
         onClick={() => {
+          if (loading) return;
           setStep(Step.phone);
           setIsUpdatePassword(false);
         }}
@@ -636,6 +645,7 @@ const LoginModal = ({ detail, onClose, open }) => {
     <Popup
       open={open}
       onClose={onClose}
+      closeWhenClickOutside={false}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       width="420px"
       height={isMobile ? '100%' : '650px'}

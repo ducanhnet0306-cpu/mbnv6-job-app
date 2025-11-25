@@ -80,7 +80,6 @@ export const ModalDetail = ({
   onApply,
   pushApplyGA,
   onChat,
-  pushChatGA,
   loadingApply,
   openApply,
   openWarningInvalidInfo,
@@ -441,7 +440,6 @@ export const ModalDetail = ({
                 {!detail.is_anonymous && allowChat && (
                   <Option
                     onClick={() => {
-                      pushChatGA();
                       handleWithServiceEnd(onChat);
                     }}
                   >

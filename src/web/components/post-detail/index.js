@@ -456,28 +456,9 @@ const PostDetail = ({
     setLoadingApply(false);
   };
 
-  const pushChatGA = () => {
-    dataLayer.push({
-      event: 'apply_success',
-      jobseeker_id: jobseeker?.user_id ?? null,
-      jobseeker_g: jobseeker?.gender ?? null,
-      jobseeker_a: jobseeker?.age ?? null,
-      user_id: self?.id ?? null,
-      post_id: detail?.id ?? null,
-      title: detail?.title ?? null,
-      jobtype_id: detail?.job_types[0] ?? null,
-      city_id: detail?.city_id ?? null,
-      ward_id: detail?.ward_id ?? null,
-      org_id: detail?.organization ? detail?.organization?.id : null,
-      org_name: detail?.organization ? detail?.organization?.name : null,
-      position: 0,
-      services: [detail.service_id],
-      days: calculateDaysDifference(detail?.service_start),
-      action: 'message'
-    });
-  };
-
   const onClickChat = () => {
+    gaPostDetail('contact_message_start');
+
     if (!authorized) {
       setShowLogin(true);
       return;
@@ -488,20 +469,10 @@ const PostDetail = ({
       detail.user_id,
       Constant.tracking_contact_type.chat
     );
+
+    gaPostDetail('contact_message');
+    gaPostDetail('apply_success', { post_action: 'message' });
     openChat();
-  };
-
-  const calculateDaysDifference = dateString => {
-    const target = new Date(dateString);
-    const now = new Date();
-
-    // Tính chênh lệch milliseconds
-    const diffInMs = now - target;
-
-    // Convert sang ngày
-    const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
-
-    return diffInDays;
   };
 
   const onClickPhone = async () => {
@@ -738,7 +709,6 @@ const PostDetail = ({
                     {!detail.is_anonymous && allowChat && (
                       <Option
                         onClick={() => {
-                          pushChatGA();
                           handleWithServiceEnd(onClickChat);
                         }}
                       >
