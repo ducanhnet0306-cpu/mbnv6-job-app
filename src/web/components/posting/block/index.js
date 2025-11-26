@@ -156,7 +156,7 @@ const BlockPosting = props => {
         let res = await classifiedServices.putClassified(recordTemp);
         if (res.success) {
           toast.success(res.data.message);
-          gaPostItemEvent('edit_post', categoryConfig, recordTemp, null, user);
+          gaPostItemEvent('edit_job', categoryConfig, recordTemp, null, user);
           router.push(Resources.pages.manageListing);
         } else {
           setIsLoading(false);
@@ -179,7 +179,7 @@ const BlockPosting = props => {
           window.dataLayer = window.dataLayer || [];
           recordTemp.id = result.id;
           recordTemp.user_id = user.is_staff ? user.id : self.id;
-          gaPostItemEvent('new_post', categoryConfig, recordTemp, null, user);
+          gaPostItemEvent('new_job', categoryConfig, recordTemp, null, user);
           const buyServiceUrl = Resources.pages.buyService;
           const url = `${buyServiceUrl}#id=${result.id}`;
           router.push(url);
