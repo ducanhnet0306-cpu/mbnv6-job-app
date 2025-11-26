@@ -94,10 +94,10 @@ const Jobseeker = props => {
   }, [jobseeker]);
 
   useEffect(() => {
-    if (loadJobseekerError) {
+    if (!jobseeker) {
       router.replace(`${Resources.pages.createJobseeker}?is_reader=true`);
     }
-  }, [loadJobseekerError]);
+  }, [jobseeker]);
 
   useEffect(() => {
     if (authorized) {
