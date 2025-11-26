@@ -15,7 +15,7 @@ import { useForm } from 'react-hook-form';
 import { BlockFooter, BlockWrapper, WrapperItem } from './styled';
 import BlockItem from './block-item';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { getCategoryList } from '@/utils/ga';
+import { gaPostItemEvent } from '@/utils/ga';
 import { toast } from 'react-toastify';
 import dynamic from 'next/dynamic';
 
@@ -156,15 +156,7 @@ const BlockPosting = props => {
         let res = await classifiedServices.putClassified(recordTemp);
         if (res.success) {
           toast.success(res.data.message);
-          dataLayer.push({
-            event: 'edit_post',
-            user_id: user?.id ?? null,
-            post_id: recordTemp?.id ?? null,
-            title: recordTemp[Constant.posting.title] ?? null,
-            jobtype_id: recordTemp?.job_types[0] ?? null,
-            city_id: recordTemp?.city_id ?? null,
-            ward_id: recordTemp?.ward_id ?? null
-          });
+          gaPostItemEvent('edit_job', categoryConfig, recordTemp, null, user);
           router.push(Resources.pages.manageListing);
         } else {
           setIsLoading(false);
@@ -184,20 +176,10 @@ const BlockPosting = props => {
           // Xử lí xóa nháp tin đăng.
           setSaveLocalStore(false);
           storage.removeCache(Constant.storageKey.posting);
-          let list_category = getCategoryList(
-            categoryConfig,
-            recordTemp.subcategory_id
-          );
           window.dataLayer = window.dataLayer || [];
-          dataLayer.push({
-            event: 'post',
-            user_id: user?.id ?? null,
-            post_id: result?.id ?? null,
-            title: recordTemp[Constant.posting.title] ?? null,
-            jobtype_id: recordTemp?.job_types[0] ?? null,
-            city_id: recordTemp?.city_id ?? null,
-            ward_id: recordTemp?.ward_id ?? null
-          });
+          recordTemp.id = result.id;
+          recordTemp.user_id = user.is_staff ? user.id : self.id;
+          gaPostItemEvent('new_job', categoryConfig, recordTemp, null, user);
           const buyServiceUrl = Resources.pages.buyService;
           const url = `${buyServiceUrl}#id=${result.id}`;
           router.push(url);

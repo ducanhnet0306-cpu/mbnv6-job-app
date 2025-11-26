@@ -51,6 +51,7 @@ const defaultValues = { phone: '', captcha: '', otp: '', password: '' };
 const Step = {
   phone: 'phone',
   otp: 'otp',
+  otp_forgot_password: 'otp_forgot_password',
   password: 'password',
   forgot_password: 'forgot_password',
   update_password: 'update_password'
@@ -59,6 +60,7 @@ const Step = {
 const titles = {
   phone: 'Đăng nhập tài khoản',
   otp: 'Xác thực số điện thoại',
+  otp_forgot_password: 'Xác thực số điện thoại',
   password: 'Nhập mật khẩu',
   forgot_password: 'Quên mật khẩu',
   update_password: 'Tạo mật khẩu mới'
@@ -182,7 +184,7 @@ const LoginModal = ({ detail, onClose, open }) => {
         }
         setValue('otp', '');
         resetCounter(60);
-        setStep(Step.otp);
+        setStep(Step.otp_forgot_password);
       }
     } else {
       reset(data);
@@ -243,12 +245,12 @@ const LoginModal = ({ detail, onClose, open }) => {
     setLoading(false);
   };
 
-  const reSendOTP = async () => {
+  const reSendOTP = async isRegister => {
     const captcha = await refCaptcha.current.execute();
     const res = await otpServices.send({
       captcha,
       phone: getValues('phone'),
-      is_register: false
+      is_register: isRegister
     });
     if (res.success) {
       resetCounter(60);
@@ -428,7 +430,7 @@ const LoginModal = ({ detail, onClose, open }) => {
     </PhoneWrapper>
   );
 
-  const renderOtp = () => (
+  const renderOtp = isRegister => (
     <>
       <PhoneInfo>
         Bạn hãy
@@ -459,7 +461,7 @@ const LoginModal = ({ detail, onClose, open }) => {
           <button
             type="button"
             onClick={e => {
-              reSendOTP();
+              reSendOTP(isRegister);
             }}
           >
             Gửi lại mã
@@ -607,7 +609,9 @@ const LoginModal = ({ detail, onClose, open }) => {
               ? renderForgotPassword()
               : step === Step.update_password
               ? renderUpdatePassword()
-              : renderOtp()}
+              : step === Step.otp_forgot_password
+              ? renderOtp(false)
+              : renderOtp(true)}
 
             <GoogleRecaptcha ref={refCaptcha} />
           </Form>
