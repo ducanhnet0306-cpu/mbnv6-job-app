@@ -177,6 +177,8 @@ const BlockPosting = props => {
           setSaveLocalStore(false);
           storage.removeCache(Constant.storageKey.posting);
           window.dataLayer = window.dataLayer || [];
+          recordTemp.id = result.id;
+          recordTemp.user_id = user.is_staff ? user.id : self.id;
           gaPostItemEvent('new_post', categoryConfig, recordTemp, null, user);
           const buyServiceUrl = Resources.pages.buyService;
           const url = `${buyServiceUrl}#id=${result.id}`;
