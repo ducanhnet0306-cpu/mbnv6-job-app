@@ -45,7 +45,6 @@ import { storage } from '@/browser/storage';
 import { InputPasswordItem, InputPhoneItem } from '../common/login-popup/style';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import { useRouter } from 'next/router';
-import { signIn } from 'next-auth/react';
 
 const defaultValues = { phone: '', captcha: '', otp: '', password: '' };
 
@@ -63,11 +62,6 @@ const titles = {
   password: 'Nhập mật khẩu',
   forgot_password: 'Quên mật khẩu',
   update_password: 'Tạo mật khẩu mới'
-};
-
-const validationPhone = {
-  required: 'Nhập số điện thoại hoặc đăng nhập với Google để tiếp tục',
-  validate: value => /^0\d{9,10}$/.test(value) || 'Số điện thoại phải đủ 10 số.'
 };
 
 const LoginModal = ({ detail, onClose, open }) => {
@@ -96,6 +90,8 @@ const LoginModal = ({ detail, onClose, open }) => {
     setFocus,
     handleSubmit,
     trigger,
+    reset,
+    setError,
     formState: { errors }
   } = useForm({ defaultValues, mode: 'onBlur' });
 
@@ -115,7 +111,13 @@ const LoginModal = ({ detail, onClose, open }) => {
           }
         }
       } catch {}
-      sendOtp(data);
+
+      const { success, response } = await checkPhoneExist(data.phone);
+      if (success) {
+        response.data ? setStep(Step.password) : sendOtp(data);
+      } else {
+        toast.error(response.error.message);
+      }
     } else if (step === Step.otp) {
       onVerify(data);
     } else if (step === Step.password) {
@@ -126,6 +128,14 @@ const LoginModal = ({ detail, onClose, open }) => {
     } else if (step === Step.update_password) {
       onUpdatePassword(data);
     }
+  };
+
+  const checkPhoneExist = async phone => {
+    const resp = await userServices.checkPhoneExist({ phone });
+    return {
+      success: resp.success,
+      response: resp
+    };
   };
 
   const onLogin = async data => {
@@ -167,12 +177,12 @@ const LoginModal = ({ detail, onClose, open }) => {
         });
         if (respOtp.success) {
           toast.success(respOtp.data.message);
-          setValue('otp', '');
-          resetCounter(60);
-          setStep(Step.otp);
         } else {
           toast.error(respOtp.error.message);
         }
+        setValue('otp', '');
+        resetCounter(60);
+        setStep(Step.otp);
       }
     } else {
       reset(data);
@@ -223,16 +233,13 @@ const LoginModal = ({ detail, onClose, open }) => {
       is_register: true
     });
     if (res.success) {
-      setStep(Step.otp);
-      setValue('otp', '');
-      resetCounter(60);
+      toast.success(res.data.message);
     } else {
-      if (res.error.code == 'phone_is_existed') {
-        setStep(Step.password);
-      } else {
-        toast.error(res.error.message);
-      }
+      toast.error(res.error.message);
     }
+    setStep(Step.otp);
+    setValue('otp', '');
+    resetCounter(60);
     setLoading(false);
   };
 
@@ -241,7 +248,7 @@ const LoginModal = ({ detail, onClose, open }) => {
     const res = await otpServices.send({
       captcha,
       phone: getValues('phone'),
-      is_register: true
+      is_register: false
     });
     if (res.success) {
       resetCounter(60);
@@ -287,6 +294,12 @@ const LoginModal = ({ detail, onClose, open }) => {
       is_reader: true
     });
     if (resp.success) {
+      dataLayer.push({
+        event: 'sign_up',
+        user_id: resp.data.id ?? null,
+        user_role: 'jobseeker',
+        method: 'phone'
+      });
       onLoginSuccess(resp.data.access_token);
     } else {
       toast.error(resp.error.message);
@@ -322,6 +335,14 @@ const LoginModal = ({ detail, onClose, open }) => {
       dispatch({
         type: userAction.LOGIN,
         payload: { self: { ...resp.data } }
+      });
+
+      dataLayer.push({
+        event: 'login',
+        user_id: resp?.data?.id ?? null,
+        user_type: 'Return user',
+        login_type: 'phone',
+        user_role: null
       });
     }
   };
@@ -371,14 +392,10 @@ const LoginModal = ({ detail, onClose, open }) => {
   };
 
   const loginSocial = async provider => {
-    // Xử lý trường hợp page không phải là Muaban
-    const sessionObject = {
-      site_id: router.query.siteId,
-      returnUrl: router.query.returnUrl
-    };
-    sessionStorage.setItem('sessionLogin', JSON.stringify(sessionObject));
-
-    signIn(provider);
+    const returnUrl = encodeURIComponent(window.location.href);
+    router.push(
+      `${MBNUrl}/login-social?returnUrl=${returnUrl}&siteId=3&provider=${provider}`
+    );
   };
 
   const renderPhone = () => (
@@ -403,7 +420,6 @@ const LoginModal = ({ detail, onClose, open }) => {
             autoFill: false,
             trigger
           }}
-          validationCustom={validationPhone}
         />
         <Button type="submit" disabled={loading}>
           Tiếp tục
@@ -483,7 +499,14 @@ const LoginModal = ({ detail, onClose, open }) => {
         <Button type="submit" disabled={loading}>
           <span>Đăng nhập</span>
         </Button>
-        <BackButton onClick={() => setStep(Step.phone)}>Quay lại</BackButton>
+        <BackButton
+          onClick={() => {
+            if (loading) return;
+            setStep(Step.phone);
+          }}
+        >
+          Quay lại
+        </BackButton>
       </div>
     </PasswordWrapper>
   );
@@ -508,6 +531,7 @@ const LoginModal = ({ detail, onClose, open }) => {
         </Button>
         <BackButton
           onClick={() => {
+            if (loading) return;
             setStep(Step.phone);
             setIsUpdatePassword(false);
           }}
@@ -536,6 +560,7 @@ const LoginModal = ({ detail, onClose, open }) => {
       </Button>
       <BackButton
         onClick={() => {
+          if (loading) return;
           setStep(Step.phone);
           setIsUpdatePassword(false);
         }}
@@ -634,6 +659,7 @@ const LoginModal = ({ detail, onClose, open }) => {
     <Popup
       open={open}
       onClose={onClose}
+      closeWhenClickOutside={false}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       width="420px"
       height={isMobile ? '100%' : '650px'}

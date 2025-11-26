@@ -330,47 +330,63 @@ const PopupPushAuto = ({
     }
   };
 
-  const trackingPurchasePush = (
-    invoice,
-    upQuantities,
-    upDays,
-    servicePrice
-  ) => {
-    const discount = `${servicePrice.discount}%`;
+  const gaBeginCheckout = (quantity, service) => {
+    const discount = service.discount / 100;
+    const amount = service.final_amount * quantity;
+    const customerType = self.is_new ? 'new' : 'returning';
+
+    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
+    dataLayer.push({
+      event: 'begin_checkout',
+      ecommerce: {
+        currency: 'VND',
+        value: amount ?? 0,
+        customer_type: customerType,
+        items: [
+          {
+            item_id: Constant.upService.id,
+            item_name: Constant.upService.name,
+            item_category: categoryConfig[classified.category_id]?.name,
+            item_category2: categoryConfig[classified.subcategory_id]?.name,
+            price: service.amount,
+            quantity: quantity,
+            discount: discount
+          }
+        ]
+      },
+      customer_type: customerType,
+      user_id: classified.user_id ?? null,
+      post_id: classified.id ?? null
+    });
+  };
+
+  const gaPurchase = (invoice, service) => {
+    const discount = service.discount / 100;
+    const customerType = self.is_new ? 'new' : 'returning';
 
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
     dataLayer.push({
       event: 'purchase',
       ecommerce: {
+        transaction_id: invoice.tran_code ?? null,
         currency: 'VND',
         value: invoice.amount ?? 0,
-        customer_type: null,
-        transaction_id: invoice?.tran_code ?? null,
-        coupon: null,
-        tax: null,
-        shipping: null,
-        user_id: invoice?.user_id ?? null,
-        post_id: invoice?.classified_id ?? null,
+        customer_type: customerType,
         items: [
           {
             item_id: Constant.upService.id,
             item_name: Constant.upService.name,
-            affiliation: null,
-            coupon: null,
-            discount,
-            index: 0,
-            item_brand: null,
-            item_list_id: null,
-            item_list_name: null,
             item_category: categoryConfig[classified.category_id]?.name,
             item_category2: categoryConfig[classified.subcategory_id]?.name,
-            item_variant: null,
-            location_id: null,
-            price: invoice.amount,
-            quantity: null
+            price: service.amount,
+            quantity: invoice.quantity,
+            discount: discount
           }
         ]
-      }
+      },
+      customer_type: customerType,
+      user_id: classified.user_id ?? null,
+      post_id: classified.id ?? null
     });
   };
 
@@ -407,6 +423,8 @@ const PopupPushAuto = ({
       description: classified.title
     };
 
+    gaBeginCheckout(params.quantity, service);
+
     const resp = await manageServices.buyService(params);
 
     if (resp.success) {
@@ -416,7 +434,7 @@ const PopupPushAuto = ({
         toast.error('Số tiền trong ví không đủ để thanh toán');
         return;
       }
-      trackingPurchasePush(resp.data, resp.data.quantity, countDays, service);
+      gaPurchase(resp.data, resp.data.quantity, countDays, service);
 
       const self = await userServices.getSelf();
       if (self.success) {

@@ -101,6 +101,7 @@ export const AccountOtp = props => {
       toast.success(resp.response.message);
     } else {
       reset({ [fieldNames.otp]: getValues(fieldNames.otp) });
+      toast.error(resp.error.message);
     }
   };
 

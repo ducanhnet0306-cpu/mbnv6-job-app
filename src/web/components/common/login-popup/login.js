@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import styled from 'styled-components';
 import { Button, ButtonVariant } from '../form';
-import { signIn } from 'next-auth/react';
 import ReCaptcha from 'components/common/captcha/google-recaptcha';
 import { toast } from 'react-toastify';
 import { STEP } from '.';
@@ -25,7 +24,7 @@ import {
 } from './style';
 import { device } from '@/styles/break-points';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
-import { MBNUrl } from '@/resources';
+import { MBNUrl, Resources } from '@/resources';
 import { useAppContext } from '@/context';
 
 const LoginContent = styled.form`
@@ -267,14 +266,10 @@ const StepLogin = ({ onClose, onResolved, onSetStep, parentStep }) => {
   };
 
   const loginSocial = async provider => {
-    // Xử lý trường hợp page không phải là Muaban
-    const sessionObject = {
-      site_id: router.query.siteId,
-      returnUrl: router.query.returnUrl
-    };
-    sessionStorage.setItem('sessionLogin', JSON.stringify(sessionObject));
-
-    signIn(provider);
+    const returnUrl = encodeURIComponent(window.location.href);
+    router.push(
+      `${MBNUrl}/login-social?returnUrl=${returnUrl}&siteId=3&provider=${provider}`
+    );
   };
 
   return (

@@ -41,7 +41,7 @@ const OrganizationDetail = ({
 }) => {
   const {
     state: {
-      user: { self }
+      user: { self, jobseeker }
     }
   } = useAppContext();
   const router = useRouter();
@@ -95,7 +95,7 @@ const OrganizationDetail = ({
 
   //-------------------------Functions-----------------------------
   const onTrackingGA = (item, post_listing) => {
-    const data = getSelectJobGA(item, categoryConfig);
+    const data = getSelectJobGA(item, categoryConfig, jobseeker);
     dataLayer.push({
       ...data,
       user_id: self?.id ?? null,
@@ -107,7 +107,7 @@ const OrganizationDetail = ({
     const resp = await classifiedServices.getClassifiedsRecruiting({
       offset: offsetCurrent,
       limit,
-      org_id: router.query.org_id
+      org_id: data?.id
     });
 
     if (resp.success) {

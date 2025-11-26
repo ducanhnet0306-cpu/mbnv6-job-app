@@ -88,7 +88,7 @@ const LoginPopup = ({
     if (resp.success) {
       dispatch({ type: userAction.LOGIN, payload: { self: { ...resp.data } } });
       dataLayer.push({
-        event: 'userLogin',
+        event: 'login',
         user_id: resp?.data?.id ?? null,
         user_type: 'Return user',
         login_type: 'phone',
@@ -241,6 +241,7 @@ const LoginPopup = ({
       width={!isMobile && '752px'}
       height={!isMobile ? '650px' : null}
       onClose={() => setOpen(false)}
+      closeWhenClickOutside={false}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       pinMarginTop="66px"
       body={body}

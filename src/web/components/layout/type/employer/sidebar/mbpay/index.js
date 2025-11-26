@@ -58,7 +58,7 @@ const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
           <MBPayBalance>
             <span className="title">Tài khoản chính</span>
             <span className="balance">
-              {numberWithDots(account?.account_amount)} VNĐ
+              {numberWithDots(account?.account_amount)} đ
             </span>
           </MBPayBalance>
 
@@ -67,7 +67,7 @@ const MBPayWallet = ({ data, account, authorized, onClickMenuItem }) => {
           <MBPayBalance>
             <span className="title">Khuyến mãi</span>
             <span className="balance">
-              {numberWithDots(account?.account_bonus)} VNĐ
+              {numberWithDots(account?.account_bonus)} đ
             </span>
           </MBPayBalance>
         </MBPayContent>
