@@ -1,5 +1,4 @@
 import { getCandidateStatus } from './common';
-import { getCategoryAncestors } from './ga-category';
 
 const getCity = (locations, citiesConfig) => {
   let location = '';
@@ -62,15 +61,10 @@ export const gaPostItemEvent = (
   item[event] = true;
   others = others || {};
 
-  const subCatId = getSubCategoryId(item);
-  const lst = getCategoryAncestors(categories, subCatId);
   const data = {
     event: event,
     post_id: item.id,
     post_name: item.title,
-    // post_category: lst[0] ?? null,
-    // post_category2: lst[1] ?? null,
-    // post_category3: lst[2] ?? null,
     post_list_name: listName || null,
     post_list_position: item.position || null,
     post_location: item.location || null,
@@ -81,6 +75,7 @@ export const gaPostItemEvent = (
     user_id: self?.id,
     services: [item.service_id],
     service_start: new Date(item.service_start).getTime() || null,
+    customer_type: self?.is_new ? 'new' : 'returning',
     ...others
   };
 
@@ -102,6 +97,3 @@ export const gaPostItemEvent = (
 
   dataLayer.push(data);
 };
-
-export const getSubCategoryId = item =>
-  item.property_type ? item.property_type : item.subcategory_id;
