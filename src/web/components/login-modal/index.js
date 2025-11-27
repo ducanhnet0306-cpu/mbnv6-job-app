@@ -120,7 +120,7 @@ const LoginModal = ({ detail, onClose, open }) => {
       } else {
         toast.error(response.error.message);
       }
-    } else if (step === Step.otp) {
+    } else if (step === Step.otp || step === Step.otp_forgot_password) {
       onVerify(data);
     } else if (step === Step.password) {
       onLogin(data);
@@ -245,12 +245,12 @@ const LoginModal = ({ detail, onClose, open }) => {
     setLoading(false);
   };
 
-  const reSendOTP = async isRegister => {
+  const reSendOTP = async () => {
     const captcha = await refCaptcha.current.execute();
     const res = await otpServices.send({
       captcha,
       phone: getValues('phone'),
-      is_register: isRegister
+      is_register: step === Step.otp ? true : false
     });
     if (res.success) {
       resetCounter(60);
@@ -430,7 +430,7 @@ const LoginModal = ({ detail, onClose, open }) => {
     </PhoneWrapper>
   );
 
-  const renderOtp = isRegister => (
+  const renderOtp = () => (
     <>
       <PhoneInfo>
         Bạn hãy
@@ -461,7 +461,7 @@ const LoginModal = ({ detail, onClose, open }) => {
           <button
             type="button"
             onClick={e => {
-              reSendOTP(isRegister);
+              reSendOTP();
             }}
           >
             Gửi lại mã
@@ -609,9 +609,7 @@ const LoginModal = ({ detail, onClose, open }) => {
               ? renderForgotPassword()
               : step === Step.update_password
               ? renderUpdatePassword()
-              : step === Step.otp_forgot_password
-              ? renderOtp(false)
-              : renderOtp(true)}
+              : renderOtp()}
 
             <GoogleRecaptcha ref={refCaptcha} />
           </Form>

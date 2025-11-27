@@ -22,7 +22,7 @@ import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { handleRedirect } from '@/utils/redirect';
 import { useAppContext } from '@/context';
 import { gaPageView } from '@/utils/ga-pageview';
-import { gaViewJob } from '@/utils/ga-post-event';
+import { gaPostItemEvent } from '@/utils/ga';
 
 const Detail = props => {
   loadFavoriteClassifieds();
@@ -54,7 +54,14 @@ const Detail = props => {
 
   useEffect(() => {
     if (Object.keys(detail).length > 0) {
-      gaViewJob(detail, props.categoryConfig, jobseeker);
+      gaPostItemEvent(
+        'view_job',
+        props.categoryConfig,
+        detail,
+        null,
+        self,
+        jobseeker
+      );
       trackingView(detail.id, detail.user_id);
 
       setOpenTooltip(
