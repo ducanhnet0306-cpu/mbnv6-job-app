@@ -1,4 +1,4 @@
-import { getSelectJobGA } from '@/utils/ga';
+import { gaPostItemEvent } from '@/utils/ga';
 import {
   ArrowButtons,
   SimilarPostHeader,
@@ -33,12 +33,14 @@ const SimilarPost = ({ items = [], categoryConfig }) => {
   }, [items]);
 
   const onTrackingGA = (item, post_listing) => {
-    const data = getSelectJobGA(item, categoryConfig, jobseeker);
-    dataLayer.push({
-      ...data,
-      user_id: self?.id ?? null,
-      post_listing
-    });
+    gaPostItemEvent(
+      'select_job',
+      categoryConfig,
+      item,
+      post_listing,
+      self,
+      jobseeker
+    );
   };
 
   const sliceSimilars = page => {
