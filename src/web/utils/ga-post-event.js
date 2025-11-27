@@ -9,6 +9,7 @@ export const gaPostEvent = (event, post, categoryConfig, jobseeker) => {
     post_id: post.id,
     post_name: post.title,
     job_type: categoryConfig[post.job_types[0]]?.name ?? null,
+    job_type_id: post.job_types[0] ?? null,
     post_location: post.location,
     min_salary: post.job_min_salary,
     max_salary: post.job_max_salary,
@@ -16,9 +17,9 @@ export const gaPostEvent = (event, post, categoryConfig, jobseeker) => {
     city_id: post.city_id,
     district_id: post.district_id,
     ward_id: post.ward_id,
-    user_id: post.user_id,
+    post_user_id: post.user_id,
     jobseeker_id: jobseeker?.user_id ?? null,
-    job_type_id: post.job_types[0] ?? null,
+    customer_type: self?.is_new ? 'new' : 'returning',
     org_id: org?.id ?? null,
     org_name: org?.name ?? null
   });
