@@ -15,7 +15,8 @@ import { getServiceName } from '@/utils/common';
 const PaymentSuccess = ({ classified }) => {
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self }
     }
   } = useAppContext();
 
