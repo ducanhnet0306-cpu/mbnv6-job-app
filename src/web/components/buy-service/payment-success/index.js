@@ -27,13 +27,13 @@ const PaymentSuccess = ({ classified }) => {
     if (getItemFormLocal) {
       const items = [];
       let index = 0;
-      const customerType = self.is_new ? 'new' : 'returning';
+      const customerType = self?.is_new ? 'new' : 'returning';
 
-      getItemFormLocal.cart.map(item => {
+      getItemFormLocal?.cart?.map(item => {
         items.push({
           item_id: item.service_id,
           item_name: getServiceName(item.service_id),
-          coupon: getItemFormLocal.coupon ?? null,
+          coupon: getItemFormLocal?.coupon ?? '',
           discount: item.discount ?? null,
           index: index++,
           item_category: 'Dịch vụ đăng tin',
@@ -46,16 +46,16 @@ const PaymentSuccess = ({ classified }) => {
       dataLayer.push({
         event: 'purchase',
         ecommerce: {
-          transaction_id: getItemFormLocal.transaction_id ?? null,
+          transaction_id: getItemFormLocal?.transaction_id ?? null,
           currency: 'VND',
-          value: getItemFormLocal.amount ?? 0,
-          coupon: getItemFormLocal.coupon ?? null,
+          value: getItemFormLocal?.amount ?? 0,
+          coupon: getItemFormLocal?.coupon ?? null,
           customer_type: customerType,
           items: items
         },
         customer_type: customerType,
-        user_id: getItemFormLocal.user_id ?? null,
-        post_id: getItemFormLocal.post_id ?? null
+        user_id: getItemFormLocal?.user_id ?? null,
+        post_id: getItemFormLocal?.post_id ?? null
       });
       localStorage.removeItem('event-purchase');
     }
