@@ -10,7 +10,7 @@ import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 
-const PaymentSuccess = ({ classifiedId }) => {
+const PaymentSuccess = ({ classified }) => {
   const {
     state: {
       common: { isMobile }
@@ -29,7 +29,7 @@ const PaymentSuccess = ({ classifiedId }) => {
           <PaymentSuccessContent>
             <p>Cảm ơn bạn đã mua dịch vụ</p>
             <p>
-              Tin đăng <b>{classifiedId}</b> đã được hiển thị thành công
+              Tin đăng <b>{classified?.id}</b> đã được hiển thị thành công
             </p>
           </PaymentSuccessContent>
         </PaymentSuccessWrapper>
