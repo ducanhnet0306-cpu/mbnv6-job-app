@@ -7,7 +7,7 @@ export const SelectPopupWrapper = styled.div`
   position: relative;
   display: flex;
   justify-content: space-between;
-  min-width: ${props => props.minWidth}px;
+  width: 100%;
   height: 32px;
   padding: 5.5px 12px;
   border-radius: 8px;
