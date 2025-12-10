@@ -388,7 +388,10 @@ const FooterPushService = ({
 
     let params = {
       up_days: dataCalcService?.up_days,
-      up_times: upTimes,
+      up_times:
+        selectedService?.service_code == PUSH_NOW
+          ? dataCalcService?.up_times
+          : upTimes,
       service_id: selectedService?.service_id,
       amount: totalAmount > 0 ? totalAmount : 0,
       classified_id: classified?.id,
@@ -637,9 +640,13 @@ const PushService = ({
 
   useEffect(() => {
     if (selectedService.service_code == PUSH_NOW) {
+      const day = new Date();
+      let hour = day.getHours();
       setDataCalcService({
         total_amount: selectedService.service_prices[0].final_amount,
-        quantity: 1
+        quantity: 1,
+        up_days: 1,
+        up_times: [hour + 1]
       });
       return;
     }
