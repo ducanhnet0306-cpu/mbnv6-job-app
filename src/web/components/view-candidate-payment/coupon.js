@@ -117,6 +117,33 @@ const Discount = styled.p`
   line-height: 22px;
 `;
 
+const EmptyCoupon = styled.div`
+  padding: 26px 18px;
+  display: flex;
+  justify-content: center;
+
+  > .content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    width: 312px;
+
+    .image {
+      position: relative;
+      width: 207px;
+      height: 207px;
+    }
+
+    > p {
+      font-size: 14px;
+      line-height: 21px;
+      text-align: center;
+      color: #000;
+    }
+  }
+`;
+
 const BodyCoupon = ({
   currentCoupon,
   setCurrentCoupon,
