@@ -518,7 +518,12 @@ export const PushServiceItem = ({
       item?.service_code == PUSH_GOLDEN_HOUR) &&
     getActiveCheckbox(item, false);
 
-  const goldenHour = schedules.find(s => s.id == item?.up_golden[0])?.value;
+  const goldenHour = () => {
+    const day = new Date();
+    let hour = day.getHours() + 1;
+
+    return schedules.find(s => s.id == hour)?.value;
+  };
 
   return (
     <PushServiceItemWrapper
@@ -554,7 +559,7 @@ export const PushServiceItem = ({
           </div>
           <div className="right-content">
             <span>Khung giờ nhiều người xem nhất. Cạnh tranh cao</span>
-            <span className="badge-time">{goldenHour}</span>
+            <span className="badge-time">{goldenHour()}</span>
           </div>
 
           <div className="hot-content">
