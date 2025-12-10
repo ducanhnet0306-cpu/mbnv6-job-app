@@ -523,7 +523,8 @@ export const BuyViewModal = ({
       service_id: Constant.jobServiceId,
       service_date: new Date(),
       description: 'Mua lượt xem hồ sơ ứng viên',
-      coupon_code: selectedCoupon.code
+      coupon_code: selectedCoupon.code,
+      site_id: Constant.siteId
     };
 
     const resp = await jobServices.buyJob(body);
