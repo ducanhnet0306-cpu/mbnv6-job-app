@@ -235,6 +235,7 @@ const BodyPushService = ({
             showTooltipErrorTimer={showTooltipErrorTimer}
             setShowTooltipErrorTimer={setShowTooltipErrorTimer}
             selectedService={selectedService}
+            key={item?.invoice_type}
           />
         ))}
     </BodyWrapper>
@@ -431,7 +432,12 @@ const FooterPushService = ({
           onClick={() => setOpenCoupon(true)}
         >
           <ZoneTitle>
-            <img />
+            <img
+              src="/icons/20/coupon-blue.svg"
+              width={20}
+              height={20}
+              alt=""
+            />
             <span>Mã khuyến mãi:</span>
           </ZoneTitle>
           <ZoneClick>

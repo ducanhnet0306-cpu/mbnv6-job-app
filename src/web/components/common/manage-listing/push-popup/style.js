@@ -490,7 +490,8 @@ export const PushServiceItem = ({
   setShowTooltipError,
   showTooltipErrorTimer,
   setShowTooltipErrorTimer,
-  selectedService
+  selectedService,
+  key
 }) => {
   const [showMore, setShowMore] = useState(false);
 
@@ -521,7 +522,7 @@ export const PushServiceItem = ({
 
   return (
     <PushServiceItemWrapper
-      key={item?.invoice_type}
+      key={key}
       onClick={() => {
         onSelectService(item);
         setShowMore(false);
@@ -531,7 +532,7 @@ export const PushServiceItem = ({
       {showTooltipError && item?.service_code == PUSH_NOW && (
         <ToolTipContent
           hasLock={false}
-          children={
+          content={
             <ToolTip color="#FFF" size="14px" lineHeight="20px">
               Dịch vụ có sự thay đổi, vui lòng kiểm tra lại
             </ToolTip>
@@ -779,6 +780,7 @@ const RenderExpand = ({
                 <SchedulesItem
                   onClick={e => onSetUpTimes(e, item)}
                   isActive={isActive}
+                  key={item.id}
                 >
                   <SchedulesName>{item?.value}</SchedulesName>
                   {item?.is_golden_hour && (
@@ -796,7 +798,7 @@ const RenderExpand = ({
 
           {tooltipGolden?.value && !showTooltipErrorTimer && (
             <ToolTipContent
-              children={
+              content={
                 <>
                   <ToolTip size="12px" color="#FFF">
                     <b>Giờ vàng</b>: khung giờ có lượng truy cập và xem tin cao
@@ -835,7 +837,7 @@ const RenderExpand = ({
         {showTooltipErrorTimer && selectedService?.service_code != PUSH_NOW && (
           <ToolTipContent
             hasLock={false}
-            children={
+            content={
               <ToolTip cription color="#FFF" size="14px" lineHeight="20px">
                 Dịch vụ có sự thay đổi, vui lòng kiểm tra lại
               </ToolTip>
@@ -1162,7 +1164,7 @@ const TooltipGolden = styled.div`
   }
 `;
 
-const ToolTipContent = ({ hasLock = true, children, onClose, style }) => {
+const ToolTipContent = ({ hasLock = true, content, onClose, style }) => {
   return (
     <TooltipGolden style={style} hasLock={hasLock}>
       {hasLock && (
@@ -1175,7 +1177,7 @@ const ToolTipContent = ({ hasLock = true, children, onClose, style }) => {
         />
       )}
 
-      <div className="content">{children}</div>
+      <div className="content">{content}</div>
       <div
         className="close"
         onClick={e => {
