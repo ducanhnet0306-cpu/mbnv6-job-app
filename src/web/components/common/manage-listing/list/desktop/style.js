@@ -102,10 +102,7 @@ export const ManageListingListPCItem = ({
   item,
   classifiedTracking,
   fetchAfterAction,
-  setActivePushAuto,
-  setActiveDescribe,
   setSelectedClassified,
-  setDataDescribe,
   dataTracking,
   updateDataTracking,
   setActiveHistory,
@@ -114,7 +111,8 @@ export const ManageListingListPCItem = ({
   setInfoConfirmBox,
   categoryConfig,
   setWarningJobType,
-  setLoading
+  setLoading,
+  setOpenPushService
 }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState({});
@@ -208,16 +206,14 @@ export const ManageListingListPCItem = ({
                 item={item}
                 fetchAfterAction={fetchAfterAction}
                 updateDataTracking={updateDataTracking}
-                setActivePushAuto={setActivePushAuto}
-                setActiveDescribe={setActiveDescribe}
                 setSelectedClassified={setSelectedClassified}
-                setDataDescribe={setDataDescribe}
                 setActiveHistory={setActiveHistory}
                 setIsOpenConfirmBox={setIsOpenConfirmBox}
                 setInfoConfirmBox={setInfoConfirmBox}
                 categoryConfig={categoryConfig}
                 setWarningJobType={setWarningJobType}
                 setLoading={setLoading}
+                setOpenPushService={setOpenPushService}
               />
               <RenderButtonsPopupClassified
                 item={item}

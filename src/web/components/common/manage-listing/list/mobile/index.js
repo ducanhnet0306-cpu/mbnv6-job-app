@@ -13,12 +13,15 @@ import {
   PopupSucceed
 } from '../style';
 import { Constant } from '@/resources';
-import { PopupDescribe, PopupPushAuto } from '../../push-popup';
 import ClassifiedCardSkeleton from '../../skeleton';
 import dynamic from 'next/dynamic';
 import { ListingNotFound } from '../not-found';
 import BoxDeposit from '../box-deposit';
+
 const ModalWarningJob = dynamic(() => import('../modal/modal-warning-job'), {
+  ssr: false
+});
+const PushService = dynamic(() => import('../../push-popup/push-service'), {
   ssr: false
 });
 
@@ -27,12 +30,6 @@ const ManageListingListMobile = ({
   fetchAfterAction,
   onPageChange,
   pagination,
-  activePushAuto,
-  setActivePushAuto,
-  activeDescribe,
-  setActiveDescribe,
-  dataDescribe,
-  setDataDescribe,
   isBuySucceed,
   setIsBuySucceed,
   activeHistory,
@@ -51,7 +48,9 @@ const ManageListingListMobile = ({
   warningJobType,
   setWarningJobType,
   showBoxPromotion,
-  setShowBoxPromotion
+  setShowBoxPromotion,
+  openPushService,
+  setOpenPushService
 }) => {
   const [dataTracking, setDataTracking] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
@@ -163,10 +162,7 @@ const ManageListingListMobile = ({
             )}
             fetchAfterAction={fetchAfterAction}
             key={classified.id}
-            setActivePushAuto={setActivePushAuto}
-            setActiveDescribe={setActiveDescribe}
             setSelectedClassified={setSelectedClassified}
-            setDataDescribe={setDataDescribe}
             dataTracking={dataTracking}
             updateDataTracking={updateDataTracking}
             setActiveHistory={setActiveHistory}
@@ -176,6 +172,7 @@ const ManageListingListMobile = ({
             categoryConfig={categoryConfig}
             setWarningJobType={setWarningJobType}
             setLoading={setLoading}
+            setOpenPushService={setOpenPushService}
           />
         ))}
 
@@ -191,27 +188,11 @@ const ManageListingListMobile = ({
         <BoxDeposit setShowBoxPromotion={setShowBoxPromotion} />
       )}
 
-      {activePushAuto && (
-        <PopupPushAuto
-          open={activePushAuto}
-          setOpen={setActivePushAuto}
+      {openPushService && (
+        <PushService
+          open={openPushService}
+          onClose={() => setOpenPushService(false)}
           classified={selectedClassified}
-          updateDataTracking={updateDataTracking}
-          setIsBuySucceed={setIsBuySucceed}
-          setActiveTab={setActiveTab}
-          categoryConfig={categoryConfig}
-        />
-      )}
-
-      {activeDescribe && (
-        <PopupDescribe
-          activeDescribe={activeDescribe}
-          setActiveDescribe={setActiveDescribe}
-          dataDescribe={dataDescribe}
-          classified={selectedClassified}
-          updateDataTracking={updateDataTrackingUpNow}
-          setIsBuySucceed={setIsBuySucceed}
-          setActiveTab={setActiveTab}
           categoryConfig={categoryConfig}
         />
       )}

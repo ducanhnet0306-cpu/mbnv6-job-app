@@ -6,8 +6,6 @@ import {
   Banner,
   BannerCoverWrapper,
   BannerWrapper,
-  BoxDescriptionPromotion,
-  ButtonClose,
   ManageListingContainer
 } from './style';
 import { manageServices } from '@/services/manage-services';
@@ -50,8 +48,7 @@ const ManageListingClassified = ({ filters }) => {
   const router = useRouter();
   const {
     state: {
-      common: { isMobile },
-      user: { account }
+      common: { isMobile }
     },
     dispatch
   } = useAppContext();

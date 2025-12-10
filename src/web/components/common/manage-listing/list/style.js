@@ -198,16 +198,14 @@ const ButtonsClassified = ({
   fetchAfterAction,
   classified,
   updateDataTracking,
-  setActivePushAuto,
-  setActiveDescribe,
   setSelectedClassified,
-  setDataDescribe,
   setActiveHistory,
   setIsOpenConfirmBox,
   setInfoConfirmBox,
   categoryConfig,
   setWarningJobType,
-  setLoading
+  setLoading,
+  setOpenPushService
 }) => {
   const {
     state: {
@@ -245,7 +243,7 @@ const ButtonsClassified = ({
     } else if (item.code === 'show') {
       showClassified(item, classified, fetchAfterAction, updateDataTracking);
     } else if (item.code === 'refresh') {
-      setShowPushClassified(true);
+      setOpenPushService(true);
       if (setSelectedClassified) {
         setSelectedClassified(classified);
       }
@@ -340,19 +338,12 @@ const ButtonsClassified = ({
         {!isMobile && (
           <RenderExpand
             commands={commands}
-            setCommands={setCommands}
             classified={classified}
             expand={showPushClassified}
             setExpand={setShowPushClassified}
-            updateDataTracking={updateDataTracking}
-            width="240px"
-            setDataDescribe={setDataDescribe}
-            setActivePushAuto={setActivePushAuto}
-            setActiveDescribe={setActiveDescribe}
             setActiveHistory={setActiveHistory}
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
-            trackingUpJob={trackingUpJob}
           />
         )}
       </ButtonWrapper>
@@ -360,19 +351,12 @@ const ButtonsClassified = ({
       {showPushClassified && isMobile && (
         <RenderExpandMobile
           commands={commands}
-          setCommands={setCommands}
           classified={classified}
           expand={showPushClassified}
           setExpand={setShowPushClassified}
-          updateDataTracking={updateDataTracking}
-          width="240px"
-          setDataDescribe={setDataDescribe}
-          setActivePushAuto={setActivePushAuto}
-          setActiveDescribe={setActiveDescribe}
           setActiveHistory={setActiveHistory}
           setIsOpenConfirmBox={setIsOpenConfirmBox}
           setInfoConfirmBox={setInfoConfirmBox}
-          trackingUpJob={trackingUpJob}
         />
       )}
     </>
@@ -383,16 +367,14 @@ export const RenderButtonsClassified = ({
   item,
   fetchAfterAction,
   updateDataTracking,
-  setActivePushAuto,
-  setActiveDescribe,
   setSelectedClassified,
-  setDataDescribe,
   setActiveHistory,
   setIsOpenConfirmBox,
   setInfoConfirmBox,
   categoryConfig,
   setWarningJobType,
-  setLoading
+  setLoading,
+  setOpenPushService
 }) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.inline);
@@ -406,16 +388,14 @@ export const RenderButtonsClassified = ({
               classified={item}
               fetchAfterAction={fetchAfterAction}
               updateDataTracking={updateDataTracking}
-              setActivePushAuto={setActivePushAuto}
-              setActiveDescribe={setActiveDescribe}
               setSelectedClassified={setSelectedClassified}
-              setDataDescribe={setDataDescribe}
               setActiveHistory={setActiveHistory}
               setIsOpenConfirmBox={setIsOpenConfirmBox}
               setInfoConfirmBox={setInfoConfirmBox}
               categoryConfig={categoryConfig}
               setWarningJobType={setWarningJobType}
               setLoading={setLoading}
+              setOpenPushService={setOpenPushService}
             />
           ))}
         </>
@@ -478,21 +458,15 @@ const defaultConfirmBox = {
 
 const RenderExpand = ({
   commands,
-  setCommands,
   setExpand,
   expand,
   classified,
   fetchAfterAction,
-  updateDataTracking,
   width,
-  setDataDescribe,
-  setActivePushAuto,
-  setActiveDescribe,
   setActiveHistory,
   setActiveServiceHistory,
   setIsOpenConfirmBox,
   setInfoConfirmBox,
-  trackingUpJob,
   setWarningJobType
 }) => {
   const ref = useRef();
@@ -548,26 +522,9 @@ const RenderExpand = ({
         });
         break;
 
-      case Constant.manage_listing.keyCode.upFree:
-      case Constant.manage_listing.keyCode.upNow: {
-        pushClassified();
-        if (trackingUpJob) {
-          trackingUpJob(item);
-        }
-        break;
-      }
-
       case Constant.manage_listing.keyCode.upHistory:
         setActiveHistory(true);
         break;
-
-      case Constant.manage_listing.keyCode.upBuy: {
-        setActivePushAuto(true);
-        if (trackingUpJob) {
-          trackingUpJob(item);
-        }
-        break;
-      }
 
       case Constant.manage_listing.keyCode.service:
         setActiveServiceHistory(true);
@@ -588,32 +545,6 @@ const RenderExpand = ({
       default:
         toastUnimplementFeature();
         break;
-    }
-  };
-
-  const pushClassified = async () => {
-    const resp = await manageServices.pushClassified({ id: classified.id });
-
-    if (resp.success) {
-      if (resp.data.is_popup) {
-        setDataDescribe(resp.data);
-        setActiveDescribe(true);
-      } else {
-        toast.success(resp.data.message);
-        updateDataTracking(classified.id);
-        let temp = [...commands];
-        let newList = temp.filter(e => e.code !== 'up_free_now');
-        newList.unshift({
-          code: 'up_now',
-          disabled: false,
-          inline: false,
-          label: 'Đẩy tin ngay',
-          popup: false
-        });
-        setCommands(newList);
-
-        setExpand(false);
-      }
     }
   };
 
@@ -724,20 +655,14 @@ const ButtonClose = styled.div`
 
 const RenderExpandMobile = ({
   commands,
-  setCommands,
   expand,
   setExpand,
   classified,
   fetchAfterAction,
-  updateDataTracking,
-  setDataDescribe,
-  setActivePushAuto,
-  setActiveDescribe,
   setActiveHistory,
   setActiveServiceHistory,
   setIsOpenConfirmBox,
   setInfoConfirmBox,
-  trackingUpJob,
   setWarningJobType
 }) => {
   const ref = useRef();
@@ -792,30 +717,10 @@ const RenderExpandMobile = ({
         });
         break;
 
-      case Constant.manage_listing.keyCode.upFree:
-      case Constant.manage_listing.keyCode.upNow: {
-        pushClassified();
-
-        if (trackingUpJob) {
-          trackingUpJob(item);
-        }
-        break;
-      }
-
       case Constant.manage_listing.keyCode.upHistory:
         setActiveHistory(true);
         setExpand(false);
         break;
-
-      case Constant.manage_listing.keyCode.upBuy: {
-        setActivePushAuto(true);
-        setExpand(false);
-
-        if (trackingUpJob) {
-          trackingUpJob(item);
-        }
-        break;
-      }
 
       case Constant.manage_listing.keyCode.service:
         setActiveServiceHistory(true);
@@ -837,33 +742,6 @@ const RenderExpandMobile = ({
       default:
         toastUnimplementFeature();
         break;
-    }
-  };
-
-  const pushClassified = async () => {
-    const resp = await manageServices.pushClassified({ id: classified.id });
-
-    if (resp.success) {
-      if (resp.data.is_popup) {
-        setDataDescribe(resp.data);
-        setActiveDescribe(true);
-        setExpand(false);
-      } else {
-        toast.success(resp.data.message);
-        updateDataTracking(classified.id);
-        let temp = [...commands];
-        let newList = temp.filter(e => e.code !== 'up_free_now');
-        newList.unshift({
-          code: 'up_now',
-          disabled: false,
-          inline: false,
-          label: 'Đẩy tin ngay',
-          popup: false
-        });
-        setCommands(newList);
-
-        setExpand(false);
-      }
     }
   };
 
@@ -953,7 +831,6 @@ const ButtonClassifiedExpand = ({
             setActiveServiceHistory={setActiveServiceHistory}
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
-            width="215px"
             setWarningJobType={setWarningJobType}
           />
         )}
@@ -1233,27 +1110,39 @@ const BodyHistoryWrapper = styled.div`
 
 const BodyHistoryTabs = styled.div`
   display: flex;
-  justify-content: center;
-  background-color: #ecedef;
-  height: 53px;
-  padding: 8px;
-  border-radius: 8px;
+  gap: 16px;
 
   .header {
-    width: 200px;
-    height: 37px;
-    text-align: center;
-    padding-top: 8px;
+    height: 32px;
+    padding: 6px 0 6px 0;
     font-family: Arial;
     font-size: 14px;
     line-height: 21px;
-    border-radius: 4px;
     cursor: pointer;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    user-select: none;
+
+    .badge {
+      border-radius: 8px;
+      background: #dbeeff;
+      color: #084ab9;
+      font-size: 12px;
+      line-height: 18px;
+      padding: 2px 8px;
+    }
   }
 
   .active {
-    box-shadow: -1px -1px 1px 0px #00000014;
-    background-color: #ffffff;
+    border-bottom: 1px solid #084ab9;
+    color: #084ab9;
+    font-weight: 600;
+
+    .badge {
+      background: #084ab9;
+      color: #dbeeff;
+    }
   }
 
   ${device.down.md`
@@ -1277,14 +1166,15 @@ const BodyHistoryContentWrapper = styled.div`
 `;
 
 const columnsWaitingPush = [
-  { id: 'index', type: 'index', label: 'STT', align: 'center' },
-  { id: 'up_time', label: 'Thời gian', align: 'center' },
-  { id: 'up_date', label: 'Ngày', align: 'center' }
+  { id: 'up_time', label: 'Thời gian', align: 'left' },
+  { id: 'up_date', label: 'Ngày', align: 'left' },
+  { id: 'service_name', label: 'Loại dịch vụ', align: 'left' }
 ];
 
 const columnsCompletedPush = [
-  { id: 'up_time', label: 'Thời gian', align: 'center' },
-  { id: 'up_date', label: 'Ngày', align: 'center' }
+  { id: 'up_time', label: 'Thời gian', align: 'left' },
+  { id: 'up_date', label: 'Ngày', align: 'left' },
+  { id: 'service_name', label: 'Loại dịch vụ', align: 'left' }
 ];
 
 export const PopupHistory = ({
@@ -1337,7 +1227,7 @@ export const PopupHistory = ({
       scrollBody={true}
       type={isMobile ? PopupType.pinBottom70Percent : PopupType.center}
       height={!isMobile ? '540px' : '100%'}
-      width="480px"
+      width="560px"
       headerConfig={{
         title: 'Lịch đẩy tin',
         hasClose: true
@@ -1345,18 +1235,24 @@ export const PopupHistory = ({
       body={
         <BodyHistoryWrapper>
           <BodyHistoryTabs>
-            <span
+            <div
               className={`header ${activeTab === 'waiting_push' && 'active'}`}
               onClick={() => handleTabs('waiting_push')}
             >
-              Lịch chờ đẩy
-            </span>
-            <span
+              <span>Lịch chờ đẩy</span>
+              {data.waiting.length > 0 && (
+                <div className="badge">{data.waiting.length}</div>
+              )}
+            </div>
+            <div
               className={`header ${activeTab === 'pushed' && 'active'}`}
               onClick={() => handleTabs('pushed')}
             >
-              Lịch đã đẩy
-            </span>
+              <span>Lịch đã đẩy</span>
+              {data.completed.length > 0 && (
+                <div className="badge">{data.completed.length}</div>
+              )}
+            </div>
           </BodyHistoryTabs>
 
           <BodyHistoryContentWrapper>
@@ -1373,9 +1269,6 @@ export const PopupHistory = ({
                       height={165}
                     />
                     <span className="content_error">Không có lượt đẩy tin</span>
-                    <span className="notify">
-                      * Lịch sử chỉ ghi nhận 30 ngày gần nhất
-                    </span>
                   </NotfoundWrapper>
                 )}
               </>
@@ -1392,9 +1285,6 @@ export const PopupHistory = ({
                       height={165}
                     />
                     <span className="content_error">Không có lượt đẩy tin</span>
-                    <span className="notify">
-                      * Lịch sử chỉ ghi nhận 30 ngày gần nhất
-                    </span>
                   </NotfoundWrapper>
                 )}
               </>

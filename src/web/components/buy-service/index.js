@@ -12,6 +12,7 @@ import ServiceDetail from './service-detail';
 import PaymentSuccess from './payment-success';
 import Payment from './payment';
 import {
+  categoryServices,
   classifiedServices,
   couponServices,
   serviceServices,
@@ -85,6 +86,7 @@ const BuyService = () => {
   const [needConfirmChangeUrl, setNeedConfirmChangeUrl] = useState(false);
   const [urlToChange, setUrlToChange] = useState('');
   const [openWarningChangeUrl, setOpenWarningChangeUrl] = useState(false);
+  const [categoryConfig, setCategoryConfig] = useState(null);
 
   const [buySuccess, setBuySuccess] = useState(false);
 
@@ -102,6 +104,10 @@ const BuyService = () => {
       classified?.is_second_free,
     [self, classified]
   );
+
+  useEffect(() => {
+    getCategoryConfig();
+  }, []);
 
   useEffect(() => {
     if (location.hash) {
@@ -170,6 +176,13 @@ const BuyService = () => {
       setOpenWarningChangeUrl(true);
       setUrlToChange(url);
       throw 'cancelled route change';
+    }
+  };
+
+  const getCategoryConfig = async () => {
+    const resp = await categoryServices.getConfig();
+    if (resp.success) {
+      setCategoryConfig(resp.data);
     }
   };
 
@@ -358,8 +371,8 @@ const BuyService = () => {
     setLoadingPayment(true);
 
     const body = preparePaymentBody();
-    const items = [],
-      index = 0;
+    const items = [];
+    let index = 0;
     cart?.items.forEach(item => {
       items.push({
         item_id: item.service_id,
@@ -405,9 +418,13 @@ const BuyService = () => {
             customer_type: customerType,
             items: items
           },
+          post_categorylvl1: classified.category_id,
+          post_categorylvl2: classified.subcategory_id,
+          post_categorylvl3: classified?.property_type ?? null,
           customer_type: customerType,
           user_id: self.id ?? null,
-          post_id: classified.id ?? null
+          post_id: classified.id ?? null,
+          job_type: categoryConfig[classified.job_types[0]]?.name ?? null
         });
 
         getAccount();

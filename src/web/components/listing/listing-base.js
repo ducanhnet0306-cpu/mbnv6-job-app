@@ -32,12 +32,15 @@ import {
   SuggestPosting
 } from './style';
 import { CloseIcon } from '../common/popup/style';
+import { gaPageView } from '@/utils/ga-pageview';
 import dynamic from 'next/dynamic';
 
 const LoginPopup = dynamic(() => import('../common/login-popup'), {
   ssr: false
 });
-import { gaPageView } from '@/utils/ga-pageview';
+const EmailPopup = dynamic(() => import('../common/email-popup'), {
+  ssr: false
+});
 
 const trackingIds = [];
 
@@ -434,6 +437,10 @@ const ListingBase = props => {
           )}
         />
       )}
+
+      {/* {shouldShowPopup && authorized && (
+        <EmailPopup open={shouldShowPopup} onClose={closePopup} self={self} />
+      )} */}
     </>
   );
 };
