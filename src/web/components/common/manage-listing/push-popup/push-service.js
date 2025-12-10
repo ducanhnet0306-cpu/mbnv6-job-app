@@ -150,6 +150,7 @@ const PriceWrapper = styled(FlexRow)`
 const PUSH_NOW = 'UP_NOW';
 const PUSH_TIME = 'UP_OPTIONS';
 const PUSH_GOLDEN_HOUR = 'UP_GOLDEN';
+const PUSH_GOLDEN_HOUR_ID = 8004;
 
 const BodyPushService = ({
   data = {},
@@ -330,6 +331,55 @@ const FooterPushService = ({
     });
   };
 
+  const getServiceCart = (service, dataCalc) => {
+    let serviceCart = [];
+
+    if (service?.service_code == PUSH_NOW) {
+      if (service?.is_golden) {
+        serviceCart = [
+          {
+            service_id: PUSH_GOLDEN_HOUR_ID,
+            quantity: dataCalc?.quantity
+          }
+        ];
+      } else {
+        serviceCart = [
+          {
+            service_id: service?.service_id,
+            quantity: dataCalc?.quantity
+          }
+        ];
+      }
+    }
+
+    if (service?.service_code == PUSH_GOLDEN_HOUR) {
+      serviceCart = [
+        {
+          service_id: service?.service_id,
+          quantity: dataCalc?.quantity
+        }
+      ];
+    }
+
+    if (service?.service_code == PUSH_TIME) {
+      if (dataCalc?.normal_quantity) {
+        serviceCart.push({
+          service_id: service?.service_id,
+          quantity: dataCalc?.normal_quantity
+        });
+      }
+
+      if (dataCalc?.golden_quantity) {
+        serviceCart.push({
+          service_id: PUSH_GOLDEN_HOUR_ID,
+          quantity: dataCalc?.golden_quantity
+        });
+      }
+    }
+
+    return serviceCart;
+  };
+
   const onBuy = async () => {
     setLoading(true);
     const totalAmount =
@@ -344,18 +394,10 @@ const FooterPushService = ({
       classified_id: classified?.id,
       description: classified?.title,
       invoice_type_id: selectedService?.invoice_type,
-      coupon_code: selectedCoupon?.code || ''
+      coupon_code: selectedCoupon?.code || '',
+      quantity: dataCalcService?.quantity,
+      service_cart: getServiceCart(selectedService, dataCalcService)
     };
-
-    if (selectedService?.service_code == PUSH_TIME) {
-      params.quantity_normal = dataCalcService?.normal_quantity;
-      params.quantity_golden = dataCalcService?.golden_quantity;
-      params.quantity = dataCalcService?.quantity;
-    } else {
-      params.quantity_normal = 0;
-      params.quantity_golden = 0;
-      params.quantity = dataCalcService?.quantity;
-    }
 
     gaBeginCheckout(params.quantity, dataCalcService);
 

@@ -104,7 +104,6 @@ const CandidatesListing = props => {
   const [phone, setPhone] = useState('');
   const [openLogin, setOpenLogin] = useState(false);
   const [returnUrl, setReturnUrl] = useState('');
-
   const [seoData, setSeoData] = useState(seo || null);
   const [currentFilterValues, setCurrentFilterValues] = useState(
     filterValues || {
@@ -115,8 +114,8 @@ const CandidatesListing = props => {
       key_query: ''
     }
   );
-
   const { counter, resetCounter } = useCountdown(0);
+
   const refCaptcha = useRef();
 
   useEffect(() => {
