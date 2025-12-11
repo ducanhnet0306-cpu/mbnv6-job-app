@@ -2,8 +2,8 @@ import BuyService from '@/components/buy-service';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
 
-const BuyServicePage = () => {
-  return <BuyService />;
+const BuyServicePage = props => {
+  return <BuyService {...props} />;
 };
 
 BuyServicePage.config = {
@@ -40,7 +40,8 @@ BuyServicePage.getInitialProps = async () => {
   const commonConfig = await getCommonConfig();
 
   return {
-    footer: commonConfig.footer
+    footer: commonConfig.footer,
+    categoryConfig: commonConfig.categories
   };
 };
 

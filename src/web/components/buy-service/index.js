@@ -14,6 +14,7 @@ import Payment from './payment';
 import {
   classifiedServices,
   couponServices,
+  manageServices,
   serviceServices,
   userServices
 } from '@/services';
@@ -29,6 +30,7 @@ import {
 } from './style';
 import dynamic from 'next/dynamic';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
+import { gaCheckout } from '@/utils/ga-checkout';
 
 const ConfirmEmail = dynamic(() => import('./common/confirm-email'), {
   ssr: false
@@ -51,7 +53,8 @@ const DEFAULT_CART = {
 
 const URL_WHITE_LIST = ['deposit#invoice_id'];
 
-const BuyService = () => {
+const BuyService = props => {
+  const { categoryConfig = {} } = props;
   const router = useRouter();
   const {
     state: {
@@ -63,6 +66,7 @@ const BuyService = () => {
 
   const [classified, setClassified] = useState({});
   const [loadingClassified, setLoadingClassified] = useState(true);
+  const [detailClassified, setDetailClassified] = useState({});
 
   const [cart, setCart] = useState(DEFAULT_CART);
   const [openCart, setOpenCart] = useState(false);
@@ -116,6 +120,7 @@ const BuyService = () => {
           setClassified({ id: hash.id });
         } else {
           getClassified(hash.id);
+          getDetailClassified(hash.id);
           getServiceSetting();
         }
       }
@@ -354,6 +359,8 @@ const BuyService = () => {
     }
   };
 
+  console.log('detailClassified: ', detailClassified);
+
   const onPayment = async () => {
     setLoadingPayment(true);
 
@@ -373,42 +380,29 @@ const BuyService = () => {
       });
     });
 
-    const customerType = self.is_new ? 'new' : 'returning';
-
-    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
-    dataLayer.push({
-      event: 'begin_checkout',
-      ecommerce: {
-        currency: 'VND',
-        value: cart.total ?? 0,
-        coupon: cart.coupon ?? null,
-        customer_type: customerType,
-        items: items
-      },
-      customer_type: customerType,
-      user_id: self.id ?? null,
-      post_id: classified.id ?? null
-    });
+    gaCheckout(
+      'begin_checkout',
+      categoryConfig,
+      self,
+      { amount: cart.total },
+      detailClassified,
+      items,
+      cart.coupon
+    );
 
     const resp = await serviceServices.buyService(body);
     if (resp.success) {
       const data = resp.data;
       if (data?.is_paid) {
-        dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
-        dataLayer.push({
-          event: 'purchase',
-          ecommerce: {
-            transaction_id: data.tran_code ?? null,
-            currency: 'VND',
-            value: data.amount ?? 0,
-            coupon: cart.coupon ?? null,
-            customer_type: customerType,
-            items: items
-          },
-          customer_type: customerType,
-          user_id: self.id ?? null,
-          post_id: classified.id ?? null
-        });
+        gaCheckout(
+          'purchase',
+          categoryConfig,
+          self,
+          data,
+          detailClassified,
+          items,
+          cart.coupon
+        );
 
         getAccount();
         setBuySuccess(true);
@@ -455,6 +449,17 @@ const BuyService = () => {
 
   const onClickCart = () => {
     setOpenCart(true);
+  };
+
+  const getDetailClassified = async id => {
+    const resp = await manageServices.getClassifieds({
+      classified_id: id,
+      site_id: Constant.siteId
+    });
+
+    if (resp.success && resp.data?.length > 0) {
+      setDetailClassified(resp.data[0]);
+    }
   };
 
   const onChangeCoupon = coupon => {
