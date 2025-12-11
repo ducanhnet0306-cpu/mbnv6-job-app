@@ -8,7 +8,7 @@ import { manageServices, userServices } from '@/services';
 import { ModalLoader } from '../../loader';
 import { BodyCoupon, PushServiceItem } from './style';
 import { Button, ButtonVariant } from '../../form';
-import { numberWithDots } from '@/utils/common';
+import { numberWithDots, RankInfo } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { Constant, Resources } from '@/resources';
 import { userAction } from '@/context/actions/user-action';
@@ -569,7 +569,8 @@ const PushService = ({
 
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self, loyalty }
     }
   } = useAppContext();
   const router = useRouter();
@@ -669,6 +670,10 @@ const PushService = ({
       setDataCalcService({});
     }
   }, [quantity, selectedService.service_code, upTimes, dataPushService]);
+
+  useEffect(() => {
+    trackingUpJob();
+  }, []);
 
   const calcService = (upTimes, quantity, service_end, item, isGoldenHour) => {
     const getValue = item.function_text
@@ -817,6 +822,23 @@ const PushService = ({
     if (resp.success) {
       setDataPushService(resp.data);
     }
+  };
+
+  const trackingUpJob = item => {
+    const catConfig = categoryConfig || {};
+
+    dataLayer.push({
+      event: 'push_posting',
+      button_name: 'Mua dịch vụ đẩy tin',
+      post_id: classified.id,
+      post_category: catConfig[classified.category_id]?.name || '',
+      post_category2: catConfig[classified.subcategory_id]?.name || '',
+      post_category3: classified.job_types
+        ? catConfig[classified.job_types[0]]?.name || ''
+        : '',
+      user_id: self?.id ?? null,
+      user_type: RankInfo[loyalty?.loyalty_id]?.title || ''
+    });
   };
 
   const onSelectService = item => {
