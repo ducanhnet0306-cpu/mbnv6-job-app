@@ -3,7 +3,11 @@ import { numberOnly } from '@/utils/common';
 
 const InputFilter = ({ minWidth, params, setParams }) => {
   const onChangeInput = e => {
-    setParams({ ...params, keyword: numberOnly(e.target.value) });
+    const inputValue = e.target.value;
+
+    if (!isNaN(inputValue)) {
+      setParams({ ...params, keyword: numberOnly(inputValue) });
+    }
   };
   return (
     <SelectPopupWrapper minWidth={minWidth}>

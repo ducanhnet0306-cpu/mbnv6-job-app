@@ -78,12 +78,12 @@ const ManageListingClassified = ({ filters }) => {
   useEffect(() => {
     if (params.keyword) {
       const debouncing = setTimeout(() => {
-        getClassifiedStatistic({ ...params, keyword: params.keyword });
+        getClassifiedStatistic();
       }, 500);
 
       return () => clearTimeout(debouncing);
     } else {
-      getClassifiedStatistic(params);
+      getClassifiedStatistic();
     }
   }, [params.service_id, params.service_ids, params.keyword]);
 
@@ -133,10 +133,8 @@ const ManageListingClassified = ({ filters }) => {
     return newObj;
   };
 
-  const getClassifiedStatistic = async params => {
-    const resp = await manageServices.getClassifiedStatistic(
-      cleanQueryString({ ...params })
-    );
+  const getClassifiedStatistic = async () => {
+    const resp = await manageServices.getClassifiedStatistic();
     if (resp.success) {
       const arrMerge = filters.data.tabs.map(tab => {
         const obj = resp.data.find(o => o.status_id === tab.id);
@@ -177,11 +175,11 @@ const ManageListingClassified = ({ filters }) => {
           offset: offset,
           limit: defaultLimit
         });
-        await getClassifiedStatistic({ ...params });
+        await getClassifiedStatistic();
       }, 7000);
     } else {
       getClassifieds({ ...params, offset: offset, limit: defaultLimit });
-      getClassifiedStatistic({ ...params });
+      getClassifiedStatistic();
     }
   };
 

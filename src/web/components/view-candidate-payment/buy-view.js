@@ -9,6 +9,7 @@ import { useRouter } from 'next/router';
 import { device } from '@/styles/break-points';
 import Popup, { PopupType } from '../common/popup';
 import { useAppContext } from '@/context';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 
 const CloseIcon = styled.button`
   background: url('/icons/x-button.svg') center no-repeat;
@@ -562,12 +563,11 @@ export const BuyViewModal = ({
   );
 
   const onOtherPayment = () => {
-    window.open(
-      Resources.mbnPages.deposit({
-        invoice_id: dataPayment.id,
-        returnUrl: `${Resources.url.rootUrl}${router.asPath}`
-      })
-    );
+    const url = Resources.mbnPages.deposit({
+      invoice_id: dataPayment.id,
+      returnUrl: `${Resources.url.rootUrl}${router.asPath}`
+    });
+    redirectToMBN(url, true, true);
   };
 
   return (
