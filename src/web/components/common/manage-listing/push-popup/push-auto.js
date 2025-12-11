@@ -21,6 +21,7 @@ import queryString from 'query-string';
 import { Constant, Resources } from '@/resources';
 import { toast } from 'react-toastify';
 import Table from '../../table';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 
 /** PopupPushAuto. */
 
@@ -486,13 +487,12 @@ const PopupPushAuto = ({
       router.pathname
     }#${queryString.stringify(hash)}`;
 
-    router.push(
-      Resources.mbnPages.deposit({
-        invoice_id: dataPayment.id,
-        returnUrl,
-        is_vln: 1
-      })
-    );
+    const url = Resources.mbnPages.deposit({
+      invoice_id: dataPayment.id,
+      returnUrl,
+      is_vln: 1
+    });
+    redirectToMBN(url, true, false);
   };
 
   const getNextDate = day => {

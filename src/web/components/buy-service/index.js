@@ -27,8 +27,8 @@ import {
   PurchaseServiceContainer,
   PurchaseTitle
 } from './style';
-import { RankInfo } from '@/utils/common';
 import dynamic from 'next/dynamic';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 
 const ConfirmEmail = dynamic(() => import('./common/confirm-email'), {
   ssr: false
@@ -56,7 +56,7 @@ const BuyService = () => {
   const {
     state: {
       common: { isMobile },
-      user: { self, loyalty }
+      user: { self }
     },
     dispatch
   } = useAppContext();
@@ -358,8 +358,8 @@ const BuyService = () => {
     setLoadingPayment(true);
 
     const body = preparePaymentBody();
-    const items = [],
-      index = 0;
+    const items = [];
+    let index = 0;
     cart?.items.forEach(item => {
       items.push({
         item_id: item.service_id,
@@ -444,13 +444,12 @@ const BuyService = () => {
       );
       setNeedConfirmChangeUrl(false);
       setAllowChangeUrl(true);
-      setUrlToChange(
-        Resources.mbnPages.deposit({
-          invoice_id,
-          is_manage_VLN: true,
-          returnUrl
-        })
-      );
+      const url = Resources.mbnPages.deposit({
+        invoice_id,
+        is_manage_VLN: true,
+        returnUrl
+      });
+      redirectToMBN(url, true, false);
     }
   };
 
@@ -502,9 +501,7 @@ const BuyService = () => {
     </LoadingWrapper>
   );
 
-  const renderPaymentSuccess = () => (
-    <PaymentSuccess classifiedId={classified?.id} />
-  );
+  const renderPaymentSuccess = () => <PaymentSuccess classified={classified} />;
 
   const renderBuyService = () => (
     <>

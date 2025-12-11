@@ -21,6 +21,7 @@ import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
 import { PageLoader } from '../loader';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
+import Image from 'next/image';
 
 const LoginPopupWrapper = styled.div`
   display: flex;
@@ -223,9 +224,13 @@ const LoginPopup = ({
 
   const body = (
     <LoginPopupWrapper>
-      <img
+      <Image
         src={`${Resources.icon.staticUrl}/images/login/bg-login.png`}
         alt=""
+        width={332}
+        height={650}
+        quality={100}
+        priority={true}
       />
       {renderStep()}
     </LoginPopupWrapper>
