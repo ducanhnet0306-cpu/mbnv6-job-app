@@ -1,14 +1,15 @@
-import { useState } from 'react';
 import Popup, { PopupType } from '../popup';
 import { useAppContext } from '@/context';
 import EmailContent from './email-content';
 
-const EmailPopup = ({ open, onClose, self, onSubmit }) => {
+const EmailPopup = ({ open, onClose }) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
+
+  const onSubmit = () => {};
 
   return (
     <Popup

@@ -81,6 +81,7 @@ import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import CommonJobItemHome from '../common/common-job-item-home';
 import LoginPopup from '../common/login-popup';
+import EmailPopup from '../common/email-popup';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -186,6 +187,7 @@ const PostDetail = ({
   const [step, setStep] = useState('');
   const [returnUrl, setReturnUrl] = useState('');
   const [isTracking, setIsTracking] = useState(false);
+  const [toggleEmail, setToggleEmail] = useState(false);
 
   const pinnedRef = useRef();
   const expandRef = useRef();
@@ -910,6 +912,7 @@ const PostDetail = ({
           userInfo={userInfo}
           jobConfig={jobConfig}
           onAddPosting={onAddPosting}
+          setToggleEmail={setToggleEmail}
         />
       </PostInfoWrapper>
 
@@ -959,6 +962,10 @@ const PostDetail = ({
             Constant.tracking_contact_type.chat
           )}
         />
+      )}
+
+      {toggleEmail && (
+        <EmailPopup open={toggleEmail} onClose={() => setToggleEmail(false)} />
       )}
     </Container>
   );
