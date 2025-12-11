@@ -46,15 +46,17 @@ import {
 import { toast } from 'react-toastify';
 import { Constant } from '@/resources';
 import { Resources } from '@/resources';
-import { PopupDescribe, PopupPushAuto } from '../push-popup';
-
 import dynamic from 'next/dynamic';
+
 const ModalWarningJob = dynamic(
   () => import('../list/modal/modal-warning-job'),
   {
     ssr: false
   }
 );
+const PushService = dynamic(() => import('../push-popup/push-service'), {
+  ssr: false
+});
 
 const status = [
   { id: 1, label: 'Hồ sơ mới', color: '#1A94FF', total: 0 },
@@ -95,11 +97,8 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [appliedCandidates, setAppliedCandidates] = useState([]);
   const [jobConfig, setJobConfig] = useState({});
   const [suggestionCandidates, setSuggestionCandidates] = useState([]);
-  const [activePushAuto, setActivePushAuto] = useState(false);
-  const [activeDescribe, setActiveDescribe] = useState(false);
   const [activeHistory, setActiveHistory] = useState(false);
   const [activeServiceHistory, setActiveServiceHistory] = useState(false);
-  const [dataDescribe, setDataDescribe] = useState({});
   const [isBuySucceed, setIsBuySucceed] = useState(false);
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
@@ -107,6 +106,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [warningJobType, setWarningJobType] = useState(false);
 
   const [categoryConfig, setCategoryConfig] = useState(null);
+  const [openPushService, setOpenPushService] = useState(false);
   //------------------Effects---------------------
   useEffect(() => {
     if (location.hash) {
@@ -166,23 +166,8 @@ const ManageListingDetail = ({ citiesConfig }) => {
   //------------------Functions---------------------
 
   const openModalUpJob = async (classified_id, action) => {
-    if (action === 'push_auto') {
-      setActivePushAuto(true);
-    } else {
-      pushClassified(classified_id);
-    }
-  };
-
-  const pushClassified = async id => {
-    const resp = await manageServices.pushClassified({ id: id });
-
-    if (resp.success) {
-      if (resp.data.is_popup) {
-        setDataDescribe(resp.data);
-        setActiveDescribe(true);
-      } else {
-        setActiveDescribe(false);
-      }
+    if (action === 'push_service') {
+      setOpenPushService(true);
     }
   };
 
@@ -382,17 +367,12 @@ const ManageListingDetail = ({ citiesConfig }) => {
                     item={detail}
                     fetchAfterAction={fetchAfterAction}
                     updateDataTracking={updateDataTracking}
-                    activePushAuto={activePushAuto}
-                    setActivePushAuto={setActivePushAuto}
-                    activeDescribe={activeDescribe}
-                    setActiveDescribe={setActiveDescribe}
-                    dataDescribe={dataDescribe}
-                    setDataDescribe={setDataDescribe}
                     setActiveHistory={setActiveHistory}
                     setIsOpenConfirmBox={setIsOpenConfirmBox}
                     setInfoConfirmBox={setInfoConfirmBox}
                     categoryConfig={categoryConfig}
                     setWarningJobType={setWarningJobType}
+                    setOpenPushService={setOpenPushService}
                   />
 
                   <RenderButtonsPopupClassified
@@ -487,52 +467,23 @@ const ManageListingDetail = ({ citiesConfig }) => {
             item={detail}
             fetchAfterAction={fetchAfterAction}
             updateDataTracking={updateDataTracking}
-            activePushAuto={activePushAuto}
-            setActivePushAuto={setActivePushAuto}
-            activeDescribe={activeDescribe}
-            setActiveDescribe={setActiveDescribe}
-            dataDescribe={dataDescribe}
-            setDataDescribe={setDataDescribe}
             setActiveHistory={setActiveHistory}
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
             setWarningJobType={setWarningJobType}
+            setOpenPushService={setOpenPushService}
           />
         </ButtonsActionMobile>
       )}
 
-      {activePushAuto && (
-        <PopupPushAuto
-          open={activePushAuto}
-          setOpen={setActivePushAuto}
+      {openPushService && (
+        <PushService
+          open={openPushService}
+          onClose={() => setOpenPushService(false)}
           classified={detail}
-          updateDataTracking={updateDataTracking}
-          setIsBuySucceed={isSuccess => {
-            if (isSuccess) {
-              onReload();
-            }
-            setIsBuySucceed(isSuccess);
-          }}
-          setActiveTab={setActiveTabHistory}
           categoryConfig={categoryConfig}
-        />
-      )}
-
-      {activeDescribe && (
-        <PopupDescribe
-          activeDescribe={activeDescribe}
-          setActiveDescribe={setActiveDescribe}
-          dataDescribe={dataDescribe}
-          classified={detail}
-          updateDataTracking={updateDataTrackingUpNow}
-          setIsBuySucceed={isSuccess => {
-            if (isSuccess) {
-              onReload();
-            }
-            setIsBuySucceed(isSuccess);
-          }}
-          setActiveTab={setActiveTabHistory}
-          categoryConfig={categoryConfig}
+          updateDataTrackingUpNow={updateDataTrackingUpNow}
+          setIsBuySucceed={setIsBuySucceed}
         />
       )}
 
