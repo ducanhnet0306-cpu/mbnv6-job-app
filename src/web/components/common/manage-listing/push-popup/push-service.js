@@ -428,13 +428,11 @@ const FooterPushService = ({
     } else {
       if (resp.error.code == 'account_balance_is_not_enough') {
         setDataPayment({ amount: totalAmount });
-        toast.error(resp.error.message);
         setIsNotEnoughMoney(true);
         return;
       }
 
       if (resp.error.code == 'service_end_is_invalid') {
-        toast.error(resp.error.message);
         onClose();
         return;
       }
@@ -590,12 +588,6 @@ const PushService = ({
           o => o.service_code == currentService?.service_code
         );
 
-        if (findService?.is_golden != currentService.is_golden) {
-          setShowTooltipError(true);
-        } else {
-          setShowTooltipError(false);
-        }
-
         if (findService?.error_message != currentService?.error_message) {
           setSelectedService({});
           setSelectedCoupon({});
@@ -607,6 +599,13 @@ const PushService = ({
         }
 
         // Tính toán lại xem khung giờ đẩy có thay đổi hay không
+        if (findService?.is_golden != currentService.is_golden) {
+          setShowTooltipError(true);
+          return;
+        } else {
+          setShowTooltipError(false);
+        }
+
         if (
           Object.keys(currentService).length > 0 &&
           currentUptimes.length > 0 &&
@@ -624,6 +623,7 @@ const PushService = ({
 
           if (calcCurrent.up_days != currentDataCalc.up_days) {
             setShowTooltipErrorTimer(true);
+            return;
           } else {
             setShowTooltipErrorTimer(false);
           }
@@ -833,6 +833,8 @@ const PushService = ({
         setUpTimes([]);
       }
       setSelectedCoupon({});
+      setShowTooltipError(false);
+      setShowTooltipErrorTimer(false);
       setQuantity(1);
     }
   };
