@@ -214,6 +214,7 @@ const ManageListingListPC = ({
           classified={selectedClassified}
           activeTab={activeTab}
           setActiveTab={setActiveTab}
+          setOpenPushService={setOpenPushService}
         />
       )}
 

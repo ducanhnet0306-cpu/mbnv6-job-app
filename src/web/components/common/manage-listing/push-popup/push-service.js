@@ -450,6 +450,7 @@ const PushService = ({
         }}
         footer={
           <FooterPushService
+            data={dataPushService}
             selectedService={selectedService}
             selectedCoupon={selectedCoupon}
             setSelectedCoupon={setSelectedCoupon}

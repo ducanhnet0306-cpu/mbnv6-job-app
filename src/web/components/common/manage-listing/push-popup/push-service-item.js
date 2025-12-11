@@ -3,8 +3,8 @@ import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
-import styled from 'styled-components';
-import { RenderExpand } from './style';
+import styled, { css } from 'styled-components';
+import { RenderExpand, ToolTipContent } from './style';
 import { useState } from 'react';
 import Image from 'next/image';
 
@@ -295,6 +295,17 @@ const GoldenBadge = styled.div`
   }
 `;
 
+const ToolTip = styled.div`
+  font-size: ${props => props.size || '11px'};
+  font-weight: 400;
+  line-height: ${props => props.lineHeight || '17px'};
+  color: ${props => props.color || '#000'};
+  &.italic {
+    font-style: italic;
+    color: #64646d;
+  }
+`;
+
 const PUSH_TIME = 'UP_OPTIONS';
 const PUSH_GOLDEN_HOUR = 'UP_GOLDEN';
 const PUSH_NOW = 'UP_NOW';
@@ -315,8 +326,7 @@ export const PushServiceItem = ({
   setShowTooltipError,
   showTooltipErrorTimer,
   setShowTooltipErrorTimer,
-  selectedService,
-  key
+  selectedService
 }) => {
   const [showMore, setShowMore] = useState(false);
 
@@ -352,7 +362,7 @@ export const PushServiceItem = ({
 
   return (
     <PushServiceItemWrapper
-      key={key}
+      key={item.service_code}
       onClick={() => {
         onSelectService(item);
         setShowMore(false);

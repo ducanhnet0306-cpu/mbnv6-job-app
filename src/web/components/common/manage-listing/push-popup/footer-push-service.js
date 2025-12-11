@@ -6,6 +6,8 @@ import { toast } from 'react-toastify';
 import styled from 'styled-components';
 import { Button, ButtonVariant } from '../../form';
 import { numberWithDots } from '@/utils/common';
+import { userAction } from '@/context/actions/user-action';
+import Image from 'next/image';
 
 const FlexRow = styled.div`
   display: flex;
@@ -91,6 +93,7 @@ const PUSH_GOLDEN_HOUR = 'UP_GOLDEN';
 const PUSH_GOLDEN_HOUR_ID = 8004;
 
 const FooterPushService = ({
+  data = {},
   selectedService,
   selectedCoupon,
   setSelectedCoupon,
@@ -308,89 +311,100 @@ const FooterPushService = ({
   const totalAmount =
     dataCalcService?.total_amount -
     geCouponAmount(dataCalcService?.total_amount, selectedCoupon);
-  return (
-    <FooterWrapper>
-      <CouponZone>
-        <div
-          style={{
-            width: 'fit-content',
-            height: '24px',
-            display: 'flex',
-            gap: '12px',
-            alignItems: 'center'
-          }}
-          onClick={() => setOpenCoupon(true)}
-        >
-          <ZoneTitle>
-            <img
-              src="/icons/20/coupon-blue.svg"
-              width={20}
-              height={20}
-              alt=""
-            />
-            <span>Mã khuyến mãi:</span>
-          </ZoneTitle>
-          <ZoneClick>
-            {Object.keys(selectedCoupon || {}).length > 0 ? (
-              <SelectCouponWrapper>
-                <CouponDiscount>
-                  -
-                  {numberWithDots(
-                    geCouponAmount(
-                      dataCalcService?.total_amount,
-                      selectedCoupon
-                    )
-                  )}
-                  đ
-                </CouponDiscount>
-                <Image
-                  src="/icons/16/x-circle-blue.svg"
-                  width={16}
-                  height={16}
-                  alt=""
-                  quality={100}
-                  onClick={e => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setSelectedCoupon({});
-                  }}
-                />
-              </SelectCouponWrapper>
-            ) : (
-              <span>Chọn</span>
-            )}
 
-            <img
-              src="/icons/16/arrow-right-black-bold.svg"
-              width={16}
-              height={16}
-              alt=""
-            />
-          </ZoneClick>
-        </div>
-      </CouponZone>
+  if (data.message) {
+    return <></>;
+  }
 
-      <BuyZone>
-        <PriceWrapper>
-          <span className="total">Tổng cộng: </span>
-          <span className="price">
-            {Object.keys(dataCalcService || {}).length > 0 && totalAmount > 0
-              ? `${numberWithDots(totalAmount)}đ`
-              : '0đ'}
-          </span>
-        </PriceWrapper>
+  if (Object.keys(data || {}).length > 0) {
+    return (
+      <FooterWrapper>
+        <CouponZone>
+          <div
+            style={{
+              width: 'fit-content',
+              height: '24px',
+              display: 'flex',
+              gap: '12px',
+              alignItems: 'center'
+            }}
+            onClick={() => {
+              if (!data.message) {
+                setOpenCoupon(true);
+              }
+            }}
+          >
+            <ZoneTitle>
+              <img
+                src="/icons/20/coupon-blue.svg"
+                width={20}
+                height={20}
+                alt=""
+              />
+              <span>Mã khuyến mãi:</span>
+            </ZoneTitle>
+            <ZoneClick>
+              {Object.keys(selectedCoupon || {}).length > 0 ? (
+                <SelectCouponWrapper>
+                  <CouponDiscount>
+                    -
+                    {numberWithDots(
+                      geCouponAmount(
+                        dataCalcService?.total_amount,
+                        selectedCoupon
+                      )
+                    )}
+                    đ
+                  </CouponDiscount>
+                  <Image
+                    src="/icons/16/x-circle-blue.svg"
+                    width={16}
+                    height={16}
+                    alt=""
+                    quality={100}
+                    onClick={e => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setSelectedCoupon({});
+                    }}
+                  />
+                </SelectCouponWrapper>
+              ) : (
+                <span>Chọn</span>
+              )}
 
-        <Button
-          variant={ButtonVariant.solidBlue}
-          disabled={loading}
-          style={{ width: isMobile ? '115px' : '220px' }}
-          onClick={onBuy}
-        >
-          Thanh toán
-        </Button>
-      </BuyZone>
-    </FooterWrapper>
-  );
+              <img
+                src="/icons/16/arrow-right-black-bold.svg"
+                width={16}
+                height={16}
+                alt=""
+              />
+            </ZoneClick>
+          </div>
+        </CouponZone>
+
+        <BuyZone>
+          <PriceWrapper>
+            <span className="total">Tổng cộng: </span>
+            <span className="price">
+              {Object.keys(dataCalcService || {}).length > 0 && totalAmount > 0
+                ? `${numberWithDots(totalAmount)}đ`
+                : '0đ'}
+            </span>
+          </PriceWrapper>
+
+          <Button
+            variant={ButtonVariant.solidBlue}
+            disabled={data.message || loading}
+            style={{ width: isMobile ? '115px' : '220px' }}
+            onClick={onBuy}
+          >
+            Thanh toán
+          </Button>
+        </BuyZone>
+      </FooterWrapper>
+    );
+  }
 };
 
 export default FooterPushService;

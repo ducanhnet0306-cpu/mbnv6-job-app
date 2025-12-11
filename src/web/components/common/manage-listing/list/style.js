@@ -1182,7 +1182,8 @@ export const PopupHistory = ({
   setOpen,
   classified,
   activeTab,
-  setActiveTab
+  setActiveTab,
+  setOpenPushService
 }) => {
   const {
     state: {
@@ -1240,7 +1241,7 @@ export const PopupHistory = ({
               onClick={() => handleTabs('waiting_push')}
             >
               <span>Lịch chờ đẩy</span>
-              {data.waiting.length > 0 && (
+              {data?.waiting?.length > 0 && (
                 <div className="badge">{data.waiting.length}</div>
               )}
             </div>
@@ -1249,7 +1250,7 @@ export const PopupHistory = ({
               onClick={() => handleTabs('pushed')}
             >
               <span>Lịch đã đẩy</span>
-              {data.completed.length > 0 && (
+              {data?.completed?.length > 0 && (
                 <div className="badge">{data.completed.length}</div>
               )}
             </div>
@@ -1258,33 +1259,71 @@ export const PopupHistory = ({
           <BodyHistoryContentWrapper>
             {activeTab === 'waiting_push' ? (
               <>
-                {data.waiting?.length > 0 ? (
+                {data?.waiting?.length > 0 ? (
                   <Table rows={data.waiting} columns={columnsWaitingPush} />
                 ) : (
                   <NotfoundWrapper>
                     <img
-                      src="/images/notfound.png"
+                      src="/images/buy-service/empty-cart.png"
                       alt=""
-                      width={165}
-                      height={165}
+                      width={240}
+                      height={240}
                     />
-                    <span className="content_error">Không có lượt đẩy tin</span>
+                    <span className="content_error">
+                      Tin chưa có lịch đẩy nào. <br />
+                      Đẩy tin để tin của bạn được tiếp cận nhiều người xem hơn
+                    </span>
+
+                    <div
+                      className="btn"
+                      onClick={() => {
+                        setOpen(false);
+                        setOpenPushService(true);
+                      }}
+                    >
+                      <img
+                        src="/icons/icon-refresh.svg"
+                        alt=""
+                        width={20}
+                        height={20}
+                      />
+                      <span>Mua đẩy tin</span>
+                    </div>
                   </NotfoundWrapper>
                 )}
               </>
             ) : (
               <>
-                {data.completed?.length > 0 ? (
+                {data?.completed?.length > 0 ? (
                   <Table rows={data.completed} columns={columnsCompletedPush} />
                 ) : (
                   <NotfoundWrapper>
                     <img
-                      src="/images/notfound.png"
+                      src="/images/buy-service/empty-cart.png"
                       alt=""
-                      width={165}
-                      height={165}
+                      width={240}
+                      height={240}
                     />
-                    <span className="content_error">Không có lượt đẩy tin</span>
+                    <span className="content_error">
+                      Tin chưa có lịch đẩy nào. <br />
+                      Đẩy tin để tin của bạn được tiếp cận nhiều người xem hơn
+                    </span>
+
+                    <div
+                      className="btn"
+                      onClick={() => {
+                        setOpen(false);
+                        setOpenPushService(true);
+                      }}
+                    >
+                      <img
+                        src="/icons/icon-refresh.svg"
+                        alt=""
+                        width={20}
+                        height={20}
+                      />
+                      <span>Mua đẩy tin</span>
+                    </div>
                   </NotfoundWrapper>
                 )}
               </>
@@ -1301,17 +1340,37 @@ const NotfoundWrapper = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 28px;
 
   .content_error,
   .notify {
-    font-family: Arial;
-    font-size: 12px;
-    line-height: 18px;
+    color: #000;
+    font-size: 15px;
+    line-height: 23px;
+    text-align: center;
   }
 
   .notify {
     color: #64646d;
+  }
+
+  .btn {
+    cursor: pointer;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #dcf4fd;
+    width: 240px;
+    height: 40px;
+
+    > span {
+      color: #02296a;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 21px;
+    }
   }
 `;
 

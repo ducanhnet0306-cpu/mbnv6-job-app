@@ -715,7 +715,7 @@ const TooltipGolden = styled.div`
   }
 `;
 
-const ToolTipContent = ({ hasLock = true, content, onClose, style }) => {
+export const ToolTipContent = ({ hasLock = true, content, onClose, style }) => {
   return (
     <TooltipGolden style={style} hasLock={hasLock}>
       {hasLock && (

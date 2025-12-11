@@ -92,12 +92,29 @@ const BodyPushService = ({
     setShowBanner(false);
   };
 
-  if (!Object.keys(data || {}).length > 0)
+  if (!Object.keys(data || {}).length > 0) {
     return (
       <BodyWrapper>
         <ModalLoader />
       </BodyWrapper>
     );
+  }
+
+  if (Object.keys(data || {}).length > 0 && data.message) {
+    return (
+      <BodyWrapper style={{ justifyContent: 'center', alignItems: 'center' }}>
+        <Image
+          src="/images/buy-service/expired-service.png"
+          width={250}
+          height={250}
+          alt=""
+          priority={true}
+          quality={100}
+        />
+        <span>{data.message}</span>
+      </BodyWrapper>
+    );
+  }
 
   return (
     <BodyWrapper>
@@ -133,6 +150,7 @@ const BodyPushService = ({
       {Object.keys(data).length > 0 &&
         data?.options?.map(item => (
           <PushServiceItem
+            key={item?.invoice_type}
             item={item}
             data={data}
             schedules={schedules}
@@ -149,7 +167,6 @@ const BodyPushService = ({
             showTooltipErrorTimer={showTooltipErrorTimer}
             setShowTooltipErrorTimer={setShowTooltipErrorTimer}
             selectedService={selectedService}
-            key={item?.invoice_type}
           />
         ))}
     </BodyWrapper>
