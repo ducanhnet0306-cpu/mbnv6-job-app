@@ -30,7 +30,7 @@ import {
 } from './style';
 import dynamic from 'next/dynamic';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
-import { gaCheckout } from '@/utils/ga-checkout';
+import { gaPurchase } from '@/utils/ga-checkout';
 
 const ConfirmEmail = dynamic(() => import('./common/confirm-email'), {
   ssr: false
@@ -380,7 +380,7 @@ const BuyService = props => {
       });
     });
 
-    gaCheckout(
+    gaPurchase(
       'begin_checkout',
       categoryConfig,
       self,
@@ -394,7 +394,7 @@ const BuyService = props => {
     if (resp.success) {
       const data = resp.data;
       if (data?.is_paid) {
-        gaCheckout(
+        gaPurchase(
           'purchase',
           categoryConfig,
           self,
