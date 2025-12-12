@@ -14,15 +14,15 @@ import { useRouter } from 'next/router';
 import BodyPushService from './body-push-service';
 import FooterPushService from './footer-push-service';
 
-const PUSH_NOW = 'UP_NOW';
-const PUSH_GOLDEN_HOUR = 'UP_GOLDEN';
+const PUSH_NOW = 'UPJOB_NOW';
+const PUSH_GOLDEN_HOUR = 'UPJOB_GOLDEN';
 
 const PushService = ({
   open,
   onClose,
   classified,
   categoryConfig,
-  updateDataTrackingUpNow,
+  updateDataTracking,
   setIsBuySucceed
 }) => {
   const [dataPushService, setDataPushService] = useState({});
@@ -459,7 +459,7 @@ const PushService = ({
             upTimes={upTimes}
             classified={classified}
             categoryConfig={categoryConfig}
-            updateDataTracking={updateDataTrackingUpNow}
+            updateDataTracking={updateDataTracking}
             onClose={onClose}
             setIsBuySucceed={setIsBuySucceed}
             setIsNotEnoughMoney={setIsNotEnoughMoney}

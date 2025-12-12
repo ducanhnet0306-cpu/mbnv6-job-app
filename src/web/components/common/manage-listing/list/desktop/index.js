@@ -55,6 +55,7 @@ const ManageListingListPC = ({
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [dataTracking, setDataTracking] = useState({});
   const [activeTab, setActiveTab] = useState('waiting_push');
+  const [dataHistoryPush, setDataHistoryPush] = useState({});
 
   useEffect(() => {
     if (classifieds.length > 0) {
@@ -173,6 +174,8 @@ const ManageListingListPC = ({
             setWarningJobType={setWarningJobType}
             setLoading={setLoading}
             setOpenPushService={setOpenPushService}
+            dataHistoryPush={dataHistoryPush}
+            setDataHistoryPush={setDataHistoryPush}
           />
         ))}
 
@@ -194,7 +197,7 @@ const ManageListingListPC = ({
           onClose={() => setOpenPushService(false)}
           classified={selectedClassified}
           categoryConfig={categoryConfig}
-          updateDataTrackingUpNow={updateDataTrackingUpNow}
+          updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
         />
       )}
@@ -215,6 +218,7 @@ const ManageListingListPC = ({
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           setOpenPushService={setOpenPushService}
+          dataHistoryPush={dataHistoryPush}
         />
       )}
 

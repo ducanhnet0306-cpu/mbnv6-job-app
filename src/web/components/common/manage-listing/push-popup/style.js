@@ -190,8 +190,8 @@ const CountDays = styled(FlexRow)`
   }
 `;
 
-const PUSH_TIME = 'UP_OPTIONS';
-const PUSH_NOW = 'UP_NOW';
+const PUSH_TIME = 'UPJOB_OPTIONS';
+const PUSH_NOW = 'UPJOB_NOW';
 
 export const RenderExpand = ({
   expand,

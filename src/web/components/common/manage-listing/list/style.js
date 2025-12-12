@@ -450,6 +450,21 @@ const MenuItemManageButton = styled.div`
   `}
 `;
 
+const BadgeCount = styled.div`
+  height: 16px;
+  padding: 0 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 15px;
+  text-transform: capitalize;
+`;
+
 const defaultConfirmBox = {
   image: '',
   title: '',
@@ -467,10 +482,13 @@ const RenderExpand = ({
   setActiveServiceHistory,
   setIsOpenConfirmBox,
   setInfoConfirmBox,
-  setWarningJobType
+  setWarningJobType,
+  dataHistoryPush
 }) => {
   const ref = useRef();
   const router = useRouter();
+
+  const [showBadge, setShowBadge] = useState(true);
 
   useOnClickOutside(ref, () => {
     if (expand) {
@@ -524,6 +542,7 @@ const RenderExpand = ({
 
       case Constant.manage_listing.keyCode.upHistory:
         setActiveHistory(true);
+        setShowBadge(false);
         break;
 
       case Constant.manage_listing.keyCode.service:
@@ -575,6 +594,11 @@ const RenderExpand = ({
                     height={11}
                     alt={b.code}
                   />
+                )}
+              {b.code == Constant.manage_listing.keyCode.upHistory &&
+                dataHistoryPush?.waiting?.length > 0 &&
+                showBadge && (
+                  <BadgeCount>{dataHistoryPush?.waiting?.length}</BadgeCount>
                 )}
             </MenuItemManageButton>
           </Fragment>
@@ -663,10 +687,13 @@ const RenderExpandMobile = ({
   setActiveServiceHistory,
   setIsOpenConfirmBox,
   setInfoConfirmBox,
-  setWarningJobType
+  setWarningJobType,
+  dataHistoryPush
 }) => {
   const ref = useRef();
   const router = useRouter();
+
+  const [showBadge, setShowBadge] = useState(true);
 
   useEffect(() => {
     bodyOverflow(expand);
@@ -719,7 +746,7 @@ const RenderExpandMobile = ({
 
       case Constant.manage_listing.keyCode.upHistory:
         setActiveHistory(true);
-        setExpand(false);
+        setShowBadge(false);
         break;
 
       case Constant.manage_listing.keyCode.service:
@@ -779,6 +806,12 @@ const RenderExpandMobile = ({
                     alt={item.code}
                   />
                 )}
+
+              {item.code == Constant.manage_listing.keyCode.upHistory &&
+                dataHistoryPush?.waiting?.length > 0 &&
+                showBadge && (
+                  <BadgeCount>{dataHistoryPush?.waiting?.length}</BadgeCount>
+                )}
             </MenuItemMobile>
           ))}
         </ButtonsAction>
@@ -800,7 +833,9 @@ const ButtonClassifiedExpand = ({
   setSelectedClassified,
   setIsOpenConfirmBox,
   setInfoConfirmBox,
-  setWarningJobType
+  setWarningJobType,
+  dataHistoryPush,
+  setDataHistoryPush
 }) => {
   const {
     state: {
@@ -809,10 +844,24 @@ const ButtonClassifiedExpand = ({
   } = useAppContext();
   const [expand, setExpand] = useState(false);
 
+  useEffect(() => {
+    if (expand) {
+      getHistoryData();
+    }
+  }, [expand]);
+
   const handleExpand = () => {
     setExpand(!expand);
     if (setSelectedClassified) {
       setSelectedClassified(classified);
+    }
+  };
+
+  const getHistoryData = async () => {
+    const resp = await manageServices.getHistoryPush({ id: classified.id });
+
+    if (resp.success) {
+      setDataHistoryPush(resp.data);
     }
   };
 
@@ -832,6 +881,7 @@ const ButtonClassifiedExpand = ({
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
             setWarningJobType={setWarningJobType}
+            dataHistoryPush={dataHistoryPush}
           />
         )}
       </ButtonExpand>
@@ -847,6 +897,7 @@ const ButtonClassifiedExpand = ({
           setIsOpenConfirmBox={setIsOpenConfirmBox}
           setInfoConfirmBox={setInfoConfirmBox}
           setWarningJobType={setWarningJobType}
+          dataHistoryPush={dataHistoryPush}
         />
       )}
     </>
@@ -860,7 +911,9 @@ export const RenderButtonsPopupClassified = ({
   setSelectedClassified,
   setIsOpenConfirmBox,
   setInfoConfirmBox,
-  setWarningJobType
+  setWarningJobType,
+  dataHistoryPush,
+  setDataHistoryPush
 }) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.popup);
@@ -876,6 +929,8 @@ export const RenderButtonsPopupClassified = ({
           setIsOpenConfirmBox={setIsOpenConfirmBox}
           setInfoConfirmBox={setInfoConfirmBox}
           setWarningJobType={setWarningJobType}
+          dataHistoryPush={dataHistoryPush}
+          setDataHistoryPush={setDataHistoryPush}
         />
       );
     }
@@ -1150,7 +1205,6 @@ const BodyHistoryTabs = styled.div`
     padding: 6px;
 
     .header {
-      width: 100%;
       height: 29px;
       padding-top: 4px;
       font-weight: 700;
@@ -1183,7 +1237,8 @@ export const PopupHistory = ({
   classified,
   activeTab,
   setActiveTab,
-  setOpenPushService
+  setOpenPushService,
+  dataHistoryPush = {}
 }) => {
   const {
     state: {
@@ -1191,12 +1246,16 @@ export const PopupHistory = ({
     }
   } = useAppContext();
 
-  const [data, setData] = useState({});
+  const [data, setData] = useState(dataHistoryPush);
 
   //--------------------Effects---------------------
   useEffect(() => {
-    getHistoryData();
-  }, []);
+    if (Object.keys(dataHistoryPush).length > 0) {
+      setData(dataHistoryPush);
+    } else {
+      getHistoryData();
+    }
+  }, [dataHistoryPush]);
 
   //--------------------Functions---------------------
   const handleTabs = tab => {

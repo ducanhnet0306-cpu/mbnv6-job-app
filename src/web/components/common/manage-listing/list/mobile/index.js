@@ -55,6 +55,7 @@ const ManageListingListMobile = ({
   const [dataTracking, setDataTracking] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [activeTab, setActiveTab] = useState('waiting_push');
+  const [dataHistoryPush, setDataHistoryPush] = useState({});
 
   useEffect(() => {
     if (classifieds.length > 0) {
@@ -173,6 +174,8 @@ const ManageListingListMobile = ({
             setWarningJobType={setWarningJobType}
             setLoading={setLoading}
             setOpenPushService={setOpenPushService}
+            dataHistoryPush={dataHistoryPush}
+            setDataHistoryPush={setDataHistoryPush}
           />
         ))}
 
@@ -194,6 +197,8 @@ const ManageListingListMobile = ({
           onClose={() => setOpenPushService(false)}
           classified={selectedClassified}
           categoryConfig={categoryConfig}
+          updateDataTracking={updateDataTrackingUpNow}
+          setIsBuySucceed={setIsBuySucceed}
         />
       )}
 
@@ -212,6 +217,7 @@ const ManageListingListMobile = ({
           classified={selectedClassified}
           activeTab={activeTab}
           setActiveTab={setActiveTab}
+          dataHistoryPush={dataHistoryPush}
         />
       )}
 

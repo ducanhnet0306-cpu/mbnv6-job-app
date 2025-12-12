@@ -112,7 +112,9 @@ export const ManageListingListPCItem = ({
   categoryConfig,
   setWarningJobType,
   setLoading,
-  setOpenPushService
+  setOpenPushService,
+  dataHistoryPush,
+  setDataHistoryPush
 }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState({});
@@ -223,6 +225,8 @@ export const ManageListingListPCItem = ({
                 setIsOpenConfirmBox={setIsOpenConfirmBox}
                 setInfoConfirmBox={setInfoConfirmBox}
                 setWarningJobType={setWarningJobType}
+                dataHistoryPush={dataHistoryPush}
+                setDataHistoryPush={setDataHistoryPush}
               />
             </div>
           </InfoClassifiedButtonsWrapper>

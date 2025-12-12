@@ -88,7 +88,9 @@ export const ManageListingListMobileItem = ({
   categoryConfig,
   setWarningJobType,
   setLoading,
-  setOpenPushService
+  setOpenPushService,
+  dataHistoryPush,
+  setDataHistoryPush
 }) => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(true);
@@ -202,6 +204,8 @@ export const ManageListingListMobileItem = ({
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
             setWarningJobType={setWarningJobType}
+            dataHistoryPush={dataHistoryPush}
+            setDataHistoryPush={setDataHistoryPush}
           />
         </div>
       </ButtonsAction>
