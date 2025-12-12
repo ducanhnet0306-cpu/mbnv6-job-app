@@ -184,6 +184,7 @@ const PostDetail = ({
   const [returnUrl, setReturnUrl] = useState('');
   const [isTracking, setIsTracking] = useState(false);
   const [toggleEmail, setToggleEmail] = useState(false);
+  const [isActiveToggleEmail, setIsActiveToggleEmail] = useState(false);
 
   const pinnedRef = useRef();
   const expandRef = useRef();
@@ -911,6 +912,7 @@ const PostDetail = ({
           jobConfig={jobConfig}
           onAddPosting={onAddPosting}
           setToggleEmail={setToggleEmail}
+          activeToggleEmail={isActiveToggleEmail}
         />
       </PostInfoWrapper>
 
@@ -963,7 +965,14 @@ const PostDetail = ({
       )}
 
       {toggleEmail && (
-        <EmailPopup open={toggleEmail} onClose={() => setToggleEmail(false)} />
+        <EmailPopup
+          open={toggleEmail}
+          onClose={() => setToggleEmail(false)}
+          setIsActiveToggle={setIsActiveToggleEmail}
+          detail={detail}
+          self={self}
+          isShowDetail={false}
+        />
       )}
     </Container>
   );

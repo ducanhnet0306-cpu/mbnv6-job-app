@@ -73,6 +73,7 @@ const EmailBodyContent = styled.form`
   display: flex;
   flex-direction: column;
   gap: 4px;
+  position: relative;
 `;
 
 const InputTitle = styled.div`
@@ -99,7 +100,7 @@ const Input = styled.input`
   box-sizing: border-box;
   outline: none;
   border-radius: 4px;
-  padding: 8px 16px;
+  padding: 8px 48px 8px 16px;
   font-size: 14px;
 
   &::placeholder {
@@ -129,6 +130,14 @@ const Input = styled.input`
   `}
 `;
 
+const SendButton = styled.button`
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  top: 33px;
+  right: 8px;
+`;
+
 const validationsEmail = () => ({
   required: 'Vui lòng nhập Email',
   validate: value =>
@@ -137,13 +146,13 @@ const validationsEmail = () => ({
     'Email sai định dạng'
 });
 
-const EmailContent = ({ onSubmit, onClose }) => {
+const EmailContent = ({ onSubmit, onClose, self, isShowDetail = false }) => {
   const {
     register,
     handleSubmit,
     setValue,
     formState: { errors }
-  } = useForm({ mode: 'onBlur', defaultValues: { email: '' } });
+  } = useForm({ mode: 'onBlur', defaultValues: { email: self?.email || '' } });
 
   return (
     <EmailWrapper>
@@ -166,7 +175,9 @@ const EmailContent = ({ onSubmit, onClose }) => {
           <span className="title">
             Nhận thông báo ngay khi có tin đăng mới theo tiêu chí:
           </span>
-          <li>{/** Chỗ này dùng để thêm category + location */} abc</li>
+          {isShowDetail && (
+            <li>{/** Chỗ này dùng để thêm category + location */}</li>
+          )}
         </EmailBodyTitle>
 
         <EmailBodyContent onSubmit={handleSubmit(onSubmit)}>
@@ -185,7 +196,11 @@ const EmailContent = ({ onSubmit, onClose }) => {
               }
             })}
             aria-invalid={!!errors['email']}
+            disabled={self?.email}
           />
+          <SendButton type="submit">
+            <img src="/icons/32/send-btn.svg" width={32} height={32} alt="" />
+          </SendButton>
           {errors['email'] && <ErrorSpan>{errors['email'].message}</ErrorSpan>}
         </EmailBodyContent>
       </EmailBody>
