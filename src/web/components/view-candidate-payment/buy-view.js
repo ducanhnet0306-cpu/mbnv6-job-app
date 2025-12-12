@@ -1,6 +1,6 @@
 import { Button, ButtonVariant, InputError } from '@/components/common/form';
 import { Constant, Resources } from '@/resources';
-import { jobServices } from '@/services';
+import { categoryServices, jobServices } from '@/services';
 import { numberOnly, numberWithDots } from '@/utils/common';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -12,6 +12,7 @@ import { useAppContext } from '@/context';
 import BodyCoupon from './coupon';
 import Image from 'next/image';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
+import { gaPurchase } from '@/utils/ga-checkout';
 
 const FlexRow = styled.div`
   display: flex;
@@ -348,10 +349,12 @@ export const BuyViewModal = ({
   const [selectedCoupon, setSelectedCoupon] = useState({});
   const [coupon, setCoupon] = useState({});
   const [openCoupon, setOpenCoupon] = useState(false);
+  const [categoryConfig, setCategoryConfig] = useState(null);
 
   useEffect(() => {
     getJobServices();
     trackingAddToCard();
+    getCategoryConfig();
   }, []);
 
   useEffect(() => {
@@ -359,6 +362,13 @@ export const BuyViewModal = ({
       calculatePrice(quantity);
     }
   }, [services, quantity]);
+
+  const getCategoryConfig = async () => {
+    const resp = await categoryServices.getConfig();
+    if (resp.success) {
+      setCategoryConfig(resp.data);
+    }
+  };
 
   const trackingAddToCard = () => {
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
@@ -397,62 +407,55 @@ export const BuyViewModal = ({
     const service = getServiceByQuantity();
     const discount = service.discount / 100;
     const amount = service.final_amount * quantity;
-    const customerType = self.is_new ? 'new' : 'returning';
 
-    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
-    dataLayer.push({
-      event: 'begin_checkout',
-      ecommerce: {
-        currency: 'VND',
-        value: amount,
-        customer_type: customerType,
-        items: [
-          {
-            item_id: service.service_id,
-            item_name: 'Mua hồ sơ',
-            item_category: 'Ứng viên',
-            price: service.amount,
-            quantity: quantity,
-            discount: discount
-          }
-        ]
-      },
-      customer_type: customerType,
-      service_type: 'Mua hồ sơ',
-      user_id: self.id ?? null
-    });
+    const items = [
+      {
+        item_id: service.service_id,
+        item_name: 'Mua hồ sơ',
+        item_category: 'Ứng viên',
+        price: service.amount,
+        quantity: quantity,
+        discount: discount
+      }
+    ];
+
+    gaPurchase(
+      'begin_checkout',
+      categoryConfig,
+      self,
+      { amount: amount },
+      null,
+      items,
+      selectedCoupon.coupon_code
+    );
   };
 
   const trackingPurchase = data => {
     const service = getServiceByQuantity();
     const discount = service.discount / 100;
-    const customerType = self.is_new ? 'new' : 'returning';
 
-    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
-    dataLayer.push({
-      event: 'purchase',
-      ecommerce: {
-        transaction_id: data.tran_code ?? null,
-        currency: 'VND',
-        value: data.amount ?? 0,
-        customer_type: customerType,
-        items: [
-          {
-            item_id: data.service_id,
-            item_name: 'Mua hồ sơ',
-            index: 0,
-            item_brand: null,
-            item_category: 'Ứng viên',
-            price: service.amount,
-            quantity: quantity,
-            discount: discount
-          }
-        ]
-      },
-      customer_type: customerType,
-      service_type: 'Mua hồ sơ',
-      user_id: self.id ?? null
-    });
+    const items = [
+      {
+        item_id: data.service_id,
+        item_name: 'Mua hồ sơ',
+        index: 0,
+        item_brand: null,
+        item_category: 'Ứng viên',
+        price: service.amount,
+        quantity: quantity,
+        discount: discount
+      }
+    ];
+
+    gaPurchase(
+      'purchase',
+      categoryConfig,
+      self,
+      data,
+      null,
+      items,
+      selectedCoupon.coupon_code
+    );
   };
 
   const getJobServices = async () => {

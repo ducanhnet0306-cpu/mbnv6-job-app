@@ -516,7 +516,9 @@ const BuyService = props => {
     </LoadingWrapper>
   );
 
-  const renderPaymentSuccess = () => <PaymentSuccess classified={classified} />;
+  const renderPaymentSuccess = () => (
+    <PaymentSuccess classified={classified} categoryConfig={categoryConfig} />
+  );
 
   const renderBuyService = () => (
     <>

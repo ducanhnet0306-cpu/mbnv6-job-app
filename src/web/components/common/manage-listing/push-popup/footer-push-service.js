@@ -120,65 +120,54 @@ const FooterPushService = ({
   const gaBeginCheckout = (quantity, service) => {
     const discount = service.discount / 100;
     const amount = service.final_amount * quantity;
-    const customerType = self.is_new ? 'new' : 'returning';
 
-    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
-    dataLayer.push({
-      event: 'begin_checkout',
-      ecommerce: {
-        currency: 'VND',
-        value: amount ?? 0,
-        customer_type: customerType,
-        items: [
-          {
-            item_id: Constant.upService.id,
-            item_name: Constant.upService.name,
-            item_category: categoryConfig[classified.category_id]?.name,
-            item_category2: categoryConfig[classified.subcategory_id]?.name,
-            price: service.amount,
-            quantity: quantity,
-            discount: discount
-          }
-        ]
-      },
-      customer_type: customerType,
-      user_id: classified.user_id ?? null,
-      post_id: classified.id ?? null
-    });
+    const items = [
+      {
+        item_id: Constant.upService.id,
+        item_name: Constant.upService.name,
+        item_category: categoryConfig[classified.category_id]?.name,
+        item_category2: categoryConfig[classified.subcategory_id]?.name,
+        price: service.amount,
+        quantity: quantity,
+        discount: discount
+      }
+    ];
+
+    gaPurchase(
+      'begin_checkout',
+      categoryConfig,
+      self,
+      { amount: amount },
+      classified,
+      items,
+      selectedCoupon.coupon_code
+    );
   };
 
-  const gaPurchase = (invoice, service) => {
+  const gaPurchase = (payment, service) => {
     const discount = service.discount / 100;
-    const customerType = self.is_new ? 'new' : 'returning';
 
-    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
-    dataLayer.push({
-      event: 'UP',
-      ecommerce: {
-        transaction_id: invoice.tran_code ?? null,
-        currency: 'VND',
-        value: invoice.amount ?? 0,
-        customer_type: customerType,
-        post_categorylvl1: classified.category_id,
-        post_categorylvl2: classified.subcategory_id,
-        post_categorylvl3: classified?.property_type ?? null,
-        items: [
-          {
-            item_id: Constant.upService.id,
-            item_name: Constant.upService.name,
-            item_category: categoryConfig[classified.category_id]?.name,
-            item_category2: categoryConfig[classified.subcategory_id]?.name,
-            price: service.amount,
-            quantity: invoice.quantity,
-            discount: discount
-          }
-        ]
-      },
-      customer_type: customerType,
-      user_id: classified.user_id ?? null,
-      post_id: classified.id ?? null,
-      job_type: categoryConfig[classified.job_types[0]]?.name ?? null
-    });
+    const items = [
+      {
+        item_id: Constant.upService.id,
+        item_name: Constant.upService.name,
+        item_category: categoryConfig[classified.category_id]?.name,
+        item_category2: categoryConfig[classified.subcategory_id]?.name,
+        price: service.amount,
+        quantity: payment.quantity,
+        discount: discount
+      }
+    ];
+
+    gaPurchase(
+      'UP',
+      categoryConfig,
+      self,
+      payment,
+      classified,
+      items,
+      selectedCoupon.coupon_code
+    );
   };
 
   const getServiceCart = (service, dataCalc) => {

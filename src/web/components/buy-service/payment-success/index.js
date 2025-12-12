@@ -11,8 +11,9 @@ import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import { useEffect } from 'react';
 import { getServiceName } from '@/utils/common';
+import { gaPurchase } from '@/utils/ga-checkout';
 
-const PaymentSuccess = ({ classified }) => {
+const PaymentSuccess = ({ classified, categoryConfig }) => {
   const {
     state: {
       common: { isMobile },
@@ -27,7 +28,6 @@ const PaymentSuccess = ({ classified }) => {
     if (getItemFormLocal) {
       const items = [];
       let index = 0;
-      const customerType = self?.is_new ? 'new' : 'returning';
 
       getItemFormLocal?.cart?.map(item => {
         items.push({
@@ -42,21 +42,15 @@ const PaymentSuccess = ({ classified }) => {
         });
       });
 
-      dataLayer.push({ ecommerce: null });
-      dataLayer.push({
-        event: 'purchase',
-        ecommerce: {
-          transaction_id: getItemFormLocal?.transaction_id ?? null,
-          currency: 'VND',
-          value: getItemFormLocal?.amount ?? 0,
-          coupon: getItemFormLocal?.coupon ?? null,
-          customer_type: customerType,
-          items: items
-        },
-        customer_type: customerType,
-        user_id: getItemFormLocal?.user_id ?? null,
-        post_id: getItemFormLocal?.post_id ?? null
-      });
+      gaPurchase(
+        'purchase',
+        categoryConfig,
+        self,
+        getItemFormLocal,
+        classified,
+        items,
+        getItemFormLocal.coupon
+      );
       localStorage.removeItem('event-purchase');
     }
   }, [getItemFormLocal]);
