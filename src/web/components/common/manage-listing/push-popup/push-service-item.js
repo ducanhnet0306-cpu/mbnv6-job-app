@@ -30,7 +30,7 @@ const PushServiceItemWrapper = styled(FlexColumn)`
     props.isGolden &&
     css`
       margin-bottom: 4px;
-      margin-top: 30px;
+      margin-top: 28px;
       box-shadow: none;
       padding: 4px;
       ${device.down.lg`
@@ -40,7 +40,7 @@ const PushServiceItemWrapper = styled(FlexColumn)`
     `}
 
   ${device.down.lg`
-    padding: 12px;
+    padding-bottom: 12px;
   `}
 `;
 
@@ -193,7 +193,7 @@ const GoldenBadge = styled.div`
   left: 0;
 
   ${device.down.lg`
-    height: 120%;
+    height: 110%;
   `}
 
   .hot {
@@ -284,7 +284,7 @@ const GoldenBadge = styled.div`
   .hot-content {
     position: absolute;
     bottom: 0px;
-    padding: 3px 12px;
+    padding: 2px 12px;
     font-size: 12px;
     font-weight: 400;
     line-height: 18px;

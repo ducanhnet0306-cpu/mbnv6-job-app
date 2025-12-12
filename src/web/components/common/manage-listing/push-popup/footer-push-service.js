@@ -8,6 +8,7 @@ import { Button, ButtonVariant } from '../../form';
 import { numberWithDots } from '@/utils/common';
 import { userAction } from '@/context/actions/user-action';
 import Image from 'next/image';
+import { gaPurchase } from '@/utils/ga-checkout';
 
 const FlexRow = styled.div`
   display: flex;
@@ -112,14 +113,15 @@ const FooterPushService = ({
 
   const {
     state: {
-      common: { isMobile }
+      common: { isMobile },
+      user: { self }
     },
     dispatch
   } = useAppContext();
 
   const gaBeginCheckout = (quantity, service) => {
-    const discount = service.discount / 100;
-    const amount = service.final_amount * quantity;
+    const discount = service.discount_amount;
+    const amount = service.total_amount;
 
     const items = [
       {
@@ -127,9 +129,9 @@ const FooterPushService = ({
         item_name: Constant.upService.name,
         item_category: categoryConfig[classified.category_id]?.name,
         item_category2: categoryConfig[classified.subcategory_id]?.name,
-        price: service.amount,
+        price: amount,
         quantity: quantity,
-        discount: discount
+        discount: discount ?? 0
       }
     ];
 
@@ -144,18 +146,18 @@ const FooterPushService = ({
     );
   };
 
-  const gaPurchase = (payment, service) => {
-    const discount = service.discount / 100;
+  const gaTrackingPurchase = (payment, service) => {
+    const discount = service.discount_amount;
 
-    const items = [
+    const itemsTracking = [
       {
         item_id: Constant.upService.id,
         item_name: Constant.upService.name,
         item_category: categoryConfig[classified.category_id]?.name,
         item_category2: categoryConfig[classified.subcategory_id]?.name,
-        price: service.amount,
+        price: service.total_amount,
         quantity: payment.quantity,
-        discount: discount
+        discount: discount ?? 0
       }
     ];
 
@@ -165,7 +167,7 @@ const FooterPushService = ({
       self,
       payment,
       classified,
-      items,
+      itemsTracking,
       selectedCoupon.coupon_code
     );
   };
@@ -245,7 +247,7 @@ const FooterPushService = ({
 
     const resp = await manageServices.buyService(params);
     if (resp.success) {
-      gaPurchase(resp.data, dataCalcService);
+      gaTrackingPurchase(resp.data, dataCalcService);
 
       const self = await userServices.getSelf();
       if (self.success) {
