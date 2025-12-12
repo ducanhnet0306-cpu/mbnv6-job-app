@@ -18,7 +18,6 @@ const BodyWrapper = styled(FlexColumn)`
   gap: 16px;
   padding: 24px;
   width: 100%;
-  position: relative;
 
   ${device.down.lg`
     padding: 16px;
