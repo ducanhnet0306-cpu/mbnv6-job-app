@@ -10,7 +10,7 @@ import {
   scrollToTopSmoothly
 } from '@/utils/common';
 import { loadFavoriteClassifieds } from '@/utils/favorites';
-import { getSelectJobGA } from '@/utils/ga';
+import { gaPostItemEvent } from '@/utils/ga';
 import { trackingContact, trackingImpression } from '@/utils/listing';
 import { filterServices, getApiResp } from '@/services';
 import Meta from '../common/seo/meta';
@@ -284,12 +284,14 @@ const ListingBase = props => {
   };
 
   const onTrackingGA = (item, post_listing) => {
-    const data = getSelectJobGA(item, categoryConfig, jobseeker);
-    dataLayer.push({
-      ...data,
-      user_id: self?.id ?? null,
-      post_listing
-    });
+    gaPostItemEvent(
+      'select_job',
+      categoryConfig,
+      item,
+      post_listing,
+      self,
+      jobseeker
+    );
   };
 
   const handleClose = () => {

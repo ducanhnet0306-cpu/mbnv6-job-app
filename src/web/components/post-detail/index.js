@@ -53,11 +53,7 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
-import {
-  gaPostItemEvent,
-  getDetailListingGA,
-  getSelectJobGA
-} from '@/utils/ga';
+import { gaPostItemEvent, getDetailListingGA } from '@/utils/ga';
 import { allowShowContact, classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '../job-apply';
@@ -562,12 +558,14 @@ const PostDetail = ({
   };
 
   const onTrackingGA = (item, post_listing) => {
-    const data = getSelectJobGA(item, categoryConfig, jobseeker);
-    dataLayer.push({
-      ...data,
-      user_id: self?.id ?? null,
-      post_listing
-    });
+    gaPostItemEvent(
+      'select_job',
+      categoryConfig,
+      item,
+      post_listing,
+      self,
+      jobseeker
+    );
   };
 
   const orgType = detail?.organization?.is_partner

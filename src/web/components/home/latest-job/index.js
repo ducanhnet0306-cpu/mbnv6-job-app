@@ -12,7 +12,7 @@ import {
   LineTop
 } from './style';
 import { Constant, Resources } from '@/resources';
-import { getSelectJobGA } from '@/utils/ga';
+import { gaPostItemEvent } from '@/utils/ga';
 import CommonJobItemHome from '@/components/common/common-job-item-home';
 import { useState } from 'react';
 
@@ -53,12 +53,14 @@ const LatestJob = ({
   });
 
   const onClickItem = (item, post_listing) => {
-    const data = getSelectJobGA(item, categoryConfig, jobseeker);
-    dataLayer.push({
-      ...data,
-      user_id: self?.id ?? null,
-      post_listing
-    });
+    gaPostItemEvent(
+      'select_job',
+      categoryConfig,
+      item,
+      post_listing,
+      self,
+      jobseeker
+    );
   };
 
   const IconSrc = type => {

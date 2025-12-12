@@ -36,4 +36,5 @@ export const FilterInputs = styled.div`
   display: flex;
   gap: 8px;
   align-items: center;
+  width: 100%;
 `;

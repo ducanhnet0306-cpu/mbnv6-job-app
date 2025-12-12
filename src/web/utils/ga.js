@@ -1,23 +1,4 @@
 import { getCandidateStatus } from './common';
-import { getCategoryAncestors } from './ga-category';
-
-export const getSelectJobGA = (item, config = {}, jobseeker = {}) => {
-  return {
-    event: 'select_job',
-    post_id: item.id,
-    post_category: config[item.category_id]?.name || null,
-    post_category2: config[item.subcategory_id]?.name || null,
-    // company_name chỉ có giá trị khi doanh nghiệp đã được duyệt, cờ is_company = true khi đăng tin với
-    // vai trò doanh nghiệp (lúc này doanh nghiệp có thể chưa đc duyệt nên company_name k có giá trị).
-    company_id: item.company_name ? item.user_id : null,
-    company_name: item.company_name || null,
-    salary: item.price_display,
-    location: item.location,
-    job_types: config[item.job_types[0]]?.name,
-    job_type_id: item.job_types[0] ?? null,
-    jobseeker_id: jobseeker?.user_id ?? null
-  };
-};
 
 const getCity = (locations, citiesConfig) => {
   let location = '';
@@ -80,25 +61,21 @@ export const gaPostItemEvent = (
   item[event] = true;
   others = others || {};
 
-  const subCatId = getSubCategoryId(item);
-  const lst = getCategoryAncestors(categories, subCatId);
   const data = {
     event: event,
     post_id: item.id,
     post_name: item.title,
-    // post_category: lst[0] ?? null,
-    // post_category2: lst[1] ?? null,
-    // post_category3: lst[2] ?? null,
     post_list_name: listName || null,
     post_list_position: item.position || null,
     post_location: item.location || null,
     post_user_id: item.user_id,
     city_id: item.city_id,
     district_id: item.district_id,
-    ward_id: item.ward_id,
+    ward_id: item.ward_id || null,
     user_id: self?.id,
     services: [item.service_id],
-    service_start: new Date(item.service_start).getTime(),
+    service_start: new Date(item.service_start).getTime() || null,
+    customer_type: self?.is_new ? 'new' : 'returning',
     ...others
   };
 
@@ -120,6 +97,3 @@ export const gaPostItemEvent = (
 
   dataLayer.push(data);
 };
-
-export const getSubCategoryId = item =>
-  item.property_type ? item.property_type : item.subcategory_id;

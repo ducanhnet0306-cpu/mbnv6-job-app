@@ -23,7 +23,7 @@ import {
 import Link from 'next/link';
 import OrganizationJobItem from './organization-job-item';
 import { Constant } from '@/resources';
-import { getSelectJobGA } from '@/utils/ga';
+import { gaPostItemEvent } from '@/utils/ga';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import { classifiedServices } from '@/services';
@@ -95,12 +95,14 @@ const OrganizationDetail = ({
 
   //-------------------------Functions-----------------------------
   const onTrackingGA = (item, post_listing) => {
-    const data = getSelectJobGA(item, categoryConfig, jobseeker);
-    dataLayer.push({
-      ...data,
-      user_id: self?.id ?? null,
-      post_listing
-    });
+    gaPostItemEvent(
+      'select_job',
+      categoryConfig,
+      item,
+      post_listing,
+      self,
+      jobseeker
+    );
   };
 
   const fetchJobs = async offsetCurrent => {

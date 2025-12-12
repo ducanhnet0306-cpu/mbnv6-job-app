@@ -11,6 +11,7 @@ import Popup, { PopupType } from '../common/popup';
 import { useAppContext } from '@/context';
 import BodyCoupon from './coupon';
 import Image from 'next/image';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 
 const FlexRow = styled.div`
   display: flex;
@@ -711,12 +712,11 @@ export const BuyViewModal = ({
   );
 
   const onOtherPayment = () => {
-    window.open(
-      Resources.mbnPages.deposit({
-        invoice_id: dataPayment.id,
-        returnUrl: `${Resources.url.rootUrl}${router.asPath}`
-      })
-    );
+    const url = Resources.mbnPages.deposit({
+      invoice_id: dataPayment.id,
+      returnUrl: `${Resources.url.rootUrl}${router.asPath}`
+    });
+    redirectToMBN(url, true, true);
   };
 
   const setCurrentCoupon = currentCoupon => {

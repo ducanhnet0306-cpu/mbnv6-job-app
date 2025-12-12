@@ -31,7 +31,6 @@ import { useRouter } from 'next/router';
 import { CardItem } from '@/components/card/item';
 import { CardItemMobile } from '@/components/card/item-mobile';
 import dynamic from 'next/dynamic';
-import { gaViewJob } from '@/utils/ga-post-event';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('@/components/common/auto-apply/info-auto-apply'),
@@ -48,8 +47,7 @@ const Similar = ({
 }) => {
   const {
     state: {
-      common: { isMobile },
-      user: { jobseeker }
+      common: { isMobile }
     }
   } = useAppContext();
 
@@ -208,7 +206,14 @@ const ListingPosting = ({
     if (resp.success) {
       setDetail(resp.data);
       trackingView(id, resp.data?.user_id);
-      gaViewJob(resp.data, categoryConfig, jobseeker);
+      gaPostItemEvent(
+        'view_job',
+        categoryConfig,
+        resp.data,
+        null,
+        self,
+        jobseeker
+      );
 
       setOpenTooltip(
         isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)

@@ -707,6 +707,7 @@ export const UpdateInfo = ({
     watch,
     clearErrors,
     trigger,
+    setError,
     formState: { errors }
   } = useForm({ mode: 'onBlur' });
 
@@ -745,10 +746,38 @@ export const UpdateInfo = ({
       is_register: true
     });
     if (resp.success) {
-      setOpenOtp(true);
-      resetCounter(60);
+      toast.success(resp.data.message);
     } else {
       toast.error(resp.error.message);
+    }
+    setOpenOtp(true);
+    resetCounter(60);
+  };
+
+  const checkPhoneExist = async phone => {
+    const resp = await userServices.checkPhoneExist({ phone });
+    return {
+      success: resp.success,
+      response: resp
+    };
+  };
+
+  const handleCheckPhoneExists = async data => {
+    const { success, response } = await checkPhoneExist(
+      data[Constant.posting.phone]
+    );
+    if (success) {
+      if (response?.data) {
+        setError('phone', {
+          type: 'manual',
+          message:
+            'Số điện thoại này đã được đăng ký. Vui lòng sử dụng số điên thoại khác'
+        });
+      } else {
+        sendOtp(data);
+      }
+    } else {
+      toast.error(response.error.message);
     }
   };
 
@@ -762,13 +791,13 @@ export const UpdateInfo = ({
     if (!self.full_name && !self.phone) {
       updateName();
       setPhone(data[Constant.posting.phone]);
-      sendOtp(data);
+      handleCheckPhoneExists(data);
       return;
     }
 
     if (self.full_name && !self.phone) {
       setPhone(data[Constant.posting.phone]);
-      sendOtp(data);
+      handleCheckPhoneExists(data);
       return;
     }
   };
@@ -934,6 +963,7 @@ export const AddPhone = ({
       is_register: true
     });
     if (res.success) {
+      toast.success(res.data.message);
       resetCounter(60);
     } else {
       toast.error(res.error.message);
