@@ -1,7 +1,6 @@
 import { Switch } from '@/components/common/form';
 import { device } from '@/styles/break-points';
 import Image from 'next/image';
-import { useState } from 'react';
 import styled from 'styled-components';
 
 const ToggleEmailWrapper = styled.div`
@@ -33,8 +32,6 @@ const EmailTitleWrapper = styled.div`
 `;
 
 const ToggleEmail = ({ setToggle, active }) => {
-  const [isToggle, setIsToggle] = useState(false);
-
   const handleToggle = () => {
     setToggle(true);
   };

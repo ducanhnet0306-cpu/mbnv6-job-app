@@ -1,10 +1,11 @@
+import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const WrapperSort = styled.div`
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: end;
+  justify-content: space-between;
   gap: 8px;
   min-height: 32px;
   position: relative;
@@ -63,4 +64,41 @@ export const SortItem = styled.li`
   &:hover {
     background-color: ${colorHover};
   }
+`;
+
+export const ToggleEmailWrapper = styled.div`
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 8px;
+
+  ${device.down.lg`
+    gap: 4px;
+  `}
+`;
+
+export const EmailTitleWrapper = styled.div`
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  > span {
+    color: #000;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 22px;
+  }
+
+  ${device.down.lg`
+    > span {
+      font-size: 14px;
+      line-height: 21px;
+    }
+
+    > img {
+      width: 24px;
+      height: 24px;
+    }
+  `}
 `;

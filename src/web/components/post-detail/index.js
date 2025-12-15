@@ -972,11 +972,11 @@ const PostDetail = ({
           setIsActiveToggle={setIsActiveToggleEmail}
           detail={detail}
           self={self}
-          isShowDetail={false}
           setOpenLogin={setOpenLogin}
           setStep={setStep}
           setReturnUrl={setReturnUrl}
           setIsTracking={setIsTracking}
+          titleBody="Nhận thông báo qua email khi có tin đăng mới tương tự"
         />
       )}
     </Container>

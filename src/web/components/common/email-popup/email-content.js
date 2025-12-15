@@ -73,7 +73,8 @@ const EmailBodyTitle = styled.div`
   > li {
     margin-left: 24px;
     color: #0671ca;
-    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
   }
 `;
 
@@ -154,7 +155,13 @@ const validationsEmail = () => ({
     'Email sai định dạng'
 });
 
-const EmailContent = ({ onSubmit, onClose, self, isShowDetail = false }) => {
+const EmailContent = ({
+  onSubmit,
+  onClose,
+  self,
+  suggest,
+  titleBody = 'Nhận thông báo ngay khi có tin đăng mới theo tiêu chí:'
+}) => {
   const {
     register,
     handleSubmit,
@@ -180,12 +187,8 @@ const EmailContent = ({ onSubmit, onClose, self, isShowDetail = false }) => {
 
       <EmailBody>
         <EmailBodyTitle>
-          <span className="title">
-            Nhận thông báo ngay khi có tin đăng mới theo tiêu chí:
-          </span>
-          {isShowDetail && (
-            <li>{/** Chỗ này dùng để thêm category + location */}</li>
-          )}
+          <span className="title">{titleBody}</span>
+          {suggest && suggest.map(s => <li>{s}</li>)}
         </EmailBodyTitle>
 
         <EmailBodyContent onSubmit={handleSubmit(onSubmit)}>

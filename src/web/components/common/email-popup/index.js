@@ -5,6 +5,7 @@ import { Constant } from '@/resources';
 import { userServices } from '@/services';
 import { toast } from 'react-toastify';
 import NoLogin from './no-login';
+import { useEffect, useState } from 'react';
 
 const EmailPopup = ({
   open,
@@ -12,11 +13,12 @@ const EmailPopup = ({
   setIsActiveToggle,
   detail,
   self,
-  isShowDetail = false,
   setOpenLogin,
   setStep,
   setReturnUrl,
-  setIsTracking
+  setIsTracking,
+  titleBody,
+  filters = null
 }) => {
   const {
     state: {
@@ -24,6 +26,63 @@ const EmailPopup = ({
       user: { authorized }
     }
   } = useAppContext();
+
+  const [suggest, setSuggest] = useState(null);
+
+  // Xử lý get ra các tiêu chí khi có filters
+  useEffect(() => {
+    if (filters) {
+      if (Object.keys(filters || {}).length <= 2) {
+        setSuggest([filters?.subcategory_id.value]);
+      } else {
+        const result = [];
+        if (filters?.city_id || filters?.district_id || filters?.job_type) {
+          const string = [];
+          string.push(filters?.category_id?.value);
+          if (filters?.job_type?.value) {
+            string.push(filters?.job_type?.value.toLowerCase());
+          }
+
+          const location = [];
+          if (filters?.district_id?.value) {
+            location.push(filters?.district_id.value.toLowerCase());
+          }
+
+          if (filters?.city_id?.value) {
+            location.push(filters?.city_id.value);
+          }
+
+          let stringJoin = string.join(' ');
+          if (location.length > 0) {
+            stringJoin += ' ' + location.join(', ');
+          }
+          result.push(stringJoin);
+        }
+
+        if (filters?.salary) {
+          const string = `Lương ${filters?.salary?.value}`;
+          result.push(string);
+        }
+
+        if (filters?.experience) {
+          let string = '';
+          if (filters?.experience.id == 607) {
+            string = `${filters?.experience?.value} kinh nghiệm`;
+          } else {
+            string = `Kinh nghiệm ${filters?.experience?.value}`;
+          }
+          result.push(string);
+        }
+
+        if (filters?.education) {
+          const string = `Trình độ học vấn ${filters?.education?.value.toLowerCase()}`;
+          result.push(string);
+        }
+
+        setSuggest(result);
+      }
+    }
+  }, [filters]);
 
   const onSubmit = async data => {
     if (data.email) {
@@ -62,7 +121,8 @@ const EmailPopup = ({
           onSubmit={onSubmit}
           onClose={onClose}
           self={self}
-          isShowDetail={isShowDetail}
+          titleBody={titleBody}
+          suggest={suggest}
         />
       );
     } else {

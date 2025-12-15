@@ -133,6 +133,8 @@ const ListingBase = props => {
   const [step, setStep] = useState('');
   const [returnUrl, setReturnUrl] = useState('');
   const [isTracking, setIsTracking] = useState(false);
+  const [toggleEmail, setToggleEmail] = useState(false);
+  const [isActiveToggleEmail, setIsActiveToggleEmail] = useState(false);
 
   useEffect(() => {
     gaPageView('Listing', null, self);
@@ -383,6 +385,8 @@ const ListingBase = props => {
               sortValue={sortValue}
               setSortValue={setSortValue}
               currentFilterValues={currentFilterValues}
+              setToggleEmail={setToggleEmail}
+              activeToggleEmail={isActiveToggleEmail}
             />
           </ListingMain>
 
@@ -437,12 +441,24 @@ const ListingBase = props => {
             detail?.user_id,
             Constant.tracking_contact_type.chat
           )}
+          isSubModal={toggleEmail}
         />
       )}
 
-      {/* {shouldShowPopup && authorized && (
-        <EmailPopup open={shouldShowPopup} onClose={closePopup} self={self} />
-      )} */}
+      {toggleEmail && (
+        <EmailPopup
+          open={toggleEmail}
+          onClose={() => setToggleEmail(false)}
+          setIsActiveToggle={setIsActiveToggleEmail}
+          detail={detail}
+          self={self}
+          setOpenLogin={setOpenLogin}
+          setStep={setStep}
+          setReturnUrl={setReturnUrl}
+          setIsTracking={setIsTracking}
+          filters={filterValues?.filters}
+        />
+      )}
     </>
   );
 };
