@@ -93,7 +93,7 @@ const ManageListingListPC = ({
     }, 5000);
   };
 
-  /** Up now job hiện tại đang bị bất đồng bộ is_updating,
+  /** Up now job hiện tại đang bị bất đồng bộ is_updating
    * cần check theo data.sort để biết trạng thái update position. */
   const updateDataTrackingUpNow = id => {
     const currentTracking = classifiedTracking.find(

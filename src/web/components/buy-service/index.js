@@ -394,7 +394,7 @@ const BuyService = props => {
       'begin_checkout',
       categoryConfig,
       self,
-      { amount: cart.total },
+      { amount: cart?.total },
       detailClassified,
       items,
       cart.coupon
