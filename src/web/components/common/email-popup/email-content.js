@@ -27,6 +27,10 @@ const EmailHeader = styled.div`
   > img {
     cursor: pointer;
   }
+
+  ${device.down.lg`
+    padding: 16px 16px 0;
+  `}
 `;
 
 const EmailHeaderTitle = styled.div`
@@ -49,6 +53,10 @@ const EmailBody = styled.div`
   background-color: white;
   border-radius: 16px;
   padding: 16px 24px 24px;
+
+  ${device.down.lg`
+    padding: 16px;
+  `}
 `;
 
 const EmailBodyTitle = styled.div`
@@ -197,6 +205,7 @@ const EmailContent = ({ onSubmit, onClose, self, isShowDetail = false }) => {
             })}
             aria-invalid={!!errors['email']}
             disabled={self?.email}
+            placeholder="Nhập địa chỉ email"
           />
           <SendButton type="submit">
             <img src="/icons/32/send-btn.svg" width={32} height={32} alt="" />

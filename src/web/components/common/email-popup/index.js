@@ -12,7 +12,11 @@ const EmailPopup = ({
   setIsActiveToggle,
   detail,
   self,
-  isShowDetail = false
+  isShowDetail = false,
+  setOpenLogin,
+  setStep,
+  setReturnUrl,
+  setIsTracking
 }) => {
   const {
     state: {
@@ -62,7 +66,15 @@ const EmailPopup = ({
         />
       );
     } else {
-      return <NoLogin onClose={onClose} />;
+      return (
+        <NoLogin
+          onClose={onClose}
+          setOpenLogin={setOpenLogin}
+          setStep={setStep}
+          setReturnUrl={setReturnUrl}
+          setIsTracking={setIsTracking}
+        />
+      );
     }
   };
 

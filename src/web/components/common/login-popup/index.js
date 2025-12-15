@@ -57,7 +57,8 @@ const LoginPopup = ({
   returnUrl = '',
   currentStep = 'login',
   isTracking = false,
-  tracking
+  tracking,
+  isSubModal = false
 }) => {
   const {
     state: {
@@ -246,6 +247,7 @@ const LoginPopup = ({
       width={!isMobile && '752px'}
       height={!isMobile ? '650px' : null}
       onClose={() => setOpen(false)}
+      isSubModal={isSubModal}
       closeWhenClickOutside={false}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       pinMarginTop="66px"

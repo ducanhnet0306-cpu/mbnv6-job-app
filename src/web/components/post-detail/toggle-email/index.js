@@ -1,5 +1,5 @@
 import { Switch } from '@/components/common/form';
-import { useAppContext } from '@/context';
+import { device } from '@/styles/break-points';
 import Image from 'next/image';
 import { useState } from 'react';
 import styled from 'styled-components';
@@ -13,6 +13,10 @@ const ToggleEmailWrapper = styled.div`
   border: 1px solid #e5c0a0;
   background: #fcf5ef;
   padding: 12px 16px;
+
+  ${device.down.lg`
+    margin: 0 12px;
+  `}
 `;
 
 const EmailTitleWrapper = styled.div`
@@ -31,16 +35,8 @@ const EmailTitleWrapper = styled.div`
 const ToggleEmail = ({ setToggle, active }) => {
   const [isToggle, setIsToggle] = useState(false);
 
-  const {
-    state: {
-      user: { authorized }
-    }
-  } = useAppContext();
-
   const handleToggle = () => {
-    if (authorized) {
-      setToggle(true);
-    }
+    setToggle(true);
   };
   return (
     <ToggleEmailWrapper>

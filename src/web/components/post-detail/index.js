@@ -961,6 +961,7 @@ const PostDetail = ({
             detail?.user_id,
             Constant.tracking_contact_type.chat
           )}
+          isSubModal={toggleEmail}
         />
       )}
 
@@ -972,6 +973,10 @@ const PostDetail = ({
           detail={detail}
           self={self}
           isShowDetail={false}
+          setOpenLogin={setOpenLogin}
+          setStep={setStep}
+          setReturnUrl={setReturnUrl}
+          setIsTracking={setIsTracking}
         />
       )}
     </Container>
