@@ -359,8 +359,6 @@ const BuyService = props => {
     }
   };
 
-  console.log('detailClassified: ', detailClassified);
-
   const onPayment = async () => {
     setLoadingPayment(true);
 
@@ -384,7 +382,7 @@ const BuyService = props => {
       'begin_checkout',
       categoryConfig,
       self,
-      { amount: cart.total },
+      { amount: cart?.total },
       detailClassified,
       items,
       cart.coupon
