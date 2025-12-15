@@ -117,6 +117,7 @@ const LoginModal = ({ detail, onClose, open }) => {
       const { success, response } = await checkPhoneExist(data.phone);
       if (success) {
         response.data ? setStep(Step.password) : sendOtp(data);
+        setValue('password', '');
       } else {
         toast.error(response.error.message);
       }
@@ -493,7 +494,12 @@ const LoginModal = ({ detail, onClose, open }) => {
       />
 
       <ForgotPasswordWrapper>
-        <span onClick={() => setStep(Step.forgot_password)}>
+        <span
+          onClick={() => {
+            setStep(Step.forgot_password);
+            setValue('password', '');
+          }}
+        >
           Quên mật khẩu?
         </span>
       </ForgotPasswordWrapper>
