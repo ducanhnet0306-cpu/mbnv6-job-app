@@ -386,9 +386,11 @@ const PushService = ({
     const hash = queryString.parse(location.hash);
     hash.classified_id = classified?.id;
     hash.action = 'push_service';
-    const returnUrl = `${Resources.url.rootUrl}${
-      router.pathname
-    }#${queryString.stringify(hash)}`;
+    const returnUrl = encodeURIComponent(
+      `${Resources.url.rootUrl}${router.pathname}#${queryString.stringify(
+        hash
+      )}`
+    );
 
     const url = Resources.mbnPages.deposit({
       is_vln: 1,
@@ -483,6 +485,7 @@ const PushService = ({
           height={isMobile ? null : '640px'}
           type={isMobile ? PopupType.mobileFull : PopupType.center}
           headerConfig={{ title: 'Mã khuyến mãi' }}
+          zIndex={8002}
           body={
             <BodyCoupon
               currentCoupon={coupon}
@@ -513,6 +516,7 @@ const PushService = ({
           type={PopupType.center}
           width="344px"
           height="217px"
+          zIndex={8003}
           body={
             <NotEnoughMoney
               onClose={() => setIsNotEnoughMoney(false)}

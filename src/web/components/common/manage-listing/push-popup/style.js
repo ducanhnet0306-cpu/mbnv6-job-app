@@ -368,7 +368,11 @@ export const RenderExpand = ({
                   id: 0
                 });
               }}
-              style={{ top: '92px', right: '128px', width: '269px' }}
+              style={
+                isMobile
+                  ? { top: '92px', right: '8px', width: '269px' }
+                  : { top: '92px', right: '128px', width: '269px' }
+              }
             />
           )}
 
