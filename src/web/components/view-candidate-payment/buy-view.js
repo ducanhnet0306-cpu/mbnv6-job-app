@@ -1,6 +1,6 @@
 import { Button, ButtonVariant, InputError } from '@/components/common/form';
 import { Constant, Resources } from '@/resources';
-import { jobServices } from '@/services';
+import { categoryServices, jobServices } from '@/services';
 import { numberOnly, numberWithDots } from '@/utils/common';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -9,7 +9,19 @@ import { useRouter } from 'next/router';
 import { device } from '@/styles/break-points';
 import Popup, { PopupType } from '../common/popup';
 import { useAppContext } from '@/context';
+import BodyCoupon from './coupon';
+import Image from 'next/image';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
+import { gaPurchase } from '@/utils/ga-checkout';
+
+const FlexRow = styled.div`
+  display: flex;
+`;
+
+const FlexColumn = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
 
 const CloseIcon = styled.button`
   background: url('/icons/x-button.svg') center no-repeat;
@@ -18,11 +30,10 @@ const CloseIcon = styled.button`
 `;
 
 const ModalContent = styled.div`
-  margin: 16px 0 0 0;
-  padding: 0 16px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   overflow-y: auto;
 
   .title {
@@ -32,13 +43,11 @@ const ModalContent = styled.div`
 
     p.desc {
       font-size: 14px;
-      font-weight: 400;
       line-height: 21px;
-
-      padding-bottom: 4px;
+      padding-bottom: 16px;
       border-bottom: solid 1px #ecedef;
       span {
-        font-weight: 700;
+        font-weight: 600;
       }
     }
 
@@ -48,13 +57,18 @@ const ModalContent = styled.div`
       line-height: 21px;
     }
   }
+
+  ${device.down.lg`
+    padding: 16px;
+  `}
 `;
 
 const ViewList = styled.div`
   display: flex;
   flex-flow: row wrap;
   gap: 12px 8px;
-  margin-bottom: 8px;
+  padding-bottom: 16px;
+  border-bottom: solid 1px #ecedef;
 
   ${device.down.lg`
     margin-bottom: 0;
@@ -71,7 +85,7 @@ const PriceItemWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 16px 8px 8px;
+  padding: 12px;
   border: 1px solid #b1b3b5;
   border-radius: 4px;
   cursor: pointer;
@@ -85,14 +99,14 @@ const PriceItemWrapper = styled.div`
 
     .quantity {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 21px;
       color: var(--default);
     }
 
     .discount-price {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 18px;
       color: #222222;
     }
@@ -100,7 +114,6 @@ const PriceItemWrapper = styled.div`
     .price {
       font-size: 10px;
       font-style: italic;
-      font-weight: 400;
       line-height: 12px;
       color: #000000;
       text-decoration: line-through;
@@ -142,37 +155,24 @@ const InputWrapper = styled.div`
   .input {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 8px;
 
     input {
-      width: 64px;
-      height: 31px;
-      padding: 4px 8px;
+      width: 40px;
+      height: 24px;
+      padding: 0px 8px;
       border: solid 1px #dadcdf;
       border-radius: 4px;
 
       font-size: 15px;
-      font-weight: 400;
       line-height: 23px;
       text-align: center;
     }
-  }
-
-  .result {
-    display: flex;
-    flex-direction: column;
-
-    .total {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 22px;
-      color: #000;
-    }
 
     .price {
-      font-size: 10px;
-      font-weight: 400;
-      line-height: 15px;
+      color: #000;
+      font-size: 12px;
+      line-height: 18px;
     }
   }
 `;
@@ -191,18 +191,22 @@ const StyledButton = styled.button`
 `;
 
 const DecreaseButton = styled(StyledButton)`
-  background: url('/icons/minus.png') center no-repeat;
+  background: url('/icons/24/minus.svg') center no-repeat;
+  border-radius: 0px;
+  border: none;
 
   &:disabled {
-    background: url('/icons/minus-disabled.png') center no-repeat;
+    background: url('/icons/24/minus-disabled.svg') center no-repeat;
   }
 `;
 
 const IncreaseButton = styled(StyledButton)`
-  background: url('/icons/plus.png') center no-repeat;
+  background: url('/icons/24/plus.svg') center no-repeat;
+  border-radius: 0px;
+  border: none;
 
   &:disabled {
-    background: url('/icons/plus-disable.png') center no-repeat;
+    background: url('/icons/24/plus-disabled.svg') center no-repeat;
   }
 `;
 
@@ -239,25 +243,94 @@ const PaymentSuccess = styled.div`
 `;
 
 const MoreOption = styled.div`
+  margin-top: 4px;
   > span {
-    font-weight: 700;
+    font-weight: 600;
     font-size: 13px;
     line-height: 19.5px;
+    color: #000;
+  }
+`;
+
+const FooterWrapper = styled(FlexColumn)`
+  width: 100%;
+`;
+
+const CouponZone = styled(FlexRow)`
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 18px 24px 18px;
+  cursor: pointer;
+  user-select: none;
+`;
+
+const ZoneTitle = styled(FlexRow)`
+  gap: 4px;
+  align-items: center;
+
+  > span {
+    font-size: 15px;
+    line-height: 22px;
+  }
+`;
+
+const ZoneClick = styled(FlexRow)`
+  align-items: center;
+  > span {
+    color: #084ab9;
+    font-size: 13px;
+    line-height: 20px;
+  }
+`;
+
+const SelectCouponWrapper = styled(FlexRow)`
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid #084ab9;
+`;
+
+const CouponDiscount = styled.p`
+  color: #084ab9;
+  font-size: 12px;
+  line-height: 18px;
+`;
+
+const BuyZone = styled(FlexRow)`
+  justify-content: space-between;
+  padding: 12px 24px 24px;
+  border-top: 1px solid #ebebf0;
+`;
+
+const PriceWrapper = styled(FlexRow)`
+  gap: 28px;
+  align-items: center;
+
+  .total,
+  .price {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .price {
+    font-weight: 600;
   }
 `;
 
 export const BuyViewModal = ({
   onClose,
-  backButtonTitle,
   successCallback,
   totalView,
-  isSubModal,
   quantity = 5,
   setQuantity
 }) => {
   const router = useRouter();
   const {
     state: {
+      common: { isMobile },
       user: { self }
     }
   } = useAppContext();
@@ -273,10 +346,15 @@ export const BuyViewModal = ({
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [dataPayment, setDataPayment] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [selectedCoupon, setSelectedCoupon] = useState({});
+  const [coupon, setCoupon] = useState({});
+  const [openCoupon, setOpenCoupon] = useState(false);
+  const [categoryConfig, setCategoryConfig] = useState(null);
 
   useEffect(() => {
     getJobServices();
     trackingAddToCard();
+    getCategoryConfig();
   }, []);
 
   useEffect(() => {
@@ -284,6 +362,13 @@ export const BuyViewModal = ({
       calculatePrice(quantity);
     }
   }, [services, quantity]);
+
+  const getCategoryConfig = async () => {
+    const resp = await categoryServices.getConfig();
+    if (resp.success) {
+      setCategoryConfig(resp.data);
+    }
+  };
 
   const trackingAddToCard = () => {
     dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
@@ -322,62 +407,55 @@ export const BuyViewModal = ({
     const service = getServiceByQuantity();
     const discount = service.discount / 100;
     const amount = service.final_amount * quantity;
-    const customerType = self.is_new ? 'new' : 'returning';
 
-    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
-    dataLayer.push({
-      event: 'begin_checkout',
-      ecommerce: {
-        currency: 'VND',
-        value: amount,
-        customer_type: customerType,
-        items: [
-          {
-            item_id: service.service_id,
-            item_name: 'Mua hồ sơ',
-            item_category: 'Ứng viên',
-            price: service.amount,
-            quantity: quantity,
-            discount: discount
-          }
-        ]
-      },
-      customer_type: customerType,
-      service_type: 'Mua hồ sơ',
-      user_id: self.id ?? null
-    });
+    const items = [
+      {
+        item_id: service.service_id,
+        item_name: 'Mua hồ sơ',
+        item_category: 'Ứng viên',
+        price: service.amount,
+        quantity: quantity,
+        discount: discount
+      }
+    ];
+
+    gaPurchase(
+      'begin_checkout',
+      categoryConfig,
+      self,
+      { amount: amount },
+      null,
+      items,
+      selectedCoupon.coupon_code
+    );
   };
 
   const trackingPurchase = data => {
     const service = getServiceByQuantity();
     const discount = service.discount / 100;
-    const customerType = self.is_new ? 'new' : 'returning';
 
-    dataLayer.push({ ecommerce: null }); // Clear the previous ecommerce object.
-    dataLayer.push({
-      event: 'purchase',
-      ecommerce: {
-        transaction_id: data.tran_code ?? null,
-        currency: 'VND',
-        value: data.amount ?? 0,
-        customer_type: customerType,
-        items: [
-          {
-            item_id: data.service_id,
-            item_name: 'Mua hồ sơ',
-            index: 0,
-            item_brand: null,
-            item_category: 'Ứng viên',
-            price: service.amount,
-            quantity: quantity,
-            discount: discount
-          }
-        ]
-      },
-      customer_type: customerType,
-      service_type: 'Mua hồ sơ',
-      user_id: self.id ?? null
-    });
+    const items = [
+      {
+        item_id: data.service_id,
+        item_name: 'Mua hồ sơ',
+        index: 0,
+        item_brand: null,
+        item_category: 'Ứng viên',
+        price: service.amount,
+        quantity: quantity,
+        discount: discount
+      }
+    ];
+
+    gaPurchase(
+      'purchase',
+      categoryConfig,
+      self,
+      data,
+      null,
+      items,
+      selectedCoupon.coupon_code
+    );
   };
 
   const getJobServices = async () => {
@@ -448,7 +526,9 @@ export const BuyViewModal = ({
       quantity,
       service_id: Constant.jobServiceId,
       service_date: new Date(),
-      description: 'Mua lượt xem hồ sơ ứng viên'
+      description: 'Mua lượt xem hồ sơ ứng viên',
+      coupon_code: selectedCoupon.code,
+      site_id: Constant.siteId
     };
 
     const resp = await jobServices.buyJob(body);
@@ -495,71 +575,143 @@ export const BuyViewModal = ({
   );
 
   const renderPayment = () => (
-    <>
-      <ModalContent>
-        <div className="title">
-          <p className="content">Mở khoá hồ sơ sẽ cần có lượt xem.</p>
-          <p className="desc">
-            Hồ sơ đã mua sẽ hiển thị trong <span>Quản lý ứng viên</span> 30 ngày
-          </p>
-        </div>
+    <ModalContent>
+      <div className="title">
+        <p className="content">Mở khoá hồ sơ sẽ cần có lượt xem.</p>
+        <p className="desc">
+          Hồ sơ đã mua sẽ hiển thị trong <span>Quản lý ứng viên</span> 30 ngày
+        </p>
+      </div>
 
-        <MoreOption>
-          <span>Chọn mua lượt xem nhanh</span>
-        </MoreOption>
+      <MoreOption>
+        <span>Chọn mua lượt xem nhanh</span>
+      </MoreOption>
 
-        <ViewList>
-          {displayServices?.map(service => (
-            <PriceItem
-              key={service.id}
-              item={service}
-              active={getServiceActive(service)}
-              onSelect={onQuantityChange}
+      <ViewList>
+        {displayServices?.map(service => (
+          <PriceItem
+            key={service.id}
+            item={service}
+            active={getServiceActive(service)}
+            onSelect={onQuantityChange}
+          />
+        ))}
+      </ViewList>
+
+      <MoreOption style={{ marginTop: 0 }}>
+        <span>Hoặc chọn số lượt khác:</span>
+      </MoreOption>
+
+      <InputWrapper>
+        <div>
+          <div className="input">
+            <DecreaseButton
+              type="button"
+              disabled={quantity <= minQuantity}
+              onClick={() => onQuantityChange(quantity - 1)}
             />
-          ))}
-        </ViewList>
 
-        <MoreOption>
-          <span>Hoặc chọn số lượt mua khác:</span>
-        </MoreOption>
+            <input
+              type="text"
+              value={quantity}
+              onChange={onInputChange}
+              maxLength={4}
+            />
 
-        <InputWrapper>
-          <div>
-            <div className="input">
-              <DecreaseButton
-                type="button"
-                disabled={quantity <= minQuantity}
-                onClick={() => onQuantityChange(quantity - 1)}
-              />
+            <IncreaseButton
+              type="button"
+              disabled={quantity >= maxQuantity}
+              onClick={() => onQuantityChange(quantity + 1)}
+            />
 
-              <input
-                type="text"
-                value={quantity}
-                onChange={onInputChange}
-                maxLength={4}
-              />
-
-              <IncreaseButton
-                type="button"
-                disabled={quantity >= maxQuantity}
-                onClick={() => onQuantityChange(quantity + 1)}
-              />
-            </div>
-
-            {error && <InputError>{error}</InputError>}
-          </div>
-
-          <div className="result">
-            <span className="total">
-              Giá: {numberWithDots(result.totalPrice)} đ
-            </span>
             <span className="price">{`( Đơn giá: ${numberWithDots(
               result.price
             )}đ/ lượt )`}</span>
           </div>
-        </InputWrapper>
-      </ModalContent>
-    </>
+
+          {error && <InputError>{error}</InputError>}
+        </div>
+      </InputWrapper>
+    </ModalContent>
+  );
+
+  const renderFooter = () => (
+    <FooterWrapper>
+      <CouponZone>
+        <div
+          style={{
+            width: 'fit-content',
+            height: '24px',
+            display: 'flex',
+            gap: '12px',
+            alignItems: 'center'
+          }}
+          onClick={() => setOpenCoupon(true)}
+        >
+          <ZoneTitle>
+            <img
+              src="/icons/20/coupon-blue.svg"
+              width={20}
+              height={20}
+              alt=""
+            />
+            <span>Mã khuyến mãi:</span>
+          </ZoneTitle>
+          <ZoneClick>
+            {Object.keys(selectedCoupon || {}).length > 0 ? (
+              <SelectCouponWrapper>
+                <CouponDiscount>
+                  -
+                  {numberWithDots(
+                    geCouponAmount(result.totalPrice, selectedCoupon)
+                  )}
+                  đ
+                </CouponDiscount>
+                <Image
+                  src="/icons/16/x-circle-blue.svg"
+                  width={16}
+                  height={16}
+                  alt=""
+                  quality={100}
+                  onClick={e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedCoupon({});
+                  }}
+                />
+              </SelectCouponWrapper>
+            ) : (
+              <span>Chọn</span>
+            )}
+
+            <img
+              src="/icons/16/arrow-right-black-bold.svg"
+              width={16}
+              height={16}
+              alt=""
+            />
+          </ZoneClick>
+        </div>
+      </CouponZone>
+
+      <BuyZone>
+        <PriceWrapper>
+          <span className="total">Tổng cộng: </span>
+          <span className="price">
+            {totalPrice > 0 ? `${numberWithDots(totalPrice)}đ` : '0đ'}
+          </span>
+        </PriceWrapper>
+
+        <Button
+          variant={ButtonVariant.solidBlue}
+          disabled={loading}
+          style={{ width: isMobile ? '115px' : '220px' }}
+          onClick={onClickPayment}
+        >
+          Thanh toán
+        </Button>
+      </BuyZone>
+    </FooterWrapper>
   );
 
   const onOtherPayment = () => {
@@ -570,29 +722,58 @@ export const BuyViewModal = ({
     redirectToMBN(url, true, true);
   };
 
+  const setCurrentCoupon = currentCoupon => {
+    if (currentCoupon.id != coupon.id) {
+      setCoupon(currentCoupon);
+    } else {
+      setCoupon({});
+    }
+  };
+
+  const onSelectCoupon = (coupon = {}) => {
+    setSelectedCoupon(coupon);
+    setOpenCoupon(false);
+    setCoupon({});
+  };
+
+  const geCouponAmount = (total, coupon) => {
+    if (!coupon || total <= 0) {
+      return 0;
+    }
+
+    let discount = coupon?.amount || 0;
+    if (coupon?.is_percent) {
+      const limit = coupon?.limit_max_amount || 0;
+      discount = (total * discount) / 100;
+      if (limit > 0 && discount > limit) {
+        discount = limit;
+      }
+    }
+    return Math.round(discount);
+  };
+
+  const totalPrice =
+    result.totalPrice - geCouponAmount(result.totalPrice, selectedCoupon);
+
   return (
     <>
       <Popup
         open
         onClose={onClose}
         scrollBody={false}
-        type={PopupType.pinBottom70Percent}
+        type={
+          isMobile && !paymentSuccess ? PopupType.mobileFull : PopupType.center
+        }
         headerConfig={!paymentSuccess && { title: 'Mua lượt xem' }}
         closeWhenClickOutside={false}
-        height={!paymentSuccess && '508px'}
+        width={!paymentSuccess ? '560px' : '400px'}
+        height={isMobile || paymentSuccess ? null : '640px'}
         body={paymentSuccess ? <>{renderSuccess()}</> : <>{renderPayment()}</>}
-        footer={
-          !paymentSuccess && (
-            <Button
-              variant={ButtonVariant.solidBlue}
-              onClick={onClickPayment}
-              disabled={loading}
-            >
-              Thanh toán{' '}
-              {result.totalPrice > 0 && `${numberWithDots(result.totalPrice)}đ`}
-            </Button>
-          )
-        }
+        footerStyle={{
+          padding: '0',
+          boxShadow: '0 1px 4px 0 rgba(0, 0, 0, 0.20)'
+        }}
+        footer={!paymentSuccess && renderFooter()}
       />
 
       <Popup
@@ -610,6 +791,41 @@ export const BuyViewModal = ({
           />
         }
       />
+
+      {openCoupon && (
+        <Popup
+          isSubModal={true}
+          open={openCoupon}
+          onClose={() => {
+            setOpenCoupon(false);
+            setCoupon({});
+          }}
+          scrollBody={true}
+          noPadding={true}
+          width="560px"
+          height={isMobile ? null : '640px'}
+          type={isMobile ? PopupType.mobileFull : PopupType.center}
+          headerConfig={{ title: 'Mã khuyến mãi' }}
+          body={
+            <BodyCoupon
+              currentCoupon={coupon}
+              setCurrentCoupon={setCurrentCoupon}
+              result={result}
+              selectedCoupon={selectedCoupon}
+            />
+          }
+          footerStyle={{ borderTop: 'none', justifyContent: 'center' }}
+          footer={
+            <Button
+              variant={ButtonVariant.solidBlue}
+              style={{ width: '360px' }}
+              onClick={() => onSelectCoupon(coupon)}
+            >
+              Áp dụng
+            </Button>
+          }
+        />
+      )}
     </>
   );
 };

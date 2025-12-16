@@ -204,7 +204,8 @@ export const SuggestPosting = styled.div`
     color: #212325;
   }
 
-  > a {
+  > a,
+  > span {
     font-weight: 600;
     font-size: 15px;
     line-height: 150%;
@@ -237,19 +238,45 @@ export const SuggestPosting = styled.div`
 
   ${device.down.md`
     flex-direction: column;
+    align-items: flex-start;
     width: 100vw;
 
     >div {
       font-size: 12px;
     }
 
-    >a {
+    >a, >span {
       width: 100%;
       text-align: center;
     }
 
     >button {
       bottom: 82px;
+    }
+  `}
+`;
+
+export const SuggestTitle = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  > span {
+    color: #212325;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 27px;
+  }
+
+  ${device.down.lg`
+    >span {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    >img {
+      width: 24px;
+      height: 24px;
     }
   `}
 `;

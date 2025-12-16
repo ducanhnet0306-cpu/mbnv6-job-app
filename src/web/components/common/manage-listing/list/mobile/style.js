@@ -78,10 +78,7 @@ export const ManageListingListMobileItem = ({
   item,
   classifiedTracking,
   fetchAfterAction,
-  setActivePushAuto,
-  setActiveDescribe,
   setSelectedClassified,
-  setDataDescribe,
   dataTracking,
   updateDataTracking,
   setActiveHistory,
@@ -90,7 +87,10 @@ export const ManageListingListMobileItem = ({
   setInfoConfirmBox,
   categoryConfig,
   setWarningJobType,
-  setLoading
+  setLoading,
+  setOpenPushService,
+  dataHistoryPush,
+  setDataHistoryPush
 }) => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(true);
@@ -186,16 +186,14 @@ export const ManageListingListMobileItem = ({
             item={item}
             fetchAfterAction={fetchAfterAction}
             updateDataTracking={updateDataTracking}
-            setActivePushAuto={setActivePushAuto}
-            setActiveDescribe={setActiveDescribe}
             setSelectedClassified={setSelectedClassified}
-            setDataDescribe={setDataDescribe}
             setActiveHistory={setActiveHistory}
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
             categoryConfig={categoryConfig}
             setWarningJobType={setWarningJobType}
             setLoading={setLoading}
+            setOpenPushService={setOpenPushService}
           />
 
           <RenderButtonsPopupClassified
@@ -206,6 +204,9 @@ export const ManageListingListMobileItem = ({
             setIsOpenConfirmBox={setIsOpenConfirmBox}
             setInfoConfirmBox={setInfoConfirmBox}
             setWarningJobType={setWarningJobType}
+            dataHistoryPush={dataHistoryPush}
+            setDataHistoryPush={setDataHistoryPush}
+            setActiveHistory={setActiveHistory}
           />
         </div>
       </ButtonsAction>

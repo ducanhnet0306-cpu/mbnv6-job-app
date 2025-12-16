@@ -1,12 +1,23 @@
 import { useRef, useState } from 'react';
-import { SortContent, SortItem, SortListContent, WrapperSort } from './styled';
+import {
+  EmailTitleWrapper,
+  SortContent,
+  SortItem,
+  SortListContent,
+  ToggleEmailWrapper,
+  WrapperSort
+} from './styled';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
+import { Switch } from '@/components/common/form';
+import Image from 'next/image';
 
 const SortListing = ({
   sortList,
   sortValue,
   setSortValue,
-  getListingBySort = () => {}
+  getListingBySort = () => {},
+  setToggleEmail,
+  activeToggleEmail
 }) => {
   const ref = useRef();
   const [openList, setOpenList] = useState(false);
@@ -28,6 +39,20 @@ const SortListing = ({
     getListingBySort(id);
   };
 
+  const handleToggle = () => {
+    setToggleEmail(true);
+    dataLayer.push({
+      event: 'email_collect',
+      user_id: self?.id ?? 0,
+      page_category_lv1: 'Danh sách tin',
+      page_category_lv2: null,
+      page_category_lv3: null,
+      page_platform: 'Web',
+      page_type: 'Item',
+      entry_point: 'noti_toggle'
+    });
+  };
+
   if (sortList.length <= 0) {
     return null;
   }
@@ -35,8 +60,29 @@ const SortListing = ({
   return (
     <>
       <WrapperSort>
+        {/* <ToggleEmailWrapper>
+          <EmailTitleWrapper>
+            <Image
+              src="/icons/jingle-bell.gif"
+              width={33}
+              height={32}
+              alt=""
+              quality={100}
+              priority
+            />
+            <span>Nhận email tin mới</span>
+          </EmailTitleWrapper>
+
+          <Switch
+            checked={activeToggleEmail}
+            isSmall
+            onChange={handleToggle}
+            isAutoApply={true}
+          />
+        </ToggleEmailWrapper> */}
+
         <SortContent>
-          <span className="label">Sắp xếp theo:</span>
+          <span className="label pc-only">Sắp xếp theo:</span>
           <div className="name" onClick={() => setOpenList(!openList)}>
             {sortList.find(item => item.id == sortValue)?.name ||
               sortList[0].name}
