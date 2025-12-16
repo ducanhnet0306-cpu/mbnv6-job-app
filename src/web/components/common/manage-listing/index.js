@@ -25,8 +25,7 @@ const defaultParams = {
   service_id: 0,
   service_ids: [],
   subcategory_id: Constant.catId,
-  site_id: Constant.siteId,
-  keyword: ''
+  site_id: Constant.siteId
 };
 
 const defaultLimit = 20;
@@ -131,7 +130,11 @@ const ManageListingClassified = ({ filters }) => {
   };
 
   const getClassifiedStatistic = async () => {
-    const resp = await manageServices.getClassifiedStatistic();
+    const params = {
+      subcategory_id: Constant.catId,
+      site_id: Constant.siteId
+    };
+    const resp = await manageServices.getClassifiedStatistic(params);
     if (resp.success) {
       const arrMerge = filters.data.tabs.map(tab => {
         const obj = resp.data.find(o => o.status_id === tab.id);

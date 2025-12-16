@@ -225,13 +225,11 @@ const LoginPopup = ({
 
   const body = (
     <LoginPopupWrapper>
-      <Image
+      <img
         src={`${Resources.icon.staticUrl}/images/login/bg-login.png`}
         alt=""
         width={332}
         height={650}
-        quality={100}
-        priority={true}
       />
       {renderStep()}
     </LoginPopupWrapper>
