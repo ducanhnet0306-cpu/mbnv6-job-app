@@ -5,7 +5,7 @@ export const WrapperSort = styled.div`
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 8px;
   min-height: 32px;
   position: relative;

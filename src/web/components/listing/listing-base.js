@@ -430,7 +430,7 @@ const ListingBase = props => {
         </SuggestPosting>
       )}
 
-      {isShowSuggestPosting && classifiedList?.items.length <= 0 && (
+      {/* {isShowSuggestPosting && classifiedList?.items.length <= 0 && (
         <SuggestPosting slideUp={isShowSuggestPosting}>
           <SuggestTitle>
             <img src="/icons/32/mail.svg" alt="" width={32} height={32} />
@@ -442,7 +442,7 @@ const ListingBase = props => {
           <span onClick={() => setToggleEmail(true)}>Nhận thông báo</span>
           <CloseIcon onClick={handleClose} />
         </SuggestPosting>
-      )}
+      )} */}
 
       {openLogin && (
         <LoginPopup
@@ -460,7 +460,7 @@ const ListingBase = props => {
         />
       )}
 
-      {toggleEmail && (
+      {/* {toggleEmail && (
         <EmailPopup
           open={toggleEmail}
           onClose={() => setToggleEmail(false)}
@@ -473,7 +473,7 @@ const ListingBase = props => {
           setIsTracking={setIsTracking}
           filters={filterValues?.filters}
         />
-      )}
+      )} */}
     </>
   );
 };
