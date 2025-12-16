@@ -77,6 +77,7 @@ import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import CommonJobItemHome from '../common/common-job-item-home';
 import LoginPopup from '../common/login-popup';
+import EmailPopup from '../common/email-popup';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -182,6 +183,8 @@ const PostDetail = ({
   const [step, setStep] = useState('');
   const [returnUrl, setReturnUrl] = useState('');
   const [isTracking, setIsTracking] = useState(false);
+  const [toggleEmail, setToggleEmail] = useState(false);
+  const [isActiveToggleEmail, setIsActiveToggleEmail] = useState(false);
 
   const pinnedRef = useRef();
   const expandRef = useRef();
@@ -908,6 +911,8 @@ const PostDetail = ({
           userInfo={userInfo}
           jobConfig={jobConfig}
           onAddPosting={onAddPosting}
+          setToggleEmail={setToggleEmail}
+          activeToggleEmail={isActiveToggleEmail}
         />
       </PostInfoWrapper>
 
@@ -956,8 +961,24 @@ const PostDetail = ({
             detail?.user_id,
             Constant.tracking_contact_type.chat
           )}
+          isSubModal={toggleEmail}
         />
       )}
+
+      {/* {toggleEmail && (
+        <EmailPopup
+          open={toggleEmail}
+          onClose={() => setToggleEmail(false)}
+          setIsActiveToggle={setIsActiveToggleEmail}
+          detail={detail}
+          self={self}
+          setOpenLogin={setOpenLogin}
+          setStep={setStep}
+          setReturnUrl={setReturnUrl}
+          setIsTracking={setIsTracking}
+          titleBody="Nhận thông báo qua email khi có tin đăng mới tương tự"
+        />
+      )} */}
     </Container>
   );
 };

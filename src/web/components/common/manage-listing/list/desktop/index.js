@@ -13,7 +13,6 @@ import {
   PopupSucceed
 } from '../style';
 import { Constant } from '@/resources';
-import { PopupDescribe, PopupPushAuto } from '../../push-popup';
 import ClassifiedCardSkeleton from '../../skeleton';
 import dynamic from 'next/dynamic';
 import { ListingNotFound } from '../not-found';
@@ -22,18 +21,15 @@ import BoxDeposit from '../box-deposit';
 const ModalWarningJob = dynamic(() => import('../modal/modal-warning-job'), {
   ssr: false
 });
+const PushService = dynamic(() => import('../../push-popup/push-service'), {
+  ssr: false
+});
 
 const ManageListingListPC = ({
   classifieds,
   fetchAfterAction,
   onPageChange,
   pagination,
-  activePushAuto,
-  setActivePushAuto,
-  activeDescribe,
-  setActiveDescribe,
-  dataDescribe,
-  setDataDescribe,
   isBuySucceed,
   setIsBuySucceed,
   activeHistory,
@@ -52,11 +48,14 @@ const ManageListingListPC = ({
   warningJobType,
   setWarningJobType,
   showBoxPromotion,
-  setShowBoxPromotion
+  setShowBoxPromotion,
+  openPushService,
+  setOpenPushService
 }) => {
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [dataTracking, setDataTracking] = useState({});
   const [activeTab, setActiveTab] = useState('waiting_push');
+  const [dataHistoryPush, setDataHistoryPush] = useState({});
 
   useEffect(() => {
     if (classifieds.length > 0) {
@@ -164,10 +163,7 @@ const ManageListingListPC = ({
             )}
             fetchAfterAction={fetchAfterAction}
             key={classified.id}
-            setActivePushAuto={setActivePushAuto}
-            setActiveDescribe={setActiveDescribe}
             setSelectedClassified={setSelectedClassified}
-            setDataDescribe={setDataDescribe}
             dataTracking={dataTracking}
             updateDataTracking={updateDataTracking}
             setActiveHistory={setActiveHistory}
@@ -177,6 +173,9 @@ const ManageListingListPC = ({
             categoryConfig={categoryConfig}
             setWarningJobType={setWarningJobType}
             setLoading={setLoading}
+            setOpenPushService={setOpenPushService}
+            dataHistoryPush={dataHistoryPush}
+            setDataHistoryPush={setDataHistoryPush}
           />
         ))}
 
@@ -192,28 +191,14 @@ const ManageListingListPC = ({
         <BoxDeposit setShowBoxPromotion={setShowBoxPromotion} />
       )}
 
-      {activePushAuto && (
-        <PopupPushAuto
-          open={activePushAuto}
-          setOpen={setActivePushAuto}
+      {openPushService && (
+        <PushService
+          open={openPushService}
+          onClose={() => setOpenPushService(false)}
           classified={selectedClassified}
-          updateDataTracking={updateDataTracking}
-          setIsBuySucceed={setIsBuySucceed}
-          setActiveTab={setActiveTab}
           categoryConfig={categoryConfig}
-        />
-      )}
-
-      {activeDescribe && (
-        <PopupDescribe
-          activeDescribe={activeDescribe}
-          setActiveDescribe={setActiveDescribe}
-          dataDescribe={dataDescribe}
-          classified={selectedClassified}
           updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
-          setActiveTab={setActiveTab}
-          categoryConfig={categoryConfig}
         />
       )}
 
@@ -232,6 +217,8 @@ const ManageListingListPC = ({
           classified={selectedClassified}
           activeTab={activeTab}
           setActiveTab={setActiveTab}
+          setOpenPushService={setOpenPushService}
+          dataHistoryPush={dataHistoryPush}
         />
       )}
 

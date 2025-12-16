@@ -105,7 +105,9 @@ const ListingPosting = ({
   trackingIds,
   sortValue,
   setSortValue,
-  currentFilterValues
+  currentFilterValues,
+  setToggleEmail,
+  activeToggleEmail
 }) => {
   const {
     state: {
@@ -377,6 +379,8 @@ const ListingPosting = ({
             setSortValue={setSortValue}
             getListingBySort={getListingBySort}
             setIsShowPhoneTooltip={setIsShowPhoneTooltip}
+            setToggleEmail={setToggleEmail}
+            activeToggleEmail={activeToggleEmail}
           />
         )}
 
@@ -391,6 +395,8 @@ const ListingPosting = ({
                 sortValue={sortValue}
                 setSortValue={setSortValue}
                 getListingBySort={getListingBySort}
+                setToggleEmail={setToggleEmail}
+                activeToggleEmail={activeToggleEmail}
               />
             )}
             {classifieds?.map(item => (

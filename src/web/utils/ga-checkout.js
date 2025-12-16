@@ -19,7 +19,7 @@ export const gaPurchase = (
       items: itemsTracking
     },
     customer_type: customerType,
-    user_id: classified?.user_id ?? self.id ?? null,
+    user_id: classified?.user_id ?? self?.id ?? null,
     post_id: classified?.id ?? null,
     job_type: categories[classified?.job_types?.[0]]?.name ?? '',
     job_type_id: categories[classified?.job_types?.[0]]?.id ?? 0

@@ -12,6 +12,7 @@ import ServiceDetail from './service-detail';
 import PaymentSuccess from './payment-success';
 import Payment from './payment';
 import {
+  categoryServices,
   classifiedServices,
   couponServices,
   manageServices,
@@ -54,7 +55,6 @@ const DEFAULT_CART = {
 const URL_WHITE_LIST = ['deposit#invoice_id'];
 
 const BuyService = props => {
-  const { categoryConfig = {} } = props;
   const router = useRouter();
   const {
     state: {
@@ -89,6 +89,7 @@ const BuyService = props => {
   const [needConfirmChangeUrl, setNeedConfirmChangeUrl] = useState(false);
   const [urlToChange, setUrlToChange] = useState('');
   const [openWarningChangeUrl, setOpenWarningChangeUrl] = useState(false);
+  const [categoryConfig, setCategoryConfig] = useState(null);
 
   const [buySuccess, setBuySuccess] = useState(false);
 
@@ -106,6 +107,10 @@ const BuyService = props => {
       classified?.is_second_free,
     [self, classified]
   );
+
+  useEffect(() => {
+    getCategoryConfig();
+  }, []);
 
   useEffect(() => {
     if (location.hash) {
@@ -175,6 +180,13 @@ const BuyService = props => {
       setOpenWarningChangeUrl(true);
       setUrlToChange(url);
       throw 'cancelled route change';
+    }
+  };
+
+  const getCategoryConfig = async () => {
+    const resp = await categoryServices.getConfig();
+    if (resp.success) {
+      setCategoryConfig(resp.data);
     }
   };
 
@@ -504,7 +516,9 @@ const BuyService = props => {
     </LoadingWrapper>
   );
 
-  const renderPaymentSuccess = () => <PaymentSuccess classified={classified} />;
+  const renderPaymentSuccess = () => (
+    <PaymentSuccess classified={classified} categoryConfig={categoryConfig} />
+  );
 
   const renderBuyService = () => (
     <>

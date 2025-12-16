@@ -1,5 +1,4 @@
 import CandidatesListing from '@/components/candidates-listing';
-
 import { Constant, Resources } from '@/resources';
 import {
   commonServices,

@@ -1,3 +1,4 @@
+import { device } from '@/styles/break-points';
 import { formatDate } from '@/utils/common';
 import styled from 'styled-components';
 
@@ -7,13 +8,13 @@ export const CellTypes = {
   Date: 'date'
 };
 
-const TableCell = styled.div`
+const TableCell = styled.td`
   width: 100%;
   display: flex;
-  border: 1px solid #f4f3f6;
   align-items: ${props => props.align};
   justify-content: ${props => props.align};
-  padding: 8px 0px;
+  padding: 8px 12px;
+  border: 1px solid #ecedef;
 
   font-family: Arial;
   font-size: 13px;
@@ -30,6 +31,12 @@ const TableCell = styled.div`
   .title_table_header {
     font-weight: 700;
   }
+
+  ${device.down.lg`
+    border: none;
+    border-bottom: 1px solid #ecedef;
+    border-left: 1px solid #ecedef
+  `}
 `;
 
 const RenderColumns = ({ columns }) => {
@@ -50,7 +57,7 @@ const RenderRows = ({ columns, rows }) => {
     <>
       {rows &&
         rows.map((row, index) => (
-          <div className="table_value" key={row.id ? row.id : index}>
+          <tr className="table_value" key={row.id ? row.id : index}>
             {columns.map(column => {
               let value = row[column.id];
               if (index < rows.length) {
@@ -80,7 +87,7 @@ const RenderRows = ({ columns, rows }) => {
                 </TableCell>
               );
             })}
-          </div>
+          </tr>
         ))}
     </>
   );
@@ -88,9 +95,11 @@ const RenderRows = ({ columns, rows }) => {
 
 const TableWrapper = styled.table`
   width: 100%;
+  border-collapse: separate;
   border-spacing: 0;
-  border: 1px solid #f4f3f6;
-  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #ecedef;
 
   thead {
     display: flex;
@@ -103,17 +112,27 @@ const TableWrapper = styled.table`
   }
 `;
 
+const Notify = styled.span`
+  font-family: Arial;
+  font-size: 12px;
+  line-height: 18px;
+  color: #64646d;
+`;
+
 const Table = ({ columns, rows }) => {
   return (
-    <TableWrapper>
-      <thead>
-        <RenderColumns columns={columns} />
-      </thead>
+    <>
+      <TableWrapper>
+        <thead>
+          <RenderColumns columns={columns} />
+        </thead>
 
-      <tbody>
-        <RenderRows columns={columns} rows={rows} />
-      </tbody>
-    </TableWrapper>
+        <tbody>
+          <RenderRows columns={columns} rows={rows} />
+        </tbody>
+      </TableWrapper>
+      <Notify>* Lịch sử chỉ ghi nhận 30 ngày gần nhất</Notify>
+    </>
   );
 };
 
