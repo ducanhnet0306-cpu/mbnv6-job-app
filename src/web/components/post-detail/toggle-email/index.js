@@ -60,7 +60,7 @@ const ToggleEmail = ({ setToggle, active }) => {
           width={33}
           height={32}
           alt=""
-          quality={100}
+          unoptimized
           priority
         />
         <span>Nhận email tin mới</span>

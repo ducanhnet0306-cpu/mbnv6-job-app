@@ -965,7 +965,7 @@ const PostDetail = ({
         />
       )}
 
-      {/* {toggleEmail && (
+      {toggleEmail && (
         <EmailPopup
           open={toggleEmail}
           onClose={() => setToggleEmail(false)}
@@ -978,7 +978,7 @@ const PostDetail = ({
           setIsTracking={setIsTracking}
           titleBody="Nhận thông báo qua email khi có tin đăng mới tương tự"
         />
-      )} */}
+      )}
     </Container>
   );
 };

@@ -60,14 +60,14 @@ const SortListing = ({
   return (
     <>
       <WrapperSort>
-        {/* <ToggleEmailWrapper>
+        <ToggleEmailWrapper>
           <EmailTitleWrapper>
             <Image
               src="/icons/jingle-bell.gif"
               width={33}
               height={32}
               alt=""
-              quality={100}
+              unoptimized
               priority
             />
             <span>Nhận email tin mới</span>
@@ -79,7 +79,7 @@ const SortListing = ({
             onChange={handleToggle}
             isAutoApply={true}
           />
-        </ToggleEmailWrapper> */}
+        </ToggleEmailWrapper>
 
         <SortContent>
           <span className="label pc-only">Sắp xếp theo:</span>

@@ -297,25 +297,6 @@ const ButtonsClassified = ({
     }
   };
 
-  const trackingUpJob = item => {
-    const catConfig = categoryConfig || {};
-
-    dataLayer.push(
-      dataLayer.push({
-        event: 'push_posting',
-        button_name: item.label,
-        post_id: classified.id,
-        post_category: catConfig[classified.category_id]?.name || '',
-        post_category2: catConfig[classified.subcategory_id]?.name || '',
-        post_category3: classified.job_types
-          ? catConfig[classified.job_types[0]]?.name || ''
-          : '',
-        user_id: self?.id ?? null,
-        user_type: RankInfo[loyalty?.loyalty_id]?.title || ''
-      })
-    );
-  };
-
   const isDeleteCateManage = () => {
     const isRemove = classified?.is_cate_delete || false;
     if (isRemove) {

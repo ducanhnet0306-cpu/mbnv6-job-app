@@ -35,6 +35,7 @@ import {
 import { CloseIcon } from '../common/popup/style';
 import { gaPageView } from '@/utils/ga-pageview';
 import dynamic from 'next/dynamic';
+import SuggestBottomBar from '../common/suggest-bottom-bar';
 
 const LoginPopup = dynamic(() => import('../common/login-popup'), {
   ssr: false
@@ -127,6 +128,7 @@ const ListingBase = props => {
   );
   const [detail, setDetail] = useState(null);
   const [isShowSuggestPosting, setIsShowSuggestPosting] = useState(false);
+  const [isShowSuggestEmail, setIsShowSuggestEmail] = useState(false);
   const [sortValue, setSortValue] = useState(
     +query?.job_sort || Constant.sort_type_latest
   );
@@ -141,16 +143,36 @@ const ListingBase = props => {
     gaPageView('Listing', null, self);
   }, []);
 
+  // Xử lý hiển thị bottom bar đăng tin miễn phí chỉ xuất hiện 1 lần và khi chưa filter
   useEffect(() => {
-    const isShowOnce = sessionStorage.getItem('is_show_once');
+    const isShowOnce = sessionStorage.getItem('is_show_posting_once');
+
+    if (Object.keys(filters || {}).length > 2) {
+      setIsShowSuggestPosting(false);
+      return;
+    }
+
     const timer = setTimeout(() => {
-      if (!isShowOnce) {
+      if (!isShowOnce && Object.keys(filters || {}).length <= 2) {
         setIsShowSuggestPosting(true);
+        sessionStorage.setItem('is_show_posting_once', true);
       }
     }, 3000);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [filters]);
+
+  // Xử lý hiển thị bottom bar thu thâp email chỉ xuất hiện 1 lần và khi không có tin khi filter
+  useEffect(() => {
+    const isShowOnce = sessionStorage.getItem('is_show_email_once');
+    const timer = setTimeout(() => {
+      if (!isShowOnce && classifiedList?.items.length === 0) {
+        setIsShowSuggestEmail(true);
+      }
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [classifiedList]);
 
   useEffect(() => {
     let t = setInterval(() => {
@@ -297,9 +319,21 @@ const ListingBase = props => {
     );
   };
 
-  const handleClose = () => {
-    setIsShowSuggestPosting(false);
-    sessionStorage.setItem('is_show_once', true);
+  const handleClose = type => {
+    switch (type) {
+      case 'posting':
+        setIsShowSuggestPosting(false);
+        sessionStorage.setItem('is_show_posting_once', true);
+        break;
+
+      case 'email':
+        setIsShowSuggestEmail(false);
+        sessionStorage.setItem('is_show_email_once', true);
+        break;
+
+      default:
+        break;
+    }
   };
 
   const handlePosting = e => {
@@ -435,29 +469,39 @@ const ListingBase = props => {
         <SplitLine heightMobile={14} heightDesktop={30} />
       </Container>
 
-      {isShowSuggestPosting && classifiedList?.items.length > 0 && (
-        <SuggestPosting slideUp={isShowSuggestPosting}>
-          <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
-          <a href={Resources.pages.postingFlow} onClick={handlePosting}>
-            Đăng tin miễn phí
-          </a>
-          <CloseIcon onClick={handleClose} />
-        </SuggestPosting>
+      {isShowSuggestPosting && (
+        <SuggestBottomBar
+          content={() => (
+            <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
+          )}
+          contentAction={() => (
+            <a href={Resources.pages.postingFlow} onClick={handlePosting}>
+              Đăng tin miễn phí
+            </a>
+          )}
+          isOpen={isShowSuggestPosting}
+          handleClose={() => handleClose('posting')}
+        />
       )}
 
-      {/* {isShowSuggestPosting && classifiedList?.items.length <= 0 && (
-        <SuggestPosting slideUp={isShowSuggestPosting}>
-          <SuggestTitle>
-            <img src="/icons/32/mail.svg" alt="" width={32} height={32} />
-            <span className="pc-only">
-              Đăng ký để không bỏ lỡ tin đăng tương tự
-            </span>
-            <span className="mobile-only">Tiếp cận tin đăng mới nhất</span>
-          </SuggestTitle>
-          <span onClick={handleCollectEmail}>Nhận thông báo</span>
-          <CloseIcon onClick={handleClose} />
-        </SuggestPosting>
-      )} */}
+      {isShowSuggestEmail && classifiedList?.items.length === 0 && (
+        <SuggestBottomBar
+          content={() => (
+            <SuggestTitle>
+              <img src="/icons/32/mail.svg" alt="" width={32} height={32} />
+              <span className="pc-only">
+                Đăng ký để không bỏ lỡ tin đăng tương tự
+              </span>
+              <span className="mobile-only">Tiếp cận tin đăng mới nhất</span>
+            </SuggestTitle>
+          )}
+          contentAction={() => (
+            <span onClick={handleCollectEmail}>Nhận thông báo</span>
+          )}
+          isOpen={isShowSuggestEmail}
+          handleClose={() => handleClose('email')}
+        />
+      )}
 
       {openLogin && (
         <LoginPopup
@@ -475,7 +519,7 @@ const ListingBase = props => {
         />
       )}
 
-      {/* {toggleEmail && (
+      {toggleEmail && (
         <EmailPopup
           open={toggleEmail}
           onClose={() => setToggleEmail(false)}
@@ -488,7 +532,7 @@ const ListingBase = props => {
           setIsTracking={setIsTracking}
           filters={filterValues?.filters}
         />
-      )} */}
+      )}
     </>
   );
 };
