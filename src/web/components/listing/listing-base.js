@@ -29,10 +29,8 @@ import {
   ListingMain,
   ListingSidebar,
   ListingTitleWrapper,
-  SuggestPosting,
   SuggestTitle
 } from './style';
-import { CloseIcon } from '../common/popup/style';
 import { gaPageView } from '@/utils/ga-pageview';
 import dynamic from 'next/dynamic';
 import SuggestBottomBar from '../common/suggest-bottom-bar';
@@ -138,10 +136,46 @@ const ListingBase = props => {
   const [isTracking, setIsTracking] = useState(false);
   const [toggleEmail, setToggleEmail] = useState(false);
   const [isActiveToggleEmail, setIsActiveToggleEmail] = useState(false);
+  const [pendingUrl, setPendingUrl] = useState(null);
+  const [needConfirmChangeUrl, setNeedConfirmChangeUrl] = useState(true);
+  const [allowChangeUrl, setAllowChangeUrl] = useState(false);
 
   useEffect(() => {
     gaPageView('Listing', null, self);
   }, []);
+
+  useEffect(() => {
+    // xử lý case thoát khỏi listing
+    if (needConfirmChangeUrl) {
+      const handleRouteChangeStart = url => {
+        router.events.on('routeChangeError');
+        setPendingUrl(url);
+        setToggleEmail(true);
+        throw 'cancelled route change';
+      };
+
+      const handleBeforeUnload = e => {
+        e.preventDefault();
+        e.returnValue = '';
+        return null;
+      };
+
+      router.events.on('routeChangeStart', handleRouteChangeStart);
+      window.addEventListener('beforeunload', handleBeforeUnload);
+
+      return () => {
+        router.events.off('routeChangeStart', handleRouteChangeStart);
+        window.removeEventListener('beforeunload', handleBeforeUnload);
+      };
+    }
+  }, [needConfirmChangeUrl]);
+
+  useEffect(() => {
+    // User xác nhận thoát trang.
+    if (allowChangeUrl && pendingUrl) {
+      router.push(pendingUrl);
+    }
+  }, [allowChangeUrl, pendingUrl]);
 
   // Xử lý hiển thị bottom bar đăng tin miễn phí chỉ xuất hiện 1 lần và khi chưa filter
   useEffect(() => {
@@ -344,6 +378,8 @@ const ListingBase = props => {
       setReturnUrl(Resources.pages.postingFlow);
       setStep('login');
       setIsTracking(false);
+    } else {
+      router.push(Resources.pages.postingFlow);
     }
   };
 
@@ -360,6 +396,19 @@ const ListingBase = props => {
       page_type: 'Item',
       entry_point: 'filter_no_result'
     });
+  };
+
+  const onCloseToggleEmail = () => {
+    setToggleEmail(false);
+    if (pendingUrl) {
+      onAllowChangeUrl();
+    }
+  };
+
+  const onAllowChangeUrl = () => {
+    // Sau khi xác nhận thoát set 2 cờ sau để hoạt động đúng.
+    setNeedConfirmChangeUrl(false);
+    setAllowChangeUrl(true);
   };
 
   const isEmpty = classifiedList?.items?.length === 0;
@@ -522,7 +571,7 @@ const ListingBase = props => {
       {toggleEmail && (
         <EmailPopup
           open={toggleEmail}
-          onClose={() => setToggleEmail(false)}
+          onClose={onCloseToggleEmail}
           setIsActiveToggle={setIsActiveToggleEmail}
           detail={detail}
           self={self}
@@ -531,6 +580,8 @@ const ListingBase = props => {
           setReturnUrl={setReturnUrl}
           setIsTracking={setIsTracking}
           filters={filterValues?.filters}
+          pendingUrl={pendingUrl}
+          onAllowChangeUrl={onAllowChangeUrl}
         />
       )}
     </>

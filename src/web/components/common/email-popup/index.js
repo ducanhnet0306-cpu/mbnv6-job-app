@@ -18,7 +18,9 @@ const EmailPopup = ({
   setReturnUrl,
   setIsTracking,
   titleBody,
-  filters = null
+  filters = null,
+  pendingUrl = '',
+  onAllowChangeUrl
 }) => {
   const {
     state: {
@@ -108,6 +110,9 @@ const EmailPopup = ({
         toast.success(resp.data.message);
         setIsActiveToggle(true);
         onClose();
+        if (pendingUrl && onAllowChangeUrl) {
+          onAllowChangeUrl();
+        }
       } else {
         toast.error(resp.error.message);
       }
