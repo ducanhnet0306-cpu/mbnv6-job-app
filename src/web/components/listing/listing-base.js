@@ -29,7 +29,8 @@ import {
   ListingMain,
   ListingSidebar,
   ListingTitleWrapper,
-  SuggestPosting
+  SuggestPosting,
+  SuggestTitle
 } from './style';
 import { CloseIcon } from '../common/popup/style';
 import { gaPageView } from '@/utils/ga-pageview';
@@ -419,12 +420,26 @@ const ListingBase = props => {
         <SplitLine heightMobile={14} heightDesktop={30} />
       </Container>
 
-      {isShowSuggestPosting && (
+      {isShowSuggestPosting && classifiedList?.items.length > 0 && (
         <SuggestPosting slideUp={isShowSuggestPosting}>
           <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
           <a href={Resources.pages.postingFlow} onClick={handlePosting}>
             Đăng tin miễn phí
           </a>
+          <CloseIcon onClick={handleClose} />
+        </SuggestPosting>
+      )}
+
+      {isShowSuggestPosting && classifiedList?.items.length <= 0 && (
+        <SuggestPosting slideUp={isShowSuggestPosting}>
+          <SuggestTitle>
+            <img src="/icons/32/mail.svg" alt="" width={32} height={32} />
+            <span className="pc-only">
+              Đăng ký để không bỏ lỡ tin đăng tương tự
+            </span>
+            <span className="mobile-only">Tiếp cận tin đăng mới nhất</span>
+          </SuggestTitle>
+          <span onClick={() => setToggleEmail(true)}>Nhận thông báo</span>
           <CloseIcon onClick={handleClose} />
         </SuggestPosting>
       )}
