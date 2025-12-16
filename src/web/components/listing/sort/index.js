@@ -41,6 +41,16 @@ const SortListing = ({
 
   const handleToggle = () => {
     setToggleEmail(true);
+    dataLayer.push({
+      event: 'email_collect',
+      user_id: self?.id ?? 0,
+      page_category_lv1: 'Danh sách tin',
+      page_category_lv2: null,
+      page_category_lv3: null,
+      page_platform: 'Web',
+      page_type: 'Item',
+      entry_point: 'noti_toggle'
+    });
   };
 
   if (sortList.length <= 0) {

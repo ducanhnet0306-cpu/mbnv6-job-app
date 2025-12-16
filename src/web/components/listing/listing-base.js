@@ -313,6 +313,21 @@ const ListingBase = props => {
     }
   };
 
+  const handleCollectEmail = () => {
+    setToggleEmail(true);
+
+    dataLayer.push({
+      event: 'email_collect',
+      user_id: self?.id ?? 0,
+      page_category_lv1: 'Danh sách tin',
+      page_category_lv2: null,
+      page_category_lv3: null,
+      page_platform: 'Web',
+      page_type: 'Item',
+      entry_point: 'filter_no_result'
+    });
+  };
+
   const isEmpty = classifiedList?.items?.length === 0;
 
   return (
@@ -439,7 +454,7 @@ const ListingBase = props => {
             </span>
             <span className="mobile-only">Tiếp cận tin đăng mới nhất</span>
           </SuggestTitle>
-          <span onClick={() => setToggleEmail(true)}>Nhận thông báo</span>
+          <span onClick={handleCollectEmail}>Nhận thông báo</span>
           <CloseIcon onClick={handleClose} />
         </SuggestPosting>
       )} */}
