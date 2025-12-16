@@ -206,6 +206,7 @@ export const ManageListingListMobileItem = ({
             setWarningJobType={setWarningJobType}
             dataHistoryPush={dataHistoryPush}
             setDataHistoryPush={setDataHistoryPush}
+            setActiveHistory={setActiveHistory}
           />
         </div>
       </ButtonsAction>

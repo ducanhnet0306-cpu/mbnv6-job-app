@@ -382,6 +382,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
                     setIsOpenConfirmBox={setIsOpenConfirmBox}
                     setInfoConfirmBox={setInfoConfirmBox}
                     setWarningJobType={setWarningJobType}
+                    setActiveHistory={setActiveHistory}
                   />
                 </ButtonsAction>
               )}

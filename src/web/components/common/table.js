@@ -1,3 +1,4 @@
+import { device } from '@/styles/break-points';
 import { formatDate } from '@/utils/common';
 import styled from 'styled-components';
 
@@ -30,6 +31,12 @@ const TableCell = styled.td`
   .title_table_header {
     font-weight: 700;
   }
+
+  ${device.down.lg`
+    border: none;
+    border-bottom: 1px solid #ecedef;
+    border-left: 1px solid #ecedef
+  `}
 `;
 
 const RenderColumns = ({ columns }) => {

@@ -188,7 +188,7 @@ const EmailContent = ({
       <EmailBody>
         <EmailBodyTitle>
           <span className="title">{titleBody}</span>
-          {suggest && suggest.map(s => <li>{s}</li>)}
+          {suggest && suggest.map((s, index) => <li key={index}>{s}</li>)}
         </EmailBodyTitle>
 
         <EmailBodyContent onSubmit={handleSubmit(onSubmit)}>

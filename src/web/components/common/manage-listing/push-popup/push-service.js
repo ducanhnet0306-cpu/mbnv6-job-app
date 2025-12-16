@@ -425,6 +425,7 @@ const PushService = ({
         height={isMobile ? null : '640px'}
         type={isMobile ? PopupType.mobileFull : PopupType.center}
         headerConfig={{ title: 'Mua dịch vụ đẩy tin' }}
+        zIndex={8001}
         body={
           <BodyPushService
             data={dataPushService}

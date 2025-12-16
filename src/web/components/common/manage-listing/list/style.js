@@ -835,7 +835,8 @@ const ButtonClassifiedExpand = ({
   setInfoConfirmBox,
   setWarningJobType,
   dataHistoryPush,
-  setDataHistoryPush
+  setDataHistoryPush,
+  setActiveHistory
 }) => {
   const {
     state: {
@@ -882,6 +883,7 @@ const ButtonClassifiedExpand = ({
             setInfoConfirmBox={setInfoConfirmBox}
             setWarningJobType={setWarningJobType}
             dataHistoryPush={dataHistoryPush}
+            setActiveHistory={setActiveHistory}
           />
         )}
       </ButtonExpand>
@@ -898,6 +900,7 @@ const ButtonClassifiedExpand = ({
           setInfoConfirmBox={setInfoConfirmBox}
           setWarningJobType={setWarningJobType}
           dataHistoryPush={dataHistoryPush}
+          setActiveHistory={setActiveHistory}
         />
       )}
     </>
@@ -913,7 +916,8 @@ export const RenderButtonsPopupClassified = ({
   setInfoConfirmBox,
   setWarningJobType,
   dataHistoryPush,
-  setDataHistoryPush
+  setDataHistoryPush,
+  setActiveHistory
 }) => {
   if (item.commands) {
     const commands = item.commands.filter(i => i.popup);
@@ -931,6 +935,7 @@ export const RenderButtonsPopupClassified = ({
           setWarningJobType={setWarningJobType}
           dataHistoryPush={dataHistoryPush}
           setDataHistoryPush={setDataHistoryPush}
+          setActiveHistory={setActiveHistory}
         />
       );
     }
@@ -1292,6 +1297,7 @@ export const PopupHistory = ({
         title: 'Lịch đẩy tin',
         hasClose: true
       }}
+      zIndex={8001}
       body={
         <BodyHistoryWrapper>
           <BodyHistoryTabs>

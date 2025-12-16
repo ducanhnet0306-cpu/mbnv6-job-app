@@ -227,6 +227,7 @@ export const ManageListingListPCItem = ({
                 setWarningJobType={setWarningJobType}
                 dataHistoryPush={dataHistoryPush}
                 setDataHistoryPush={setDataHistoryPush}
+                setActiveHistory={setActiveHistory}
               />
             </div>
           </InfoClassifiedButtonsWrapper>

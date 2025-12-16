@@ -217,6 +217,7 @@ const ManageListingListMobile = ({
           classified={selectedClassified}
           activeTab={activeTab}
           setActiveTab={setActiveTab}
+          setOpenPushService={setOpenPushService}
           dataHistoryPush={dataHistoryPush}
         />
       )}
