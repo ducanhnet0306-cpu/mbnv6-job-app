@@ -85,7 +85,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
   } = useAppContext();
 
   const hash = queryString.parse(location.hash, { parseNumbers: true });
-  const { id } = hash;
+  const { id, classified_id } = hash;
 
   const [detail, setDetail] = useState({});
   const [loadingDetail, setLoadingDetail] = useState(true);
@@ -111,11 +111,12 @@ const ManageListingDetail = ({ citiesConfig }) => {
   //------------------Effects---------------------
   useEffect(() => {
     if (location.hash) {
-      if (id) {
-        getDetailClassified(id);
-        getDetailClassifiedsTracking(id);
-        getStatusClassified(id);
-        getAppliedCandidates(id);
+      const newId = id || classified_id;
+      if (newId) {
+        getDetailClassified(newId);
+        getDetailClassifiedsTracking(newId);
+        getStatusClassified(newId);
+        getAppliedCandidates(newId);
       }
     }
   }, [location.hash]);
@@ -128,13 +129,13 @@ const ManageListingDetail = ({ citiesConfig }) => {
       Object.keys(detail).length > 0
     ) {
       const hash = queryString.parse(location.hash, { parseNumbers: true });
-      const { classified_id, action, payment_success } = hash;
+      const { action, payment_success } = hash;
 
       // Nạp tiền thành công cần mở lại popup đẩy tin.
-      if (classified_id && action && payment_success === 1) {
+      if (action && payment_success === 1) {
         toast.success('Nạp tiền thành công, tiếp tục chọn để mua dịch vụ');
 
-        openModalUpJob(detail.id, action);
+        openModalUpJob(action);
 
         delete hash.action;
         delete hash.classified_id;
@@ -166,7 +167,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
   //------------------Functions---------------------
 
-  const openModalUpJob = async (classified_id, action) => {
+  const openModalUpJob = async action => {
     if (action === 'push_service') {
       setOpenPushService(true);
     }
@@ -232,7 +233,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
   };
 
   const fetchAfterAction = () => {
-    getDetailClassified(id);
+    getDetailClassified(id || classified_id);
   };
 
   const onBack = () => {
@@ -316,10 +317,6 @@ const ManageListingDetail = ({ citiesConfig }) => {
     if (resp.success) {
       setSuggestionCandidates(resp.data.items);
     }
-  };
-
-  const onReload = () => {
-    getDetailClassified(id);
   };
 
   const fetchAfterChangeStatus = id => {
@@ -448,7 +445,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
               citiesConfig={citiesConfig}
               jobConfig={jobConfig}
               data={appliedCandidates}
-              classifiedId={id}
+              classifiedId={id || classified_id}
               self={self}
               isMobile={isMobile}
               dispatch={dispatch}
