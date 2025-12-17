@@ -12,6 +12,7 @@ import { Constant, Resources } from '@/resources';
 import { useEffect } from 'react';
 import { gaPurchase } from '@/utils/ga-checkout';
 import { manageServices } from '@/services';
+import queryString from 'query-string';
 
 const PaymentSuccess = ({ classified, categoryConfig }) => {
   const {
@@ -26,6 +27,15 @@ const PaymentSuccess = ({ classified, categoryConfig }) => {
 
   useEffect(async () => {
     if (getItemFormLocal && categoryConfig) {
+      const hash = queryString.parse(location.hash, {
+        parseNumbers: true
+      });
+
+      const paymentData = {
+        amount: getItemFormLocal.amount,
+        tran_code: hash?.tran_code || ''
+      };
+
       const getDetailClassified = async () => {
         const resp = await manageServices.getClassifieds({
           classified_id: classified?.id,
@@ -37,7 +47,7 @@ const PaymentSuccess = ({ classified, categoryConfig }) => {
             'purchase',
             categoryConfig,
             self,
-            getItemFormLocal,
+            paymentData,
             resp.data[0],
             getItemFormLocal?.cart,
             getItemFormLocal.coupon
