@@ -488,8 +488,6 @@ const RenderExpand = ({
   const ref = useRef();
   const router = useRouter();
 
-  const [showBadge, setShowBadge] = useState(true);
-
   useOnClickOutside(ref, () => {
     if (expand) {
       setExpand(false);
@@ -542,7 +540,6 @@ const RenderExpand = ({
 
       case Constant.manage_listing.keyCode.upHistory:
         setActiveHistory(true);
-        setShowBadge(false);
         break;
 
       case Constant.manage_listing.keyCode.service:
@@ -596,8 +593,7 @@ const RenderExpand = ({
                   />
                 )}
               {b.code == Constant.manage_listing.keyCode.upHistory &&
-                dataHistoryPush?.waiting?.length > 0 &&
-                showBadge && (
+                dataHistoryPush?.waiting?.length > 0 && (
                   <BadgeCount>{dataHistoryPush?.waiting?.length}</BadgeCount>
                 )}
             </MenuItemManageButton>
@@ -693,8 +689,6 @@ const RenderExpandMobile = ({
   const ref = useRef();
   const router = useRouter();
 
-  const [showBadge, setShowBadge] = useState(true);
-
   useEffect(() => {
     bodyOverflow(expand);
     return () => bodyOverflow(false);
@@ -746,7 +740,6 @@ const RenderExpandMobile = ({
 
       case Constant.manage_listing.keyCode.upHistory:
         setActiveHistory(true);
-        setShowBadge(false);
         break;
 
       case Constant.manage_listing.keyCode.service:
@@ -808,8 +801,7 @@ const RenderExpandMobile = ({
                 )}
 
               {item.code == Constant.manage_listing.keyCode.upHistory &&
-                dataHistoryPush?.waiting?.length > 0 &&
-                showBadge && (
+                dataHistoryPush?.waiting?.length > 0 && (
                   <BadgeCount>{dataHistoryPush?.waiting?.length}</BadgeCount>
                 )}
             </MenuItemMobile>
@@ -848,6 +840,8 @@ const ButtonClassifiedExpand = ({
   useEffect(() => {
     if (expand) {
       getHistoryData();
+    } else {
+      setDataHistoryPush({});
     }
   }, [expand]);
 

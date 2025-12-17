@@ -418,6 +418,15 @@ const BuyService = props => {
         setBuySuccess(true);
         setCart(DEFAULT_CART);
       } else {
+        // Xử lý lưu localStorage trước khi redirect qua trang nạp tiền ở MBN để thanh toán hóa đơn
+        // Mục đích dùng để tracking event purchase
+        // Sau khi thanh toán thành công ở MBN -> redirect về VLN và lấy data từ local để tracking
+        const dataPurchase = {
+          amount: data.amount,
+          cart: items,
+          coupon: cart?.coupon || ''
+        };
+        localStorage.setItem('event-purchase', JSON.stringify(dataPurchase));
         await processBuyServiceError(resp.data);
       }
     } else {

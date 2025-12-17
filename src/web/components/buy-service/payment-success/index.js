@@ -22,27 +22,11 @@ const PaymentSuccess = ({ classified, categoryConfig }) => {
   } = useAppContext();
 
   const router = useRouter();
+  const getItemFormLocal = JSON.parse(localStorage.getItem('event-purchase'));
 
-  useEffect(() => {
-    const getItem = parseItemFromURL();
-    if (getItem && categoryConfig) {
-      const items = [];
-      let index = 0;
-
-      getItem?.cart?.map(item => {
-        items.push({
-          item_id: item?.service_id,
-          item_name: item?.service_name,
-          coupon: getItem?.coupon ?? '',
-          discount: item?.discount ?? null,
-          index: index++,
-          item_category: 'Dịch vụ đăng tin',
-          price: item?.amount ?? 0,
-          quantity: item?.quantity ?? 0
-        });
-      });
-
-      const getDetail = async () => {
+  useEffect(async () => {
+    if (getItemFormLocal && categoryConfig) {
+      const getDetailClassified = async () => {
         const resp = await manageServices.getClassifieds({
           classified_id: classified?.id,
           site_id: Constant.siteId
@@ -53,43 +37,17 @@ const PaymentSuccess = ({ classified, categoryConfig }) => {
             'purchase',
             categoryConfig,
             self,
-            getItem,
+            getItemFormLocal,
             resp.data[0],
-            items,
-            getItem.coupon
+            getItemFormLocal?.cart,
+            getItemFormLocal.coupon
           );
+          localStorage.removeItem('event-purchase');
         }
       };
-
-      getDetail();
+      getDetailClassified();
     }
-  }, [categoryConfig]);
-
-  const parseItemFromURL = () => {
-    if (typeof window === 'undefined') return null;
-
-    const params = new URLSearchParams(window.location.search);
-
-    const data = {
-      amount: parseInt(params.get('amount')) || 0,
-      cart: decodeCartFromURL(params.get('cart')) || [],
-      coupon: params.get('coupon') || '',
-      post_id: parseInt(params.get('post_id')) || 0,
-      transaction_id: params.get('transaction_id') || '',
-      user_id: parseInt(params.get('user_id')) || 0
-    };
-
-    return data;
-  };
-
-  const decodeCartFromURL = encodedString => {
-    try {
-      const decoded = decodeURIComponent(encodedString);
-      return JSON.parse(decoded);
-    } catch (error) {
-      return null;
-    }
-  };
+  }, [getItemFormLocal, categoryConfig]);
 
   return (
     <>
