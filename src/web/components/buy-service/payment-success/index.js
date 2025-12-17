@@ -8,10 +8,10 @@ import {
 import Image from 'next/image';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { useEffect } from 'react';
-import { getServiceName } from '@/utils/common';
 import { gaPurchase } from '@/utils/ga-checkout';
+import { manageServices } from '@/services';
 
 const PaymentSuccess = ({ classified, categoryConfig }) => {
   const {
@@ -22,38 +22,74 @@ const PaymentSuccess = ({ classified, categoryConfig }) => {
   } = useAppContext();
 
   const router = useRouter();
-  const getItemFormLocal = JSON.parse(localStorage.getItem('event-purchase'));
 
   useEffect(() => {
-    if (getItemFormLocal) {
+    const getItem = parseItemFromURL();
+    if (getItem && categoryConfig) {
       const items = [];
       let index = 0;
 
-      getItemFormLocal?.cart?.map(item => {
+      getItem?.cart?.map(item => {
         items.push({
-          item_id: item.service_id,
-          item_name: getServiceName(item.service_id),
-          coupon: getItemFormLocal?.coupon ?? '',
-          discount: item.discount ?? null,
+          item_id: item?.service_id,
+          item_name: item?.service_name,
+          coupon: getItem?.coupon ?? '',
+          discount: item?.discount ?? null,
           index: index++,
           item_category: 'Dịch vụ đăng tin',
-          price: item.amount ?? 0,
-          quantity: item.quantity ?? 0
+          price: item?.amount ?? 0,
+          quantity: item?.quantity ?? 0
         });
       });
 
-      gaPurchase(
-        'purchase',
-        categoryConfig,
-        self,
-        getItemFormLocal,
-        classified,
-        items,
-        getItemFormLocal.coupon
-      );
-      localStorage.removeItem('event-purchase');
+      const getDetail = async () => {
+        const resp = await manageServices.getClassifieds({
+          classified_id: classified?.id,
+          site_id: Constant.siteId
+        });
+
+        if (resp.success && resp.data?.length > 0) {
+          gaPurchase(
+            'purchase',
+            categoryConfig,
+            self,
+            getItem,
+            resp.data[0],
+            items,
+            getItem.coupon
+          );
+        }
+      };
+
+      getDetail();
     }
-  }, [getItemFormLocal]);
+  }, [categoryConfig]);
+
+  const parseItemFromURL = () => {
+    if (typeof window === 'undefined') return null;
+
+    const params = new URLSearchParams(window.location.search);
+
+    const data = {
+      amount: parseInt(params.get('amount')) || 0,
+      cart: decodeCartFromURL(params.get('cart')) || [],
+      coupon: params.get('coupon') || '',
+      post_id: parseInt(params.get('post_id')) || 0,
+      transaction_id: params.get('transaction_id') || '',
+      user_id: parseInt(params.get('user_id')) || 0
+    };
+
+    return data;
+  };
+
+  const decodeCartFromURL = encodedString => {
+    try {
+      const decoded = decodeURIComponent(encodedString);
+      return JSON.parse(decoded);
+    } catch (error) {
+      return null;
+    }
+  };
 
   return (
     <>

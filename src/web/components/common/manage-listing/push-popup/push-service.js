@@ -163,20 +163,6 @@ const PushService = ({
       }
     }
 
-    // Lấy quantity khung giờ thường
-    const quantityNormal = timesForQuantity(
-      upTimesNormal,
-      quantity,
-      new Date(service_end)
-    );
-
-    // Lấy quantity khung giờ vàng
-    const quantityGold = timesForQuantity(
-      upTimesGold,
-      quantity,
-      new Date(service_end)
-    );
-
     // Lấy service_prices khung giờ thường
     const servicePricesNormal = item.service_prices.filter(
       i => i.service_id == 8002
@@ -188,11 +174,11 @@ const PushService = ({
     );
 
     const { amount, discount } = calcInfoByQuantity(
-      quantityNormal,
+      upTimesNormal?.length * quantity,
       servicePricesNormal
     );
     const { amount: amountGold, discount: discountGold } = calcInfoByQuantity(
-      quantityGold,
+      upTimesGold?.length * quantity,
       servicePricesGold
     );
 
@@ -221,7 +207,6 @@ const PushService = ({
   };
 
   /**
-   *
    * @param {*} quantity
    * @returns lấy amount, discount với khoản thuộc số lần thuộc service_prices
    */
@@ -233,58 +218,6 @@ const PushService = ({
       amount: belongsToQuantity?.amount || 0,
       discount: belongsToQuantity?.discount || 0
     };
-  };
-
-  /**
-   *
-   * @param {*} upTimes
-   * @param {*} countQuantity
-   * @param {*} dateServiceEnd
-   * @returns
-   * dựa trên function_text
-   */
-  const timesForQuantity = (upTimes, countQuantity, dateServiceEnd) => {
-    var quantity = 0;
-    var currentDate = new Date();
-    var hasStarted = false;
-
-    upTimes = upTimes.sort((a, b) => a - b);
-
-    if (currentDate > dateServiceEnd) {
-      return 0;
-    }
-
-    for (var dayIndex = 0; dayIndex < countQuantity; dayIndex++) {
-      var currentDay = new Date(
-        new Date(new Date().setHours(0, 0, 0, 0)).setDate(
-          new Date(new Date().setHours(0, 0, 0, 0)).getDate() +
-            parseInt(dayIndex)
-        )
-      );
-
-      for (var timeIndex = 0; timeIndex < upTimes.length; timeIndex++) {
-        var scheduledTime = new Date(
-          new Date(currentDay.setHours(0, 0, 0, 0)).setHours(
-            currentDay.getHours() + upTimes[timeIndex]
-          )
-        );
-
-        if (scheduledTime > dateServiceEnd) {
-          break;
-        }
-
-        if (scheduledTime > currentDate) {
-          quantity += 1;
-        } else if (!hasStarted) {
-          if (countQuantity === 1) {
-            hasStarted = true;
-            countQuantity += 1;
-          }
-        }
-      }
-    }
-
-    return quantity;
   };
 
   const getUpSetting = async id => {

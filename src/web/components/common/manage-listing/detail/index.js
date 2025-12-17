@@ -107,6 +107,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
   const [categoryConfig, setCategoryConfig] = useState(null);
   const [openPushService, setOpenPushService] = useState(false);
+  const [dataHistoryPush, setDataHistoryPush] = useState({});
   //------------------Effects---------------------
   useEffect(() => {
     if (location.hash) {
@@ -325,6 +326,34 @@ const ManageListingDetail = ({ citiesConfig }) => {
     getAppliedCandidates(id);
   };
 
+  const renderButtonActions = () => (
+    <>
+      <RenderButtonsClassified
+        item={detail}
+        fetchAfterAction={fetchAfterAction}
+        updateDataTracking={updateDataTracking}
+        setActiveHistory={setActiveHistory}
+        setIsOpenConfirmBox={setIsOpenConfirmBox}
+        setInfoConfirmBox={setInfoConfirmBox}
+        categoryConfig={categoryConfig}
+        setWarningJobType={setWarningJobType}
+        setOpenPushService={setOpenPushService}
+      />
+
+      <RenderButtonsPopupClassified
+        item={detail}
+        fetchAfterAction={fetchAfterAction}
+        setActiveServiceHistory={setActiveServiceHistory}
+        setIsOpenConfirmBox={setIsOpenConfirmBox}
+        setInfoConfirmBox={setInfoConfirmBox}
+        setWarningJobType={setWarningJobType}
+        setActiveHistory={setActiveHistory}
+        setDataHistoryPush={setDataHistoryPush}
+        dataHistoryPush={dataHistoryPush}
+      />
+    </>
+  );
+
   if (loadingDetail) {
     return (
       <Loading>
@@ -362,29 +391,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
               <InfoClassifiedDetailListing item={detail} isShowExpired={true} />
 
               {!isMobile && (
-                <ButtonsAction>
-                  <RenderButtonsClassified
-                    item={detail}
-                    fetchAfterAction={fetchAfterAction}
-                    updateDataTracking={updateDataTracking}
-                    setActiveHistory={setActiveHistory}
-                    setIsOpenConfirmBox={setIsOpenConfirmBox}
-                    setInfoConfirmBox={setInfoConfirmBox}
-                    categoryConfig={categoryConfig}
-                    setWarningJobType={setWarningJobType}
-                    setOpenPushService={setOpenPushService}
-                  />
-
-                  <RenderButtonsPopupClassified
-                    item={detail}
-                    fetchAfterAction={fetchAfterAction}
-                    setActiveServiceHistory={setActiveServiceHistory}
-                    setIsOpenConfirmBox={setIsOpenConfirmBox}
-                    setInfoConfirmBox={setInfoConfirmBox}
-                    setWarningJobType={setWarningJobType}
-                    setActiveHistory={setActiveHistory}
-                  />
-                </ButtonsAction>
+                <ButtonsAction>{renderButtonActions()}</ButtonsAction>
               )}
             </FlexRow>
           </Info>
@@ -463,18 +470,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
       </ManageListingDetailContainer>
 
       {isMobile && (
-        <ButtonsActionMobile>
-          <RenderButtonsClassified
-            item={detail}
-            fetchAfterAction={fetchAfterAction}
-            updateDataTracking={updateDataTracking}
-            setActiveHistory={setActiveHistory}
-            setIsOpenConfirmBox={setIsOpenConfirmBox}
-            setInfoConfirmBox={setInfoConfirmBox}
-            setWarningJobType={setWarningJobType}
-            setOpenPushService={setOpenPushService}
-          />
-        </ButtonsActionMobile>
+        <ButtonsActionMobile>{renderButtonActions()}</ButtonsActionMobile>
       )}
 
       {openPushService && (
@@ -483,7 +479,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
           onClose={() => setOpenPushService(false)}
           classified={detail}
           categoryConfig={categoryConfig}
-          updateDataTrackingUpNow={updateDataTrackingUpNow}
+          updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
         />
       )}
@@ -503,6 +499,8 @@ const ManageListingDetail = ({ citiesConfig }) => {
           classified={detail}
           activeTab={activeTabHistory}
           setActiveTab={setActiveTabHistory}
+          setOpenPushService={setOpenPushService}
+          dataHistoryPush={dataHistoryPush}
         />
       )}
 
