@@ -630,7 +630,6 @@ export const BodyCoupon = ({
                     width={24}
                     height={24}
                     alt=""
-                    quality={100}
                     className="checkbox"
                   />
                 </DiscountWrapper>

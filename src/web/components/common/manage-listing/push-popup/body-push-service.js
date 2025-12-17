@@ -107,8 +107,7 @@ const BodyPushService = ({
           width={250}
           height={250}
           alt=""
-          priority={true}
-          quality={100}
+          priority
         />
         <span>{data.message}</span>
       </BodyWrapper>
@@ -119,13 +118,7 @@ const BodyPushService = ({
     <BodyWrapper>
       {showBanner && (
         <BannerWrapper onClick={onClickBanner}>
-          <Image
-            src="/icons/20/discount.svg"
-            width={20}
-            height={20}
-            quality={100}
-            alt=""
-          />
+          <Image src="/icons/20/discount.svg" width={20} height={20} alt="" />
           <BannerContent>
             <BannerTitle>Giảm giá lên đến 30%</BannerTitle>
             <BannerDescription>
@@ -139,7 +132,6 @@ const BodyPushService = ({
             width={20}
             height={20}
             alt=""
-            quality={100}
             className="close-button"
             onClick={onCloseBanner}
           />

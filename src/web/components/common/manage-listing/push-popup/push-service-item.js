@@ -420,7 +420,6 @@ export const PushServiceItem = ({
             width={24}
             height={24}
             alt=""
-            quality={100}
             className="checkbox"
           />
           <Image
@@ -428,8 +427,7 @@ export const PushServiceItem = ({
             width={isMobile ? 24 : 50}
             height={isMobile ? 24 : 50}
             alt=""
-            quality={100}
-            priority={true}
+            priority
           />
 
           <InfoWrapper>

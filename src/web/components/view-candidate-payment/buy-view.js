@@ -672,7 +672,6 @@ export const BuyViewModal = ({
                   width={16}
                   height={16}
                   alt=""
-                  quality={100}
                   onClick={e => {
                     e.preventDefault();
                     e.stopPropagation();
