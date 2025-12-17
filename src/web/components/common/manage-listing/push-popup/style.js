@@ -22,7 +22,7 @@ const ExpandArea = styled(FlexColumn)`
   max-height: ${({ expand }) => (expand ? '600px' : '0')};
   opacity: ${({ expand }) => (expand ? 1 : 0)};
   transform: ${({ expand }) => (expand ? 'translateY(0)' : 'translateY(-8px)')};
-  overflow: hidden;
+  overflow: ${props => (props.isOverflow ? 'hidden' : 'unset')};
   transition:
     max-height 0.15s ease,
     opacity 0.2s ease,
@@ -286,7 +286,7 @@ export const RenderExpand = ({
     }
   };
   return (
-    <ExpandArea expand={expand}>
+    <ExpandArea expand={expand} isOverflow={item?.service_code == PUSH_TIME}>
       <SelectPushDays>
         <span>Chọn số ngày đẩy tin:</span>
         <CountDays>
@@ -670,7 +670,7 @@ const TooltipGolden = styled.div`
   border-radius: 8px;
   position: absolute;
   pointer-events: none;
-  z-index: 2;
+  z-index: 101;
   ${device.down.lg`
     right: 10px;
   `}

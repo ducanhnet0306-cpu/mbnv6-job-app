@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import styled, { css } from 'styled-components';
 import { RenderExpand, ToolTipContent } from './style';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 
 const FlexRow = styled.div`
@@ -329,6 +329,7 @@ export const PushServiceItem = ({
   selectedService
 }) => {
   const [showMore, setShowMore] = useState(false);
+  const [selectedServiceLocal, setSelectedServiceLocal] = useState({});
 
   const router = useRouter();
   const {
@@ -336,6 +337,15 @@ export const PushServiceItem = ({
       common: { isMobile }
     }
   } = useAppContext();
+
+  useEffect(() => {
+    if (showTooltipError) {
+      const dataFromLocal = JSON.parse(localStorage.getItem('push-service'));
+      if (dataFromLocal) {
+        setSelectedServiceLocal(dataFromLocal?.selected_service || {});
+      }
+    }
+  }, [showTooltipError]);
 
   const handleBuyService = e => {
     e.preventDefault();
@@ -369,22 +379,23 @@ export const PushServiceItem = ({
       }}
       isGolden={item?.is_golden}
     >
-      {showTooltipError && item?.service_code == PUSH_NOW && (
-        <ToolTipContent
-          hasLock={false}
-          content={
-            <ToolTip color="#FFF" size="14px" lineHeight="20px">
-              Dịch vụ có sự thay đổi, vui lòng kiểm tra lại
-            </ToolTip>
-          }
-          onClose={() => setShowTooltipError(false)}
-          style={
-            item?.is_golden
-              ? { top: '-68px', right: '0', width: 'auto' }
-              : { top: '-48px', right: '0', width: 'auto' }
-          }
-        />
-      )}
+      {showTooltipError &&
+        item?.service_code == selectedServiceLocal?.service_code && (
+          <ToolTipContent
+            hasLock={false}
+            content={
+              <ToolTip color="#FFF" size="14px" lineHeight="20px">
+                Dịch vụ có sự thay đổi, vui lòng kiểm tra lại
+              </ToolTip>
+            }
+            onClose={() => setShowTooltipError(false)}
+            style={
+              item?.is_golden
+                ? { top: '-68px', right: '0', width: 'auto' }
+                : { top: '-48px', right: '0', width: 'auto' }
+            }
+          />
+        )}
 
       {item?.is_golden && (
         <GoldenBadge>

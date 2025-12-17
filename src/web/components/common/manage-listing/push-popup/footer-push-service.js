@@ -95,6 +95,7 @@ const PUSH_GOLDEN_HOUR_ID = 8004;
 
 const FooterPushService = ({
   data = {},
+  setData,
   selectedService,
   selectedCoupon,
   setSelectedCoupon,
@@ -245,40 +246,53 @@ const FooterPushService = ({
 
     gaBeginCheckout(params.quantity, dataCalcService);
 
-    const resp = await manageServices.buyService(params);
-    if (resp.success) {
-      gaTrackingPurchase(resp.data, dataCalcService);
+    // Xử lý case treo màn đến khi tin đăng hết hạn dịch vụ xong mới thanh toán
+    const respUpSetting = await manageServices.getJobUpSetting({
+      id: classified?.id
+    });
 
-      const self = await userServices.getSelf();
-      if (self.success) {
-        dispatch({ type: userAction.LOGIN, payload: { self: self.data } });
+    if (respUpSetting.success) {
+      // Nếu có message -> Tin đăng hết hạn
+      // Không có message -> Tiến hành thanh toán
+      if (respUpSetting?.data?.message) {
+        setData(respUpSetting.data);
+      } else {
+        const resp = await manageServices.buyService(params);
+        if (resp.success) {
+          gaTrackingPurchase(resp.data, dataCalcService);
+
+          const self = await userServices.getSelf();
+          if (self.success) {
+            dispatch({ type: userAction.LOGIN, payload: { self: self.data } });
+          }
+
+          const account = await userServices.getAccount();
+          if (account.success) {
+            dispatch({
+              type: userAction.SET_ACCOUNT,
+              payload: { account: account.data }
+            });
+          }
+
+          localStorage.removeItem('push-service');
+          updateDataTracking(classified?.id);
+          onClose();
+          setIsBuySucceed(true);
+        } else {
+          if (resp.error.code == 'account_balance_is_not_enough') {
+            setDataPayment({ amount: totalAmount });
+            setIsNotEnoughMoney(true);
+            return;
+          }
+
+          if (resp.error.code == 'service_end_is_invalid') {
+            onClose();
+            return;
+          }
+
+          toast.error(resp.error.message);
+        }
       }
-
-      const account = await userServices.getAccount();
-      if (account.success) {
-        dispatch({
-          type: userAction.SET_ACCOUNT,
-          payload: { account: account.data }
-        });
-      }
-
-      localStorage.removeItem('push-service');
-      updateDataTracking(classified?.id);
-      onClose();
-      setIsBuySucceed(true);
-    } else {
-      if (resp.error.code == 'account_balance_is_not_enough') {
-        setDataPayment({ amount: totalAmount });
-        setIsNotEnoughMoney(true);
-        return;
-      }
-
-      if (resp.error.code == 'service_end_is_invalid') {
-        onClose();
-        return;
-      }
-
-      toast.error(resp.error.message);
     }
     setLoading(false);
   };
