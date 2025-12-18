@@ -8,10 +8,11 @@ import {
 import Image from 'next/image';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { useEffect } from 'react';
-import { getServiceName } from '@/utils/common';
 import { gaPurchase } from '@/utils/ga-checkout';
+import { manageServices } from '@/services';
+import queryString from 'query-string';
 
 const PaymentSuccess = ({ classified, categoryConfig }) => {
   const {
@@ -24,36 +25,39 @@ const PaymentSuccess = ({ classified, categoryConfig }) => {
   const router = useRouter();
   const getItemFormLocal = JSON.parse(localStorage.getItem('event-purchase'));
 
-  useEffect(() => {
-    if (getItemFormLocal) {
-      const items = [];
-      let index = 0;
-
-      getItemFormLocal?.cart?.map(item => {
-        items.push({
-          item_id: item.service_id,
-          item_name: getServiceName(item.service_id),
-          coupon: getItemFormLocal?.coupon ?? '',
-          discount: item.discount ?? null,
-          index: index++,
-          item_category: 'Dịch vụ đăng tin',
-          price: item.amount ?? 0,
-          quantity: item.quantity ?? 0
-        });
+  useEffect(async () => {
+    if (getItemFormLocal && categoryConfig) {
+      const hash = queryString.parse(location.hash, {
+        parseNumbers: true
       });
 
-      gaPurchase(
-        'purchase',
-        categoryConfig,
-        self,
-        getItemFormLocal,
-        classified,
-        items,
-        getItemFormLocal.coupon
-      );
-      localStorage.removeItem('event-purchase');
+      const paymentData = {
+        amount: getItemFormLocal.amount,
+        tran_code: hash?.tran_code || ''
+      };
+
+      const getDetailClassified = async () => {
+        const resp = await manageServices.getClassifieds({
+          classified_id: classified?.id,
+          site_id: Constant.siteId
+        });
+
+        if (resp.success && resp.data?.length > 0) {
+          gaPurchase(
+            'purchase',
+            categoryConfig,
+            self,
+            paymentData,
+            resp.data[0],
+            getItemFormLocal?.cart,
+            getItemFormLocal.coupon
+          );
+          localStorage.removeItem('event-purchase');
+        }
+      };
+      getDetailClassified();
     }
-  }, [getItemFormLocal]);
+  }, [getItemFormLocal, categoryConfig]);
 
   return (
     <>

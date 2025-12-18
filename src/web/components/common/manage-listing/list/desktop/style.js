@@ -14,6 +14,7 @@ import { device } from '@/styles/break-points';
 import { Constant, Resources } from '@/resources';
 import { getClassifiedServiceIds } from '@/utils/common';
 import { useAppContext } from '@/context';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 
 export const ManageListingListPCContainer = styled.div`
   display: flex;
@@ -149,6 +150,13 @@ export const ManageListingListPCItem = ({
     }
   }, [data, isLoading]);
 
+  const onRedirectMBN = (url, e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    redirectToMBN(url, true, true);
+  };
+
   const serviceIds = getClassifiedServiceIds(item);
 
   //Kiểm tra xác thực Doanh nghiệp của user
@@ -193,7 +201,12 @@ export const ManageListingListPCItem = ({
                 ) : (
                   <a
                     href={`${Resources.mbnPages.buyServiceJob(item.id)}`}
-                    target="_blank"
+                    onClick={e =>
+                      onRedirectMBN(
+                        Resources.mbnPages.buyServiceJob(item.id),
+                        e
+                      )
+                    }
                   >
                     Gia hạn tin
                   </a>

@@ -199,6 +199,7 @@ const ManageListingListMobile = ({
           categoryConfig={categoryConfig}
           updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
+          setWarningJobType={setWarningJobType}
         />
       )}
 
