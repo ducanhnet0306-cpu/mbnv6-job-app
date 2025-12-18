@@ -79,7 +79,8 @@ const BodyPushService = ({
   setShowTooltipError,
   showTooltipErrorTimer,
   setShowTooltipErrorTimer,
-  selectedService
+  selectedService,
+  setWarningJobType
 }) => {
   const [showBanner, setShowBanner] = useState(true);
   const onClickBanner = () => {
@@ -158,6 +159,7 @@ const BodyPushService = ({
             showTooltipErrorTimer={showTooltipErrorTimer}
             setShowTooltipErrorTimer={setShowTooltipErrorTimer}
             selectedService={selectedService}
+            setWarningJobType={setWarningJobType}
           />
         ))}
     </BodyWrapper>

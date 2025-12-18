@@ -199,6 +199,7 @@ const ManageListingListPC = ({
           categoryConfig={categoryConfig}
           updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
+          setWarningJobType={setWarningJobType}
         />
       )}
 

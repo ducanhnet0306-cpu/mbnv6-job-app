@@ -327,7 +327,8 @@ export const PushServiceItem = ({
   setShowTooltipError,
   showTooltipErrorTimer,
   setShowTooltipErrorTimer,
-  selectedService
+  selectedService,
+  setWarningJobType
 }) => {
   const [showMore, setShowMore] = useState(false);
   const [newSelectedService, setNewSelectedService] = useState({});
@@ -353,6 +354,13 @@ export const PushServiceItem = ({
   const handleBuyService = e => {
     e.preventDefault();
     e.stopPropagation();
+
+    if (classified?.is_cate_delete) {
+      if (setWarningJobType) {
+        setWarningJobType(true);
+      }
+      return;
+    }
 
     if (classified?.source_id === Constant.sourceId.mbn) {
       redirectToMBN(

@@ -24,7 +24,8 @@ const PushService = ({
   classified,
   categoryConfig,
   updateDataTracking,
-  setIsBuySucceed
+  setIsBuySucceed,
+  setWarningJobType
 }) => {
   const [dataPushService, setDataPushService] = useState({});
   const [selectedService, setSelectedService] = useState({});
@@ -414,6 +415,7 @@ const PushService = ({
             showTooltipErrorTimer={showTooltipErrorTimer}
             setShowTooltipErrorTimer={setShowTooltipErrorTimer}
             selectedService={selectedService}
+            setWarningJobType={setWarningJobType}
           />
         }
         footerStyle={{
