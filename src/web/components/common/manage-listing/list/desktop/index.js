@@ -200,6 +200,7 @@ const ManageListingListPC = ({
           updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
           setWarningJobType={setWarningJobType}
+          fetchAfterAction={fetchAfterAction}
         />
       )}
 

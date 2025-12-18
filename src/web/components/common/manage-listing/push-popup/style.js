@@ -2,12 +2,13 @@ import { Constant } from '@/resources';
 import { couponServices } from '@/services';
 import { device } from '@/styles/break-points';
 import Image from 'next/image';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
 import css from 'styled-jsx/css';
 import { ModalLoader } from '../../loader';
 import { useAppContext } from '@/context';
 import { numberWithDots } from '@/utils/common';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const FlexRow = styled.div`
   display: flex;
@@ -59,7 +60,7 @@ const SchedulesItemWrapper = styled.div`
   overflow: hidden;
 
   ${device.down.md`
-    grid-template-columns: repeat(3, minmax(94px, auto));
+    grid-template-columns: repeat(3, minmax(90px, auto));
   `}
 `;
 
@@ -214,11 +215,41 @@ export const RenderExpand = ({
       common: { isMobile }
     }
   } = useAppContext();
+  const tooltipRef = useRef();
 
   const [tooltipGolden, setTooltipGolden] = useState({
-    value: true,
+    value: false,
     id: isMobile ? 15 : 16
   });
+
+  useOnClickOutside(tooltipRef, () => {
+    if (tooltipGolden.value) {
+      setTooltipGolden({ ...tooltipGolden, value: false });
+      sessionStorage.setItem('is_show_tooltip_golden', true);
+    }
+  });
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setTooltipGolden({ ...tooltipGolden, value: false });
+      sessionStorage.setItem('is_show_tooltip_golden', true);
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (selectedService?.service_code == PUSH_TIME) {
+      const isShowTooltipOnce = sessionStorage.getItem(
+        'is_show_tooltip_golden'
+      );
+      if (!isShowTooltipOnce) {
+        setTooltipGolden({ ...tooltipGolden, value: true });
+      } else {
+        setTooltipGolden({ ...tooltipGolden, value: false });
+      }
+    }
+  }, [selectedService]);
 
   const priceGoldenPerHour = useMemo(
     () => data?.options?.[1]?.service_prices?.[0]?.amount || 0,
@@ -285,6 +316,7 @@ export const RenderExpand = ({
       return '/icons/24/plus.svg';
     }
   };
+
   return (
     <ExpandArea expand={expand} isOverflow={item?.service_code == PUSH_TIME}>
       <SelectPushDays>
@@ -347,34 +379,38 @@ export const RenderExpand = ({
             })}
           </SchedulesItemWrapper>
 
-          {tooltipGolden?.value && !showTooltipErrorTimer && (
-            <ToolTipContent
-              content={
-                <>
-                  <ToolTip size="12px" color="#FFF">
-                    <b>Giờ vàng</b>: khung giờ có lượng truy cập và xem tin cao
-                    nhất trong ngày
-                  </ToolTip>
-                  <span className="tooltip-price">
-                    {numberWithDots(priceGoldenPerHour)}đ/ lượt
-                  </span>
-                </>
-              }
-              onClose={e => {
-                e.stopPropagation();
-                e.preventDefault();
-                setTooltipGolden({
-                  value: false,
-                  id: 0
-                });
-              }}
-              style={
-                isMobile
-                  ? { top: '92px', right: '8px', width: '269px' }
-                  : { top: '92px', right: '128px', width: '269px' }
-              }
-            />
-          )}
+          {tooltipGolden?.value &&
+            !showTooltipErrorTimer &&
+            selectedService?.service_code == PUSH_TIME && (
+              <ToolTipContent
+                content={
+                  <>
+                    <ToolTip size="12px" color="#FFF">
+                      <b>Giờ vàng</b>: khung giờ có lượng truy cập và xem tin
+                      cao nhất trong ngày
+                    </ToolTip>
+                    <span className="tooltip-price">
+                      {numberWithDots(priceGoldenPerHour)}đ/ lượt
+                    </span>
+                  </>
+                }
+                onClose={e => {
+                  e.stopPropagation();
+                  e.preventDefault();
+                  setTooltipGolden({
+                    value: false,
+                    id: 0
+                  });
+                  sessionStorage.setItem('is_show_tooltip_golden', true);
+                }}
+                tooltipRef={tooltipRef}
+                style={
+                  isMobile
+                    ? { top: '92px', right: '8px', width: '269px' }
+                    : { top: '92px', right: '128px', width: '269px' }
+                }
+              />
+            )}
 
           <LoadMoreButton onClick={onLoadMore} expand={showMore}>
             <span>{showMore ? 'Thu gọn' : 'Xem thêm'}</span>
@@ -744,9 +780,15 @@ const TooltipGolden = styled.div`
   }
 `;
 
-export const ToolTipContent = ({ hasLock = true, content, onClose, style }) => {
+export const ToolTipContent = ({
+  hasLock = true,
+  content,
+  onClose,
+  style,
+  tooltipRef = null
+}) => {
   return (
-    <TooltipGolden style={style} hasLock={hasLock}>
+    <TooltipGolden style={style} hasLock={hasLock} ref={tooltipRef}>
       {hasLock && (
         <img
           className="tooltip-icon"

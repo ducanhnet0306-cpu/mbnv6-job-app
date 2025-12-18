@@ -390,13 +390,17 @@ export const PushServiceItem = ({
     return schedules.find(s => s.id == hour)?.value;
   };
 
+  const onClickService = service => {
+    onSelectService(service);
+    if (selectedService.service_code !== service.service_code) {
+      setShowMore(false);
+    }
+  };
+
   return (
     <PushServiceItemWrapper
       key={item.service_code}
-      onClick={() => {
-        onSelectService(item);
-        setShowMore(false);
-      }}
+      onClick={() => onClickService(item)}
       isGolden={item?.is_golden}
     >
       {showTooltipError &&
