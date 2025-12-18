@@ -1,12 +1,13 @@
 import { useAppContext } from '@/context';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import styled, { css } from 'styled-components';
 import { RenderExpand, ToolTipContent } from './style';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 
 const FlexRow = styled.div`
   display: flex;
@@ -326,9 +327,11 @@ export const PushServiceItem = ({
   setShowTooltipError,
   showTooltipErrorTimer,
   setShowTooltipErrorTimer,
-  selectedService
+  selectedService,
+  setWarningJobType
 }) => {
   const [showMore, setShowMore] = useState(false);
+  const [newSelectedService, setNewSelectedService] = useState({});
 
   const router = useRouter();
   const {
@@ -337,15 +340,42 @@ export const PushServiceItem = ({
     }
   } = useAppContext();
 
+  useEffect(() => {
+    if (showTooltipError) {
+      const dataFromLocal = JSON.parse(localStorage.getItem('push-service'));
+      if (dataFromLocal) {
+        setNewSelectedService(dataFromLocal?.selected_service || {});
+      } else {
+        setNewSelectedService(selectedService);
+      }
+    }
+  }, [showTooltipError]);
+
   const handleBuyService = e => {
     e.preventDefault();
     e.stopPropagation();
-    router.push({
-      pathname: Resources.pages.buyService,
-      hash: queryString.stringify({
-        id: classified.id
-      })
-    });
+
+    if (classified?.is_cate_delete) {
+      if (setWarningJobType) {
+        setWarningJobType(true);
+      }
+      return;
+    }
+
+    if (classified?.source_id === Constant.sourceId.mbn) {
+      redirectToMBN(
+        Resources.mbnPages.buyServiceJob(classified?.id),
+        true,
+        true
+      );
+    } else {
+      router.push({
+        pathname: Resources.pages.buyService,
+        hash: queryString.stringify({
+          id: classified?.id
+        })
+      });
+    }
   };
 
   const isExpand =
@@ -369,22 +399,23 @@ export const PushServiceItem = ({
       }}
       isGolden={item?.is_golden}
     >
-      {showTooltipError && item?.service_code == PUSH_NOW && (
-        <ToolTipContent
-          hasLock={false}
-          content={
-            <ToolTip color="#FFF" size="14px" lineHeight="20px">
-              Dịch vụ có sự thay đổi, vui lòng kiểm tra lại
-            </ToolTip>
-          }
-          onClose={() => setShowTooltipError(false)}
-          style={
-            item?.is_golden
-              ? { top: '-68px', right: '0', width: 'auto' }
-              : { top: '-48px', right: '0', width: 'auto' }
-          }
-        />
-      )}
+      {showTooltipError &&
+        item?.service_code === newSelectedService?.service_code && (
+          <ToolTipContent
+            hasLock={false}
+            content={
+              <ToolTip color="#FFF" size="14px" lineHeight="20px">
+                Dịch vụ có sự thay đổi, vui lòng kiểm tra lại
+              </ToolTip>
+            }
+            onClose={() => setShowTooltipError(false)}
+            style={
+              item?.is_golden
+                ? { top: '-68px', right: '0', width: 'auto' }
+                : { top: '-48px', right: '0', width: 'auto' }
+            }
+          />
+        )}
 
       {item?.is_golden && (
         <GoldenBadge>
@@ -409,7 +440,6 @@ export const PushServiceItem = ({
             width={24}
             height={24}
             alt=""
-            quality={100}
             className="checkbox"
           />
           <Image
@@ -417,8 +447,7 @@ export const PushServiceItem = ({
             width={isMobile ? 24 : 50}
             height={isMobile ? 24 : 50}
             alt=""
-            quality={100}
-            priority={true}
+            priority
           />
 
           <InfoWrapper>

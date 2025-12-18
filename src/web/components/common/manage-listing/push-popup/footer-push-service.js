@@ -95,11 +95,13 @@ const PUSH_GOLDEN_HOUR_ID = 8004;
 
 const FooterPushService = ({
   data = {},
+  setData,
   selectedService,
   selectedCoupon,
   setSelectedCoupon,
   setOpenCoupon,
   dataCalcService = {},
+  setDataCalcService,
   upTimes,
   classified,
   categoryConfig,
@@ -107,7 +109,12 @@ const FooterPushService = ({
   onClose,
   setIsBuySucceed,
   setIsNotEnoughMoney,
-  setDataPayment
+  setDataPayment,
+  setShowTooltipError,
+  setShowTooltipErrorTimer,
+  resetInfoService,
+  calcService,
+  quantity
 }) => {
   const [loading, setLoading] = useState(false);
 
@@ -245,10 +252,33 @@ const FooterPushService = ({
 
     gaBeginCheckout(params.quantity, dataCalcService);
 
+    // Xử lý case treo màn đến khi tin đăng hết hạn dịch vụ xong mới thanh toán
+    const respUpSetting = await manageServices.getJobUpSetting({
+      id: classified?.id
+    });
+
+    if (respUpSetting.success) {
+      // Nếu có message -> Tin đăng hết hạn
+      // Không có message -> Tiến hành thanh toán
+      if (respUpSetting?.data?.message) {
+        setData(respUpSetting.data);
+        toast.error(respUpSetting?.data?.message);
+        onClose();
+        return;
+      }
+
+      onCheckService(respUpSetting?.data, respUpSetting?.data?.options, params);
+    }
+    setLoading(false);
+  };
+
+  // Xử lý thanh toán Đẩy tin
+  const onPayment = async params => {
     const resp = await manageServices.buyService(params);
     if (resp.success) {
       gaTrackingPurchase(resp.data, dataCalcService);
 
+      // Load lại self và account
       const self = await userServices.getSelf();
       if (self.success) {
         dispatch({ type: userAction.LOGIN, payload: { self: self.data } });
@@ -262,10 +292,9 @@ const FooterPushService = ({
         });
       }
 
-      localStorage.removeItem('push-service');
       updateDataTracking(classified?.id);
-      onClose();
       setIsBuySucceed(true);
+      onClose();
     } else {
       if (resp.error.code == 'account_balance_is_not_enough') {
         setDataPayment({ amount: totalAmount });
@@ -280,7 +309,53 @@ const FooterPushService = ({
 
       toast.error(resp.error.message);
     }
-    setLoading(false);
+  };
+
+  /**
+   * Check lại dịch vụ tin đăng trước khi thanh toán
+   * @param {*} data thông tin dịch vụ của tin đăng
+   * @param {*} options danh sách các dịch vụ đăng tin của tin đăng
+   * @param {*} params của api thanh toán
+   */
+  const onCheckService = async (data, options, params) => {
+    const findService = options.find(
+      o => o.service_code === selectedService.service_code
+    );
+
+    // Nếu ngày hết hạn < 1 ngày
+    if (findService && findService?.error_message) {
+      setData(data);
+      setShowTooltipError(true);
+      resetInfoService();
+      return;
+    }
+
+    // Nếu Đẩy tin ngay đã qua khung giờ vàng hoặc bắt đầu vô khung giờ vàng
+    if (findService?.is_golden !== selectedService?.is_golden) {
+      setShowTooltipError(true);
+      return;
+    }
+
+    // Nếu khung giờ có sự thay đổi -> Tính toán lại khung giờ
+    if (selectedService.service_code !== PUSH_NOW) {
+      const calcCurrent = calcService(
+        upTimes,
+        quantity,
+        data.service_end,
+        selectedService,
+        selectedService.service_code === PUSH_GOLDEN_HOUR
+      );
+
+      if (Object.keys(calcCurrent || {}).length > 0) {
+        setDataCalcService(calcCurrent);
+        if (calcCurrent.up_days !== dataCalcService.up_days) {
+          setShowTooltipErrorTimer(true);
+          return;
+        }
+      }
+    }
+
+    onPayment(params);
   };
 
   const geCouponAmount = (total, coupon) => {
@@ -352,7 +427,6 @@ const FooterPushService = ({
                     width={16}
                     height={16}
                     alt=""
-                    quality={100}
                     onClick={e => {
                       e.preventDefault();
                       e.stopPropagation();
