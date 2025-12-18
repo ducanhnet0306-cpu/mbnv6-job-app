@@ -1,5 +1,5 @@
 import { useAppContext } from '@/context';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import { useRouter } from 'next/router';
 import queryString from 'query-string';
@@ -7,6 +7,7 @@ import styled, { css } from 'styled-components';
 import { RenderExpand, ToolTipContent } from './style';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 
 const FlexRow = styled.div`
   display: flex;
@@ -329,7 +330,7 @@ export const PushServiceItem = ({
   selectedService
 }) => {
   const [showMore, setShowMore] = useState(false);
-  const [selectedServiceLocal, setSelectedServiceLocal] = useState({});
+  const [newSelectedService, setNewSelectedService] = useState({});
 
   const router = useRouter();
   const {
@@ -342,7 +343,9 @@ export const PushServiceItem = ({
     if (showTooltipError) {
       const dataFromLocal = JSON.parse(localStorage.getItem('push-service'));
       if (dataFromLocal) {
-        setSelectedServiceLocal(dataFromLocal?.selected_service || {});
+        setNewSelectedService(dataFromLocal?.selected_service || {});
+      } else {
+        setNewSelectedService(selectedService);
       }
     }
   }, [showTooltipError]);
@@ -350,12 +353,21 @@ export const PushServiceItem = ({
   const handleBuyService = e => {
     e.preventDefault();
     e.stopPropagation();
-    router.push({
-      pathname: Resources.pages.buyService,
-      hash: queryString.stringify({
-        id: classified.id
-      })
-    });
+
+    if (classified?.source_id === Constant.sourceId.mbn) {
+      redirectToMBN(
+        Resources.mbnPages.buyServiceJob(classified?.id),
+        true,
+        true
+      );
+    } else {
+      router.push({
+        pathname: Resources.pages.buyService,
+        hash: queryString.stringify({
+          id: classified?.id
+        })
+      });
+    }
   };
 
   const isExpand =
@@ -380,7 +392,7 @@ export const PushServiceItem = ({
       isGolden={item?.is_golden}
     >
       {showTooltipError &&
-        item?.service_code == selectedServiceLocal?.service_code && (
+        item?.service_code === newSelectedService?.service_code && (
           <ToolTipContent
             hasLock={false}
             content={

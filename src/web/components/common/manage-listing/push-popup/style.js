@@ -461,10 +461,17 @@ const CouponWrapper = styled.div`
   box-shadow: 0 1px 4px 0 rgba(0, 83, 125, 0.12);
   cursor: pointer;
   user-select: none;
+
+  ${props =>
+    props.disabled &&
+    css`
+      box-shadow: 0 1px 4px 0 rgba(0, 83, 125, 0.12);
+      border: none;
+    `}
 `;
 
 const LeftTag = styled.div`
-  background: #ff9f41;
+  background: ${props => (props.disabled ? '#D9D9D9' : '#ff9f41')};
   color: white;
   padding: 16px;
   width: 110px;
@@ -522,16 +529,24 @@ const DiscountWrapper = styled(FlexRow)`
   gap: 16px;
   justify-content: space-between;
   align-items: flex-start;
+
+  > img {
+    opacity: ${props => (props.disabled ? '0.3' : '1')};
+  }
+
+  > p {
+    color: ${props => (props.disabled ? '#C9C9C9' : '#232027')};
+  }
 `;
 
 const Expired = styled.p`
-  color: #808089;
+  color: ${props => (props.disabled ? '#C9C9C9' : '#808089')};
   font-size: 12px;
   line-height: 18px;
 `;
 
 const Description = styled.p`
-  color: #393540;
+  color: ${props => (props.disabled ? '#C9C9C9' : '#393540')};
   font-size: 12px;
   line-height: 18px;
   margin-top: 6px;
@@ -596,9 +611,15 @@ export const BodyCoupon = ({
 
   const getActiveCheckbox = coupon => {
     if (coupon?.id == currentCoupon?.id) {
-      return '/icons/form/radio-orange-check.svg';
+      return '/icons/form/tick-green.svg';
     } else {
       return '/icons/form/radio-uncheck.svg';
+    }
+  };
+
+  const onSelectCoupon = coupon => {
+    if (!coupon.is_disabled) {
+      setCurrentCoupon(coupon);
     }
   };
 
@@ -615,15 +636,16 @@ export const BodyCoupon = ({
         <BodyCouponWrapper>
           {coupons?.map(coupon => (
             <CouponWrapper
-              onClick={() => setCurrentCoupon(coupon)}
+              onClick={() => onSelectCoupon(coupon)}
               key={coupon.id}
+              disabled={coupon.is_disabled}
             >
-              <LeftTag>
+              <LeftTag disabled={coupon.is_disabled}>
                 <CouponTitle>Mã thưởng</CouponTitle>
                 <CouponCode>{coupon?.code}</CouponCode>
               </LeftTag>
               <RightTag>
-                <DiscountWrapper>
+                <DiscountWrapper disabled={coupon.is_disabled}>
                   <Discount>Giảm {coupon?.amount_display}</Discount>
                   <Image
                     src={getActiveCheckbox(coupon)}
@@ -633,8 +655,12 @@ export const BodyCoupon = ({
                     className="checkbox"
                   />
                 </DiscountWrapper>
-                <Expired>Hạn sử dụng đến {coupon?.expired_display}</Expired>
-                <Description>{coupon?.description}</Description>
+                <Expired disabled={coupon.is_disabled}>
+                  Hạn sử dụng đến {coupon?.expired_display}
+                </Expired>
+                <Description disabled={coupon.is_disabled}>
+                  {coupon?.description}
+                </Description>
               </RightTag>
             </CouponWrapper>
           ))}

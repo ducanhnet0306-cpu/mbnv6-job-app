@@ -102,7 +102,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [isBuySucceed, setIsBuySucceed] = useState(false);
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
-  const [activeTabHistory, setActiveTabHistory] = useState('waiting_push');
+  const [activeTabHistory, setActiveTabHistory] = useState('waiting');
   const [warningJobType, setWarningJobType] = useState(false);
 
   const [categoryConfig, setCategoryConfig] = useState(null);
