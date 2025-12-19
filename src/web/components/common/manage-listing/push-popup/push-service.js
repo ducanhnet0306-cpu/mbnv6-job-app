@@ -295,12 +295,13 @@ const PushService = ({
     const resp = await manageServices.getJobUpSetting({ id });
 
     if (resp?.success) {
-      setDataPushService(resp?.data);
-      setSelectedService(resp?.data?.options[0]);
       if (resp?.data?.message) {
         fetchAfterAction();
         onClose();
         toast.error(resp?.data?.message);
+      } else {
+        setDataPushService(resp?.data);
+        setSelectedService(resp?.data?.options[0]);
       }
     }
     setLoading(false);
