@@ -130,11 +130,12 @@ const ManageListingClassified = ({ filters }) => {
   };
 
   const getClassifiedStatistic = async () => {
-    const params = {
+    const newParams = {
       subcategory_id: Constant.catId,
-      site_id: Constant.siteId
+      site_id: Constant.siteId,
+      keyword: params.keyword
     };
-    const resp = await manageServices.getClassifiedStatistic(params);
+    const resp = await manageServices.getClassifiedStatistic(newParams);
     if (resp.success) {
       const arrMerge = filters.data.tabs.map(tab => {
         const obj = resp.data.find(o => o.status_id === tab.id);

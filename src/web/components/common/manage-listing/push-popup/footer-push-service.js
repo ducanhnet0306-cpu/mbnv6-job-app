@@ -114,7 +114,9 @@ const FooterPushService = ({
   setShowTooltipErrorTimer,
   resetInfoService,
   calcService,
-  quantity
+  quantity,
+  setQuantity,
+  fetchAfterAction
 }) => {
   const [loading, setLoading] = useState(false);
 
@@ -169,7 +171,7 @@ const FooterPushService = ({
     ];
 
     gaPurchase(
-      'UP',
+      'purchase',
       categoryConfig,
       self,
       payment,
@@ -228,6 +230,14 @@ const FooterPushService = ({
     return serviceCart;
   };
 
+  const onCheckBuyService = () => {
+    if (upTimes.length > 0) {
+      onBuy();
+    } else {
+      toast.error('Vui lòng chọn khung giờ trước khi thanh toán.');
+    }
+  };
+
   const onBuy = async () => {
     setLoading(true);
     const totalAmount =
@@ -264,6 +274,7 @@ const FooterPushService = ({
         setData(respUpSetting.data);
         toast.error(respUpSetting?.data?.message);
         onClose();
+        fetchAfterAction();
         return;
       }
 
@@ -347,9 +358,11 @@ const FooterPushService = ({
       );
 
       if (Object.keys(calcCurrent || {}).length > 0) {
-        setDataCalcService(calcCurrent);
         if (calcCurrent.up_days !== dataCalcService.up_days) {
           setShowTooltipErrorTimer(true);
+          setDataCalcService(calcCurrent);
+          setData(data);
+          setQuantity(findService.max_up_days);
           return;
         }
       }
@@ -462,7 +475,7 @@ const FooterPushService = ({
             variant={ButtonVariant.solidBlue}
             disabled={data.message || loading}
             style={{ width: isMobile ? '115px' : '220px' }}
-            onClick={onBuy}
+            onClick={onCheckBuyService}
           >
             Thanh toán
           </Button>

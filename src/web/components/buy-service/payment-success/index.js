@@ -23,25 +23,34 @@ const PaymentSuccess = ({ classified, categoryConfig }) => {
   } = useAppContext();
 
   const router = useRouter();
-  const getItemFormLocal = JSON.parse(localStorage.getItem('event-purchase'));
 
-  useEffect(async () => {
-    if (getItemFormLocal && categoryConfig) {
-      const hash = queryString.parse(location.hash, {
-        parseNumbers: true
-      });
+  useEffect(() => {
+    if (!categoryConfig) return;
 
-      const paymentData = {
-        amount: getItemFormLocal.amount,
-        tran_code: hash?.tran_code || ''
-      };
+    const eventPurchase = getEventPurchaseData();
+    if (!eventPurchase) return;
 
-      const getDetailClassified = async () => {
+    let isMounted = true;
+
+    const processEventPurchase = async () => {
+      try {
+        const hash = parseHashParams(location.hash);
+
+        const paymentData = {
+          amount: eventPurchase.amount,
+          tran_code: hash?.tran_code || ''
+        };
+
+        // Fetch classified details
         const resp = await manageServices.getClassifieds({
           classified_id: classified?.id,
           site_id: Constant.siteId
         });
 
+        // Check nếu component đã unmount
+        if (!isMounted) return;
+
+        // Process successful response
         if (resp.success && resp.data?.length > 0) {
           gaPurchase(
             'purchase',
@@ -49,15 +58,36 @@ const PaymentSuccess = ({ classified, categoryConfig }) => {
             self,
             paymentData,
             resp.data[0],
-            getItemFormLocal?.cart,
-            getItemFormLocal.coupon
+            eventPurchase.cart,
+            eventPurchase.coupon
           );
           localStorage.removeItem('event-purchase');
         }
-      };
-      getDetailClassified();
+      } catch (error) {
+        if (!isMounted) return;
+      }
+    };
+
+    processEventPurchase();
+
+    // Cleanup function
+    return () => {
+      isMounted = false;
+    };
+  }, [categoryConfig, classified?.id, location.hash]);
+
+  const getEventPurchaseData = () => {
+    try {
+      const data = localStorage.getItem('event-purchase');
+      return data ? JSON.parse(data) : null;
+    } catch (error) {
+      return null;
     }
-  }, [getItemFormLocal, categoryConfig]);
+  };
+
+  const parseHashParams = locationHash => {
+    return queryString.parse(locationHash);
+  };
 
   return (
     <>
