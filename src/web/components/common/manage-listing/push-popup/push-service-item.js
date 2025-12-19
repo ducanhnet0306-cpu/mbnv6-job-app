@@ -46,7 +46,7 @@ const PushServiceItemWrapper = styled(FlexColumn)`
 `;
 
 const PushServiceInfoWrapper = styled(FlexRow)`
-  gap: 16px;
+  gap: 8px;
   justify-content: space-between;
   align-items: flex-start;
 
@@ -133,9 +133,9 @@ const InfoWrapper = styled(FlexColumn)`
 
   .des {
     color: #808089;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 18px;
-    white-space: nowrap;
+    width: 236px;
   }
 `;
 
@@ -147,18 +147,21 @@ const DescriptionMobile = styled.p`
 `;
 
 const PushServicePrice = styled.p`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   .price {
     font-size: 14px;
     line-height: 21px;
     text-align: end;
+    color: #000;
   }
 
   .sub-price {
-    font-size: 12px;
-    line-height: 18px;
+    font-size: 13px;
+    line-height: 20px;
     white-space: nowrap;
-    margin-top: 4px;
-    color: #808089;
+    color: #000;
   }
 
   ${props =>
@@ -171,8 +174,14 @@ const PushServicePrice = styled.p`
 
   ${device.down.md`
     margin-left: 34px;
+    flex-direction: row;
+    align-items: center;
     .price {
       text-align: unset;
+    }
+    .sub-price {
+      font-size: 12px;
+      line-height: 18px;
     }
   `}
 `;

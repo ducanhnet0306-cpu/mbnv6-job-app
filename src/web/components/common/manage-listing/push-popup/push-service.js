@@ -88,6 +88,7 @@ const PushService = ({
     setSelectedService(currentService);
     setSelectedCoupon(currentCoupon);
     setUpTimes(currentUptimes);
+    setQuantity(currentQuantity);
 
     // Recalculate nếu cần
     if (shouldRecalculate(currentService, currentUptimes, dataPushService)) {
@@ -101,8 +102,10 @@ const PushService = ({
 
       const isDaysChanged = calcCurrent.up_days !== currentDataCalc.up_days;
       setShowTooltipErrorTimer(isDaysChanged);
-      setDataCalcService(calcCurrent);
-      setQuantity(findService.max_up_days);
+      if (isDaysChanged) {
+        setQuantity(1);
+        setDataCalcService(calcCurrent);
+      }
     } else {
       setDataCalcService(currentDataCalc);
       setShowTooltipErrorTimer(false);
@@ -187,8 +190,6 @@ const PushService = ({
 
     let calculationFn;
     try {
-      // ⚠️ BETTER: Nên dùng predefined functions thay vì dynamic execution
-      // Xem phần Alternative bên dưới
       calculationFn = serviceItem.function_text
         ? new Function('return ' + serviceItem.function_text)()
         : null;
@@ -413,7 +414,8 @@ const PushService = ({
       selected_service: selectedService,
       selected_coupon: selectedCoupon,
       data_calc: dataCalcService,
-      quantity: quantity
+      quantity: quantity,
+      classified_id: classified?.id
     };
 
     localStorage.setItem('push-service', JSON.stringify(dataLocal));
