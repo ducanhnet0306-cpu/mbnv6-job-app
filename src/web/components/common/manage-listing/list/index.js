@@ -72,7 +72,7 @@ const ManageListingList = ({
 
   const openModalUpJob = async (classified_id, action) => {
     const resp = await manageServices.getClassifieds({
-      id: classified_id,
+      classified_id: classified_id,
       site_id: Constant.siteId
     });
     if (resp.success && resp.data?.length > 0) {

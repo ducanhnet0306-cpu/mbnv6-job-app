@@ -8,10 +8,11 @@ import {
 import Image from 'next/image';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
-import { Resources } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { useEffect } from 'react';
-import { getServiceName } from '@/utils/common';
 import { gaPurchase } from '@/utils/ga-checkout';
+import { manageServices } from '@/services';
+import queryString from 'query-string';
 
 const PaymentSuccess = ({ classified, categoryConfig }) => {
   const {
@@ -22,38 +23,71 @@ const PaymentSuccess = ({ classified, categoryConfig }) => {
   } = useAppContext();
 
   const router = useRouter();
-  const getItemFormLocal = JSON.parse(localStorage.getItem('event-purchase'));
 
   useEffect(() => {
-    if (getItemFormLocal) {
-      const items = [];
-      let index = 0;
+    if (!categoryConfig) return;
 
-      getItemFormLocal?.cart?.map(item => {
-        items.push({
-          item_id: item.service_id,
-          item_name: getServiceName(item.service_id),
-          coupon: getItemFormLocal?.coupon ?? '',
-          discount: item.discount ?? null,
-          index: index++,
-          item_category: 'Dịch vụ đăng tin',
-          price: item.amount ?? 0,
-          quantity: item.quantity ?? 0
+    const eventPurchase = getEventPurchaseData();
+    if (!eventPurchase) return;
+
+    let isMounted = true;
+
+    const processEventPurchase = async () => {
+      try {
+        const hash = parseHashParams(location.hash);
+
+        const paymentData = {
+          amount: eventPurchase.amount,
+          tran_code: hash?.tran_code || ''
+        };
+
+        // Fetch classified details
+        const resp = await manageServices.getClassifieds({
+          classified_id: classified?.id,
+          site_id: Constant.siteId
         });
-      });
 
-      gaPurchase(
-        'purchase',
-        categoryConfig,
-        self,
-        getItemFormLocal,
-        classified,
-        items,
-        getItemFormLocal.coupon
-      );
-      localStorage.removeItem('event-purchase');
+        // Check nếu component đã unmount
+        if (!isMounted) return;
+
+        // Process successful response
+        if (resp.success && resp.data?.length > 0) {
+          gaPurchase(
+            'purchase',
+            categoryConfig,
+            self,
+            paymentData,
+            resp.data[0],
+            eventPurchase.cart,
+            eventPurchase.coupon
+          );
+          localStorage.removeItem('event-purchase');
+        }
+      } catch (error) {
+        if (!isMounted) return;
+      }
+    };
+
+    processEventPurchase();
+
+    // Cleanup function
+    return () => {
+      isMounted = false;
+    };
+  }, [categoryConfig, classified?.id, location.hash]);
+
+  const getEventPurchaseData = () => {
+    try {
+      const data = localStorage.getItem('event-purchase');
+      return data ? JSON.parse(data) : null;
+    } catch (error) {
+      return null;
     }
-  }, [getItemFormLocal]);
+  };
+
+  const parseHashParams = locationHash => {
+    return queryString.parse(locationHash);
+  };
 
   return (
     <>

@@ -2,12 +2,14 @@ import { Constant } from '@/resources';
 import { couponServices } from '@/services';
 import { device } from '@/styles/break-points';
 import Image from 'next/image';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
 import css from 'styled-jsx/css';
 import { ModalLoader } from '../../loader';
 import { useAppContext } from '@/context';
 import { numberWithDots } from '@/utils/common';
+import { useOnClickOutside } from '@/hooks/use-click-outside';
+import CouponList from '../../coupon-list';
 
 const FlexRow = styled.div`
   display: flex;
@@ -22,7 +24,7 @@ const ExpandArea = styled(FlexColumn)`
   max-height: ${({ expand }) => (expand ? '600px' : '0')};
   opacity: ${({ expand }) => (expand ? 1 : 0)};
   transform: ${({ expand }) => (expand ? 'translateY(0)' : 'translateY(-8px)')};
-  overflow: hidden;
+  overflow: ${props => (props.isOverflow ? 'hidden' : 'unset')};
   transition:
     max-height 0.15s ease,
     opacity 0.2s ease,
@@ -59,7 +61,7 @@ const SchedulesItemWrapper = styled.div`
   overflow: hidden;
 
   ${device.down.md`
-    grid-template-columns: repeat(3, minmax(94px, auto));
+    grid-template-columns: repeat(3, minmax(90px, auto));
   `}
 `;
 
@@ -150,28 +152,35 @@ const InfoTitle = styled(FlexRow)`
 
   .title {
     color: #000;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
-    line-height: 18px;
+    line-height: 20px;
   }
   .quantity {
     color: #084ab9;
     font-size: 12px;
     font-weight: 600;
-    line-height: 18px;
+    line-height: 20px;
   }
 `;
 
 const InfoDes = styled.div`
   p {
-    font-size: 11px;
-    line-height: 17px;
+    font-size: 13px;
+    line-height: 20px;
     margin-left: 8px;
 
     strong {
       font-weight: 600 !important;
     }
   }
+
+  ${device.down.lg`
+    p {
+      font-size: 12px;
+      line-height: 18px;
+    }
+  `}
 `;
 
 const CountDays = styled(FlexRow)`
@@ -214,11 +223,41 @@ export const RenderExpand = ({
       common: { isMobile }
     }
   } = useAppContext();
+  const tooltipRef = useRef();
 
   const [tooltipGolden, setTooltipGolden] = useState({
-    value: true,
+    value: false,
     id: isMobile ? 15 : 16
   });
+
+  useOnClickOutside(tooltipRef, () => {
+    if (tooltipGolden.value) {
+      setTooltipGolden({ ...tooltipGolden, value: false });
+      sessionStorage.setItem('is_show_tooltip_golden', true);
+    }
+  });
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setTooltipGolden({ ...tooltipGolden, value: false });
+      sessionStorage.setItem('is_show_tooltip_golden', true);
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (selectedService?.service_code == PUSH_TIME) {
+      const isShowTooltipOnce = sessionStorage.getItem(
+        'is_show_tooltip_golden'
+      );
+      if (!isShowTooltipOnce) {
+        setTooltipGolden({ ...tooltipGolden, value: true });
+      } else {
+        setTooltipGolden({ ...tooltipGolden, value: false });
+      }
+    }
+  }, [selectedService]);
 
   const priceGoldenPerHour = useMemo(
     () => data?.options?.[1]?.service_prices?.[0]?.amount || 0,
@@ -285,8 +324,9 @@ export const RenderExpand = ({
       return '/icons/24/plus.svg';
     }
   };
+
   return (
-    <ExpandArea expand={expand}>
+    <ExpandArea expand={expand} isOverflow={item?.service_code == PUSH_TIME}>
       <SelectPushDays>
         <span>Chọn số ngày đẩy tin:</span>
         <CountDays>
@@ -347,34 +387,38 @@ export const RenderExpand = ({
             })}
           </SchedulesItemWrapper>
 
-          {tooltipGolden?.value && !showTooltipErrorTimer && (
-            <ToolTipContent
-              content={
-                <>
-                  <ToolTip size="12px" color="#FFF">
-                    <b>Giờ vàng</b>: khung giờ có lượng truy cập và xem tin cao
-                    nhất trong ngày
-                  </ToolTip>
-                  <span className="tooltip-price">
-                    {numberWithDots(priceGoldenPerHour)}đ/ lượt
-                  </span>
-                </>
-              }
-              onClose={e => {
-                e.stopPropagation();
-                e.preventDefault();
-                setTooltipGolden({
-                  value: false,
-                  id: 0
-                });
-              }}
-              style={
-                isMobile
-                  ? { top: '92px', right: '8px', width: '269px' }
-                  : { top: '92px', right: '128px', width: '269px' }
-              }
-            />
-          )}
+          {tooltipGolden?.value &&
+            !showTooltipErrorTimer &&
+            selectedService?.service_code == PUSH_TIME && (
+              <ToolTipContent
+                content={
+                  <>
+                    <ToolTip size="12px" color="#FFF">
+                      <b>Giờ vàng</b>: khung giờ có lượng truy cập và xem tin
+                      cao nhất trong ngày
+                    </ToolTip>
+                    <span className="tooltip-price">
+                      {numberWithDots(priceGoldenPerHour)}đ/ lượt
+                    </span>
+                  </>
+                }
+                onClose={e => {
+                  e.stopPropagation();
+                  e.preventDefault();
+                  setTooltipGolden({
+                    value: false,
+                    id: 0
+                  });
+                  sessionStorage.setItem('is_show_tooltip_golden', true);
+                }}
+                tooltipRef={tooltipRef}
+                style={
+                  isMobile
+                    ? { top: '92px', right: '8px', width: '269px' }
+                    : { top: '92px', right: '128px', width: '269px' }
+                }
+              />
+            )}
 
           <LoadMoreButton onClick={onLoadMore} expand={showMore}>
             <span>{showMore ? 'Thu gọn' : 'Xem thêm'}</span>
@@ -423,126 +467,6 @@ export const RenderExpand = ({
     </ExpandArea>
   );
 };
-
-const EmptyCoupon = styled.div`
-  padding: 26px 18px;
-  display: flex;
-  justify-content: center;
-
-  > .content {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    align-items: center;
-    width: 312px;
-
-    .image {
-      position: relative;
-      width: 207px;
-      height: 207px;
-    }
-
-    > p {
-      font-size: 14px;
-      line-height: 21px;
-      text-align: center;
-      color: #000;
-    }
-  }
-`;
-
-const CouponWrapper = styled.div`
-  display: flex;
-  align-items: stretch;
-  border: 1px solid #ff9f41;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 1px 4px 0 rgba(0, 83, 125, 0.12);
-  cursor: pointer;
-  user-select: none;
-`;
-
-const LeftTag = styled.div`
-  background: #ff9f41;
-  color: white;
-  padding: 16px;
-  width: 110px;
-  min-width: 110px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  /* Hiệu ứng “răng cưa” bên phải */
-  position: relative;
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 6px;
-    right: -10px;
-    width: 14px;
-    height: 100%;
-
-    background: linear-gradient(
-      to bottom,
-      #fff 0px,
-      #fff 10px,
-      transparent 10px,
-      transparent 20px
-    );
-
-    background-size: 5px 20px;
-    background-repeat: repeat-y;
-  }
-`;
-
-const CouponTitle = styled.p`
-  color: #fff;
-  font-size: 13px;
-  line-height: 20px;
-`;
-
-const CouponCode = styled.p`
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 22px;
-`;
-
-const RightTag = styled.div`
-  display: flex;
-  flex-direction: column;
-  padding: 16px;
-  width: 100%;
-`;
-
-const DiscountWrapper = styled(FlexRow)`
-  gap: 16px;
-  justify-content: space-between;
-  align-items: flex-start;
-`;
-
-const Expired = styled.p`
-  color: #808089;
-  font-size: 12px;
-  line-height: 18px;
-`;
-
-const Description = styled.p`
-  color: #393540;
-  font-size: 12px;
-  line-height: 18px;
-  margin-top: 6px;
-`;
-
-const Discount = styled.p`
-  color: #232027;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 22px;
-`;
 
 const BodyCouponWrapper = styled(FlexColumn)`
   gap: 16px;
@@ -596,9 +520,15 @@ export const BodyCoupon = ({
 
   const getActiveCheckbox = coupon => {
     if (coupon?.id == currentCoupon?.id) {
-      return '/icons/form/radio-orange-check.svg';
+      return '/icons/form/tick-green.svg';
     } else {
       return '/icons/form/radio-uncheck.svg';
+    }
+  };
+
+  const onSelectCoupon = coupon => {
+    if (!coupon.is_disabled) {
+      setCurrentCoupon(coupon);
     }
   };
 
@@ -610,53 +540,12 @@ export const BodyCoupon = ({
     );
 
   return (
-    <>
-      {coupons?.length > 0 && !loading ? (
-        <BodyCouponWrapper>
-          {coupons?.map(coupon => (
-            <CouponWrapper
-              onClick={() => setCurrentCoupon(coupon)}
-              key={coupon.id}
-            >
-              <LeftTag>
-                <CouponTitle>Mã thưởng</CouponTitle>
-                <CouponCode>{coupon?.code}</CouponCode>
-              </LeftTag>
-              <RightTag>
-                <DiscountWrapper>
-                  <Discount>Giảm {coupon?.amount_display}</Discount>
-                  <Image
-                    src={getActiveCheckbox(coupon)}
-                    width={24}
-                    height={24}
-                    alt=""
-                    quality={100}
-                    className="checkbox"
-                  />
-                </DiscountWrapper>
-                <Expired>Hạn sử dụng đến {coupon?.expired_display}</Expired>
-                <Description>{coupon?.description}</Description>
-              </RightTag>
-            </CouponWrapper>
-          ))}
-        </BodyCouponWrapper>
-      ) : (
-        <EmptyCoupon>
-          <div className="content">
-            <div className="image">
-              <Image
-                src="/images/buy-service/empty-coupon.png"
-                alt="empty coupon"
-                fill
-                priority={true}
-                quantity={100}
-              />
-            </div>
-            <p>Bạn chưa có mã giảm giá nào</p>
-          </div>
-        </EmptyCoupon>
-      )}
-    </>
+    <CouponList
+      coupons={coupons}
+      loading={loading}
+      onSelect={onSelectCoupon}
+      getActive={getActiveCheckbox}
+    />
   );
 };
 
@@ -670,7 +559,7 @@ const TooltipGolden = styled.div`
   border-radius: 8px;
   position: absolute;
   pointer-events: none;
-  z-index: 2;
+  z-index: 101;
   ${device.down.lg`
     right: 10px;
   `}
@@ -719,9 +608,15 @@ const TooltipGolden = styled.div`
   }
 `;
 
-export const ToolTipContent = ({ hasLock = true, content, onClose, style }) => {
+export const ToolTipContent = ({
+  hasLock = true,
+  content,
+  onClose,
+  style,
+  tooltipRef = null
+}) => {
   return (
-    <TooltipGolden style={style} hasLock={hasLock}>
+    <TooltipGolden style={style} hasLock={hasLock} ref={tooltipRef}>
       {hasLock && (
         <img
           className="tooltip-icon"

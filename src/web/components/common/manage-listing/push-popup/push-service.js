@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Popup, { PopupType } from '../../popup';
 import { useAppContext } from '@/context';
 import { schedules } from './schedules';
@@ -13,9 +13,14 @@ import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import { useRouter } from 'next/router';
 import BodyPushService from './body-push-service';
 import FooterPushService from './footer-push-service';
+import { toast } from 'react-toastify';
 
 const PUSH_NOW = 'UPJOB_NOW';
 const PUSH_GOLDEN_HOUR = 'UPJOB_GOLDEN';
+const PUSH_ID = {
+  NORMAL: 8002,
+  GOLDEN: 8004
+};
 
 const PushService = ({
   open,
@@ -23,7 +28,9 @@ const PushService = ({
   classified,
   categoryConfig,
   updateDataTracking,
-  setIsBuySucceed
+  setIsBuySucceed,
+  setWarningJobType,
+  fetchAfterAction
 }) => {
   const [dataPushService, setDataPushService] = useState({});
   const [selectedService, setSelectedService] = useState({});
@@ -37,6 +44,7 @@ const PushService = ({
   const [dataPayment, setDataPayment] = useState({});
   const [showTooltipError, setShowTooltipError] = useState(false);
   const [showTooltipErrorTimer, setShowTooltipErrorTimer] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const {
     state: {
@@ -46,63 +54,61 @@ const PushService = ({
   } = useAppContext();
   const router = useRouter();
 
+  // Xử lý case Nạp tiền thành công -> Back lại tiếp tục mua đẩy tin
+  // Get data user đã chọn trước khi nạp tiền trong localStorage
+  // So sánh data trong localStorage vs data hiện tại
   useEffect(() => {
-    if (Object.keys(dataPushService || {}).length > 0) {
-      const dataLocal = JSON.parse(localStorage.getItem('push-service'));
-      if (dataLocal) {
-        const currentService = dataLocal?.selected_service;
-        const currentCoupon = dataLocal?.selected_coupon;
-        const currentUptimes = dataLocal?.up_times;
-        const currentDataCalc = dataLocal?.data_calc;
-        const currentQuantity = dataLocal?.quantity;
+    if (!dataPushService || Object.keys(dataPushService).length === 0) return;
 
-        const findService = dataPushService?.options.find(
-          o => o.service_code == currentService?.service_code
-        );
+    const dataLocal = getStoredPushData();
+    if (!dataLocal) return;
 
-        if (findService?.error_message != currentService?.error_message) {
-          setSelectedService({});
-          setSelectedCoupon({});
-          setUpTimes({});
-        } else {
-          setSelectedService(currentService);
-          setSelectedCoupon(currentCoupon);
-          setUpTimes(currentUptimes);
-        }
+    const {
+      selected_service: currentService,
+      selected_coupon: currentCoupon,
+      up_times: currentUptimes,
+      data_calc: currentDataCalc,
+      quantity: currentQuantity
+    } = dataLocal;
 
-        // Tính toán lại xem khung giờ đẩy có thay đổi hay không
-        if (findService?.is_golden != currentService.is_golden) {
-          setShowTooltipError(true);
-          return;
-        } else {
-          setShowTooltipError(false);
-        }
+    // Tìm service hiện tại trong options
+    const findService = dataPushService?.options?.find(
+      o => o.service_code === currentService?.service_code
+    );
 
-        if (
-          Object.keys(currentService).length > 0 &&
-          currentUptimes.length > 0 &&
-          currentService.service_code != PUSH_NOW &&
-          Object.keys(dataPushService).length > 0
-        ) {
-          const calcCurrent = calcService(
-            currentUptimes,
-            currentQuantity,
-            dataPushService.service_end,
-            currentService,
-            currentService.service_code == PUSH_GOLDEN_HOUR
-          );
-          setDataCalcService(calcCurrent);
-
-          if (calcCurrent.up_days != currentDataCalc.up_days) {
-            setShowTooltipErrorTimer(true);
-            return;
-          } else {
-            setShowTooltipErrorTimer(false);
-          }
-        } else {
-          setDataCalcService(currentDataCalc);
-        }
+    // Nếu ngày hết hạn < 1 ngày
+    if (isServiceChanged(findService, currentService)) {
+      setShowTooltipError(true);
+      if (findService?.error_message !== currentService?.error_message) {
+        resetInfoService();
       }
+      return;
+    }
+
+    setSelectedService(currentService);
+    setSelectedCoupon(currentCoupon);
+    setUpTimes(currentUptimes);
+    setQuantity(currentQuantity);
+
+    // Recalculate nếu cần
+    if (shouldRecalculate(currentService, currentUptimes, dataPushService)) {
+      const calcCurrent = calcService(
+        currentUptimes,
+        currentQuantity,
+        dataPushService.service_end,
+        currentService,
+        currentService.service_code === PUSH_GOLDEN_HOUR
+      );
+
+      const isDaysChanged = calcCurrent.up_days !== currentDataCalc.up_days;
+      setShowTooltipErrorTimer(isDaysChanged);
+      if (isDaysChanged) {
+        setQuantity(1);
+        setDataCalcService(calcCurrent);
+      }
+    } else {
+      setDataCalcService(currentDataCalc);
+      setShowTooltipErrorTimer(false);
     }
   }, [dataPushService]);
 
@@ -123,12 +129,7 @@ const PushService = ({
       return;
     }
 
-    if (
-      Object.keys(selectedService).length > 0 &&
-      upTimes.length > 0 &&
-      selectedService.service_code != PUSH_NOW &&
-      Object.keys(dataPushService).length > 0
-    ) {
+    if (shouldRecalculate(selectedService, upTimes, dataPushService)) {
       const calc = calcService(
         upTimes,
         quantity,
@@ -146,82 +147,135 @@ const PushService = ({
     trackingUpJob();
   }, []);
 
-  const calcService = (upTimes, quantity, service_end, item, isGoldenHour) => {
-    const getValue = item.function_text
-      ? new Function('return ' + item.function_text)()
-      : null;
+  const isServiceChanged = (findService, currentService) => {
+    if (!findService || !currentService) return false;
+    return (
+      findService.error_message !== currentService.error_message ||
+      findService.is_golden !== currentService.is_golden
+    );
+  };
 
-    // Tách khung giờ vàng và khung giờ thường
-    let upTimesNormal = [];
-    let upTimesGold = [];
+  const shouldRecalculate = (
+    currentService,
+    currentUptimes,
+    dataPushService
+  ) => {
+    return (
+      Object.keys(currentService).length > 0 &&
+      currentUptimes.length > 0 &&
+      currentService.service_code !== PUSH_NOW &&
+      Object.keys(dataPushService).length > 0
+    );
+  };
 
-    for (const time of upTimes) {
-      if (item.up_golden.includes(time)) {
-        upTimesGold.push(time);
-      } else {
-        upTimesNormal.push(time);
-      }
+  const getStoredPushData = () => {
+    try {
+      const dataLocal = localStorage.getItem('push-service');
+      return dataLocal ? JSON.parse(dataLocal) : null;
+    } catch (error) {
+      return null;
+    }
+  };
+
+  const calcService = (
+    upTimes,
+    quantity,
+    service_end,
+    serviceItem,
+    isGoldenHour
+  ) => {
+    if (!upTimes?.length || !quantity || !serviceItem) {
+      return null;
     }
 
-    // Lấy quantity khung giờ thường
-    const quantityNormal = timesForQuantity(
-      upTimesNormal,
-      quantity,
-      new Date(service_end)
+    let calculationFn;
+    try {
+      calculationFn = serviceItem.function_text
+        ? new Function('return ' + serviceItem.function_text)()
+        : null;
+    } catch (error) {
+      return null;
+    }
+
+    if (!calculationFn) {
+      return null;
+    }
+
+    // Tách khung giờ vàng và thường
+    const { normal: normalTimeSlots, golden: goldenTimeSlots } =
+      separateTimeSlots(upTimes, serviceItem.up_golden || []);
+
+    // Lấy pricing cho từng loại
+    const normalPrices = getServicePricesByType(
+      serviceItem.service_prices,
+      PUSH_ID.NORMAL
+    );
+    const goldenPrices = getServicePricesByType(
+      serviceItem.service_prices,
+      PUSH_ID.GOLDEN
     );
 
-    // Lấy quantity khung giờ vàng
-    const quantityGold = timesForQuantity(
-      upTimesGold,
-      quantity,
-      new Date(service_end)
+    // Tính toán cho từng loại
+    const normalCalc = calcInfoByQuantity(
+      normalTimeSlots.length * quantity,
+      normalPrices
+    );
+    const goldenCalc = calcInfoByQuantity(
+      goldenTimeSlots.length * quantity,
+      goldenPrices
     );
 
-    // Lấy service_prices khung giờ thường
-    const servicePricesNormal = item.service_prices.filter(
-      i => i.service_id == 8002
-    );
+    // Parse service end date
+    const serviceEndDate = new Date(service_end);
+    if (isNaN(serviceEndDate.getTime())) {
+      return null;
+    }
 
-    // Lấy service_prices khung giờ vàng
-    const servicePricesGold = item.service_prices.filter(
-      i => i.service_id == 8004
-    );
+    // Execute calculation based on hour type
+    try {
+      if (isGoldenHour) {
+        return calculationFn(
+          goldenTimeSlots,
+          quantity,
+          serviceEndDate,
+          goldenCalc.amount,
+          goldenCalc.discount
+        );
+      }
 
-    const { amount, discount } = calcInfoByQuantity(
-      quantityNormal,
-      servicePricesNormal
-    );
-    const { amount: amountGold, discount: discountGold } = calcInfoByQuantity(
-      quantityGold,
-      servicePricesGold
-    );
-
-    let data = {};
-
-    if (isGoldenHour) {
-      data = getValue(
-        upTimesGold,
-        quantity,
-        new Date(service_end),
-        amountGold,
-        discountGold
-      );
-    } else {
-      data = getValue(
+      return calculationFn(
         upTimes,
         quantity,
-        new Date(service_end),
-        amount,
-        amountGold,
-        discount,
-        discountGold
+        serviceEndDate,
+        normalCalc.amount,
+        goldenCalc.amount,
+        normalCalc.discount,
+        goldenCalc.discount
       );
+    } catch (error) {
+      return null;
     }
-    return data;
+  };
+
+  const separateTimeSlots = (upTimes, goldenHours) => {
+    return upTimes.reduce(
+      (acc, time) => {
+        if (goldenHours.includes(time)) {
+          acc.golden.push(time);
+        } else {
+          acc.normal.push(time);
+        }
+        return acc;
+      },
+      { normal: [], golden: [] }
+    );
+  };
+
+  const getServicePricesByType = (servicePrices, serviceId) => {
+    return servicePrices.filter(price => price.service_id === serviceId);
   };
 
   /**
-   *
    * @param {*} quantity
    * @returns lấy amount, discount với khoản thuộc số lần thuộc service_prices
    */
@@ -235,67 +289,23 @@ const PushService = ({
     };
   };
 
-  /**
-   *
-   * @param {*} upTimes
-   * @param {*} countQuantity
-   * @param {*} dateServiceEnd
-   * @returns
-   * dựa trên function_text
-   */
-  const timesForQuantity = (upTimes, countQuantity, dateServiceEnd) => {
-    var quantity = 0;
-    var currentDate = new Date();
-    var hasStarted = false;
-
-    upTimes = upTimes.sort((a, b) => a - b);
-
-    if (currentDate > dateServiceEnd) {
-      return 0;
-    }
-
-    for (var dayIndex = 0; dayIndex < countQuantity; dayIndex++) {
-      var currentDay = new Date(
-        new Date(new Date().setHours(0, 0, 0, 0)).setDate(
-          new Date(new Date().setHours(0, 0, 0, 0)).getDate() +
-            parseInt(dayIndex)
-        )
-      );
-
-      for (var timeIndex = 0; timeIndex < upTimes.length; timeIndex++) {
-        var scheduledTime = new Date(
-          new Date(currentDay.setHours(0, 0, 0, 0)).setHours(
-            currentDay.getHours() + upTimes[timeIndex]
-          )
-        );
-
-        if (scheduledTime > dateServiceEnd) {
-          break;
-        }
-
-        if (scheduledTime > currentDate) {
-          quantity += 1;
-        } else if (!hasStarted) {
-          if (countQuantity === 1) {
-            hasStarted = true;
-            countQuantity += 1;
-          }
-        }
-      }
-    }
-
-    return quantity;
-  };
-
+  // Function lấy danh sách dịch vụ đẩy tin
   const getUpSetting = async id => {
+    setLoading(true);
     const resp = await manageServices.getJobUpSetting({ id });
 
-    if (resp.success) {
-      setDataPushService(resp.data);
+    if (resp?.success) {
+      setDataPushService(resp?.data);
+      setSelectedService(resp?.data?.options[0]);
+      if (resp?.data?.message) {
+        onClose();
+        toast.error(resp?.data?.message);
+      }
     }
+    setLoading(false);
   };
 
-  const trackingUpJob = item => {
+  const trackingUpJob = () => {
     const catConfig = categoryConfig || {};
 
     dataLayer.push({
@@ -316,19 +326,16 @@ const PushService = ({
     if (!item.error_message) {
       if (item.service_code != selectedService.service_code) {
         setSelectedService(item);
+        setSelectedCoupon({});
+        setShowTooltipError(false);
+        setShowTooltipErrorTimer(false);
+        setQuantity(1);
         if (item.service_code == PUSH_GOLDEN_HOUR) {
           setUpTimes(item.up_golden);
         } else {
           setUpTimes([]);
         }
-      } else {
-        setSelectedService({});
-        setUpTimes([]);
       }
-      setSelectedCoupon({});
-      setShowTooltipError(false);
-      setShowTooltipErrorTimer(false);
-      setQuantity(1);
     }
   };
 
@@ -354,17 +361,20 @@ const PushService = ({
     if (type == 'minus') {
       if (quantity > 1) {
         setQuantity(quantity - 1);
+        return;
       }
     }
 
     if (type == 'plus') {
       if (quantity < item.max_up_days) {
         setQuantity(quantity + 1);
+        return;
       }
     }
 
     if (type == 'input') {
       setQuantity(+newQuantity);
+      return;
     }
   };
 
@@ -404,7 +414,8 @@ const PushService = ({
       selected_service: selectedService,
       selected_coupon: selectedCoupon,
       data_calc: dataCalcService,
-      quantity: quantity
+      quantity: quantity,
+      classified_id: classified?.id
     };
 
     localStorage.setItem('push-service', JSON.stringify(dataLocal));
@@ -412,10 +423,20 @@ const PushService = ({
     redirectToMBN(url, true, false);
   };
 
+  const resetInfoService = useCallback(() => {
+    setSelectedService(dataPushService?.options?.[0] || {});
+    setSelectedCoupon({});
+  }, [dataPushService]);
+
+  // Nếu có message -> Tin đăng hết hạn -> Không hiển thị gì hết
+  if (dataPushService?.message) {
+    return <></>;
+  }
+
   return (
     <>
       <Popup
-        open={open}
+        open={open && !dataPushService?.message && !loading}
         onClose={() => {
           onClose();
           localStorage.removeItem('push-service');
@@ -445,6 +466,7 @@ const PushService = ({
             showTooltipErrorTimer={showTooltipErrorTimer}
             setShowTooltipErrorTimer={setShowTooltipErrorTimer}
             selectedService={selectedService}
+            setWarningJobType={setWarningJobType}
           />
         }
         footerStyle={{
@@ -454,19 +476,31 @@ const PushService = ({
         footer={
           <FooterPushService
             data={dataPushService}
+            setData={setDataPushService}
             selectedService={selectedService}
             selectedCoupon={selectedCoupon}
             setSelectedCoupon={setSelectedCoupon}
             setOpenCoupon={setOpenCoupon}
             dataCalcService={dataCalcService}
+            setDataCalcService={setDataCalcService}
             upTimes={upTimes}
             classified={classified}
             categoryConfig={categoryConfig}
             updateDataTracking={updateDataTracking}
-            onClose={onClose}
+            onClose={() => {
+              onClose();
+              localStorage.removeItem('push-service');
+            }}
             setIsBuySucceed={setIsBuySucceed}
             setIsNotEnoughMoney={setIsNotEnoughMoney}
             setDataPayment={setDataPayment}
+            setShowTooltipError={setShowTooltipError}
+            setShowTooltipErrorTimer={setShowTooltipErrorTimer}
+            resetInfoService={resetInfoService}
+            calcService={calcService}
+            quantity={quantity}
+            setQuantity={setQuantity}
+            fetchAfterAction={fetchAfterAction}
           />
         }
       />

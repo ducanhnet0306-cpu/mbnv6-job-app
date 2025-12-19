@@ -469,8 +469,6 @@ const RenderExpand = ({
   const ref = useRef();
   const router = useRouter();
 
-  const [showBadge, setShowBadge] = useState(true);
-
   useOnClickOutside(ref, () => {
     if (expand) {
       setExpand(false);
@@ -523,7 +521,6 @@ const RenderExpand = ({
 
       case Constant.manage_listing.keyCode.upHistory:
         setActiveHistory(true);
-        setShowBadge(false);
         break;
 
       case Constant.manage_listing.keyCode.service:
@@ -577,8 +574,7 @@ const RenderExpand = ({
                   />
                 )}
               {b.code == Constant.manage_listing.keyCode.upHistory &&
-                dataHistoryPush?.waiting?.length > 0 &&
-                showBadge && (
+                dataHistoryPush?.waiting?.length > 0 && (
                   <BadgeCount>{dataHistoryPush?.waiting?.length}</BadgeCount>
                 )}
             </MenuItemManageButton>
@@ -674,8 +670,6 @@ const RenderExpandMobile = ({
   const ref = useRef();
   const router = useRouter();
 
-  const [showBadge, setShowBadge] = useState(true);
-
   useEffect(() => {
     bodyOverflow(expand);
     return () => bodyOverflow(false);
@@ -727,7 +721,6 @@ const RenderExpandMobile = ({
 
       case Constant.manage_listing.keyCode.upHistory:
         setActiveHistory(true);
-        setShowBadge(false);
         break;
 
       case Constant.manage_listing.keyCode.service:
@@ -789,8 +782,7 @@ const RenderExpandMobile = ({
                 )}
 
               {item.code == Constant.manage_listing.keyCode.upHistory &&
-                dataHistoryPush?.waiting?.length > 0 &&
-                showBadge && (
+                dataHistoryPush?.waiting?.length > 0 && (
                   <BadgeCount>{dataHistoryPush?.waiting?.length}</BadgeCount>
                 )}
             </MenuItemMobile>
@@ -829,6 +821,8 @@ const ButtonClassifiedExpand = ({
   useEffect(() => {
     if (expand) {
       getHistoryData();
+    } else {
+      setDataHistoryPush({});
     }
   }, [expand]);
 
@@ -1109,6 +1103,7 @@ export const PopupSucceed = ({ open, setOpen, setActiveHistory }) => {
         type={PopupType.center}
         width="360px"
         height="309px"
+        zIndex={8005}
         body={
           <BodySucceedWrapper>
             <BodySucceedHeaderWrapper>
@@ -1143,6 +1138,7 @@ const BodyHistoryWrapper = styled.div`
   flex-direction: column;
   padding: 16px 32px;
   gap: 16px;
+  height: 100%;
 
   ${device.down.md`
     padding: 16px;
@@ -1245,10 +1241,10 @@ export const PopupHistory = ({
 
   //--------------------Functions---------------------
   const handleTabs = tab => {
-    if (tab === 'waiting_push') {
-      setActiveTab('waiting_push');
-    } else if (tab === 'pushed') {
-      setActiveTab('pushed');
+    if (tab === 'waiting') {
+      setActiveTab('waiting');
+    } else if (tab === 'completed') {
+      setActiveTab('completed');
     }
   };
 
@@ -1261,7 +1257,7 @@ export const PopupHistory = ({
   };
 
   const onClosePopup = () => {
-    setActiveTab('waiting_push');
+    setActiveTab('waiting');
     setOpen(false);
   };
 
@@ -1283,8 +1279,8 @@ export const PopupHistory = ({
         <BodyHistoryWrapper>
           <BodyHistoryTabs>
             <div
-              className={`header ${activeTab === 'waiting_push' && 'active'}`}
-              onClick={() => handleTabs('waiting_push')}
+              className={`header ${activeTab === 'waiting' && 'active'}`}
+              onClick={() => handleTabs('waiting')}
             >
               <span>Lịch chờ đẩy</span>
               {data?.waiting?.length > 0 && (
@@ -1292,8 +1288,8 @@ export const PopupHistory = ({
               )}
             </div>
             <div
-              className={`header ${activeTab === 'pushed' && 'active'}`}
-              onClick={() => handleTabs('pushed')}
+              className={`header ${activeTab === 'completed' && 'active'}`}
+              onClick={() => handleTabs('completed')}
             >
               <span>Lịch đã đẩy</span>
               {data?.completed?.length > 0 && (
@@ -1303,76 +1299,37 @@ export const PopupHistory = ({
           </BodyHistoryTabs>
 
           <BodyHistoryContentWrapper>
-            {activeTab === 'waiting_push' ? (
-              <>
-                {data?.waiting?.length > 0 ? (
-                  <Table rows={data.waiting} columns={columnsWaitingPush} />
-                ) : (
-                  <NotfoundWrapper>
-                    <img
-                      src="/images/buy-service/empty-cart.png"
-                      alt=""
-                      width={240}
-                      height={240}
-                    />
-                    <span className="content_error">
-                      Tin chưa có lịch đẩy nào. <br />
-                      Đẩy tin để tin của bạn được tiếp cận nhiều người xem hơn
-                    </span>
-
-                    <div
-                      className="btn"
-                      onClick={() => {
-                        setOpen(false);
-                        setOpenPushService(true);
-                      }}
-                    >
-                      <img
-                        src="/icons/icon-refresh.svg"
-                        alt=""
-                        width={20}
-                        height={20}
-                      />
-                      <span>Mua đẩy tin</span>
-                    </div>
-                  </NotfoundWrapper>
-                )}
-              </>
+            {data[activeTab]?.length > 0 ? (
+              <Table rows={data[activeTab]} columns={columnsWaitingPush} />
             ) : (
-              <>
-                {data?.completed?.length > 0 ? (
-                  <Table rows={data.completed} columns={columnsCompletedPush} />
-                ) : (
-                  <NotfoundWrapper>
-                    <img
-                      src="/images/buy-service/empty-cart.png"
-                      alt=""
-                      width={240}
-                      height={240}
-                    />
-                    <span className="content_error">
-                      Tin chưa có lịch đẩy nào. <br />
-                      Đẩy tin để tin của bạn được tiếp cận nhiều người xem hơn
-                    </span>
+              <NotfoundWrapper>
+                <img
+                  src="/images/buy-service/empty-cart.png"
+                  alt=""
+                  width={240}
+                  height={240}
+                />
+                <span className="content_error">
+                  Tin chưa có lịch đẩy nào. <br />
+                  Đẩy tin để tin của bạn được tiếp cận nhiều người xem hơn
+                </span>
 
-                    <div
-                      className="btn"
-                      onClick={() => {
-                        setOpen(false);
-                        setOpenPushService(true);
-                      }}
-                    >
-                      <img
-                        src="/icons/icon-refresh.svg"
-                        alt=""
-                        width={20}
-                        height={20}
-                      />
-                      <span>Mua đẩy tin</span>
-                    </div>
-                  </NotfoundWrapper>
-                )}
-              </>
+                <div
+                  className="btn"
+                  onClick={() => {
+                    setOpen(false);
+                    setOpenPushService(true);
+                  }}
+                >
+                  <img
+                    src="/icons/icon-refresh.svg"
+                    alt=""
+                    width={20}
+                    height={20}
+                  />
+                  <span>Mua đẩy tin</span>
+                </div>
+              </NotfoundWrapper>
             )}
           </BodyHistoryContentWrapper>
         </BodyHistoryWrapper>

@@ -54,7 +54,7 @@ const ManageListingListPC = ({
 }) => {
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [dataTracking, setDataTracking] = useState({});
-  const [activeTab, setActiveTab] = useState('waiting_push');
+  const [activeTab, setActiveTab] = useState('waiting');
   const [dataHistoryPush, setDataHistoryPush] = useState({});
 
   useEffect(() => {
@@ -199,6 +199,8 @@ const ManageListingListPC = ({
           categoryConfig={categoryConfig}
           updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
+          setWarningJobType={setWarningJobType}
+          fetchAfterAction={fetchAfterAction}
         />
       )}
 

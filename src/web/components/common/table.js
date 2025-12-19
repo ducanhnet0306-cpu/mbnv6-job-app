@@ -8,7 +8,7 @@ export const CellTypes = {
   Date: 'date'
 };
 
-const TableCell = styled.td`
+const TableCell = styled.div`
   width: 100%;
   display: flex;
   align-items: ${props => props.align};
@@ -20,11 +20,11 @@ const TableCell = styled.td`
   font-size: 13px;
   line-height: 19.5px;
 
-  :last-child {
+  &:last-child {
     border-right: none;
   }
 
-  :first-child {
+  &:first-child {
     border-left: none;
   }
 
@@ -57,7 +57,7 @@ const RenderRows = ({ columns, rows }) => {
     <>
       {rows &&
         rows.map((row, index) => (
-          <tr className="table_value" key={row.id ? row.id : index}>
+          <div className="table_value" key={row.id ? row.id : index}>
             {columns.map(column => {
               let value = row[column.id];
               if (index < rows.length) {
@@ -87,29 +87,34 @@ const RenderRows = ({ columns, rows }) => {
                 </TableCell>
               );
             })}
-          </tr>
+          </div>
         ))}
     </>
   );
 };
 
-const TableWrapper = styled.table`
+const TableWrapper = styled.div`
   width: 100%;
-  border-collapse: separate;
+  border-collapse: collapse;
   border-spacing: 0;
   border-radius: 8px;
-  overflow: hidden;
+  display: table-row;
+  max-height: 360px;
   border: 1px solid #ecedef;
 
-  thead {
+  .head {
     display: flex;
   }
 
-  tbody {
+  .body {
     .table_value {
       display: flex;
     }
   }
+
+  ${device.down.lg`
+    max-height: 450px;
+  `}
 `;
 
 const Notify = styled.span`
@@ -122,14 +127,14 @@ const Notify = styled.span`
 const Table = ({ columns, rows }) => {
   return (
     <>
-      <TableWrapper>
-        <thead>
+      <TableWrapper className="mb-scroll-y">
+        <div className="head">
           <RenderColumns columns={columns} />
-        </thead>
+        </div>
 
-        <tbody>
+        <div className="body">
           <RenderRows columns={columns} rows={rows} />
-        </tbody>
+        </div>
       </TableWrapper>
       <Notify>* Lịch sử chỉ ghi nhận 30 ngày gần nhất</Notify>
     </>
