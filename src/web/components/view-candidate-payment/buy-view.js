@@ -486,6 +486,7 @@ export const BuyViewModal = ({
     }
 
     setQuantity(value);
+    setSelectedCoupon({});
   };
 
   const calculatePrice = quantity => {
@@ -799,6 +800,7 @@ export const BuyViewModal = ({
             setOpenCoupon(false);
             setCoupon({});
           }}
+          closeWhenClickOutside={false}
           scrollBody={true}
           noPadding={true}
           width="560px"
@@ -811,6 +813,7 @@ export const BuyViewModal = ({
               setCurrentCoupon={setCurrentCoupon}
               result={result}
               selectedCoupon={selectedCoupon}
+              quantity={quantity}
             />
           }
           footerStyle={{ borderTop: 'none', justifyContent: 'center' }}
