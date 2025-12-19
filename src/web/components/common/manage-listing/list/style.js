@@ -1,6 +1,5 @@
 import { Resources } from '@/resources';
 import {
-  RankInfo,
   bodyOverflow,
   formatDate,
   toastUnimplementFeature
@@ -21,17 +20,6 @@ import queryString from 'query-string';
 import Image from 'next/image';
 import { LineHR } from '@/components/layout/type/common/header/header-top/header-search/search-detail/style';
 import { classifiedServices } from '@/services';
-
-const keyCode = {
-  upFree: 'up_free_now',
-  upBuy: 'up_buy',
-  upHistory: 'up_history',
-  upNow: 'up_now',
-  hide: 'hide',
-  show: 'show',
-  edit: 'edit',
-  service: 'service'
-};
 
 const StatusWrapper = styled.div`
   display: flex;
@@ -295,25 +283,6 @@ const ButtonsClassified = ({
     } else {
       toast.error(resp.error.message);
     }
-  };
-
-  const trackingUpJob = item => {
-    const catConfig = categoryConfig || {};
-
-    dataLayer.push(
-      dataLayer.push({
-        event: 'push_posting',
-        button_name: item.label,
-        post_id: classified.id,
-        post_category: catConfig[classified.category_id]?.name || '',
-        post_category2: catConfig[classified.subcategory_id]?.name || '',
-        post_category3: classified.job_types
-          ? catConfig[classified.job_types[0]]?.name || ''
-          : '',
-        user_id: self?.id ?? null,
-        user_type: RankInfo[loyalty?.loyalty_id]?.title || ''
-      })
-    );
   };
 
   const isDeleteCateManage = () => {
@@ -1220,13 +1189,7 @@ const BodyHistoryContentWrapper = styled.div`
   width: 100%;
 `;
 
-const columnsWaitingPush = [
-  { id: 'up_time', label: 'Thời gian', align: 'left' },
-  { id: 'up_date', label: 'Ngày', align: 'left' },
-  { id: 'service_name', label: 'Loại dịch vụ', align: 'left' }
-];
-
-const columnsCompletedPush = [
+const columnsPush = [
   { id: 'up_time', label: 'Thời gian', align: 'left' },
   { id: 'up_date', label: 'Ngày', align: 'left' },
   { id: 'service_name', label: 'Loại dịch vụ', align: 'left' }
@@ -1286,7 +1249,8 @@ export const PopupHistory = ({
       onClose={onClosePopup}
       closeWhenClickOutside={false}
       scrollBody={true}
-      type={isMobile ? PopupType.pinBottom70Percent : PopupType.center}
+      type={isMobile ? PopupType.pinBottom : PopupType.center}
+      pinMarginTop="50px"
       height={!isMobile ? '540px' : '100%'}
       width="560px"
       headerConfig={{
@@ -1319,11 +1283,11 @@ export const PopupHistory = ({
 
           <BodyHistoryContentWrapper>
             {data[activeTab]?.length > 0 ? (
-              <Table rows={data[activeTab]} columns={columnsWaitingPush} />
+              <Table rows={data[activeTab]} columns={columnsPush} />
             ) : (
               <NotfoundWrapper>
                 <img
-                  src="/images/buy-service/empty-cart.png"
+                  src="/images/empty/empty-cart.png"
                   alt=""
                   width={240}
                   height={240}
@@ -1394,6 +1358,13 @@ const NotfoundWrapper = styled.div`
       line-height: 21px;
     }
   }
+
+  ${device.down.lg`
+    > img {
+      width: 200px;
+      height: 200px;
+    }
+  `}
 `;
 
 const LineGrey = styled.div`
