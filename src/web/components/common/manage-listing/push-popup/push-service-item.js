@@ -22,7 +22,9 @@ const PushServiceItemWrapper = styled(FlexColumn)`
   padding: 16px;
   border-radius: 8px;
   background: #fff;
-  box-shadow: 0 1px 4px 0 rgba(0, 83, 125, 0.12);
+  box-shadow:
+    0 0 2px 0 rgba(0, 83, 125, 0.08),
+    0 1px 4px 0 rgba(0, 83, 125, 0.14);
   cursor: pointer;
   user-select: none;
   position: relative;
@@ -191,8 +193,8 @@ const GoldenBadge = styled.div`
   position: absolute;
   background: linear-gradient(
     to bottom,
-    rgba(255, 181, 108, 1) 0%,
-    rgba(255, 181, 108, 0.2) 100%
+    #ffb56c 0%,
+    rgba(255, 181, 108, 0.4) 100%
   );
   width: 100%;
   height: 100%;

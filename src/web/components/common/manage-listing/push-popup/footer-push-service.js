@@ -231,7 +231,7 @@ const FooterPushService = ({
   };
 
   const onCheckBuyService = () => {
-    if (upTimes.length > 0) {
+    if (upTimes?.length > 0 || dataCalcService?.up_times?.length > 0) {
       onBuy();
     } else {
       toast.error('Vui lòng chọn khung giờ trước khi thanh toán.');
