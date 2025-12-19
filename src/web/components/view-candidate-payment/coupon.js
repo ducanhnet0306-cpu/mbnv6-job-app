@@ -24,7 +24,8 @@ const BodyCoupon = ({
   currentCoupon,
   setCurrentCoupon,
   result,
-  selectedCoupon
+  selectedCoupon,
+  quantity
 }) => {
   const [coupons, setCoupons] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -49,8 +50,9 @@ const BodyCoupon = ({
       site_id: Constant.siteId,
       category_id: Constant.posting_categories.category_id,
       subcategory_id: Constant.posting_categories.subcategory_id,
-      service_code: 'JOBRV',
-      amount: result?.totalPrice
+      service_code: 'JOB',
+      amount: result?.totalPrice,
+      service_quantity: quantity
     });
     if (resp.success) {
       setCoupons(resp.data || []);

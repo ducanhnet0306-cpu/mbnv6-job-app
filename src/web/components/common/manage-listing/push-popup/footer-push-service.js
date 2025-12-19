@@ -171,7 +171,7 @@ const FooterPushService = ({
     ];
 
     gaPurchase(
-      'UP',
+      'purchase',
       categoryConfig,
       self,
       payment,
