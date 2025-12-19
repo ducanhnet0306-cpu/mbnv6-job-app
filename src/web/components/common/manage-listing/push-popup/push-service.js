@@ -298,6 +298,7 @@ const PushService = ({
       setDataPushService(resp?.data);
       setSelectedService(resp?.data?.options[0]);
       if (resp?.data?.message) {
+        fetchAfterAction();
         onClose();
         toast.error(resp?.data?.message);
       }

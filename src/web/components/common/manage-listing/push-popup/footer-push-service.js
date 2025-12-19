@@ -273,8 +273,8 @@ const FooterPushService = ({
       if (respUpSetting?.data?.message) {
         setData(respUpSetting.data);
         toast.error(respUpSetting?.data?.message);
-        onClose();
         fetchAfterAction();
+        onClose();
         return;
       }
 
