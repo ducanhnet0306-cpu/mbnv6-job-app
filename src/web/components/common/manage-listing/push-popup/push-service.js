@@ -295,14 +295,20 @@ const PushService = ({
     const resp = await manageServices.getJobUpSetting({ id });
 
     if (resp?.success) {
-      setDataPushService(resp?.data);
-      setSelectedService(resp?.data?.options[0]);
       if (resp?.data?.message) {
+        fetchAfterAction();
         onClose();
         toast.error(resp?.data?.message);
+      } else {
+        setDataPushService(resp?.data);
+        setSelectedService(resp?.data?.options[0]);
       }
+      // Phần này phải set loading khi api success để chặn case api error sẽ không mở popup
+      setLoading(false);
+    } else {
+      toast.error(resp.error.message);
+      onClose();
     }
-    setLoading(false);
   };
 
   const trackingUpJob = () => {
