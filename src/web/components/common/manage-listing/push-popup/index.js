@@ -1,6 +1,4 @@
 import styled from 'styled-components';
-import PopupPushAuto from './push-auto';
-import PopupDescribe from './push-now';
 import { Button, ButtonVariant } from '../../form';
 
 const NotEnoughMoneyWrapper = styled.div`
@@ -51,5 +49,3 @@ export const NotEnoughMoney = ({ onClose, handleOtherPayment }) => {
     </NotEnoughMoneyWrapper>
   );
 };
-
-export { PopupPushAuto, PopupDescribe };

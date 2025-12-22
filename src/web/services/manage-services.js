@@ -35,7 +35,7 @@ export const manageServices = {
     privateApi(`/listing/v1/classifieds/${p.id}/job-up-history`),
   getJobUpSetting: p =>
     privateApi(
-      `/listing/v1/classifieds/${p.id}/job-up-settings`,
+      `/listing/v2/classifieds/${p.id}/job-up-settings`,
       method.post,
       p
     ),

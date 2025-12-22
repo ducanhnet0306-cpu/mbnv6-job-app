@@ -30,6 +30,10 @@ export const FilterTabs = styled.div`
   display: flex;
   gap: 16px;
   align-items: center;
+
+  ${device.up.lg`
+    min-width: 537px;
+  `}
 `;
 
 export const FilterInputs = styled.div`

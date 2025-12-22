@@ -1,3 +1,4 @@
+import { device } from '@/styles/break-points';
 import { formatDate } from '@/utils/common';
 import styled from 'styled-components';
 
@@ -10,26 +11,32 @@ export const CellTypes = {
 const TableCell = styled.div`
   width: 100%;
   display: flex;
-  border: 1px solid #f4f3f6;
   align-items: ${props => props.align};
   justify-content: ${props => props.align};
-  padding: 8px 0px;
+  padding: 8px 12px;
+  border: 1px solid #ecedef;
 
   font-family: Arial;
   font-size: 13px;
   line-height: 19.5px;
 
-  :last-child {
+  &:last-child {
     border-right: none;
   }
 
-  :first-child {
+  &:first-child {
     border-left: none;
   }
 
   .title_table_header {
     font-weight: 700;
   }
+
+  ${device.down.lg`
+    border: none;
+    border-bottom: 1px solid #ecedef;
+    border-left: 1px solid #ecedef
+  `}
 `;
 
 const RenderColumns = ({ columns }) => {
@@ -86,34 +93,51 @@ const RenderRows = ({ columns, rows }) => {
   );
 };
 
-const TableWrapper = styled.table`
+const TableWrapper = styled.div`
   width: 100%;
-  border-spacing: 0;
-  border: 1px solid #f4f3f6;
   border-collapse: collapse;
+  border-spacing: 0;
+  border-radius: 8px;
+  display: table-row;
+  max-height: 360px;
+  border: 1px solid #ecedef;
 
-  thead {
+  .head {
     display: flex;
   }
 
-  tbody {
+  .body {
     .table_value {
       display: flex;
     }
   }
+
+  ${device.down.lg`
+    max-height: calc(100vh - 220px);
+  `}
+`;
+
+const Notify = styled.span`
+  font-family: Arial;
+  font-size: 12px;
+  line-height: 18px;
+  color: #64646d;
 `;
 
 const Table = ({ columns, rows }) => {
   return (
-    <TableWrapper>
-      <thead>
-        <RenderColumns columns={columns} />
-      </thead>
+    <>
+      <TableWrapper className="mb-scroll-y">
+        <div className="head">
+          <RenderColumns columns={columns} />
+        </div>
 
-      <tbody>
-        <RenderRows columns={columns} rows={rows} />
-      </tbody>
-    </TableWrapper>
+        <div className="body">
+          <RenderRows columns={columns} rows={rows} />
+        </div>
+      </TableWrapper>
+      <Notify>* Lịch sử chỉ ghi nhận 30 ngày gần nhất</Notify>
+    </>
   );
 };
 

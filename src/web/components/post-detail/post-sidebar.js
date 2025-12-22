@@ -11,6 +11,7 @@ import { Resources } from '@/resources';
 import SimilarPost from './similar-post';
 import OrganizationInfo from '../common/organization-info';
 import { PartnerDescriptionCard } from '../common';
+import ToggleEmail from './toggle-email';
 
 const PostSidebar = ({
   detail,
@@ -18,7 +19,9 @@ const PostSidebar = ({
   similars,
   userInfo,
   jobConfig,
-  onAddPosting
+  onAddPosting,
+  setToggleEmail,
+  activeToggleEmail
 }) => {
   const userAvatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
@@ -85,6 +88,8 @@ const PostSidebar = ({
           Đăng tin miễn phí
         </Click>
       </BannerPosting>
+
+      {/* <ToggleEmail setToggle={setToggleEmail} active={activeToggleEmail} /> */}
 
       {similars?.length > 0 && !detail?.expired_over_30d && (
         <SimilarPost items={similars} categoryConfig={categoryConfig} />

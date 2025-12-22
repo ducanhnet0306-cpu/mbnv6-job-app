@@ -29,15 +29,19 @@ import {
   ListingMain,
   ListingSidebar,
   ListingTitleWrapper,
-  SuggestPosting
+  SuggestPosting,
+  SuggestTitle
 } from './style';
 import { CloseIcon } from '../common/popup/style';
+import { gaPageView } from '@/utils/ga-pageview';
 import dynamic from 'next/dynamic';
 
 const LoginPopup = dynamic(() => import('../common/login-popup'), {
   ssr: false
 });
-import { gaPageView } from '@/utils/ga-pageview';
+const EmailPopup = dynamic(() => import('../common/email-popup'), {
+  ssr: false
+});
 
 const trackingIds = [];
 
@@ -130,6 +134,8 @@ const ListingBase = props => {
   const [step, setStep] = useState('');
   const [returnUrl, setReturnUrl] = useState('');
   const [isTracking, setIsTracking] = useState(false);
+  const [toggleEmail, setToggleEmail] = useState(false);
+  const [isActiveToggleEmail, setIsActiveToggleEmail] = useState(false);
 
   useEffect(() => {
     gaPageView('Listing', null, self);
@@ -307,6 +313,21 @@ const ListingBase = props => {
     }
   };
 
+  const handleCollectEmail = () => {
+    setToggleEmail(true);
+
+    dataLayer.push({
+      event: 'email_collect',
+      user_id: self?.id ?? 0,
+      page_category_lv1: 'Danh sách tin',
+      page_category_lv2: null,
+      page_category_lv3: null,
+      page_platform: 'Web',
+      page_type: 'Item',
+      entry_point: 'filter_no_result'
+    });
+  };
+
   const isEmpty = classifiedList?.items?.length === 0;
 
   return (
@@ -380,6 +401,8 @@ const ListingBase = props => {
               sortValue={sortValue}
               setSortValue={setSortValue}
               currentFilterValues={currentFilterValues}
+              setToggleEmail={setToggleEmail}
+              activeToggleEmail={isActiveToggleEmail}
             />
           </ListingMain>
 
@@ -412,7 +435,7 @@ const ListingBase = props => {
         <SplitLine heightMobile={14} heightDesktop={30} />
       </Container>
 
-      {isShowSuggestPosting && (
+      {isShowSuggestPosting && classifiedList?.items.length > 0 && (
         <SuggestPosting slideUp={isShowSuggestPosting}>
           <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
           <a href={Resources.pages.postingFlow} onClick={handlePosting}>
@@ -421,6 +444,20 @@ const ListingBase = props => {
           <CloseIcon onClick={handleClose} />
         </SuggestPosting>
       )}
+
+      {/* {isShowSuggestPosting && classifiedList?.items.length <= 0 && (
+        <SuggestPosting slideUp={isShowSuggestPosting}>
+          <SuggestTitle>
+            <img src="/icons/32/mail.svg" alt="" width={32} height={32} />
+            <span className="pc-only">
+              Đăng ký để không bỏ lỡ tin đăng tương tự
+            </span>
+            <span className="mobile-only">Tiếp cận tin đăng mới nhất</span>
+          </SuggestTitle>
+          <span onClick={handleCollectEmail}>Nhận thông báo</span>
+          <CloseIcon onClick={handleClose} />
+        </SuggestPosting>
+      )} */}
 
       {openLogin && (
         <LoginPopup
@@ -434,8 +471,24 @@ const ListingBase = props => {
             detail?.user_id,
             Constant.tracking_contact_type.chat
           )}
+          isSubModal={toggleEmail}
         />
       )}
+
+      {/* {toggleEmail && (
+        <EmailPopup
+          open={toggleEmail}
+          onClose={() => setToggleEmail(false)}
+          setIsActiveToggle={setIsActiveToggleEmail}
+          detail={detail}
+          self={self}
+          setOpenLogin={setOpenLogin}
+          setStep={setStep}
+          setReturnUrl={setReturnUrl}
+          setIsTracking={setIsTracking}
+          filters={filterValues?.filters}
+        />
+      )} */}
     </>
   );
 };

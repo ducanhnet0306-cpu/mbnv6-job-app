@@ -14,6 +14,7 @@ import { device } from '@/styles/break-points';
 import { Constant, Resources } from '@/resources';
 import { getClassifiedServiceIds } from '@/utils/common';
 import { useAppContext } from '@/context';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 
 export const ManageListingListPCContainer = styled.div`
   display: flex;
@@ -102,10 +103,7 @@ export const ManageListingListPCItem = ({
   item,
   classifiedTracking,
   fetchAfterAction,
-  setActivePushAuto,
-  setActiveDescribe,
   setSelectedClassified,
-  setDataDescribe,
   dataTracking,
   updateDataTracking,
   setActiveHistory,
@@ -114,7 +112,10 @@ export const ManageListingListPCItem = ({
   setInfoConfirmBox,
   categoryConfig,
   setWarningJobType,
-  setLoading
+  setLoading,
+  setOpenPushService,
+  dataHistoryPush,
+  setDataHistoryPush
 }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState({});
@@ -148,6 +149,13 @@ export const ManageListingListPCItem = ({
       }, 5000);
     }
   }, [data, isLoading]);
+
+  const onRedirectMBN = (url, e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    redirectToMBN(url, true, true);
+  };
 
   const serviceIds = getClassifiedServiceIds(item);
 
@@ -193,7 +201,12 @@ export const ManageListingListPCItem = ({
                 ) : (
                   <a
                     href={`${Resources.mbnPages.buyServiceJob(item.id)}`}
-                    target="_blank"
+                    onClick={e =>
+                      onRedirectMBN(
+                        Resources.mbnPages.buyServiceJob(item.id),
+                        e
+                      )
+                    }
                   >
                     Gia hạn tin
                   </a>
@@ -208,16 +221,14 @@ export const ManageListingListPCItem = ({
                 item={item}
                 fetchAfterAction={fetchAfterAction}
                 updateDataTracking={updateDataTracking}
-                setActivePushAuto={setActivePushAuto}
-                setActiveDescribe={setActiveDescribe}
                 setSelectedClassified={setSelectedClassified}
-                setDataDescribe={setDataDescribe}
                 setActiveHistory={setActiveHistory}
                 setIsOpenConfirmBox={setIsOpenConfirmBox}
                 setInfoConfirmBox={setInfoConfirmBox}
                 categoryConfig={categoryConfig}
                 setWarningJobType={setWarningJobType}
                 setLoading={setLoading}
+                setOpenPushService={setOpenPushService}
               />
               <RenderButtonsPopupClassified
                 item={item}
@@ -227,6 +238,9 @@ export const ManageListingListPCItem = ({
                 setIsOpenConfirmBox={setIsOpenConfirmBox}
                 setInfoConfirmBox={setInfoConfirmBox}
                 setWarningJobType={setWarningJobType}
+                dataHistoryPush={dataHistoryPush}
+                setDataHistoryPush={setDataHistoryPush}
+                setActiveHistory={setActiveHistory}
               />
             </div>
           </InfoClassifiedButtonsWrapper>

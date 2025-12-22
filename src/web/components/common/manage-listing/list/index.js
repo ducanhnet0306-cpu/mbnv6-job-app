@@ -32,9 +32,6 @@ const ManageListingList = ({
   } = useAppContext();
   const router = useRouter();
 
-  const [activePushAuto, setActivePushAuto] = useState(false);
-  const [activeDescribe, setActiveDescribe] = useState(false);
-  const [dataDescribe, setDataDescribe] = useState({});
   const [isBuySucceed, setIsBuySucceed] = useState(false);
   const [activeHistory, setActiveHistory] = useState(false);
   const [activeServiceHistory, setActiveServiceHistory] = useState(false);
@@ -43,6 +40,7 @@ const ManageListingList = ({
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
   const [warningJobType, setWarningJobType] = useState(false);
   const [showBoxPromotion, setShowBoxPromotion] = useState(false);
+  const [openPushService, setOpenPushService] = useState(false);
 
   useEffect(() => {
     if (authorized && location.hash) {
@@ -74,29 +72,14 @@ const ManageListingList = ({
 
   const openModalUpJob = async (classified_id, action) => {
     const resp = await manageServices.getClassifieds({
-      id: classified_id,
+      classified_id: classified_id,
       site_id: Constant.siteId
     });
     if (resp.success && resp.data?.length > 0) {
       setSelectedClassified(resp.data[0]);
 
-      if (action === 'push_auto') {
-        setActivePushAuto(true);
-      } else {
-        pushClassified(classified_id);
-      }
-    }
-  };
-
-  const pushClassified = async id => {
-    const resp = await manageServices.pushClassified({ id: id });
-
-    if (resp.success) {
-      if (resp.data.is_popup) {
-        setDataDescribe(resp.data);
-        setActiveDescribe(true);
-      } else {
-        setActiveDescribe(false);
+      if (action == 'push_service') {
+        setOpenPushService(true);
       }
     }
   };
@@ -109,12 +92,6 @@ const ManageListingList = ({
           fetchAfterAction={fetchAfterAction}
           pagination={pagination}
           onPageChange={onPageChange}
-          activePushAuto={activePushAuto}
-          setActivePushAuto={setActivePushAuto}
-          activeDescribe={activeDescribe}
-          setActiveDescribe={setActiveDescribe}
-          dataDescribe={dataDescribe}
-          setDataDescribe={setDataDescribe}
           isBuySucceed={isBuySucceed}
           setIsBuySucceed={setIsBuySucceed}
           activeHistory={activeHistory}
@@ -134,6 +111,8 @@ const ManageListingList = ({
           setWarningJobType={setWarningJobType}
           showBoxPromotion={showBoxPromotion}
           setShowBoxPromotion={setShowBoxPromotion}
+          openPushService={openPushService}
+          setOpenPushService={setOpenPushService}
         />
       ) : (
         <ManageListingListPC
@@ -141,12 +120,6 @@ const ManageListingList = ({
           fetchAfterAction={fetchAfterAction}
           pagination={pagination}
           onPageChange={onPageChange}
-          activePushAuto={activePushAuto}
-          setActivePushAuto={setActivePushAuto}
-          activeDescribe={activeDescribe}
-          setActiveDescribe={setActiveDescribe}
-          dataDescribe={dataDescribe}
-          setDataDescribe={setDataDescribe}
           isBuySucceed={isBuySucceed}
           setIsBuySucceed={setIsBuySucceed}
           activeHistory={activeHistory}
@@ -166,6 +139,8 @@ const ManageListingList = ({
           setWarningJobType={setWarningJobType}
           showBoxPromotion={showBoxPromotion}
           setShowBoxPromotion={setShowBoxPromotion}
+          openPushService={openPushService}
+          setOpenPushService={setOpenPushService}
         />
       )}
     </>

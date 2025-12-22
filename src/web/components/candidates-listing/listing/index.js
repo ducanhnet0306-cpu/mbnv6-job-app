@@ -169,7 +169,6 @@ const CandidateListing = ({
       {openBuyView && (
         <BuyViewModal
           onClose={() => setOpenBuyView(false)}
-          backButtonTitle="Quay lại danh sách"
           successCallback={onPaymentSuccess}
           totalView={totalView}
           quantity={quantity}

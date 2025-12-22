@@ -22,6 +22,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { jobseekerServices } from '@/services';
 import dynamic from 'next/dynamic';
+import { toast } from 'react-toastify';
 
 const PopupWarningStatus = dynamic(() => import('./warning-status'), {
   ssr: false

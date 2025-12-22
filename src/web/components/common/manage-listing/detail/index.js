@@ -46,15 +46,17 @@ import {
 import { toast } from 'react-toastify';
 import { Constant } from '@/resources';
 import { Resources } from '@/resources';
-import { PopupDescribe, PopupPushAuto } from '../push-popup';
-
 import dynamic from 'next/dynamic';
+
 const ModalWarningJob = dynamic(
   () => import('../list/modal/modal-warning-job'),
   {
     ssr: false
   }
 );
+const PushService = dynamic(() => import('../push-popup/push-service'), {
+  ssr: false
+});
 
 const status = [
   { id: 1, label: 'Hồ sơ mới', color: '#1A94FF', total: 0 },
@@ -83,7 +85,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
   } = useAppContext();
 
   const hash = queryString.parse(location.hash, { parseNumbers: true });
-  const { id } = hash;
+  const { id, classified_id } = hash;
 
   const [detail, setDetail] = useState({});
   const [loadingDetail, setLoadingDetail] = useState(true);
@@ -95,26 +97,26 @@ const ManageListingDetail = ({ citiesConfig }) => {
   const [appliedCandidates, setAppliedCandidates] = useState([]);
   const [jobConfig, setJobConfig] = useState({});
   const [suggestionCandidates, setSuggestionCandidates] = useState([]);
-  const [activePushAuto, setActivePushAuto] = useState(false);
-  const [activeDescribe, setActiveDescribe] = useState(false);
   const [activeHistory, setActiveHistory] = useState(false);
   const [activeServiceHistory, setActiveServiceHistory] = useState(false);
-  const [dataDescribe, setDataDescribe] = useState({});
   const [isBuySucceed, setIsBuySucceed] = useState(false);
   const [isOpenConfirmBox, setIsOpenConfirmBox] = useState(false);
   const [infoConfirmBox, setInfoConfirmBox] = useState(defaultConfirmBox);
-  const [activeTabHistory, setActiveTabHistory] = useState('waiting_push');
+  const [activeTabHistory, setActiveTabHistory] = useState('waiting');
   const [warningJobType, setWarningJobType] = useState(false);
 
   const [categoryConfig, setCategoryConfig] = useState(null);
+  const [openPushService, setOpenPushService] = useState(false);
+  const [dataHistoryPush, setDataHistoryPush] = useState({});
   //------------------Effects---------------------
   useEffect(() => {
     if (location.hash) {
-      if (id) {
-        getDetailClassified(id);
-        getDetailClassifiedsTracking(id);
-        getStatusClassified(id);
-        getAppliedCandidates(id);
+      const newId = id || classified_id;
+      if (newId) {
+        getDetailClassified(newId);
+        getDetailClassifiedsTracking(newId);
+        getStatusClassified(newId);
+        getAppliedCandidates(newId);
       }
     }
   }, [location.hash]);
@@ -127,13 +129,13 @@ const ManageListingDetail = ({ citiesConfig }) => {
       Object.keys(detail).length > 0
     ) {
       const hash = queryString.parse(location.hash, { parseNumbers: true });
-      const { classified_id, action, payment_success } = hash;
+      const { action, payment_success } = hash;
 
       // Nạp tiền thành công cần mở lại popup đẩy tin.
-      if (classified_id && action && payment_success === 1) {
+      if (action && payment_success === 1) {
         toast.success('Nạp tiền thành công, tiếp tục chọn để mua dịch vụ');
 
-        openModalUpJob(detail.id, action);
+        openModalUpJob(action);
 
         delete hash.action;
         delete hash.classified_id;
@@ -165,24 +167,9 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
   //------------------Functions---------------------
 
-  const openModalUpJob = async (classified_id, action) => {
-    if (action === 'push_auto') {
-      setActivePushAuto(true);
-    } else {
-      pushClassified(classified_id);
-    }
-  };
-
-  const pushClassified = async id => {
-    const resp = await manageServices.pushClassified({ id: id });
-
-    if (resp.success) {
-      if (resp.data.is_popup) {
-        setDataDescribe(resp.data);
-        setActiveDescribe(true);
-      } else {
-        setActiveDescribe(false);
-      }
+  const openModalUpJob = async action => {
+    if (action === 'push_service') {
+      setOpenPushService(true);
     }
   };
 
@@ -246,7 +233,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
   };
 
   const fetchAfterAction = () => {
-    getDetailClassified(id);
+    getDetailClassified(id || classified_id);
   };
 
   const onBack = () => {
@@ -332,13 +319,37 @@ const ManageListingDetail = ({ citiesConfig }) => {
     }
   };
 
-  const onReload = () => {
-    getDetailClassified(id);
-  };
-
   const fetchAfterChangeStatus = id => {
     getAppliedCandidates(id);
   };
+
+  const renderButtonActions = () => (
+    <>
+      <RenderButtonsClassified
+        item={detail}
+        fetchAfterAction={fetchAfterAction}
+        updateDataTracking={updateDataTracking}
+        setActiveHistory={setActiveHistory}
+        setIsOpenConfirmBox={setIsOpenConfirmBox}
+        setInfoConfirmBox={setInfoConfirmBox}
+        categoryConfig={categoryConfig}
+        setWarningJobType={setWarningJobType}
+        setOpenPushService={setOpenPushService}
+      />
+
+      <RenderButtonsPopupClassified
+        item={detail}
+        fetchAfterAction={fetchAfterAction}
+        setActiveServiceHistory={setActiveServiceHistory}
+        setIsOpenConfirmBox={setIsOpenConfirmBox}
+        setInfoConfirmBox={setInfoConfirmBox}
+        setWarningJobType={setWarningJobType}
+        setActiveHistory={setActiveHistory}
+        setDataHistoryPush={setDataHistoryPush}
+        dataHistoryPush={dataHistoryPush}
+      />
+    </>
+  );
 
   if (loadingDetail) {
     return (
@@ -377,33 +388,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
               <InfoClassifiedDetailListing item={detail} isShowExpired={true} />
 
               {!isMobile && (
-                <ButtonsAction>
-                  <RenderButtonsClassified
-                    item={detail}
-                    fetchAfterAction={fetchAfterAction}
-                    updateDataTracking={updateDataTracking}
-                    activePushAuto={activePushAuto}
-                    setActivePushAuto={setActivePushAuto}
-                    activeDescribe={activeDescribe}
-                    setActiveDescribe={setActiveDescribe}
-                    dataDescribe={dataDescribe}
-                    setDataDescribe={setDataDescribe}
-                    setActiveHistory={setActiveHistory}
-                    setIsOpenConfirmBox={setIsOpenConfirmBox}
-                    setInfoConfirmBox={setInfoConfirmBox}
-                    categoryConfig={categoryConfig}
-                    setWarningJobType={setWarningJobType}
-                  />
-
-                  <RenderButtonsPopupClassified
-                    item={detail}
-                    fetchAfterAction={fetchAfterAction}
-                    setActiveServiceHistory={setActiveServiceHistory}
-                    setIsOpenConfirmBox={setIsOpenConfirmBox}
-                    setInfoConfirmBox={setInfoConfirmBox}
-                    setWarningJobType={setWarningJobType}
-                  />
-                </ButtonsAction>
+                <ButtonsAction>{renderButtonActions()}</ButtonsAction>
               )}
             </FlexRow>
           </Info>
@@ -460,7 +445,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
               citiesConfig={citiesConfig}
               jobConfig={jobConfig}
               data={appliedCandidates}
-              classifiedId={id}
+              classifiedId={id || classified_id}
               self={self}
               isMobile={isMobile}
               dispatch={dispatch}
@@ -482,57 +467,18 @@ const ManageListingDetail = ({ citiesConfig }) => {
       </ManageListingDetailContainer>
 
       {isMobile && (
-        <ButtonsActionMobile>
-          <RenderButtonsClassified
-            item={detail}
-            fetchAfterAction={fetchAfterAction}
-            updateDataTracking={updateDataTracking}
-            activePushAuto={activePushAuto}
-            setActivePushAuto={setActivePushAuto}
-            activeDescribe={activeDescribe}
-            setActiveDescribe={setActiveDescribe}
-            dataDescribe={dataDescribe}
-            setDataDescribe={setDataDescribe}
-            setActiveHistory={setActiveHistory}
-            setIsOpenConfirmBox={setIsOpenConfirmBox}
-            setInfoConfirmBox={setInfoConfirmBox}
-            setWarningJobType={setWarningJobType}
-          />
-        </ButtonsActionMobile>
+        <ButtonsActionMobile>{renderButtonActions()}</ButtonsActionMobile>
       )}
 
-      {activePushAuto && (
-        <PopupPushAuto
-          open={activePushAuto}
-          setOpen={setActivePushAuto}
+      {openPushService && (
+        <PushService
+          open={openPushService}
+          onClose={() => setOpenPushService(false)}
           classified={detail}
-          updateDataTracking={updateDataTracking}
-          setIsBuySucceed={isSuccess => {
-            if (isSuccess) {
-              onReload();
-            }
-            setIsBuySucceed(isSuccess);
-          }}
-          setActiveTab={setActiveTabHistory}
           categoryConfig={categoryConfig}
-        />
-      )}
-
-      {activeDescribe && (
-        <PopupDescribe
-          activeDescribe={activeDescribe}
-          setActiveDescribe={setActiveDescribe}
-          dataDescribe={dataDescribe}
-          classified={detail}
           updateDataTracking={updateDataTrackingUpNow}
-          setIsBuySucceed={isSuccess => {
-            if (isSuccess) {
-              onReload();
-            }
-            setIsBuySucceed(isSuccess);
-          }}
-          setActiveTab={setActiveTabHistory}
-          categoryConfig={categoryConfig}
+          setIsBuySucceed={setIsBuySucceed}
+          setWarningJobType={setWarningJobType}
         />
       )}
 
@@ -551,6 +497,8 @@ const ManageListingDetail = ({ citiesConfig }) => {
           classified={detail}
           activeTab={activeTabHistory}
           setActiveTab={setActiveTabHistory}
+          setOpenPushService={setOpenPushService}
+          dataHistoryPush={dataHistoryPush}
         />
       )}
 
