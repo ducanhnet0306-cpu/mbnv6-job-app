@@ -113,7 +113,7 @@ const TableWrapper = styled.div`
   }
 
   ${device.down.lg`
-    max-height: 450px;
+    max-height: calc(100vh - 220px);
   `}
 `;
 

@@ -478,6 +478,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
           categoryConfig={categoryConfig}
           updateDataTracking={updateDataTrackingUpNow}
           setIsBuySucceed={setIsBuySucceed}
+          setWarningJobType={setWarningJobType}
         />
       )}
 

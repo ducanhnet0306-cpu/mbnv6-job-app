@@ -54,6 +54,10 @@ const PushService = ({
   } = useAppContext();
   const router = useRouter();
 
+  useEffect(() => {
+    getUpSetting(classified?.id);
+  }, []);
+
   // Xử lý case Nạp tiền thành công -> Back lại tiếp tục mua đẩy tin
   // Get data user đã chọn trước khi nạp tiền trong localStorage
   // So sánh data trong localStorage vs data hiện tại
@@ -111,10 +115,6 @@ const PushService = ({
       setShowTooltipErrorTimer(false);
     }
   }, [dataPushService]);
-
-  useEffect(() => {
-    getUpSetting(classified?.id);
-  }, []);
 
   useEffect(() => {
     if (selectedService.service_code == PUSH_NOW) {
@@ -295,14 +295,25 @@ const PushService = ({
     const resp = await manageServices.getJobUpSetting({ id });
 
     if (resp?.success) {
-      setDataPushService(resp?.data);
-      setSelectedService(resp?.data?.options[0]);
+      // Có message là tin đăng đã hết hạn
+      // Đóng popup, show toast, remove localStorage và load lại danh sách nếu có
       if (resp?.data?.message) {
+        if (fetchAfterAction) {
+          fetchAfterAction();
+        }
         onClose();
         toast.error(resp?.data?.message);
+        localStorage.removeItem('push-service');
+      } else {
+        setDataPushService(resp?.data);
+        setSelectedService(resp?.data?.options[0]);
       }
+      // Phần này phải set loading khi api success để chặn case api error sẽ không mở popup
+      setLoading(false);
+    } else {
+      toast.error(resp.error.message);
+      onClose();
     }
-    setLoading(false);
   };
 
   const trackingUpJob = () => {

@@ -27,27 +27,11 @@ const ServiceList = ({
         serviceRefDisplay={serviceRefDisplay}
       />
 
-      {/* Các loại dịch vụ khác (addon, candidate, ...). */}
+      {/* Các loại dịch vụ khác (addon). */}
       <ServiceWrapper>
         <ServiceItem
           title="Gia tăng hiệu quả"
           items={serviceSettings?.addons}
-          onShowDetail={onShowDetail}
-        />
-
-        <ServiceItem
-          title="Tìm thêm hồ sơ khác"
-          subTitle={
-            <>
-              <span>
-                Hơn 100.000+ hồ sơ Vieclam.net đang sẵn sàng để bạn liên hệ.
-              </span>{' '}
-              <CandidateLink href={Resources.pages.candidates} target="_blank">
-                Xem thêm
-              </CandidateLink>
-            </>
-          }
-          items={serviceSettings?.candidates}
           onShowDetail={onShowDetail}
         />
       </ServiceWrapper>
