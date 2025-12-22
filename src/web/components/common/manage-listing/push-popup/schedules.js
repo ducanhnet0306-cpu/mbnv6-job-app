@@ -13,6 +13,6 @@ export const schedules = [
   { id: 21, value: '20h - 21h', disabled: false, is_golden_hour: false },
   { id: 22, value: '21h - 22h', disabled: false, is_golden_hour: false },
   { id: 23, value: '22h - 23h', disabled: false, is_golden_hour: false },
-  { id: 24, value: '7h - 8h', disabled: false, is_golden_hour: false },
-  { id: 25, value: '8h - 9h', disabled: false, is_golden_hour: false }
+  { id: 8, value: '7h - 8h', disabled: false, is_golden_hour: false },
+  { id: 9, value: '8h - 9h', disabled: false, is_golden_hour: false }
 ];
