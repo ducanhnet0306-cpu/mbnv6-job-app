@@ -1,13 +1,10 @@
 import { useAppContext } from '@/context';
-import { Constant, Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import { useRouter } from 'next/router';
-import queryString from 'query-string';
 import styled, { css } from 'styled-components';
 import { RenderExpand, ToolTipContent } from './style';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 
 const FlexRow = styled.div`
   display: flex;
@@ -362,33 +359,6 @@ export const PushServiceItem = ({
     }
   }, [showTooltipError]);
 
-  const handleBuyService = e => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (classified?.is_cate_delete) {
-      if (setWarningJobType) {
-        setWarningJobType(true);
-      }
-      return;
-    }
-
-    if (classified?.source_id === Constant.sourceId.mbn) {
-      redirectToMBN(
-        Resources.mbnPages.buyServiceJob(classified?.id),
-        true,
-        true
-      );
-    } else {
-      router.push({
-        pathname: Resources.pages.buyService,
-        hash: queryString.stringify({
-          id: classified?.id
-        })
-      });
-    }
-  };
-
   const isExpand =
     (item?.service_code == PUSH_TIME ||
       item?.service_code == PUSH_GOLDEN_HOUR) &&
@@ -495,15 +465,7 @@ export const PushServiceItem = ({
       </PushServiceInfoWrapper>
 
       {item?.error_message && (
-        <ErrorMessage>
-          {item?.error_message}{' '}
-          <a
-            href={`${Resources.pages.buyService}#id=${classified.id}`}
-            onClick={handleBuyService}
-          >
-            Gia hạn ngay
-          </a>
-        </ErrorMessage>
+        <ErrorMessage>{item?.error_message}</ErrorMessage>
       )}
 
       <RenderExpand
