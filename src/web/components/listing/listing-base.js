@@ -73,6 +73,9 @@ export const getUrlWithQuery = (filtersData, sort) => {
     return url + `?job_sort=${sort}`;
   }
 };
+
+const URL_WHITE_LIST = ['tuyen-dung'];
+
 const ListingBase = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
@@ -147,19 +150,6 @@ const ListingBase = props => {
   useEffect(() => {
     // xử lý case thoát khỏi listing
     if (needConfirmChangeUrl && !isActiveToggleEmail) {
-      const handleRouteChangeStart = url => {
-        router.events.on('routeChangeError');
-        setPendingUrl(url);
-        setToggleEmail(true);
-        throw 'cancelled route change';
-      };
-
-      const handleBeforeUnload = e => {
-        e.preventDefault();
-        e.returnValue = '';
-        return null;
-      };
-
       router.events.on('routeChangeStart', handleRouteChangeStart);
       window.addEventListener('beforeunload', handleBeforeUnload);
 
@@ -321,6 +311,21 @@ const ListingBase = props => {
 
       router.push(newUrl, undefined, { shallow: false, scroll: true });
     }
+  };
+
+  const validateUrl = url => URL_WHITE_LIST.some(u => url.indexOf(u) >= 0);
+  const handleRouteChangeStart = url => {
+    if (validateUrl(url)) return;
+    router.events.on('routeChangeError');
+    setPendingUrl(url);
+    setToggleEmail(true);
+    throw 'cancelled route change';
+  };
+
+  const handleBeforeUnload = e => {
+    e.preventDefault();
+    e.returnValue = '';
+    return null;
   };
 
   const trackingSearch = filters => {
