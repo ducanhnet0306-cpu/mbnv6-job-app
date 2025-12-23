@@ -146,7 +146,7 @@ const ListingBase = props => {
 
   useEffect(() => {
     // xử lý case thoát khỏi listing
-    if (needConfirmChangeUrl) {
+    if (needConfirmChangeUrl && !isActiveToggleEmail) {
       const handleRouteChangeStart = url => {
         router.events.on('routeChangeError');
         setPendingUrl(url);
@@ -168,7 +168,7 @@ const ListingBase = props => {
         window.removeEventListener('beforeunload', handleBeforeUnload);
       };
     }
-  }, [needConfirmChangeUrl]);
+  }, [needConfirmChangeUrl, isActiveToggleEmail]);
 
   useEffect(() => {
     // User xác nhận thoát trang.
@@ -573,7 +573,7 @@ const ListingBase = props => {
           open={toggleEmail}
           onClose={onCloseToggleEmail}
           setIsActiveToggle={setIsActiveToggleEmail}
-          detail={detail}
+          detail={filters}
           self={self}
           setOpenLogin={setOpenLogin}
           setStep={setStep}
