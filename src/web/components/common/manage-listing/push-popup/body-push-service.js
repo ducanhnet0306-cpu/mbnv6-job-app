@@ -84,7 +84,8 @@ const BodyPushService = ({
 }) => {
   const [showBanner, setShowBanner] = useState(true);
   const onClickBanner = () => {
-    window.location.href = 'https://muaban.net/wiki/thay-doi-bang-gia-day-tin';
+    window.location.href =
+      'https://vieclam.net/wiki/thong-bao-cap-nhat-dich-vu-day-tin-tren-vieclam-net';
   };
 
   const onCloseBanner = e => {
