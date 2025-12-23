@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ModalLoader } from '../../loader';
 import Image from 'next/image';
 import { device } from '@/styles/break-points';
+import { Resources } from '@/resources';
 
 const FlexRow = styled.div`
   display: flex;
@@ -84,8 +85,7 @@ const BodyPushService = ({
 }) => {
   const [showBanner, setShowBanner] = useState(true);
   const onClickBanner = () => {
-    window.location.href =
-      'https://vieclam.net/wiki/thong-bao-cap-nhat-dich-vu-day-tin-tren-vieclam-net';
+    window.location.href = Resources.wiki.pushClassified;
   };
 
   const onCloseBanner = e => {
