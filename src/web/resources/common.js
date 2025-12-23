@@ -87,5 +87,9 @@ export const Resources = {
     login: 'Đăng nhập',
     authorize: 'Bạn cần đăng nhập!',
     forbidden: 'Bạn không thể thực hiện thao tác này!'
+  },
+  wiki: {
+    pushClassified:
+      'https://vieclam.net/wiki/thong-bao-cap-nhat-dich-vu-day-tin-tren-vieclam-net'
   }
 };
