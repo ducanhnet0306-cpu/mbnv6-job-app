@@ -17,7 +17,8 @@ const SortListing = ({
   setSortValue,
   getListingBySort = () => {},
   setToggleEmail,
-  activeToggleEmail
+  activeToggleEmail,
+  setActiveToggleEmail
 }) => {
   const ref = useRef();
   const [openList, setOpenList] = useState(false);
@@ -40,17 +41,21 @@ const SortListing = ({
   };
 
   const handleToggle = () => {
-    setToggleEmail(true);
-    dataLayer.push({
-      event: 'email_collect',
-      user_id: self?.id ?? 0,
-      page_category_lv1: 'Danh sách tin',
-      page_category_lv2: null,
-      page_category_lv3: null,
-      page_platform: 'Web',
-      page_type: 'Item',
-      entry_point: 'noti_toggle'
-    });
+    if (activeToggleEmail) {
+      setActiveToggleEmail(false);
+    } else {
+      setToggleEmail(true);
+      dataLayer.push({
+        event: 'email_collect',
+        user_id: self?.id ?? 0,
+        page_category_lv1: 'Danh sách tin',
+        page_category_lv2: null,
+        page_category_lv3: null,
+        page_platform: 'Web',
+        page_type: 'Item',
+        entry_point: 'noti_toggle'
+      });
+    }
   };
 
   if (sortList.length <= 0) {
@@ -60,14 +65,14 @@ const SortListing = ({
   return (
     <>
       <WrapperSort>
-        {/* <ToggleEmailWrapper>
+        <ToggleEmailWrapper>
           <EmailTitleWrapper>
             <Image
               src="/icons/jingle-bell.gif"
               width={33}
               height={32}
               alt=""
-              quality={100}
+              unoptimized
               priority
             />
             <span>Nhận email tin mới</span>
@@ -79,7 +84,7 @@ const SortListing = ({
             onChange={handleToggle}
             isAutoApply={true}
           />
-        </ToggleEmailWrapper> */}
+        </ToggleEmailWrapper>
 
         <SortContent>
           <span className="label pc-only">Sắp xếp theo:</span>

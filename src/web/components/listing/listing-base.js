@@ -12,7 +12,7 @@ import {
 import { loadFavoriteClassifieds } from '@/utils/favorites';
 import { gaPostItemEvent } from '@/utils/ga';
 import { trackingContact, trackingImpression } from '@/utils/listing';
-import { filterServices, getApiResp } from '@/services';
+import { classifiedServices, filterServices, getApiResp } from '@/services';
 import Meta from '../common/seo/meta';
 import ClassifiedNote from './note';
 import ListingPosting from './post';
@@ -29,12 +29,12 @@ import {
   ListingMain,
   ListingSidebar,
   ListingTitleWrapper,
-  SuggestPosting,
   SuggestTitle
 } from './style';
-import { CloseIcon } from '../common/popup/style';
 import { gaPageView } from '@/utils/ga-pageview';
 import dynamic from 'next/dynamic';
+import SuggestBottomBar from '../common/suggest-bottom-bar';
+import { toast } from 'react-toastify';
 
 const LoginPopup = dynamic(() => import('../common/login-popup'), {
   ssr: false
@@ -74,6 +74,9 @@ export const getUrlWithQuery = (filtersData, sort) => {
     return url + `?job_sort=${sort}`;
   }
 };
+
+const URL_WHITE_LIST = ['tuyen-dung'];
+
 const ListingBase = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
@@ -127,6 +130,7 @@ const ListingBase = props => {
   );
   const [detail, setDetail] = useState(null);
   const [isShowSuggestPosting, setIsShowSuggestPosting] = useState(false);
+  const [isShowSuggestEmail, setIsShowSuggestEmail] = useState(false);
   const [sortValue, setSortValue] = useState(
     +query?.job_sort || Constant.sort_type_latest
   );
@@ -136,21 +140,78 @@ const ListingBase = props => {
   const [isTracking, setIsTracking] = useState(false);
   const [toggleEmail, setToggleEmail] = useState(false);
   const [isActiveToggleEmail, setIsActiveToggleEmail] = useState(false);
+  const [pendingUrl, setPendingUrl] = useState(null);
+  const [needConfirmChangeUrl, setNeedConfirmChangeUrl] = useState(true);
+  const [allowChangeUrl, setAllowChangeUrl] = useState(false);
 
   useEffect(() => {
     gaPageView('Listing', null, self);
   }, []);
 
   useEffect(() => {
-    const isShowOnce = sessionStorage.getItem('is_show_once');
+    // xử lý case thoát khỏi listing
+    if (needConfirmChangeUrl && !isActiveToggleEmail) {
+      const validateUrl = url => URL_WHITE_LIST.some(u => url.indexOf(u) >= 0);
+      const handleRouteChangeStart = url => {
+        if (validateUrl(url)) return;
+        router.events.on('routeChangeError');
+        setPendingUrl(url);
+        setToggleEmail(true);
+        throw 'cancelled route change';
+      };
+
+      const handleBeforeUnload = e => {
+        e.preventDefault();
+        e.returnValue = '';
+        return null;
+      };
+      router.events.on('routeChangeStart', handleRouteChangeStart);
+      window.addEventListener('beforeunload', handleBeforeUnload);
+
+      return () => {
+        router.events.off('routeChangeStart', handleRouteChangeStart);
+        window.removeEventListener('beforeunload', handleBeforeUnload);
+      };
+    }
+  }, [needConfirmChangeUrl, isActiveToggleEmail]);
+
+  useEffect(() => {
+    // User xác nhận thoát trang.
+    if (allowChangeUrl && pendingUrl) {
+      router.push(pendingUrl);
+    }
+  }, [allowChangeUrl, pendingUrl]);
+
+  // Xử lý hiển thị bottom bar đăng tin miễn phí chỉ xuất hiện 1 lần và khi chưa filter
+  useEffect(() => {
+    const isShowOnce = sessionStorage.getItem('is_show_posting_once');
+
+    if (Object.keys(filters || {}).length > 2) {
+      setIsShowSuggestPosting(false);
+      return;
+    }
+
     const timer = setTimeout(() => {
-      if (!isShowOnce) {
+      if (!isShowOnce && Object.keys(filters || {}).length <= 2) {
         setIsShowSuggestPosting(true);
+        sessionStorage.setItem('is_show_posting_once', true);
       }
     }, 3000);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [filters]);
+
+  // Xử lý hiển thị bottom bar thu thâp email chỉ xuất hiện 1 lần và khi không có tin khi filter
+  useEffect(() => {
+    const isShowOnce = sessionStorage.getItem('is_show_email_once');
+    const timer = setTimeout(() => {
+      if (!isShowOnce && classifiedList?.items.length === 0) {
+        setIsShowSuggestEmail(true);
+      }
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [classifiedList]);
 
   useEffect(() => {
     let t = setInterval(() => {
@@ -297,12 +358,24 @@ const ListingBase = props => {
     );
   };
 
-  const handleClose = () => {
-    setIsShowSuggestPosting(false);
-    sessionStorage.setItem('is_show_once', true);
+  const handleClose = type => {
+    switch (type) {
+      case 'posting':
+        setIsShowSuggestPosting(false);
+        sessionStorage.setItem('is_show_posting_once', true);
+        break;
+
+      case 'email':
+        setIsShowSuggestEmail(false);
+        sessionStorage.setItem('is_show_email_once', true);
+        break;
+
+      default:
+        break;
+    }
   };
 
-  const handlePosting = e => {
+  const handlePosting = async e => {
     e.preventDefault();
 
     if (!authorized) {
@@ -310,6 +383,15 @@ const ListingBase = props => {
       setReturnUrl(Resources.pages.postingFlow);
       setStep('login');
       setIsTracking(false);
+    } else {
+      const resp = await classifiedServices.postingCheckBlock({
+        site_id: 3
+      });
+      if (resp.success) {
+        router.push(Resources.pages.postingFlow);
+      } else {
+        toast.error(resp.error?.message || Resources.generalError);
+      }
     }
   };
 
@@ -326,6 +408,19 @@ const ListingBase = props => {
       page_type: 'Item',
       entry_point: 'filter_no_result'
     });
+  };
+
+  const onCloseToggleEmail = () => {
+    setToggleEmail(false);
+    if (pendingUrl) {
+      onAllowChangeUrl();
+    }
+  };
+
+  const onAllowChangeUrl = () => {
+    // Sau khi xác nhận thoát set 2 cờ sau để hoạt động đúng.
+    setNeedConfirmChangeUrl(false);
+    setAllowChangeUrl(true);
   };
 
   const isEmpty = classifiedList?.items?.length === 0;
@@ -403,6 +498,7 @@ const ListingBase = props => {
               currentFilterValues={currentFilterValues}
               setToggleEmail={setToggleEmail}
               activeToggleEmail={isActiveToggleEmail}
+              setActiveToggleEmail={setIsActiveToggleEmail}
             />
           </ListingMain>
 
@@ -435,29 +531,39 @@ const ListingBase = props => {
         <SplitLine heightMobile={14} heightDesktop={30} />
       </Container>
 
-      {isShowSuggestPosting && classifiedList?.items.length > 0 && (
-        <SuggestPosting slideUp={isShowSuggestPosting}>
-          <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
-          <a href={Resources.pages.postingFlow} onClick={handlePosting}>
-            Đăng tin miễn phí
-          </a>
-          <CloseIcon onClick={handleClose} />
-        </SuggestPosting>
+      {isShowSuggestPosting && (
+        <SuggestBottomBar
+          content={() => (
+            <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
+          )}
+          contentAction={() => (
+            <a href={Resources.pages.postingFlow} onClick={handlePosting}>
+              Đăng tin miễn phí
+            </a>
+          )}
+          isOpen={isShowSuggestPosting}
+          handleClose={() => handleClose('posting')}
+        />
       )}
 
-      {/* {isShowSuggestPosting && classifiedList?.items.length <= 0 && (
-        <SuggestPosting slideUp={isShowSuggestPosting}>
-          <SuggestTitle>
-            <img src="/icons/32/mail.svg" alt="" width={32} height={32} />
-            <span className="pc-only">
-              Đăng ký để không bỏ lỡ tin đăng tương tự
-            </span>
-            <span className="mobile-only">Tiếp cận tin đăng mới nhất</span>
-          </SuggestTitle>
-          <span onClick={handleCollectEmail}>Nhận thông báo</span>
-          <CloseIcon onClick={handleClose} />
-        </SuggestPosting>
-      )} */}
+      {isShowSuggestEmail && classifiedList?.items.length === 0 && (
+        <SuggestBottomBar
+          content={() => (
+            <SuggestTitle>
+              <img src="/icons/32/mail.svg" alt="" width={32} height={32} />
+              <span className="pc-only">
+                Đăng ký để không bỏ lỡ tin đăng tương tự
+              </span>
+              <span className="mobile-only">Tiếp cận tin đăng mới nhất</span>
+            </SuggestTitle>
+          )}
+          contentAction={() => (
+            <span onClick={handleCollectEmail}>Nhận thông báo</span>
+          )}
+          isOpen={isShowSuggestEmail}
+          handleClose={() => handleClose('email')}
+        />
+      )}
 
       {openLogin && (
         <LoginPopup
@@ -475,20 +581,22 @@ const ListingBase = props => {
         />
       )}
 
-      {/* {toggleEmail && (
+      {toggleEmail && (
         <EmailPopup
           open={toggleEmail}
-          onClose={() => setToggleEmail(false)}
+          onClose={onCloseToggleEmail}
           setIsActiveToggle={setIsActiveToggleEmail}
-          detail={detail}
+          detail={filters}
           self={self}
           setOpenLogin={setOpenLogin}
           setStep={setStep}
           setReturnUrl={setReturnUrl}
           setIsTracking={setIsTracking}
           filters={filterValues?.filters}
+          pendingUrl={pendingUrl}
+          onAllowChangeUrl={onAllowChangeUrl}
         />
-      )} */}
+      )}
     </>
   );
 };
