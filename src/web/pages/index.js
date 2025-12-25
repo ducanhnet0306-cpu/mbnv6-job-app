@@ -157,7 +157,7 @@ const Home = props => {
     return () => clearInterval(t);
   }, []);
 
-  // Xử lý hiển thị bottom bar đăng tin miễn phí chỉ xuất hiện 1 lần và khi chưa filter
+  // Xử lý hiển thị bottom bar đăng tin miễn phí
   useEffect(() => {
     const isShowOnce = sessionStorage.getItem('is_show_posting_home_once');
     const timer = setTimeout(() => {
@@ -169,7 +169,7 @@ const Home = props => {
     return () => clearTimeout(timer);
   }, []);
 
-  const handlePosting = e => {
+  const handlePosting = async e => {
     e.preventDefault();
 
     if (!authorized) {
@@ -177,7 +177,14 @@ const Home = props => {
       setReturnUrl(Resources.pages.postingFlow);
       setStep('login');
     } else {
-      router.push(Resources.pages.postingFlow);
+      const resp = await classifiedServices.postingCheckBlock({
+        site_id: 3
+      });
+      if (resp.success) {
+        router.push(Resources.pages.postingFlow);
+      } else {
+        toast.error(resp.error?.message || Resources.generalError);
+      }
     }
   };
 

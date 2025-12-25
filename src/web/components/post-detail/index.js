@@ -913,6 +913,7 @@ const PostDetail = ({
           onAddPosting={onAddPosting}
           setToggleEmail={setToggleEmail}
           activeToggleEmail={isActiveToggleEmail}
+          setActiveToggleEmail={setIsActiveToggleEmail}
         />
       </PostInfoWrapper>
 

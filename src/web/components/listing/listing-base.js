@@ -12,7 +12,7 @@ import {
 import { loadFavoriteClassifieds } from '@/utils/favorites';
 import { gaPostItemEvent } from '@/utils/ga';
 import { trackingContact, trackingImpression } from '@/utils/listing';
-import { filterServices, getApiResp } from '@/services';
+import { classifiedServices, filterServices, getApiResp } from '@/services';
 import Meta from '../common/seo/meta';
 import ClassifiedNote from './note';
 import ListingPosting from './post';
@@ -34,6 +34,7 @@ import {
 import { gaPageView } from '@/utils/ga-pageview';
 import dynamic from 'next/dynamic';
 import SuggestBottomBar from '../common/suggest-bottom-bar';
+import { toast } from 'react-toastify';
 
 const LoginPopup = dynamic(() => import('../common/login-popup'), {
   ssr: false
@@ -374,7 +375,7 @@ const ListingBase = props => {
     }
   };
 
-  const handlePosting = e => {
+  const handlePosting = async e => {
     e.preventDefault();
 
     if (!authorized) {
@@ -383,7 +384,14 @@ const ListingBase = props => {
       setStep('login');
       setIsTracking(false);
     } else {
-      router.push(Resources.pages.postingFlow);
+      const resp = await classifiedServices.postingCheckBlock({
+        site_id: 3
+      });
+      if (resp.success) {
+        router.push(Resources.pages.postingFlow);
+      } else {
+        toast.error(resp.error?.message || Resources.generalError);
+      }
     }
   };
 
@@ -490,6 +498,7 @@ const ListingBase = props => {
               currentFilterValues={currentFilterValues}
               setToggleEmail={setToggleEmail}
               activeToggleEmail={isActiveToggleEmail}
+              setActiveToggleEmail={setIsActiveToggleEmail}
             />
           </ListingMain>
 

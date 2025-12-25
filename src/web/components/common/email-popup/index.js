@@ -149,12 +149,15 @@ const EmailPopup = ({
         district_id: detail?.district_id,
         ward_id: detail?.ward_id,
         street_id: detail?.street_id,
-        job_type: detail?.job_types?.[0] || 0,
-        contract_types: detail?.job_contract_type_name || '',
-        salary_types: detail?.job_salary_type_name || '',
-        salary: detail?.job_salary_type,
-        education: detail?.job_education,
-        experience: detail?.job_experience
+        job_type: detail?.job_types?.[0] || detail?.job_type || 0,
+        contract_types:
+          detail?.job_contract_type || detail?.contract_type || '',
+        salary_types: detail?.job_salary_type || '',
+        salary: detail?.salary
+          ? `${detail?.salary?.min}-${detail?.salary?.max}`
+          : '',
+        education: detail?.job_education || detail?.education,
+        experience: detail?.job_experience || detail?.experience
       };
 
       const resp = await userServices.writeLogsEmail(cleanQueryString(params));

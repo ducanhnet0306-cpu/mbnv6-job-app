@@ -32,7 +32,7 @@ const EmailTitleWrapper = styled.div`
   }
 `;
 
-const ToggleEmail = ({ setToggle, active }) => {
+const ToggleEmail = ({ setToggle, active, setActive }) => {
   const {
     state: {
       user: { self }
@@ -40,17 +40,21 @@ const ToggleEmail = ({ setToggle, active }) => {
   } = useAppContext();
 
   const handleToggle = () => {
-    setToggle(true);
-    dataLayer.push({
-      event: 'email_collect',
-      user_id: self?.id ?? 0,
-      page_category_lv1: 'Danh sách tin',
-      page_category_lv2: 'Chi tiết tin',
-      page_category_lv3: null,
-      page_platform: 'Web',
-      page_type: 'Item',
-      entry_point: 'post_detail'
-    });
+    if (active) {
+      setActive(false);
+    } else {
+      setToggle(true);
+      dataLayer.push({
+        event: 'email_collect',
+        user_id: self?.id ?? 0,
+        page_category_lv1: 'Danh sách tin',
+        page_category_lv2: 'Chi tiết tin',
+        page_category_lv3: null,
+        page_platform: 'Web',
+        page_type: 'Item',
+        entry_point: 'post_detail'
+      });
+    }
   };
   return (
     <ToggleEmailWrapper>

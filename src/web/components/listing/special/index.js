@@ -21,7 +21,8 @@ const SpecialJob = ({
   getListingBySort,
   isClassifieds,
   setToggleEmail,
-  activeToggleEmail
+  activeToggleEmail,
+  setActiveToggleEmail
 }) => {
   const {
     state: {
@@ -43,6 +44,7 @@ const SpecialJob = ({
                   getListingBySort={getListingBySort}
                   setToggleEmail={setToggleEmail}
                   activeToggleEmail={activeToggleEmail}
+                  setActiveToggleEmail={setActiveToggleEmail}
                 />
               )}
               {specials.map(item => (
