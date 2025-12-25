@@ -544,6 +544,23 @@ const PostDetail = ({
     { label: 'Mã tin', field: 'id' }
   ];
 
+  const paramsEmail = {
+    category_id: detail?.category_id || 0,
+    subcategory_id: detail?.subcategory_id || 0,
+    city_id: detail?.city_id || 0,
+    district_id: detail?.district_id || 0,
+    ward_id: detail?.ward_id || 0,
+    street_id: detail?.street_id || 0,
+    job_type: detail?.job_types?.[0] || 0,
+    contract_types: `${detail?.job_contract_type}` || '',
+    salary_types: `${detail?.job_salary_type}` || '',
+    education: detail?.education || 0,
+    experience: detail?.experience || 0,
+    salary: detail?.job_max_salary
+      ? `${detail?.job_min_salary}-${detail?.job_max_salary}`
+      : 0
+  };
+
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
   const isJobDelete = detail?.is_job_delete || false;
   const isExpiredOver30 = detail?.expired_over_30d || false;
@@ -971,7 +988,7 @@ const PostDetail = ({
           open={toggleEmail}
           onClose={() => setToggleEmail(false)}
           setIsActiveToggle={setIsActiveToggleEmail}
-          detail={detail}
+          detail={paramsEmail}
           self={self}
           setOpenLogin={setOpenLogin}
           setStep={setStep}

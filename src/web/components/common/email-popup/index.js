@@ -1,7 +1,6 @@
 import Popup, { PopupType } from '../popup';
 import { useAppContext } from '@/context';
 import EmailContent from './email-content';
-import { Constant } from '@/resources';
 import { userServices } from '@/services';
 import { toast } from 'react-toastify';
 import NoLogin from './no-login';
@@ -138,29 +137,28 @@ const EmailPopup = ({
     return newObj;
   };
 
+  const transformArrayToStringInt = obj => {
+    return Object.fromEntries(
+      Object.entries(obj).map(([key, value]) => {
+        if (Array.isArray(value)) {
+          return [key, value.map(Number).join(',')];
+        }
+
+        if (value && typeof value === 'object' && 'max' in value) {
+          return [key, `${Number(value.min)}-${Number(value.max)}`];
+        }
+        return [key, value];
+      })
+    );
+  };
+
   const onSubmit = async data => {
     if (data.email) {
-      const params = {
-        email: data.email,
-        site_id: Constant.siteId,
-        category_id: detail?.category_id,
-        subcategory_id: detail?.subcategory_id,
-        city_id: detail?.city_id,
-        district_id: detail?.district_id,
-        ward_id: detail?.ward_id,
-        street_id: detail?.street_id,
-        job_type: detail?.job_types?.[0] || detail?.job_type || 0,
-        contract_types:
-          detail?.job_contract_type || detail?.contract_type || '',
-        salary_types: detail?.job_salary_type || '',
-        salary: detail?.salary
-          ? `${detail?.salary?.min}-${detail?.salary?.max}`
-          : '',
-        education: detail?.job_education || detail?.education,
-        experience: detail?.job_experience || detail?.experience
-      };
+      const params = transformArrayToStringInt(detail);
 
-      const resp = await userServices.writeLogsEmail(cleanQueryString(params));
+      const resp = await userServices.writeLogsEmail(
+        cleanQueryString({ ...params, email: data.email })
+      );
       if (resp.success) {
         toast.success(resp.data.message);
         setIsActiveToggle(true);
