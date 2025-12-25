@@ -4,8 +4,9 @@ import styled from 'styled-components';
 export const WrapperSort = styled.div`
   width: 100%;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 8px;
   min-height: 32px;
   position: relative;

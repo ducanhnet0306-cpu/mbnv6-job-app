@@ -21,7 +21,8 @@ const PostSidebar = ({
   jobConfig,
   onAddPosting,
   setToggleEmail,
-  activeToggleEmail
+  activeToggleEmail,
+  setActiveToggleEmail
 }) => {
   const userAvatar = userInfo.image_url ?? Resources.images.defaultAvatar;
 
@@ -89,7 +90,11 @@ const PostSidebar = ({
         </Click>
       </BannerPosting>
 
-      {/* <ToggleEmail setToggle={setToggleEmail} active={activeToggleEmail} /> */}
+      <ToggleEmail
+        setToggle={setToggleEmail}
+        active={activeToggleEmail}
+        setActive={setActiveToggleEmail}
+      />
 
       {similars?.length > 0 && !detail?.expired_over_30d && (
         <SimilarPost items={similars} categoryConfig={categoryConfig} />
