@@ -5,6 +5,7 @@ import { userServices } from '@/services';
 import { toast } from 'react-toastify';
 import NoLogin from './no-login';
 import { useEffect, useState } from 'react';
+import { Constant } from '@/resources';
 
 const NOT_EXPERIENCE_ID = 607;
 
@@ -157,7 +158,11 @@ const EmailPopup = ({
       const params = transformArrayToStringInt(detail);
 
       const resp = await userServices.writeLogsEmail(
-        cleanQueryString({ ...params, email: data.email })
+        cleanQueryString({
+          ...params,
+          email: data.email,
+          site_id: Constant.siteId
+        })
       );
       if (resp.success) {
         toast.success(resp.data.message);
