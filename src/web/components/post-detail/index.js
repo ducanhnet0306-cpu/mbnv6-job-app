@@ -554,11 +554,12 @@ const PostDetail = ({
     job_type: detail?.job_types?.[0] || 0,
     contract_types: `${detail?.job_contract_type}` || '',
     salary_types: `${detail?.job_salary_type}` || '',
-    education: detail?.education || 0,
-    experience: detail?.experience || 0,
-    salary: detail?.job_max_salary
-      ? `${detail?.job_min_salary}-${detail?.job_max_salary}`
-      : 0
+    education: detail?.job_education || 0,
+    experience: detail?.job_experience || 0,
+    salary:
+      detail?.job_max_salary || detail?.job_min_salary
+        ? `${detail?.job_min_salary}-${detail?.job_max_salary}`
+        : 0
   };
 
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
