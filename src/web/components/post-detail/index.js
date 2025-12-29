@@ -76,8 +76,6 @@ import Link from 'next/link';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import CommonJobItemHome from '../common/common-job-item-home';
-import LoginPopup from '../common/login-popup';
-import EmailPopup from '../common/email-popup';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -85,6 +83,12 @@ const InfoAutoApplyPopup = dynamic(
     ssr: false
   }
 );
+const LoginPopup = dynamic(() => import('../common/login-popup'), {
+  ssr: false
+});
+const EmailPopup = dynamic(() => import('../common/email-popup'), {
+  ssr: false
+});
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -554,11 +558,12 @@ const PostDetail = ({
     job_type: detail?.job_types?.[0] || 0,
     contract_types: `${detail?.job_contract_type}` || '',
     salary_types: `${detail?.job_salary_type}` || '',
-    education: detail?.education || 0,
-    experience: detail?.experience || 0,
-    salary: detail?.job_max_salary
-      ? `${detail?.job_min_salary}-${detail?.job_max_salary}`
-      : 0
+    education: detail?.job_education || 0,
+    experience: detail?.job_experience || 0,
+    salary:
+      detail?.job_max_salary || detail?.job_min_salary
+        ? `${detail?.job_min_salary}-${detail?.job_max_salary}`
+        : 0
   };
 
   const isJobTypeDelete = jobseeker?.is_job_type_delete;

@@ -49,5 +49,5 @@ export const userServices = {
   tokenRequest: () =>
     privateApi('/identity/v1/users/token-request', method.post, {}),
   writeLogsEmail: p =>
-    privateApi('/identity/v1/users/user_logs', method.post, p)
+    privateApi('/identity/v1/users/user-logs', method.post, p)
 };
