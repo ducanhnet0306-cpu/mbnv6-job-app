@@ -76,8 +76,6 @@ import Link from 'next/link';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import CommonJobItemHome from '../common/common-job-item-home';
-import LoginPopup from '../common/login-popup';
-import EmailPopup from '../common/email-popup';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -85,6 +83,12 @@ const InfoAutoApplyPopup = dynamic(
     ssr: false
   }
 );
+const LoginPopup = dynamic(() => import('../common/login-popup'), {
+  ssr: false
+});
+const EmailPopup = dynamic(() => import('../common/email-popup'), {
+  ssr: false
+});
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -544,6 +548,24 @@ const PostDetail = ({
     { label: 'Mã tin', field: 'id' }
   ];
 
+  const paramsEmail = {
+    category_id: detail?.category_id || 0,
+    subcategory_id: detail?.subcategory_id || 0,
+    city_id: detail?.city_id || 0,
+    district_id: detail?.district_id || 0,
+    ward_id: detail?.ward_id || 0,
+    street_id: detail?.street_id || 0,
+    job_type: detail?.job_types?.[0] || 0,
+    contract_types: `${detail?.job_contract_type}` || '',
+    salary_types: `${detail?.job_salary_type}` || '',
+    education: detail?.job_education || 0,
+    experience: detail?.job_experience || 0,
+    salary:
+      detail?.job_max_salary || detail?.job_min_salary
+        ? `${detail?.job_min_salary}-${detail?.job_max_salary}`
+        : 0
+  };
+
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
   const isJobDelete = detail?.is_job_delete || false;
   const isExpiredOver30 = detail?.expired_over_30d || false;
@@ -913,6 +935,7 @@ const PostDetail = ({
           onAddPosting={onAddPosting}
           setToggleEmail={setToggleEmail}
           activeToggleEmail={isActiveToggleEmail}
+          setActiveToggleEmail={setIsActiveToggleEmail}
         />
       </PostInfoWrapper>
 
@@ -965,12 +988,12 @@ const PostDetail = ({
         />
       )}
 
-      {/* {toggleEmail && (
+      {toggleEmail && (
         <EmailPopup
           open={toggleEmail}
           onClose={() => setToggleEmail(false)}
           setIsActiveToggle={setIsActiveToggleEmail}
-          detail={detail}
+          detail={paramsEmail}
           self={self}
           setOpenLogin={setOpenLogin}
           setStep={setStep}
@@ -978,7 +1001,7 @@ const PostDetail = ({
           setIsTracking={setIsTracking}
           titleBody="Nhận thông báo qua email khi có tin đăng mới tương tự"
         />
-      )} */}
+      )}
     </Container>
   );
 };

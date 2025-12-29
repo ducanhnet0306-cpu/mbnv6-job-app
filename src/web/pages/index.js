@@ -1,7 +1,7 @@
 import { SplitLine } from 'components/common';
 import HomeSearch from '@/components/home/search';
 import Category from 'components/home/category';
-import { Constant } from 'resources';
+import { Constant, Resources } from 'resources';
 import {
   bannerServices,
   classifiedServices,
@@ -33,6 +33,8 @@ import { useCommon, UseCommonType } from '@/hooks/use-common';
 import { useAppContext } from '@/context';
 import { gaPageView } from '@/utils/ga-pageview';
 import dynamic from 'next/dynamic';
+import SuggestBottomBar from '@/components/common/suggest-bottom-bar';
+import { useRouter } from 'next/router';
 
 const LoginPopup = dynamic(() => import('@/components/common/login-popup'), {
   ssr: false
@@ -56,18 +58,21 @@ const Home = props => {
   loadFavoriteClassifieds();
   loadFavoriteCandidates();
 
+  const router = useRouter();
+
   const {
     state: {
       common: {
         commonData: { cities, categories }
       },
-      user: { self }
+      user: { self, authorized }
     }
   } = useAppContext();
 
   const [openLogin, setOpenLogin] = useState(false);
   const [step, setStep] = useState('');
   const [returnUrl, setReturnUrl] = useState('');
+  const [isShowSuggestPosting, setIsShowSuggestPosting] = useState(false);
 
   const organizationSchema = {
     '@context': 'https://schema.org',
@@ -151,6 +156,42 @@ const Home = props => {
     }, 300);
     return () => clearInterval(t);
   }, []);
+
+  // Xử lý hiển thị bottom bar đăng tin miễn phí
+  useEffect(() => {
+    const isShowOnce = sessionStorage.getItem('is_show_posting_home_once');
+    const timer = setTimeout(() => {
+      if (!isShowOnce) {
+        setIsShowSuggestPosting(true);
+      }
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handlePosting = async e => {
+    e.preventDefault();
+
+    if (!authorized) {
+      setOpenLogin(true);
+      setReturnUrl(Resources.pages.postingFlow);
+      setStep('login');
+    } else {
+      const resp = await classifiedServices.postingCheckBlock({
+        site_id: 3
+      });
+      if (resp.success) {
+        router.push(Resources.pages.postingFlow);
+      } else {
+        toast.error(resp.error?.message || Resources.generalError);
+      }
+    }
+  };
+
+  const handleClose = () => {
+    setIsShowSuggestPosting(false);
+    sessionStorage.setItem('is_show_posting_home_once', true);
+  };
 
   if (isBrowser) {
     const logoutMessage = sessionStorage.getItem(
@@ -250,6 +291,21 @@ const Home = props => {
           setOpen={setOpenLogin}
           returnUrl={returnUrl}
           currentStep={step}
+        />
+      )}
+
+      {isShowSuggestPosting && (
+        <SuggestBottomBar
+          content={() => (
+            <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
+          )}
+          contentAction={() => (
+            <a href={Resources.pages.postingFlow} onClick={handlePosting}>
+              Đăng tin miễn phí
+            </a>
+          )}
+          isOpen={isShowSuggestPosting}
+          handleClose={handleClose}
         />
       )}
     </>
