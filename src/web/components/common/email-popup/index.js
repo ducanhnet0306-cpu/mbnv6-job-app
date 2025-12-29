@@ -6,6 +6,7 @@ import { toast } from 'react-toastify';
 import NoLogin from './no-login';
 import { useEffect, useState } from 'react';
 import { Constant } from '@/resources';
+import { userAction } from '@/context/actions/user-action';
 
 const NOT_EXPERIENCE_ID = 607;
 
@@ -20,15 +21,14 @@ const EmailPopup = ({
   setReturnUrl,
   setIsTracking,
   titleBody,
-  filters = null,
-  pendingUrl = '',
-  onAllowChangeUrl
+  filters = null
 }) => {
   const {
     state: {
       common: { isMobile },
       user: { authorized }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const [suggest, setSuggest] = useState(null);
@@ -165,6 +165,16 @@ const EmailPopup = ({
     );
   };
 
+  const getSelf = async () => {
+    const resp = await userServices.getSelf();
+    if (resp.success) {
+      dispatch({
+        type: userAction.LOGIN,
+        payload: { self: { ...resp.data } }
+      });
+    }
+  };
+
   const onSubmit = async data => {
     if (data.email) {
       const params = transformArrayToStringInt(detail);
@@ -179,10 +189,8 @@ const EmailPopup = ({
       if (resp.success) {
         toast.success(resp.data.message);
         setIsActiveToggle(true);
+        getSelf();
         onClose();
-        if (pendingUrl && onAllowChangeUrl) {
-          onAllowChangeUrl();
-        }
       } else {
         toast.error(resp.error.message);
       }
