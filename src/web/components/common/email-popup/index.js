@@ -80,6 +80,12 @@ const EmailPopup = ({
       : null;
   };
 
+  const buildContractTypeString = contractType => {
+    return contractType?.value
+      ? `Hình thức làm việc ${contractType.value.toLowerCase()}`
+      : null;
+  };
+
   // Hàm xây dựng mảng gợi ý từ bộ lọc
   const buildSuggestionsFromFilters = filters => {
     if (!filters) return [];
@@ -123,6 +129,12 @@ const EmailPopup = ({
     const educationString = buildEducationString(filters?.education);
     if (educationString) {
       suggestions.push(educationString);
+    }
+
+    // Contract Type
+    const contractTypeString = buildContractTypeString(filters?.contract_type);
+    if (contractTypeString) {
+      suggestions.push(contractTypeString);
     }
 
     return suggestions;

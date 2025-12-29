@@ -1,5 +1,5 @@
 import { device } from '@/styles/break-points';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import styled from 'styled-components';
 
@@ -168,6 +168,12 @@ const EmailContent = ({
     setValue,
     formState: { errors }
   } = useForm({ mode: 'onBlur', defaultValues: { email: self?.email || '' } });
+
+  useEffect(() => {
+    if (self?.email) {
+      setValue('email', self.email);
+    }
+  }, [self]);
 
   return (
     <EmailWrapper>
