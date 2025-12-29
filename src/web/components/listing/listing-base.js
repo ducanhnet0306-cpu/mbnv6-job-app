@@ -140,47 +140,10 @@ const ListingBase = props => {
   const [isTracking, setIsTracking] = useState(false);
   const [toggleEmail, setToggleEmail] = useState(false);
   const [isActiveToggleEmail, setIsActiveToggleEmail] = useState(false);
-  const [pendingUrl, setPendingUrl] = useState(null);
-  const [needConfirmChangeUrl, setNeedConfirmChangeUrl] = useState(true);
-  const [allowChangeUrl, setAllowChangeUrl] = useState(false);
 
   useEffect(() => {
     gaPageView('Listing', null, self);
   }, []);
-
-  useEffect(() => {
-    // xử lý case thoát khỏi listing
-    if (needConfirmChangeUrl && !isActiveToggleEmail) {
-      const validateUrl = url => URL_WHITE_LIST.some(u => url.indexOf(u) >= 0);
-      const handleRouteChangeStart = url => {
-        if (validateUrl(url)) return;
-        router.events.on('routeChangeError');
-        setPendingUrl(url);
-        setToggleEmail(true);
-        throw 'cancelled route change';
-      };
-
-      const handleBeforeUnload = e => {
-        e.preventDefault();
-        e.returnValue = '';
-        return null;
-      };
-      router.events.on('routeChangeStart', handleRouteChangeStart);
-      window.addEventListener('beforeunload', handleBeforeUnload);
-
-      return () => {
-        router.events.off('routeChangeStart', handleRouteChangeStart);
-        window.removeEventListener('beforeunload', handleBeforeUnload);
-      };
-    }
-  }, [needConfirmChangeUrl, isActiveToggleEmail]);
-
-  useEffect(() => {
-    // User xác nhận thoát trang.
-    if (allowChangeUrl && pendingUrl) {
-      router.push(pendingUrl);
-    }
-  }, [allowChangeUrl, pendingUrl]);
 
   // Xử lý hiển thị bottom bar đăng tin miễn phí chỉ xuất hiện 1 lần và khi chưa filter
   useEffect(() => {
@@ -412,15 +375,6 @@ const ListingBase = props => {
 
   const onCloseToggleEmail = () => {
     setToggleEmail(false);
-    if (pendingUrl) {
-      onAllowChangeUrl();
-    }
-  };
-
-  const onAllowChangeUrl = () => {
-    // Sau khi xác nhận thoát set 2 cờ sau để hoạt động đúng.
-    setNeedConfirmChangeUrl(false);
-    setAllowChangeUrl(true);
   };
 
   const isEmpty = classifiedList?.items?.length === 0;
@@ -593,8 +547,6 @@ const ListingBase = props => {
           setReturnUrl={setReturnUrl}
           setIsTracking={setIsTracking}
           filters={filterValues?.filters}
-          pendingUrl={pendingUrl}
-          onAllowChangeUrl={onAllowChangeUrl}
         />
       )}
     </>
