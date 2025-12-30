@@ -8,6 +8,11 @@ export const ListingCatWrapper = styled(Container)`
   text-align: center;
   background: var(--state-white);
   border-radius: 8px 8px 2px 2px;
+  ${props =>
+    props.hasBackground
+      ? `  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(2px);`
+      : null}
 
   button.slick-arrow {
     width: 32px;

@@ -37,7 +37,7 @@ export const JobListWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  background-color: #ffffff;
+  background-color: ${props => (props.hasBackground ? 'unset' : '#ffffff')};
   ${props =>
     props.emptySpecialList ? cssEmptySpecialList : cssNotEmptySpecialList};
 

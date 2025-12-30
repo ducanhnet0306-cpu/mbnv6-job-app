@@ -19,6 +19,47 @@ export const ListingMain = styled.div`
   `}
 `;
 
+export const ListingWrapper = styled.div`
+  ${props =>
+    props.hasBackground &&
+    props.bgMobile &&
+    css`
+      background: url(${props.bgMobile}) top center no-repeat;
+      background-size: cover;
+      background-color: unset;
+    `}
+
+  @media (min-width: 990px) {
+    ${props =>
+      props.hasBackground &&
+      props.bgDesktop &&
+      css`
+        background: url(${props.bgDesktop}) top center no-repeat;
+        background-attachment: scroll;
+        background-size: 100% auto;
+      `}
+  }
+`;
+
+export const CharacterDecoration = styled.div`
+  position: sticky;
+  top: 250px;
+  align-self: center;
+  width: 362px;
+  height: 418px;
+  pointer-events: none;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+`;
+
 export const ListingSidebar = styled.div`
   width: 266px;
   display: flex;

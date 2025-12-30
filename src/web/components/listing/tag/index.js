@@ -47,7 +47,7 @@ const getBgColor = index => {
   }
 };
 
-const ListingTag = ({ items = [] }) => {
+const ListingTag = ({ items = [], hasBackground }) => {
   const breakNameListingCat = name => {
     let nameArr = name.split(' ');
     if (nameArr.length > 3) {
@@ -69,7 +69,7 @@ const ListingTag = ({ items = [] }) => {
   ));
 
   return (
-    <ListingCatWrapper>
+    <ListingCatWrapper hasBackground={hasBackground}>
       <SlickSliderWrapper>
         <SlickSliderWithNoSSR {...slideSettings}>
           {listTags}
