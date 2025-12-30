@@ -25,6 +25,7 @@ import ListingLinkV2 from './linkv2';
 import { Breadcrumb, Container, SplitLine } from '../common';
 import SlickStyle from '@/styles/slick';
 import {
+  CharacterDecoration,
   ListingContent,
   ListingMain,
   ListingSidebar,
@@ -494,6 +495,15 @@ const ListingBase = props => {
                 />
 
                 <ListingQuickLink quicklink={quickLinks} />
+                {bgConfig.hasBackground && (
+                  <CharacterDecoration>
+                    <img
+                      src={Resources.images.characterDesktop}
+                      alt="Mascot"
+                      loading="lazy"
+                    />
+                  </CharacterDecoration>
+                )}
               </ListingSidebar>
             )}
           </ListingContent>
