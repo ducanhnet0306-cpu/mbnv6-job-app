@@ -35,6 +35,7 @@ export const ListingWrapper = styled.div`
       props.bgDesktop &&
       css`
         background: url(${props.bgDesktop}) top center no-repeat;
+        background-color: #fff2ca;
         background-attachment: scroll;
         background-size: 100% auto;
       `}
