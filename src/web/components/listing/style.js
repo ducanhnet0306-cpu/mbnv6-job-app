@@ -25,8 +25,8 @@ export const ListingWrapper = styled.div`
     props.bgMobile &&
     css`
       background: url(${props.bgMobile}) top center no-repeat;
-      background-size: cover;
-      background-color: unset;
+      background-size: contain;
+      background-color: #fff2ca;
     `}
 
   @media (min-width: 990px) {
