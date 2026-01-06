@@ -42,6 +42,15 @@ export const ListingCatWrapper = styled(Container)`
       padding: 0px;
     }
   `}
+
+  ${props =>
+    props.hasBackground &&
+    `
+      ${device.down.lg`
+        background: rgba(255, 255, 255, 0.5) !important;
+        backdrop-filter: blur(2px);
+      `}
+    `}
 `;
 
 export const SlickSliderWrapper = styled.div`
