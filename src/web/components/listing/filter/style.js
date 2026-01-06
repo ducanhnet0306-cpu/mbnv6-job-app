@@ -1,4 +1,4 @@
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import { useMemo } from 'react';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
@@ -80,6 +80,7 @@ const FilterSubWrapper = styled.div`
   border-radius: 8px;
   padding: 16px 8px;
   cursor: pointer;
+  background: var(--state-white);
 
   ${device.down.md`
     width: max-content;
@@ -124,7 +125,10 @@ const ArrowDown = styled.div`
 `;
 
 export const FilterContainer = styled.div`
-  background-color: var(--state-white);
+  background: ${props =>
+    props.hasBackground
+      ? `url(${Resources.images.bgFilterDesktop})`
+      : 'var(--state-white)'};
   padding: 12px 0px 12px 0px;
 
   ${device.down.lg`

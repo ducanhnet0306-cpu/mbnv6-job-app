@@ -22,7 +22,8 @@ const SpecialJob = ({
   isClassifieds,
   setToggleEmail,
   activeToggleEmail,
-  setActiveToggleEmail
+  setActiveToggleEmail,
+  hasBackground
 }) => {
   const {
     state: {
@@ -34,7 +35,10 @@ const SpecialJob = ({
     <>
       {specials?.length > 0 && (
         <>
-          <SpecialWrapper isClassifieds={isClassifieds}>
+          <SpecialWrapper
+            hasBackground={hasBackground}
+            isClassifieds={isClassifieds}
+          >
             <>
               {isListingSpecial && (
                 <SortListing

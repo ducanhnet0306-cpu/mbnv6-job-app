@@ -108,7 +108,8 @@ const ListingPosting = ({
   currentFilterValues,
   setToggleEmail,
   activeToggleEmail,
-  setActiveToggleEmail
+  setActiveToggleEmail,
+  hasBackground
 }) => {
   const {
     state: {
@@ -383,6 +384,7 @@ const ListingPosting = ({
             setToggleEmail={setToggleEmail}
             activeToggleEmail={activeToggleEmail}
             setActiveToggleEmail={setActiveToggleEmail}
+            hasBackground={hasBackground}
           />
         )}
 
@@ -390,6 +392,7 @@ const ListingPosting = ({
           <JobListWrapper
             emptySpecialList={emptySpecialList}
             hasMore={nextTotal > 0}
+            hasBackground={hasBackground}
           >
             {!isListingSpecial && (
               <SortListing
