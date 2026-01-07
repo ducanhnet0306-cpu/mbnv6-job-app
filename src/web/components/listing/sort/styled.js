@@ -43,6 +43,7 @@ export const SortListContent = styled.ul`
   background-color: #ffffff;
   cursor: pointer;
   list-style-type: none;
+  right: 0px;
   :nth-child(1) {
     border-radius: 8px 8px 0px 0px;
   }

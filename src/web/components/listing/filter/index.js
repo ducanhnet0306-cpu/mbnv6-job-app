@@ -60,7 +60,8 @@ const Filter = props => {
     recordFilter,
     setRecordFilter,
     resultsFilter,
-    sortValue
+    sortValue,
+    hasBackground
   } = props;
 
   const [input, setInput] = useState();
@@ -203,7 +204,7 @@ const Filter = props => {
 
   return (
     <>
-      <FilterContainer>
+      <FilterContainer hasBackground={hasBackground}>
         <Container>
           <FilterWrapper isGap={selectedFilters.length > 0}>
             <FilterLeft>

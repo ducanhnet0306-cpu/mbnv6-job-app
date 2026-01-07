@@ -24,7 +24,11 @@ export const Resources = {
     loyalRankTextSilver: '/images/mbpay/mbpay-silver.svg',
     loyalRankTextGold: '/images/mbpay/mbpay-gold.svg',
     loyalRankTextPlatinum: '/images/mbpay/mbpay-platinum.svg',
-    loyalRankTextDiamond: '/images/mbpay/mbpay-diamond.svg'
+    loyalRankTextDiamond: '/images/mbpay/mbpay-diamond.svg',
+    bgDesktop: '/images/newyear/bg_desktop.png',
+    bgMobile: '/images/newyear/bg_mobi.png',
+    characterDesktop: '/images/newyear/character_desktop.png',
+    bgFilterDesktop: '/images/newyear/bg_filter_desktop.png'
   },
   url: {
     rootUrl: rootUrl

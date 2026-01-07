@@ -2,13 +2,19 @@ import { PartnerBadgeWrapper } from '@/components/common';
 import { device } from '@/styles/break-points';
 import Link from 'next/link';
 import { useState } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 const ShrinkItemWrapper = styled.div`
   border-radius: 12px;
   outline: solid 1px #dadcdf;
   position: relative;
   padding: 12px;
+
+  ${props =>
+    props.hasBackground &&
+    css`
+      background-color: #ffffff;
+    `}
 
   &.active {
     outline: solid 2px #bf1d28;
@@ -320,7 +326,12 @@ const ShrinkLocationAndTime = styled.div`
 `;
 
 /** Special job item bị co lại (khi mở detail sidebar). */
-export const ShrinkSpecialJobItem = ({ item, onClick, isActive }) => {
+export const ShrinkSpecialJobItem = ({
+  item,
+  onClick,
+  isActive,
+  hasBackground
+}) => {
   const defaultLogo = '/images/post/default-logo-business.png';
 
   const [hasHoverEffect, setHasHoverEffect] = useState(true);
@@ -345,7 +356,10 @@ export const ShrinkSpecialJobItem = ({ item, onClick, isActive }) => {
     : '';
 
   return (
-    <ShrinkItemWrapper className={getWrapperClasses()}>
+    <ShrinkItemWrapper
+      hasBackground={hasBackground}
+      className={getWrapperClasses()}
+    >
       <SpecialBadge>
         <img src="/icons/special-job.svg" width={16} height={16} alt="" />
         <span>Top Ads</span>

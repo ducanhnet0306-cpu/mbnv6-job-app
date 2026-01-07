@@ -25,10 +25,12 @@ import ListingLinkV2 from './linkv2';
 import { Breadcrumb, Container, SplitLine } from '../common';
 import SlickStyle from '@/styles/slick';
 import {
+  CharacterDecoration,
   ListingContent,
   ListingMain,
   ListingSidebar,
   ListingTitleWrapper,
+  ListingWrapper,
   SuggestTitle
 } from './style';
 import { gaPageView } from '@/utils/ga-pageview';
@@ -267,8 +269,8 @@ const ListingBase = props => {
 
   const onFilterChanged = async filter => {
     setDetail(null);
-
     setFilters(filter);
+    setIsActiveToggleEmail(false);
 
     if (filter.tag_id) {
       delete filter.tag_id;
@@ -377,45 +379,108 @@ const ListingBase = props => {
     setToggleEmail(false);
   };
 
+  const DRIVER_ROUTES = ['/tag/viec-lam-tet'];
+  const getBackgroundConfig = path => {
+    if (DRIVER_ROUTES.some(route => path.includes(route))) {
+      return {
+        hasBackground: true,
+        bgDesktop: Resources.images.bgDesktop,
+        bgMobile: Resources.images.bgMobile
+      };
+    }
+    return { hasBackground: false, bgDesktop: null, bgMobile: null };
+  };
+  const bgConfig = getBackgroundConfig(router.asPath);
+
   const isEmpty = classifiedList?.items?.length === 0;
 
   return (
     <>
-      <Meta {...seoData} />
+      <ListingWrapper {...bgConfig}>
+        <Meta {...seoData} />
 
-      <SlickStyle />
+        <SlickStyle />
 
-      <Filter
-        filterConfig={filterConfig}
-        recordFilter={filters}
-        setRecordFilter={onFilterChanged}
-        resultsFilter={currentFilterValues}
-        sortValue={sortValue}
-      />
-
-      <Container>
-        <Breadcrumb
-          data={currentFilterValues.breadcrumbs}
-          layoutStyle={Constant.layout.style.common}
+        <Filter
+          filterConfig={filterConfig}
+          recordFilter={filters}
+          setRecordFilter={onFilterChanged}
+          resultsFilter={currentFilterValues}
+          sortValue={sortValue}
+          hasBackground={bgConfig.hasBackground}
         />
 
-        <ListingTitleWrapper>
-          <h1>{seoData?.title || ''}</h1>
-        </ListingTitleWrapper>
+        <Container>
+          <Breadcrumb
+            data={currentFilterValues.breadcrumbs}
+            layoutStyle={Constant.layout.style.common}
+          />
 
-        <ListingContent>
-          <ListingMain showDetail={!!detail}>
-            {hasShowTags && <ListingTag items={currentFilterValues.tags} />}
+          <ListingTitleWrapper>
+            <h1>{seoData?.title || ''}</h1>
+          </ListingTitleWrapper>
 
-            {isShowLinks && (
-              <ListingLinkV2
-                items={currentFilterValues.links}
+          <ListingContent>
+            <ListingMain showDetail={!!detail}>
+              {hasShowTags && (
+                <ListingTag
+                  items={currentFilterValues.tags}
+                  hasBackground={bgConfig.hasBackground}
+                />
+              )}
+
+              {isShowLinks && (
+                <ListingLinkV2
+                  items={currentFilterValues.links}
+                  sortValue={sortValue}
+                />
+              )}
+
+              {isMobile && (
+                <div className="mobile-only">
+                  <Jobseeker
+                    jobseeker={jobseeker}
+                    authorized={authorized}
+                    self={self}
+                    citiesConfig={citiesConfig}
+                    jobConfig={jobConfig}
+                    sourceCode="vln-listing"
+                    setOpenLogin={setOpenLogin}
+                    setStep={setStep}
+                    setReturnUrl={setReturnUrl}
+                    setIsTracking={setIsTracking}
+                  />
+                </div>
+              )}
+
+              {isEmpty && <ClassifiedNote status="empty" />}
+
+              <ListingPosting
+                classifieds={classifiedList?.items}
+                similars={classifiedList?.similars}
+                total={classifiedList?.total}
+                specials={specialList?.items}
+                activePage={currentPage}
+                onPageChange={onPageChange}
+                jobConfig={jobConfig}
+                onTrackingGA={onTrackingGA}
+                detail={detail}
+                setDetail={setDetail}
+                categoryConfig={categoryConfig}
+                citiesConfig={citiesConfig}
+                trackingIds={trackingIds}
                 sortValue={sortValue}
+                setSortValue={setSortValue}
+                currentFilterValues={currentFilterValues}
+                setToggleEmail={setToggleEmail}
+                activeToggleEmail={isActiveToggleEmail}
+                setActiveToggleEmail={setIsActiveToggleEmail}
+                hasBackground={bgConfig.hasBackground}
               />
-            )}
+            </ListingMain>
 
-            {isMobile && (
-              <div className="mobile-only">
+            {!detail && (
+              <ListingSidebar>
                 <Jobseeker
                   jobseeker={jobseeker}
                   authorized={authorized}
@@ -428,127 +493,95 @@ const ListingBase = props => {
                   setReturnUrl={setReturnUrl}
                   setIsTracking={setIsTracking}
                 />
-              </div>
+
+                <ListingQuickLink quicklink={quickLinks} />
+                {bgConfig.hasBackground && (
+                  <CharacterDecoration>
+                    <img
+                      src={Resources.images.characterDesktop}
+                      alt="Mascot"
+                      loading="lazy"
+                    />
+                  </CharacterDecoration>
+                )}
+              </ListingSidebar>
             )}
+          </ListingContent>
 
-            {isEmpty && <ClassifiedNote status="empty" />}
+          <SplitLine heightMobile={12} heightDesktop={22} />
 
-            <ListingPosting
-              classifieds={classifiedList?.items}
-              similars={classifiedList?.similars}
-              total={classifiedList?.total}
-              specials={specialList?.items}
-              activePage={currentPage}
-              onPageChange={onPageChange}
-              jobConfig={jobConfig}
-              onTrackingGA={onTrackingGA}
-              detail={detail}
-              setDetail={setDetail}
-              categoryConfig={categoryConfig}
-              citiesConfig={citiesConfig}
-              trackingIds={trackingIds}
-              sortValue={sortValue}
-              setSortValue={setSortValue}
-              currentFilterValues={currentFilterValues}
-              setToggleEmail={setToggleEmail}
-              activeToggleEmail={isActiveToggleEmail}
-              setActiveToggleEmail={setIsActiveToggleEmail}
-            />
-          </ListingMain>
+          {!router.query?.page || router.query?.page < 2 ? (
+            <SEO data={seoData} />
+          ) : null}
 
-          {!detail && (
-            <ListingSidebar>
-              <Jobseeker
-                jobseeker={jobseeker}
-                authorized={authorized}
-                self={self}
-                citiesConfig={citiesConfig}
-                jobConfig={jobConfig}
-                sourceCode="vln-listing"
-                setOpenLogin={setOpenLogin}
-                setStep={setStep}
-                setReturnUrl={setReturnUrl}
-                setIsTracking={setIsTracking}
-              />
+          <SplitLine heightMobile={14} heightDesktop={30} />
+        </Container>
 
-              <ListingQuickLink quicklink={quickLinks} />
-            </ListingSidebar>
-          )}
-        </ListingContent>
+        {isShowSuggestPosting && (
+          <SuggestBottomBar
+            content={() => (
+              <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
+            )}
+            contentAction={() => (
+              <a href={Resources.pages.postingFlow} onClick={handlePosting}>
+                Đăng tin miễn phí
+              </a>
+            )}
+            isOpen={isShowSuggestPosting}
+            handleClose={() => handleClose('posting')}
+          />
+        )}
 
-        <SplitLine heightMobile={12} heightDesktop={22} />
+        {isShowSuggestEmail && classifiedList?.items.length === 0 && (
+          <SuggestBottomBar
+            content={() => (
+              <SuggestTitle>
+                <img src="/icons/32/mail.svg" alt="" width={32} height={32} />
+                <span className="pc-only">
+                  Đăng ký để không bỏ lỡ tin đăng tương tự
+                </span>
+                <span className="mobile-only">Tiếp cận tin đăng mới nhất</span>
+              </SuggestTitle>
+            )}
+            contentAction={() => (
+              <span onClick={handleCollectEmail}>Nhận thông báo</span>
+            )}
+            isOpen={isShowSuggestEmail}
+            handleClose={() => handleClose('email')}
+          />
+        )}
 
-        {!router.query?.page || router.query?.page < 2 ? (
-          <SEO data={seoData} />
-        ) : null}
+        {openLogin && (
+          <LoginPopup
+            open={openLogin}
+            setOpen={setOpenLogin}
+            returnUrl={returnUrl}
+            currentStep={step}
+            isTracking={isTracking}
+            tracking={trackingContact(
+              detail?.id,
+              detail?.user_id,
+              Constant.tracking_contact_type.chat
+            )}
+            isSubModal={toggleEmail}
+          />
+        )}
 
-        <SplitLine heightMobile={14} heightDesktop={30} />
-      </Container>
-
-      {isShowSuggestPosting && (
-        <SuggestBottomBar
-          content={() => (
-            <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
-          )}
-          contentAction={() => (
-            <a href={Resources.pages.postingFlow} onClick={handlePosting}>
-              Đăng tin miễn phí
-            </a>
-          )}
-          isOpen={isShowSuggestPosting}
-          handleClose={() => handleClose('posting')}
-        />
-      )}
-
-      {isShowSuggestEmail && classifiedList?.items.length === 0 && (
-        <SuggestBottomBar
-          content={() => (
-            <SuggestTitle>
-              <img src="/icons/32/mail.svg" alt="" width={32} height={32} />
-              <span className="pc-only">
-                Đăng ký để không bỏ lỡ tin đăng tương tự
-              </span>
-              <span className="mobile-only">Tiếp cận tin đăng mới nhất</span>
-            </SuggestTitle>
-          )}
-          contentAction={() => (
-            <span onClick={handleCollectEmail}>Nhận thông báo</span>
-          )}
-          isOpen={isShowSuggestEmail}
-          handleClose={() => handleClose('email')}
-        />
-      )}
-
-      {openLogin && (
-        <LoginPopup
-          open={openLogin}
-          setOpen={setOpenLogin}
-          returnUrl={returnUrl}
-          currentStep={step}
-          isTracking={isTracking}
-          tracking={trackingContact(
-            detail?.id,
-            detail?.user_id,
-            Constant.tracking_contact_type.chat
-          )}
-          isSubModal={toggleEmail}
-        />
-      )}
-
-      {toggleEmail && (
-        <EmailPopup
-          open={toggleEmail}
-          onClose={onCloseToggleEmail}
-          setIsActiveToggle={setIsActiveToggleEmail}
-          detail={filters}
-          self={self}
-          setOpenLogin={setOpenLogin}
-          setStep={setStep}
-          setReturnUrl={setReturnUrl}
-          setIsTracking={setIsTracking}
-          filters={filterValues?.filters}
-        />
-      )}
+        {toggleEmail && (
+          <EmailPopup
+            open={toggleEmail}
+            onClose={onCloseToggleEmail}
+            setIsActiveToggle={setIsActiveToggleEmail}
+            detail={filters}
+            self={self}
+            setOpenLogin={setOpenLogin}
+            setStep={setStep}
+            setReturnUrl={setReturnUrl}
+            setIsTracking={setIsTracking}
+            filters={filterValues?.filters}
+          />
+        )}
+      </ListingWrapper>
     </>
   );
 };

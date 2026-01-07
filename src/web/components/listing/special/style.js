@@ -8,7 +8,7 @@ export const SpecialWrapper = styled.div`
   border-top-right-radius: 16px;
   border-top-left-radius: 16px;
   padding: 24px 16px 16px 16px;
-  background-color: #ffffff;
+  background-color: ${props => (props.hasBackground ? 'unset' : '#ffffff')};
 
   ${device.down.lg`
     border: none;
