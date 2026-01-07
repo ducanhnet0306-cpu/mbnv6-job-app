@@ -269,8 +269,8 @@ const ListingBase = props => {
 
   const onFilterChanged = async filter => {
     setDetail(null);
-
     setFilters(filter);
+    setIsActiveToggleEmail(false);
 
     if (filter.tag_id) {
       delete filter.tag_id;
