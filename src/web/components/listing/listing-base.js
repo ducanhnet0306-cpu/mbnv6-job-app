@@ -169,7 +169,7 @@ const ListingBase = props => {
   useEffect(() => {
     const isShowOnce = sessionStorage.getItem('is_show_email_once');
     const timer = setTimeout(() => {
-      if (!isShowOnce && classifiedList?.items.length === 0) {
+      if (!isShowOnce && classifiedList?.items?.length === 0) {
         setIsShowSuggestEmail(true);
       }
     }, 3000);
