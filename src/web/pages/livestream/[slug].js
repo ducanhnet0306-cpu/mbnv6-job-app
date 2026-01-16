@@ -118,7 +118,13 @@ LivestreamListing.getInitialProps = async ({ res, query }) => {
       job_sort: job_sort || Constant.sort_type_latest
     });
 
-    const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));
+    let seoFilter = getSeoParam(objFilter);
+    if ('seo' in filterValues) {
+      const v = filterValues.seo;
+      seoFilter += `&id=${v.id}&key=${v.key}&hash=${v.hash}&v=${filterValues.version}`;
+    }
+
+    const seoTask = getApiResp(seoServices.getSeo, seoFilter);
     const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
     const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
 
