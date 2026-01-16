@@ -77,8 +77,6 @@ export const getUrlWithQuery = (filtersData, sort) => {
   }
 };
 
-const URL_WHITE_LIST = ['tuyen-dung'];
-
 const ListingBase = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
@@ -99,7 +97,8 @@ const ListingBase = props => {
     filterConfig = {},
     categoryConfig = {},
     citiesConfig = {},
-    jobConfig = {}
+    jobConfig = {},
+    isHideTopAds = false
   } = props;
 
   const { query, asPath } = router;
@@ -476,6 +475,7 @@ const ListingBase = props => {
                 activeToggleEmail={isActiveToggleEmail}
                 setActiveToggleEmail={setIsActiveToggleEmail}
                 hasBackground={bgConfig.hasBackground}
+                isHideTopAds={isHideTopAds}
               />
             </ListingMain>
 
