@@ -1,5 +1,5 @@
 import ListingBase from '@/components/listing/listing-base';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import {
   classifiedServices,
   commonServices,
@@ -109,7 +109,8 @@ LivestreamListing.getInitialProps = async ({ res, query }) => {
       offset,
       sort: 0,
       job_sort: job_sort || Constant.sort_type_latest,
-      limit: Constant.pagination.limit
+      limit: Constant.pagination.limit,
+      path: path
     });
     const specialTask = getApiResp(classifiedServices.getSpecials, {
       ...specialFilter,
@@ -151,15 +152,23 @@ LivestreamListing.getInitialProps = async ({ res, query }) => {
         process.env.NEXT_PUBLIC_CACHE_LISTING || 'public, max-age=30'
       );
     }
-  }
 
-  return {
-    menuConfig,
-    footer: commonConfig.footer,
-    categoryConfig: commonConfig.categories,
-    citiesConfig: commonConfig.cities,
-    ...listingConfig
-  };
+    return {
+      menuConfig,
+      footer: commonConfig.footer,
+      categoryConfig: commonConfig.categories,
+      citiesConfig: commonConfig.cities,
+      ...listingConfig
+    };
+  } else {
+    if (res) {
+      res.redirect(302, Resources.pages.listing);
+      return res.end();
+    } else {
+      window.location.href = Resources.pages.listing;
+      return;
+    }
+  }
 };
 
 export default LivestreamListing;
