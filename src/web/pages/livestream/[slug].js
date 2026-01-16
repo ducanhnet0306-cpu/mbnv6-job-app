@@ -13,7 +13,6 @@ import {
   convertObjectToObjectByID,
   convertObjectToParam
 } from '@/utils/common';
-import { redirect } from 'next/dist/server/api-utils';
 
 const getSeoParam = p => {
   let s = '';
@@ -82,7 +81,7 @@ LivestreamListing.getInitialProps = async ({ res, query }) => {
   if (filterValues.redirect > 0 && filterValues.url) {
     if (path !== filterValues.url) {
       if (res) {
-        redirect(res, filterValues.redirect, filterValues.url);
+        res.writeHead(302, { Location: filterValues.url });
         res.end();
       } else {
         window.location.href = filterValues.url;
@@ -162,7 +161,7 @@ LivestreamListing.getInitialProps = async ({ res, query }) => {
     };
   } else {
     if (res) {
-      res.redirect(302, Resources.pages.listing);
+      res.writeHead(302, { Location: Resources.pages.listing });
       return res.end();
     } else {
       window.location.href = Resources.pages.listing;
