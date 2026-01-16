@@ -391,7 +391,7 @@ const ListingPosting = ({
 
         {classifieds.length > 0 && (
           <JobListWrapper
-            emptySpecialList={emptySpecialList}
+            emptySpecialList={emptySpecialList || isHideTopAds}
             hasMore={nextTotal > 0}
             hasBackground={hasBackground}
           >

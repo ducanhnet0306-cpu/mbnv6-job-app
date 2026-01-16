@@ -1,5 +1,5 @@
 import ListingBase from '@/components/listing/listing-base';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 import {
   classifiedServices,
   commonServices,
@@ -13,7 +13,6 @@ import {
   convertObjectToObjectByID,
   convertObjectToParam
 } from '@/utils/common';
-import { redirect } from 'next/dist/server/api-utils';
 
 const getSeoParam = p => {
   let s = '';
@@ -82,7 +81,7 @@ LivestreamListing.getInitialProps = async ({ res, query }) => {
   if (filterValues.redirect > 0 && filterValues.url) {
     if (path !== filterValues.url) {
       if (res) {
-        redirect(res, filterValues.redirect, filterValues.url);
+        res.writeHead(302, { Location: filterValues.url });
         res.end();
       } else {
         window.location.href = filterValues.url;
@@ -109,7 +108,8 @@ LivestreamListing.getInitialProps = async ({ res, query }) => {
       offset,
       sort: 0,
       job_sort: job_sort || Constant.sort_type_latest,
-      limit: Constant.pagination.limit
+      limit: Constant.pagination.limit,
+      path: path
     });
     const specialTask = getApiResp(classifiedServices.getSpecials, {
       ...specialFilter,
@@ -151,15 +151,23 @@ LivestreamListing.getInitialProps = async ({ res, query }) => {
         process.env.NEXT_PUBLIC_CACHE_LISTING || 'public, max-age=30'
       );
     }
-  }
 
-  return {
-    menuConfig,
-    footer: commonConfig.footer,
-    categoryConfig: commonConfig.categories,
-    citiesConfig: commonConfig.cities,
-    ...listingConfig
-  };
+    return {
+      menuConfig,
+      footer: commonConfig.footer,
+      categoryConfig: commonConfig.categories,
+      citiesConfig: commonConfig.cities,
+      ...listingConfig
+    };
+  } else {
+    if (res) {
+      res.writeHead(302, { Location: Resources.pages.listing });
+      return res.end();
+    } else {
+      window.location.href = Resources.pages.listing;
+      return;
+    }
+  }
 };
 
 export default LivestreamListing;
