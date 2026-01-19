@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Fragment } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { Resources } from 'resources';
 import { device } from 'styles/break-points';
@@ -67,45 +67,75 @@ const BreadcrumbItem = styled.li`
     `}
   }
 `;
-
 const BreadcrumbLinkItem = ({ item, index, total }) => {
   if (item.url === '' || total - index === 1) {
-    return <span property="name">{item.name}</span>;
+    return <span>{item.name}</span>;
   }
+
   const url = Resources.url.rootUrl + item.url;
+
   return (
-    <Link href={url} scroll={true} property="item" typeof="WebPage">
-      <span property="name">{item.name}</span>
+    <Link href={url} scroll={true}>
+      {item.name}
     </Link>
   );
 };
 
 export const Breadcrumb = ({ data }) => {
-  return (
-    <BreadcrumbWrapper className="mb-scroll-x-mobile">
-      <BreadcrumbList vocab="https://schema.org/" typeof="BreadcrumbList">
-        {data?.map((item, index) => (
-          <Fragment key={index}>
-            <BreadcrumbItem property="itemListElement" typeof="ListItem">
-              <BreadcrumbLinkItem
-                item={item}
-                total={data.length}
-                index={index}
-              />
-              <meta property="position" content={index + 1}></meta>
-            </BreadcrumbItem>
+  const [mounted, setMounted] = useState(false);
 
-            {index < data.length - 1 && (
-              <img
-                src="/icons/breadcrumb-arrow-right.svg"
-                alt="arrow"
-                width={16}
-                height={16}
-              />
-            )}
-          </Fragment>
-        ))}
-      </BreadcrumbList>
-    </BreadcrumbWrapper>
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!data || data.length === 0) return null;
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: data.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url ? `${Resources.url.rootUrl}${item.url}` : undefined
+    }))
+  };
+
+  return (
+    <>
+      {mounted && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema)
+          }}
+        />
+      )}
+
+      <BreadcrumbWrapper className="mb-scroll-x-mobile">
+        <BreadcrumbList>
+          {data.map((item, index) => (
+            <Fragment key={index}>
+              <BreadcrumbItem>
+                <BreadcrumbLinkItem
+                  item={item}
+                  total={data.length}
+                  index={index}
+                />
+              </BreadcrumbItem>
+
+              {index < data.length - 1 && (
+                <img
+                  src="/icons/breadcrumb-arrow-right.svg"
+                  alt="arrow"
+                  width={16}
+                  height={16}
+                />
+              )}
+            </Fragment>
+          ))}
+        </BreadcrumbList>
+      </BreadcrumbWrapper>
+    </>
   );
 };

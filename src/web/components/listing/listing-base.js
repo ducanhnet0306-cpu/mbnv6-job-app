@@ -420,10 +420,10 @@ const ListingBase = props => {
         />
 
         <Container>
-          {/* <Breadcrumb
+          <Breadcrumb
             data={currentFilterValues.breadcrumbs}
             layoutStyle={Constant.layout.style.common}
-          /> */}
+          />
 
           <ListingTitleWrapper>
             <h1>{seoData?.title || ''}</h1>

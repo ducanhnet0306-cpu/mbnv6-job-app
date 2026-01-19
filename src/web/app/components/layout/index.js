@@ -99,7 +99,6 @@ const LayoutApp = props => {
 
   const checkLogin = async tokenKey => {
     const resp = await userServices.getToken({ request_id: tokenKey });
-    console.log('resp >>checkLogin', resp);
 
     if (resp.success && resp.data.token) {
       storage.setCache(Constant.storageKey.token, resp.data.token);
@@ -118,7 +117,6 @@ const LayoutApp = props => {
 
   const validToken = async () => {
     const resp = await userServices.validToken();
-    console.log('resp >', resp);
 
     if (resp && resp.success) {
       dispatch({
@@ -132,8 +130,6 @@ const LayoutApp = props => {
   };
 
   const actionsIfNotLogin = () => {
-    console.log('actionsIfNotLogin >>');
-
     if (config.auth) {
       const returnUrl = window.location.pathname + window.location.search;
       window.location.href = Resources.mbnPages.login(returnUrl);

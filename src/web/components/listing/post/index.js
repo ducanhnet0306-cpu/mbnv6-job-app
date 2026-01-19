@@ -333,6 +333,7 @@ const ListingPosting = ({
   const emptySpecialList = specials.length === 0;
 
   const isListingSpecial = useMemo(() => specials?.length > 0, [specials]);
+  console.log('isListingSpecial >>', isListingSpecial);
 
   const getListingBySort = async sortId => {
     const newUrl = getUrlWithQuery(currentFilterValues, sortId);
@@ -395,7 +396,7 @@ const ListingPosting = ({
             hasMore={nextTotal > 0}
             hasBackground={hasBackground}
           >
-            {!isListingSpecial && (
+            <div style={{ display: isListingSpecial ? 'none' : 'block' }}>
               <SortListing
                 sortList={jobConfig?.job_sort || []}
                 sortValue={sortValue}
@@ -405,7 +406,8 @@ const ListingPosting = ({
                 activeToggleEmail={activeToggleEmail}
                 setActiveToggleEmail={setActiveToggleEmail}
               />
-            )}
+            </div>
+
             {classifieds?.map(item => (
               <ImpressionTrackingWrapper
                 key={item.id}

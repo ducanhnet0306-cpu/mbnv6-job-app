@@ -13,6 +13,7 @@ import {
   convertObjectToParam,
   getSeoParamForCandidate
 } from '@/utils/common';
+import { redirect } from 'next/navigation';
 
 const config = {
   auth: false,
@@ -67,46 +68,46 @@ async function getPageData(cat, searchParams) {
         redirect(filterValues.url);
       }
     }
+    let listingConfig = {};
+    if (filterValues.filters && 'category_id' in filterValues.filters) {
+      const filters = filterValues.filters;
+      const objFilter = convertObjectToObjectByID(filters);
+      const specialFilter = convertFilterValues(filters);
 
-    if (!('category_id' in filterValues.filters)) {
-      return { notfound: true };
+      const pageNo = Math.max(1, Number(searchParams.page || 1));
+      const offset = Constant.pagination.limit * (pageNo - 1);
+
+      const [classified, quicklink, specials, seo, filterConfig] =
+        await Promise.all([
+          getApiResp(classifiedServices.getClassifieds, {
+            ...convertObjectToParam(objFilter),
+            offset,
+            sort: 0,
+            job_sort: job_sort || Constant.sort_type_latest,
+            limit: Constant.pagination.limit
+          }),
+          getApiResp(classifiedServices.getQuickLinks, objFilter),
+          getApiResp(classifiedServices.getSpecials, {
+            ...specialFilter,
+            limit: 3,
+            job_sort: job_sort || Constant.sort_type_latest
+          }),
+          getApiResp(seoServices.getSeo, getSeoParamForCandidate(objFilter)),
+          getApiResp(filterServices.getFilterConfig, null)
+        ]);
+
+      listingConfig = {
+        id: filterValues.key_query,
+        classified,
+        quicklink,
+        specials,
+        seo,
+        filterValues,
+        filterConfig
+      };
     }
 
-    const filters = filterValues.filters;
-    const objFilter = convertObjectToObjectByID(filters);
-    const specialFilter = convertFilterValues(filters);
-
-    const pageNo = Math.max(1, Number(searchParams.page || 1));
-    const offset = Constant.pagination.limit * (pageNo - 1);
-
-    const [classified, quicklink, specials, seo, filterConfig] =
-      await Promise.all([
-        getApiResp(classifiedServices.getClassifieds, {
-          ...convertObjectToParam(objFilter),
-          offset,
-          sort: 0,
-          job_sort: job_sort || Constant.sort_type_latest,
-          limit: Constant.pagination.limit
-        }),
-        getApiResp(classifiedServices.getQuickLinks, objFilter),
-        getApiResp(classifiedServices.getSpecials, {
-          ...specialFilter,
-          limit: 3,
-          job_sort: job_sort || Constant.sort_type_latest
-        }),
-        getApiResp(seoServices.getSeo, getSeoParamForCandidate(objFilter)),
-        getApiResp(filterServices.getFilterConfig, null)
-      ]);
-
-    return {
-      id: filterValues.key_query,
-      classified,
-      quicklink,
-      specials,
-      seo,
-      filterValues,
-      filterConfig
-    };
+    return listingConfig;
   } catch (err) {
     console.error(err);
     return { notfound: true };
@@ -125,7 +126,8 @@ export default async function HomePage({ params, searchParams }) {
   console.log('pageData>>', pageData);
 
   const layoutConfig = {
-    config
+    config,
+    filterValues: pageData.filterValues || {}
   };
 
   return (
@@ -134,3 +136,5 @@ export default async function HomePage({ params, searchParams }) {
     </PageWrapper>
   );
 }
+
+export const revalidate = 30;

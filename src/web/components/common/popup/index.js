@@ -28,25 +28,25 @@ export const PopupType = {
  * Popup thay thế cho Modal, các Modal sau này khuyến khích thay bằng Popup.
  */
 const Popup = ({
-  open,
+  open = false,
   closeWhenClickOutside = true,
-  scrollBody,
-  onClose,
-  headerConfig,
-  isSubModal,
+  scrollBody = true,
+  onClose = () => void 0,
+  headerConfig = null,
+  isSubModal = false,
   body,
   footer,
-  footerStyle,
-  type,
+  footerStyle = null,
+  type = PopupType.mobileFull,
   width = '522px',
-  height,
+  height = '',
   zIndex,
-  onScrollBody,
-  scrollConfig,
+  onScrollBody = () => void 0,
+  scrollConfig = { scrollable: false },
   pinMarginTop,
   hasAnimation,
   callbackRef,
-  subBackdrop
+  subBackdrop = false
 }) => {
   const {
     state: {
@@ -272,20 +272,6 @@ Popup.propTypes = {
   /** footerStyle. */
   footerStyle: PropTypes.object,
   subBackdrop: PropTypes.bool
-};
-
-Popup.defaultProps = {
-  closeWhenClickOutside: true,
-  scrollBody: true,
-  onClose: () => void 0,
-  headerConfig: null,
-  type: PopupType.mobileFull,
-  width: '522px',
-  height: '',
-  onScrollBody: () => void 0,
-  scrollConfig: { scrollable: false },
-  footerStyle: null,
-  subBackdrop: false
 };
 
 export default Popup;
