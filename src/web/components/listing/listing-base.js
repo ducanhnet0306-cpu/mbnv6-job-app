@@ -1,4 +1,5 @@
 'use client';
+
 import queryString from 'query-string';
 import PropTypes from 'prop-types';
 import { useEffect, useState } from 'react';
@@ -14,7 +15,6 @@ import { loadFavoriteClassifieds } from '@/utils/favorites';
 import { gaPostItemEvent } from '@/utils/ga';
 import { trackingContact, trackingImpression } from '@/utils/listing';
 import { classifiedServices, filterServices, getApiResp } from '@/services';
-import Meta from '../common/seo/meta';
 import ClassifiedNote from './note';
 import ListingPosting from './post';
 import ListingQuickLink from './quicklink';

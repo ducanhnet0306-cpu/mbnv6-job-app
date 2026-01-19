@@ -2,11 +2,11 @@ import Popup, { PopupType } from '../popup';
 import { useAppContext } from '@/context';
 import EmailContent from './email-content';
 import { userServices } from '@/services';
-import { toast } from 'react-toastify';
 import NoLogin from './no-login';
 import { useEffect, useState } from 'react';
 import { Constant } from '@/resources';
 import { userAction } from '@/context/actions/user-action';
+import { toast } from 'react-toastify';
 
 const NOT_EXPERIENCE_ID = 607;
 
@@ -194,6 +194,8 @@ const EmailPopup = ({
       } else {
         toast.error(resp.error.message);
       }
+
+      console.log('ninh');
     }
   };
 
