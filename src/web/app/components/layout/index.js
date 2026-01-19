@@ -29,7 +29,6 @@ const LayoutApp = props => {
     },
     dispatch
   } = useAppContext();
-  console.log('props >>', props);
 
   const { config } = props;
 

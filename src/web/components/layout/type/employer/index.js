@@ -49,10 +49,6 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
     dispatch
   } = useAppContext();
 
-  useEffect(() => {
-    console.log('loadingAuthorized >>', loadingAuthorized);
-  }, [loadingAuthorized]);
-
   useCommon(UseCommonType.Cities);
   useCommon(UseCommonType.JobConfig);
 

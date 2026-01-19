@@ -153,7 +153,6 @@ async function getPageData(cat, searchParams) {
 
 export default async function Page({ params, searchParams }) {
   const { cat } = await params;
-  console.log('cat >>>', cat);
 
   const query = await searchParams;
 

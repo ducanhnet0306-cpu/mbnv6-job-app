@@ -81,7 +81,6 @@ const LoginPopup = ({
     setLoading(true);
     storage.setCache(Constant.storageKey.token, token);
     const isMBNPage = returnUrl.includes(MBNUrl);
-    console.log('returnUrl >>', returnUrl);
 
     if (phone) {
       const tokens = storage.getCache('tokens') || {};

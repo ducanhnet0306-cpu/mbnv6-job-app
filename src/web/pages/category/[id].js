@@ -271,8 +271,7 @@ Detail.getInitialProps = async ({ res, query }) => {
       menuConfig,
       footer: commonConfig.footer,
       categoryConfig: commonConfig.categories,
-      citiesConfig: commonConfig.cities,
-      jobConfig
+      citiesConfig: commonConfig.cities
     };
   } else if (resp.error && resp.error.url) {
     redirectUrl = resp.error.url;
