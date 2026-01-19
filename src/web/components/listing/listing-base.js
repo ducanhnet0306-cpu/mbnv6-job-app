@@ -401,8 +401,6 @@ const ListingBase = props => {
   return (
     <>
       <ListingWrapper {...bgConfig}>
-        <Meta {...seoData} />
-
         <SlickStyle />
 
         <Filter
