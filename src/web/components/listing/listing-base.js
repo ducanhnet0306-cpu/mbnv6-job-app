@@ -208,8 +208,6 @@ const ListingBase = props => {
   }, [props.id]);
 
   useEffect(() => {
-    if (!router.isReady) return;
-
     setClassifiedList(props.classified);
     setSpecialList(props.specials);
 
@@ -218,7 +216,7 @@ const ListingBase = props => {
       setDetail(null);
       setCurrentPage(page);
     }
-  }, [router]);
+  }, [asPath]);
 
   useEffect(() => {
     if (!isBrowser) {
@@ -271,7 +269,7 @@ const ListingBase = props => {
         newUrl = newUrl + `?page=${page}` + `&job_sort=${sortValue}`;
       }
 
-      router.push(newUrl, undefined, { scroll: false });
+      router.push(newUrl, { scroll: false });
       scrollToTopSmoothly(500);
     }
   };
@@ -298,7 +296,7 @@ const ListingBase = props => {
 
       let newUrl = getUrlWithQuery(filterValuesResp, sortValue);
 
-      router.push(newUrl, undefined, { shallow: false, scroll: true });
+      router.push(newUrl, { scroll: true });
     }
   };
 
@@ -399,7 +397,7 @@ const ListingBase = props => {
     }
     return { hasBackground: false, bgDesktop: null, bgMobile: null };
   };
-  const bgConfig = getBackgroundConfig(router.asPath);
+  const bgConfig = getBackgroundConfig(asPath);
 
   const isEmpty = classifiedList?.items?.length === 0;
 

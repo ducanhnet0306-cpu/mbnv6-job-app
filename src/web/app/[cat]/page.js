@@ -114,7 +114,7 @@ async function getPageData(cat, searchParams) {
   }
 }
 
-export default async function HomePage({ params, searchParams }) {
+export default async function ListingPage({ params, searchParams }) {
   console.log('searchParams >>', searchParams);
   const query = await searchParams;
   console.log('query >>', query);
@@ -135,6 +135,64 @@ export default async function HomePage({ params, searchParams }) {
       <ListingBase {...pageData} />
     </PageWrapper>
   );
+}
+
+export async function generateMetadata({ params, searchParams }) {
+  const resolvedParams = await params;
+  const resolvedSearchParams = await searchParams;
+
+  const { cat } = resolvedParams;
+  const path = `/${cat}`;
+
+  try {
+    // Get filter values for SEO
+    const getFilterValuesResp = await filterServices.getFilterValues({
+      path,
+      ...resolvedSearchParams
+    });
+
+    if (!getFilterValuesResp.success || !getFilterValuesResp.data?.filters) {
+      return {
+        title: 'Tìm việc làm',
+        description: 'Tìm việc làm nhanh'
+      };
+    }
+
+    const filterValues = getFilterValuesResp.data;
+    const filters = filterValues.filters;
+    const objFilter = convertObjectToObjectByID(filters);
+
+    // Get SEO data
+    const seo = await getApiResp(
+      seoServices.getSeo,
+      getSeoParamForCandidate(objFilter)
+    );
+
+    return {
+      title: seo?.title || 'Tìm việc làm',
+      description: seo?.description || '',
+      keywords: seo?.keywords || '',
+      openGraph: {
+        title: seo?.title || 'Tìm việc làm',
+        description: seo?.description || '',
+        images: seo?.image ? [seo.image] : [],
+        url: seo?.canonical || ''
+      },
+      alternates: {
+        canonical: seo?.canonical || ''
+      },
+      robots: {
+        index: seo?.robots_index !== false,
+        follow: seo?.robots_follow !== false
+      }
+    };
+  } catch (error) {
+    console.error('Error generating metadata:', error);
+    return {
+      title: 'Tìm việc làm',
+      description: 'Tìm việc làm nhanh'
+    };
+  }
 }
 
 export const revalidate = 30;

@@ -338,14 +338,9 @@ const ListingPosting = ({
   const getListingBySort = async sortId => {
     const newUrl = getUrlWithQuery(currentFilterValues, sortId);
 
-    router.push(newUrl, undefined, { shallow: false, scroll: true });
+    router.push(newUrl, { scroll: true });
   };
 
-  const onShowContact = () => {
-    const v = allowShowContact(detail.id);
-    setShowLogin(!v);
-    return v;
-  };
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
   return (
     <JobListingContainer
