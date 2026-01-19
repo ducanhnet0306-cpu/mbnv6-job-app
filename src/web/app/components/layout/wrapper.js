@@ -5,14 +5,22 @@ import { AppProvider } from '@/context';
 import ErrorBoundary from '@/components/common/error-boundary';
 
 export default function PageWrapper({ layoutConfig, children }) {
-  const { config, filterValues } = layoutConfig;
+  const { menuConfig, footer, filterValues, jobConfig, citiesConfig, config } =
+    layoutConfig;
   const RenderLayout = config.isError ? Fragment : LayoutApp;
 
   return (
     <>
       <GlobalStyle isBgr={config.isBgr} />
       <AppProvider>
-        <RenderLayout config={config} filterValues={filterValues}>
+        <RenderLayout
+          config={config}
+          footer={footer}
+          menuConfig={menuConfig || {}}
+          filterValues={filterValues}
+          jobConfig={jobConfig}
+          citiesConfig={citiesConfig}
+        >
           <ErrorBoundary>{children}</ErrorBoundary>
         </RenderLayout>
       </AppProvider>
