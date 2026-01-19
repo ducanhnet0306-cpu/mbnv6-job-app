@@ -147,6 +147,7 @@ async function getPageData(cat, searchParams) {
 export default async function Page({ params, searchParams }) {
   console.log('searchParams >>', searchParams);
   const query = await searchParams;
+  const { cat } = await params;
 
   const pageData = await getPageData(cat, query || {});
   const layoutConfig = {
@@ -161,17 +162,16 @@ export default async function Page({ params, searchParams }) {
 }
 
 export async function generateMetadata({ params, searchParams }) {
-  const resolvedParams = await params;
-  const resolvedSearchParams = await searchParams;
+  const { cat } = await params;
+  const query = await searchParams;
 
-  const { cat } = resolvedParams;
   const path = `/${cat}`;
 
   try {
     // Get filter values for SEO
     const getFilterValuesResp = await filterServices.getFilterValues({
       path,
-      ...resolvedSearchParams
+      ...query
     });
 
     if (!getFilterValuesResp.success || !getFilterValuesResp.data?.filters) {
