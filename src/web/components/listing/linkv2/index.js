@@ -1,10 +1,11 @@
 import { LinkJobsPopup, ListingLinkWrapper } from './style';
 import { Container } from '@/components/common';
-import { ListingLinkItem } from '../link/style';
+
 import { useEffect, useMemo, useState } from 'react';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { removeAccents } from '@/utils/common';
+import ListingLinkItem from '../link/style';
 
 const ListingLinkV2 = ({ items = [], sortValue, setSortValue }) => {
   const {

@@ -6,8 +6,8 @@ export const SearchWrapper = styled.div`
   display: none;
   width: 100%;
 
-  ${props => (props.showSearchPC ? displayPC : null)}
-  ${props => (props.showSearchMobile ? displayMobile : null)}
+  ${props => (props.$showSearchPC ? displayPC : null)}
+  ${props => (props.$showSearchMobile ? displayMobile : null)}
 
   ${device.down.lg`
     width: 100%;
@@ -20,7 +20,7 @@ export const SearchInner = styled.div`
   width: 100%;
 
   ${props =>
-    props?.iconSearch &&
+    props?.$iconSearch &&
     css`
       ${device.down.lg`
         display: none;

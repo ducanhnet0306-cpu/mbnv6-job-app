@@ -1,3 +1,4 @@
+'use client';
 import { storage } from '@/browser/storage';
 import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';

@@ -34,7 +34,7 @@ const InputGroupItem = styled.div`
 const InputPlaceholder = styled.span`
   position: absolute;
   ${props =>
-    props.show
+    props.$show
       ? css`
           left: 0;
           top: 3px;
@@ -52,7 +52,7 @@ const InputPlaceholder = styled.span`
           font-size: 14px;
           line-height: 21px;
         `}
-  ${props => (props.focused ? 'color: #52ABF4;' : '')}
+  ${props => (props.$focused ? 'color: #52ABF4;' : '')}
   ${props => (props.error ? 'color: #C8152B;' : '')}
   transform: translate(14px, -12px);
   transform-origin: left top;
@@ -160,17 +160,19 @@ const InputIconStyled = styled.span`
 `;
 
 const InputIcon = props => {
-  return <InputIconStyled {...props} url={resourceIconForm[props.iconStyle]} />;
+  return (
+    <InputIconStyled {...props} url={resourceIconForm[props.$iconStyle]} />
+  );
 };
 
 InputIcon.propTypes = {
   visible: PropTypes.bool,
-  iconStyle: PropTypes.string
+  $iconStyle: PropTypes.string
 };
 
 InputIcon.defaultProps = {
   visible: true,
-  iconStyle: ''
+  $iconStyle: ''
 };
 
 export const InputPhoneItem = props => {
@@ -224,8 +226,8 @@ export const InputPhoneItem = props => {
   return (
     <InputGroupItem>
       <InputPlaceholder
-        show={showPlaceholder()}
-        focused={focused}
+        $show={showPlaceholder()}
+        $focused={focused}
         error={!!errors.phone}
       >
         Số điện thoại <span>*</span>
@@ -251,7 +253,7 @@ export const InputPhoneItem = props => {
           autoComplete="off"
         />
         <InputIcon
-          iconStyle="clear"
+          $iconStyle="clear"
           onClick={clearPhone}
           visible={!!getPhone()}
         />
@@ -276,8 +278,8 @@ export const InputPasswordItem = props => {
   return (
     <InputGroupItem>
       <InputPlaceholder
-        show={showPlaceholder()}
-        focused={focused}
+        $show={showPlaceholder()}
+        $focused={focused}
         error={!!error}
       >
         {label} <span>*</span>
@@ -304,7 +306,7 @@ export const InputPasswordItem = props => {
           error={!!error}
         />
         <InputIcon
-          iconStyle={showPassword ? 'eye' : 'eyeClose'}
+          $iconStyle={showPassword ? 'eye' : 'eyeClose'}
           onClick={() => setShowPassword(!showPassword)}
         />
       </InputWithIcon>

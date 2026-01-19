@@ -13,7 +13,7 @@ import {
 } from './style';
 import { useAppContext } from 'context';
 import { Resources } from '@/resources';
-import { useRouter } from 'next/router';
+
 import { useEffect, useRef, useState } from 'react';
 import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
@@ -24,6 +24,8 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import GroupMenu from '@/components/common/group-menu';
 import { UnderlineButton } from '../../../style';
 import LoginPopup from '@/components/common/login-popup';
+import { useAsPath } from '@/hooks/use-as-path';
+import { useRouter } from 'next/navigation';
 
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -45,6 +47,8 @@ const TopbarUser = ({
   setReturnUrl
 }) => {
   const router = useRouter();
+  const asPath = useAsPath();
+
   const [showMenu, setShowMenu] = useState(false);
   const [tab, setTab] = useState('tab1');
 
@@ -52,7 +56,7 @@ const TopbarUser = ({
 
   useEffect(() => {
     setShowMenu(false);
-  }, [router.asPath]);
+  }, [asPath]);
 
   useOnClickOutside(ref, () => {
     if (showMenu) {

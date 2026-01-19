@@ -1,3 +1,4 @@
+'use client';
 import {
   MenuMobileWrapper,
   MenuMobileListWrapper,
@@ -5,15 +6,14 @@ import {
 } from './style';
 import { useAppContext } from 'context';
 import { Constant, Resources } from '@/resources';
-import { useRouter } from 'next/router';
+
 import { toastUnimplementFeature } from '@/utils/common';
+import { useRouter } from 'next/navigation';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
 const MenuBottom = ({ menuConfig, config }) => {
   const router = useRouter();
-
-  const { menu_bottom = [] } = menuConfig;
 
   const {
     state: {

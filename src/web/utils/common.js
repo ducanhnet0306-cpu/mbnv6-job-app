@@ -1,7 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { format } from 'date-fns';
 import queryString from 'query-string';
-import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { Constant, Resources } from 'resources';
 
@@ -78,28 +77,6 @@ export const convertObjectToObjectByID = records => {
     }
   }
   return {};
-};
-
-export const handleOutSideClickMenu = (el, initialState) => {
-  const [isActive, setIsActive] = useState(initialState);
-
-  useEffect(() => {
-    const onClick = e => {
-      if (el.current && !el.current.contains(e.target)) {
-        setIsActive(!isActive);
-      }
-    };
-
-    if (isActive) {
-      window.addEventListener('click', onClick);
-    }
-
-    return () => {
-      window.removeEventListener('click', onClick);
-    };
-  }, [isActive, el]);
-
-  return [isActive, setIsActive];
 };
 
 export const getHash = hashStr => {

@@ -27,10 +27,11 @@ import ListingPagination from '../pagination';
 import LoginModal from '@/components/login-modal';
 import SortListing from '../sort';
 import { getUrlWithQuery } from '../listing-base';
-import { useRouter } from 'next/router';
+
 import { CardItem } from '@/components/card/item';
 import { CardItemMobile } from '@/components/card/item-mobile';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/navigation';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('@/components/common/auto-apply/info-auto-apply'),

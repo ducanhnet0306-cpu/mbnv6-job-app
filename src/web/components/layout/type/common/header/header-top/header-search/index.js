@@ -1,3 +1,4 @@
+'use client';
 import { useEffect, useState } from 'react';
 import {
   SearchButton,
@@ -11,9 +12,10 @@ import ModalSearch from './modal-search';
 import SearchDetail from './search-detail';
 import { filterServices, searchServices } from '@/services';
 import { convertObjectToObjectByID } from '@/utils/common';
-import { useRouter } from 'next/router';
+
 import { getPopularSearches } from '@/components/home/search/data';
 import { Resources } from '@/resources';
+import { useRouter } from 'next/navigation';
 
 const limit = 5;
 const limitForPopular = 10;
@@ -126,10 +128,10 @@ const HeaderSearch = ({ config, filterValues }) => {
 
   return (
     <SearchWrapper
-      showSearchPC={config?.desktop?.header?.showSearch}
-      showSearchMobile={config?.mobile?.header?.showSearch}
+      $showSearchPC={config?.desktop?.header?.showSearch}
+      $showSearchMobile={config?.mobile?.header?.showSearch}
     >
-      <SearchInner iconSearch={config.mobile.header.iconSearch}>
+      <SearchInner $iconSearch={config.mobile.header.iconSearch}>
         <SearchInput>
           <img
             src="/icons/search.svg"

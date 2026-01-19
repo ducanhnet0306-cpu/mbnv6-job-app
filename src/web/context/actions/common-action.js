@@ -15,5 +15,11 @@ export const commonAction = {
   SET_JOBS_CONFIG: ActionType.Success(PREFIX + 'SET_JOBS_CONFIG'),
   SET_LOADING_JOBS_CONFIG: ActionType.Success(
     PREFIX + 'SET_LOADING_JOBS_CONFIG'
+  ),
+  SET_FOOTER: ActionType.Success(PREFIX + 'SET_FOOTER'),
+  SET_LOADING_FOOTER: ActionType.Success(PREFIX + 'SET_LOADING_FOOTER'),
+  SET_MENU_CONFIG: ActionType.Success(PREFIX + 'SET_MENU_CONFIG'),
+  SET_LOADING_MENU_CONFIG: ActionType.Success(
+    PREFIX + 'SET_LOADING_MENU_CONFIG'
   )
 };

@@ -217,7 +217,7 @@ const InputIconArrowDown = styled(InputIconStyled)`
 
 export const InputIcon = props => {
   const show = () => {
-    switch (props.iconStyle) {
+    switch (props.$iconStyle) {
       case 'search':
         return <InputIconSearchStyled type="button" {...props} />;
       case 'edit':
@@ -247,10 +247,10 @@ export const InputIcon = props => {
 
 InputIcon.propTypes = {
   visible: PropTypes.bool,
-  iconStyle: PropTypes.string
+  $iconStyle: PropTypes.string
 };
 
 InputIcon.defaultProps = {
   visible: true,
-  iconStyle: ''
+  $iconStyle: ''
 };

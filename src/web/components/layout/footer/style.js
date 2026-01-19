@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
+
 import { device } from 'styles/break-points';
 import { Resources } from 'resources';
 import { displayMobile, displayPC } from 'components/common/display';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 /* Footer styled */
 export const FooterWrapper = styled.div`

@@ -6,7 +6,7 @@ const ChatWidgetScroll = dynamic(
   { ssr: false }
 );
 
-function ChatSupport() {
+const ChatSupport = () => {
   const {
     state: {
       user: { authorized }
@@ -14,6 +14,6 @@ function ChatSupport() {
   } = useAppContext();
 
   return <>{authorized && <ChatWidgetScroll />}</>;
-}
+};
 
 export default ChatSupport;

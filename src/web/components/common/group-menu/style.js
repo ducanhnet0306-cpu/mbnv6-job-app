@@ -9,7 +9,8 @@ import {
   MBN_VLN_MAPPINGS,
   toastUnimplementFeature
 } from '@/utils/common';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
+
 import styled, { css } from 'styled-components';
 
 const sideBarCss = css`
@@ -39,8 +40,8 @@ const MenuItemContentWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: ${props => (!props.isSidebar ? '12px 0' : '12px 16px')};
-  margin: ${props => !props.isSidebar && '0 16px'};
+  padding: ${props => (!props.$isSidebar ? '12px 0' : '12px 16px')};
+  margin: ${props => !props.$isSidebar && '0 16px'};
   border-bottom: solid 1px #ecedef;
   cursor: pointer;
 
@@ -126,7 +127,7 @@ export const MenuItem = ({
 
     // config.auth = true --> về home,
     // config.auth != true --> về trang hiện tại.
-    const returnPath = config?.auth ? '/' : router.asPath;
+    const returnPath = config?.auth ? '/' : asPath;
     window.location.href = returnPath;
   };
 
@@ -206,7 +207,7 @@ export const MenuItem = ({
 
   return (
     <MenuItemContentWrapper
-      isSidebar={isSidebar}
+      $isSidebar={isSidebar}
       key={item.id}
       onClick={() => onClickMenuItem(item)}
     >

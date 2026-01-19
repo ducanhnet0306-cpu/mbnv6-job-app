@@ -18,7 +18,26 @@ import { SpinnerLoading } from '@/components/common';
 import { useCommon, UseCommonType } from '@/hooks/use-common';
 
 const Footer = dynamic(() => import('../../footer'), { ssr: true });
+const LoadingScreen = () => {
+  return (
+    <LoadingWrapper>
+      <span className="content">
+        <SpinnerLoading />
 
+        <Image
+          src={Resources.icon.logo}
+          alt="Việc làm"
+          title="Việc làm"
+          className="logo"
+          width={180}
+          height={30}
+          unoptimized={true}
+          priority={true}
+        />
+      </span>
+    </LoadingWrapper>
+  );
+};
 const EmployerLayout = ({ children, config, footer, menuConfig }) => {
   const {
     state: {
@@ -29,6 +48,10 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
     },
     dispatch
   } = useAppContext();
+
+  useEffect(() => {
+    console.log('loadingAuthorized >>', loadingAuthorized);
+  }, [loadingAuthorized]);
 
   useCommon(UseCommonType.Cities);
   useCommon(UseCommonType.JobConfig);
@@ -117,24 +140,3 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
 };
 
 export default EmployerLayout;
-
-const LoadingScreen = () => {
-  return (
-    <LoadingWrapper>
-      <span className="content">
-        <SpinnerLoading />
-
-        <Image
-          src={Resources.icon.logo}
-          alt="Việc làm"
-          title="Việc làm"
-          className="logo"
-          width={180}
-          height={30}
-          unoptimized={true}
-          priority={true}
-        />
-      </span>
-    </LoadingWrapper>
-  );
-};

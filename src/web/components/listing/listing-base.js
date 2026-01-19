@@ -1,12 +1,13 @@
+'use client';
 import queryString from 'query-string';
 import PropTypes from 'prop-types';
-import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { useAppContext } from '@/context';
 import { Constant, Resources } from '@/resources';
 import {
   convertObjectToObjectByID,
   convertObjectToParam,
+  isBrowser,
   scrollToTopSmoothly
 } from '@/utils/common';
 import { loadFavoriteClassifieds } from '@/utils/favorites';
@@ -37,6 +38,8 @@ import { gaPageView } from '@/utils/ga-pageview';
 import dynamic from 'next/dynamic';
 import SuggestBottomBar from '../common/suggest-bottom-bar';
 import { toast } from 'react-toastify';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useAsPath } from '@/hooks/use-as-path';
 
 const LoginPopup = dynamic(() => import('../common/login-popup'), {
   ssr: false
@@ -82,11 +85,16 @@ const URL_WHITE_LIST = ['tuyen-dung'];
 const ListingBase = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
+  const asPath = useAsPath();
+  const query = useSearchParams();
 
   const {
     state: {
       user: { authorized, self, jobseeker },
-      common: { isMobile }
+      common: {
+        isMobile,
+        commonData: { categories, cities, jobConfig }
+      }
     }
   } = useAppContext();
 
@@ -96,13 +104,11 @@ const ListingBase = props => {
     quicklink,
     specials,
     seo,
-    filterConfig = {},
-    categoryConfig = {},
-    citiesConfig = {},
-    jobConfig = {}
+    filterConfig = {}
   } = props;
 
-  const { query, asPath } = router;
+  const categoryConfig = categories || {};
+  const citiesConfig = cities || {};
 
   /* Config */
   const [currentId, setCurrentId] = useState(props.id);
@@ -115,7 +121,7 @@ const ListingBase = props => {
 
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
-  const [currentPage, setCurrentPage] = useState(parseInt(query.page || 1));
+  const [currentPage, setCurrentPage] = useState(parseInt(query?.page || 1));
 
   /* Record filter */
   const [filters, setFilters] = useState(() =>
@@ -215,6 +221,9 @@ const ListingBase = props => {
   }, [router]);
 
   useEffect(() => {
+    if (!isBrowser) {
+      return;
+    }
     if (classifiedList?.items?.length === 0) {
       dataLayer.push({
         event: 'search_no_result',
@@ -381,7 +390,7 @@ const ListingBase = props => {
 
   const DRIVER_ROUTES = ['/tag/viec-lam-tet'];
   const getBackgroundConfig = path => {
-    if (DRIVER_ROUTES.some(route => path.includes(route))) {
+    if (DRIVER_ROUTES.some(route => path?.includes(route))) {
       return {
         hasBackground: true,
         bgDesktop: Resources.images.bgDesktop,
@@ -411,10 +420,10 @@ const ListingBase = props => {
         />
 
         <Container>
-          <Breadcrumb
+          {/* <Breadcrumb
             data={currentFilterValues.breadcrumbs}
             layoutStyle={Constant.layout.style.common}
-          />
+          /> */}
 
           <ListingTitleWrapper>
             <h1>{seoData?.title || ''}</h1>

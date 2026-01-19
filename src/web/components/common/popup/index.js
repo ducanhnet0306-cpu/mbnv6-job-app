@@ -1,3 +1,4 @@
+'use client';
 import { bodyOverflow } from '@/utils/common';
 import { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
@@ -28,7 +29,7 @@ export const PopupType = {
  */
 const Popup = ({
   open,
-  closeWhenClickOutside,
+  closeWhenClickOutside = true,
   scrollBody,
   onClose,
   headerConfig,
@@ -37,7 +38,7 @@ const Popup = ({
   footer,
   footerStyle,
   type,
-  width,
+  width = '522px',
   height,
   zIndex,
   onScrollBody,

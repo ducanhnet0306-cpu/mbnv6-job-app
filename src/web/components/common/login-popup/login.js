@@ -12,7 +12,7 @@ import { toast } from 'react-toastify';
 import { STEP } from '.';
 import { AccountOtp } from './common/otp';
 import { otpServices, userServices } from '@/services';
-import { useRouter } from 'next/router';
+
 import {
   FooterWrapper,
   InputPasswordItem,
@@ -26,6 +26,7 @@ import { device } from '@/styles/break-points';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import { MBNUrl, Resources } from '@/resources';
 import { useAppContext } from '@/context';
+import { useRouter } from 'next/navigation';
 
 const LoginContent = styled.form`
   display: flex;

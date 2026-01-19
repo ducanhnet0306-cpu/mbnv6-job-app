@@ -1,3 +1,4 @@
+'use client';
 import { device } from 'styles/break-points';
 import styled from 'styled-components';
 import StepLogin from './login';
@@ -18,10 +19,11 @@ import StepForgotPassword from './forgot-password';
 import StepRegister from './register';
 import StepChangePassword from './change-password';
 import { toast } from 'react-toastify';
-import { useRouter } from 'next/router';
+
 import { PageLoader } from '../loader';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 const LoginPopupWrapper = styled.div`
   display: flex;
@@ -79,6 +81,7 @@ const LoginPopup = ({
     setLoading(true);
     storage.setCache(Constant.storageKey.token, token);
     const isMBNPage = returnUrl.includes(MBNUrl);
+    console.log('returnUrl >>', returnUrl);
 
     if (phone) {
       const tokens = storage.getCache('tokens') || {};

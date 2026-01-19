@@ -1,5 +1,5 @@
+'use client';
 import { createGlobalStyle } from 'styled-components';
-
 const ToastifyStyle = createGlobalStyle`
 :root {
     --toastify-color-light: #fff;

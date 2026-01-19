@@ -12,7 +12,7 @@ export const ContentClassifiedEmpty = styled.div`
   background-color: var(--state-white);
 
   ${props =>
-    props.isNotFound &&
+    props.$isNotFound &&
     css`
       margin: 8px 0;
     `}

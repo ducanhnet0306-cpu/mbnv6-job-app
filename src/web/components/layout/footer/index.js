@@ -1,3 +1,4 @@
+'use client';
 import { Container } from 'components/common';
 import { FooterWrapper, FooterContent } from './style';
 import { useState } from 'react';

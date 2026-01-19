@@ -1,0 +1,163 @@
+import { redirect } from 'next/dist/server/api-utils';
+import { Constant } from '@/resources';
+import {
+  convertObjectToObjectByID,
+  convertFilterValues,
+  convertObjectToParam
+} from '@/utils/common';
+import {
+  classifiedServices,
+  commonServices,
+  filterServices,
+  getApiResp,
+  getCommonConfig,
+  seoServices
+} from '@/services';
+import ListingBase from '@/components/listing/listing-base';
+
+const getSeoParam = p => {
+  let s = '';
+  const arr = ['city_id', 'district_id', 'job_type', 'tag_id'];
+  arr.forEach(k => {
+    if (p[k]) s += (s === '' ? '' : '&') + `${k}=${p[k]}`;
+  });
+  return s;
+};
+
+const ListingLevel1 = props => <ListingBase {...props} />;
+
+ListingLevel1.config = {
+  auth: false,
+  layout: Constant.layout.style.common,
+  footer: true,
+  desktop: {
+    header: {
+      main: true,
+      mobile: false,
+      showSearch: true
+    },
+    footer: true,
+    onTop: true
+  },
+  mobile: {
+    header: {
+      main: true,
+      mobile: false,
+      showSearch: true,
+      showLogo: false,
+      showBack: true,
+      showHamburgerMenu: true
+    },
+    footer: true,
+    onTop: false
+  },
+  isBgr: true
+};
+
+ListingLevel1.getInitialProps = async ({ res, query }) => {
+  // Get common configs.
+  const commonConfig = await getCommonConfig();
+  const menuConfig = commonConfig.config;
+
+  // Load specific configs for listing page (classified, quicklink, seo, ...).
+  let filterValues = {};
+  const { cat, page, job_sort, ...queryParams } = query;
+  const path = `/${cat}`;
+
+  const getFilterValuesResp = await filterServices.getFilterValues({
+    path,
+    ...queryParams
+  });
+  if (getFilterValuesResp.success) {
+    filterValues = getFilterValuesResp.data || {};
+  }
+
+  if (!filterValues.filters) {
+    return { menuConfig, footer: commonConfig.footer, notfound: true };
+  }
+
+  // Check redirect.
+  if (filterValues.redirect > 0 && filterValues.url) {
+    if (path !== filterValues.url) {
+      if (res) {
+        redirect(res, filterValues.redirect, filterValues.url);
+        res.end();
+      } else {
+        window.location.href = filterValues.url;
+        return;
+      }
+    }
+  }
+
+  let listingConfig = {};
+  if (filterValues.filters && 'category_id' in filterValues.filters) {
+    const filters = filterValues.filters;
+    const objFilter = convertObjectToObjectByID(filters);
+    const specialFilter = convertFilterValues(filters);
+
+    const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {
+      ...objFilter
+    });
+
+    const pageNo = Math.max(1, parseInt(query.page || 1));
+
+    const offset = Constant.pagination.limit * (pageNo - 1);
+    const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
+      ...convertObjectToParam(objFilter),
+      offset,
+      sort: 0,
+      job_sort: job_sort || Constant.sort_type_latest,
+      limit: Constant.pagination.limit
+    });
+    const specialTask = getApiResp(classifiedServices.getSpecials, {
+      ...specialFilter,
+      offset: 0,
+      limit: 3,
+      job_sort: job_sort || Constant.sort_type_latest
+    });
+
+    const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));
+    const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
+    const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
+
+    const [classified, quicklink, specials, seo, filterConfig, jobConfig] =
+      await Promise.all([
+        classifiedTask,
+        quicklinkTask,
+        specialTask,
+        seoTask,
+        filterConfigTask,
+        jobConfigTask
+      ]);
+
+    const id = filterValues.key_query;
+
+    listingConfig = {
+      id,
+      classified,
+      quicklink,
+      specials,
+      seo,
+      filterValues,
+      filterConfig,
+      jobConfig
+    };
+
+    if (res) {
+      res?.setHeader(
+        'Cache-Control',
+        process.env.NEXT_PUBLIC_CACHE_LISTING || 'public, max-age=30'
+      );
+    }
+  }
+
+  return {
+    menuConfig,
+    footer: commonConfig.footer,
+    categoryConfig: commonConfig.categories,
+    citiesConfig: commonConfig.cities,
+    ...listingConfig
+  };
+};
+
+export default ListingLevel1;

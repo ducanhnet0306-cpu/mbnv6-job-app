@@ -8,7 +8,7 @@ import {
 } from 'utils/common';
 import SlickStyle from 'styles/slick';
 import { loadFavoriteClassifieds } from 'utils/favorites';
-import { useRouter } from 'next/router';
+const router = useRouter();
 import {
   classifiedServices,
   commonServices,
