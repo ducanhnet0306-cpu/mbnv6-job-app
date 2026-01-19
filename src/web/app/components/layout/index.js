@@ -18,6 +18,11 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import CommonLayout from '@/components/layout/type/common';
 import EmployerLayout from '@/components/layout/type/employer';
 import ChatSupport from '@/components/layout/footer/chat-support';
+import dynamic from 'next/dynamic';
+
+const Toast = dynamic(() => import('@/components/common/toast'), {
+  ssr: false
+});
 
 const LayoutApp = props => {
   const {
@@ -208,7 +213,7 @@ const LayoutApp = props => {
   return (
     <>
       {renderLayout()}
-
+      <Toast />
       <ChatSupport />
     </>
   );
