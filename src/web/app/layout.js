@@ -3,8 +3,6 @@ import { Resources } from '@/resources';
 import StyledComponentsRegistry from './registry';
 import Script from 'next/script';
 
-import ToastProvider from './components/toast/container';
-
 const API_ROOT = process.env.NEXT_PUBLIC_API_ROOT || '';
 const CDN_URL = process.env.NEXT_PUBLIC_CDN_URL || '';
 
@@ -104,9 +102,7 @@ export default function RootLayout({ children }) {
       </head>
 
       <body>
-        <StyledComponentsRegistry>
-          <ToastProvider>{children}</ToastProvider>
-        </StyledComponentsRegistry>
+        <StyledComponentsRegistry>{children}</StyledComponentsRegistry>
 
         <noscript>
           <iframe
