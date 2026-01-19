@@ -1,6 +1,7 @@
 import { storage } from '@/browser/storage';
 import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';
+import { useAsPath } from '@/hooks/use-as-path';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import { Constant, Resources } from '@/resources';
 import { userServices } from '@/services';
@@ -112,6 +113,7 @@ export const MenuItem = ({
   setReturnUrl
 }) => {
   const router = useRouter();
+  const asPath = useAsPath();
   const {
     state: {
       user: { self, loginInfo }

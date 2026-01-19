@@ -333,7 +333,6 @@ const ListingPosting = ({
   const emptySpecialList = specials.length === 0;
 
   const isListingSpecial = useMemo(() => specials?.length > 0, [specials]);
-  console.log('isListingSpecial >>', isListingSpecial);
 
   const getListingBySort = async sortId => {
     const newUrl = getUrlWithQuery(currentFilterValues, sortId);

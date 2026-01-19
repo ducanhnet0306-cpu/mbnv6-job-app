@@ -91,10 +91,7 @@ const ListingBase = props => {
   const {
     state: {
       user: { authorized, self, jobseeker },
-      common: {
-        isMobile,
-        commonData: { categories, cities, jobConfig }
-      }
+      common: { isMobile }
     }
   } = useAppContext();
 
@@ -104,11 +101,11 @@ const ListingBase = props => {
     quicklink,
     specials,
     seo,
-    filterConfig = {}
+    filterConfig = {},
+    categoryConfig = {},
+    citiesConfig = {},
+    jobConfig = {}
   } = props;
-
-  const categoryConfig = categories || {};
-  const citiesConfig = cities || {};
 
   /* Config */
   const [currentId, setCurrentId] = useState(props.id);

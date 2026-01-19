@@ -69,13 +69,16 @@ import {
 import ReportViolation from './report-violation';
 import LoginModal from '../login-modal';
 import { getEncryptedPhone } from '@/utils/detail';
-import { useRouter } from 'next/router';
+
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import CommonJobItemHome from '../common/common-job-item-home';
+
+import { useAsPath } from '@/hooks/use-as-path';
+import { useRouter } from 'next/navigation';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -169,6 +172,7 @@ const PostDetail = ({
     }
   } = useAppContext();
   const router = useRouter();
+  const asPath = useAsPath();
 
   const [liked, setLiked] = useState(false);
   const [userInfo, setUserInfo] = useState({});
@@ -291,11 +295,11 @@ const PostDetail = ({
   }, [showTooltipCopy]);
 
   useEffect(() => {
-    if (router.asPath) {
+    if (asPath) {
       setPhoneDetail('');
       setShowTooltipCopy(false);
     }
-  }, [router.asPath]);
+  }, [asPath]);
 
   const getPhoneDetail = async () => {
     const phone =

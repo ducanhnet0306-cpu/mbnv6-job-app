@@ -18,7 +18,6 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import CommonLayout from '@/components/layout/type/common';
 import EmployerLayout from '@/components/layout/type/employer';
 import ChatSupport from '@/components/layout/footer/chat-support';
-import { useCommon, UseCommonType } from '@/hooks/use-common';
 
 const LayoutApp = props => {
   const {
@@ -34,29 +33,6 @@ const LayoutApp = props => {
   const { config } = props;
 
   const router = useRouter();
-
-  useCommon(UseCommonType.Cities);
-  useCommon(UseCommonType.JobConfig);
-  useCommon(UseCommonType.Categories);
-
-  useEffect(() => {
-    getFooter();
-    getMenuConfig();
-  }, []);
-
-  const getFooter = async () => {
-    const { success, data } = await commonServices.getFooter();
-    if (success) {
-      dispatch({ type: commonAction.SET_FOOTER, payload: { ...data } });
-    }
-  };
-
-  const getMenuConfig = async () => {
-    const { success, data } = await commonServices.getMenuConfig();
-    if (success) {
-      dispatch({ type: commonAction.SET_MENU_CONFIG, payload: { ...data } });
-    }
-  };
 
   const searchParams = useSearchParams();
   const { socket } = useSocketContext();
@@ -219,22 +195,10 @@ const LayoutApp = props => {
   const renderLayout = () => {
     switch (config.layout) {
       case Constant.layout.style.common:
-        return (
-          <CommonLayout
-            {...props}
-            footer={footer}
-            menuConfig={menuConfig || {}}
-          />
-        );
+        return <CommonLayout {...props} />;
 
       case Constant.layout.style.employer:
-        return (
-          <EmployerLayout
-            {...props}
-            footer={footer}
-            menuConfig={menuConfig || {}}
-          />
-        );
+        return <EmployerLayout {...props} />;
 
       default:
         return <>{props.children}</>;

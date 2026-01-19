@@ -10,9 +10,7 @@ export const commonInitialState = {
       cities: false,
       categories: false,
       jobConfig: false
-    },
-    footer: {},
-    menuConfig: {}
+    }
   }
 };
 
@@ -92,26 +90,6 @@ function commonReducer(state = commonInitialState, action) {
             ...state.commonData.isLoadingCommon,
             jobConfig: payload
           }
-        }
-      };
-    }
-
-    case commonAction.SET_FOOTER: {
-      return {
-        ...state,
-        commonData: {
-          ...state.commonData,
-          footer: payload
-        }
-      };
-    }
-
-    case commonAction.SET_MENU_CONFIG: {
-      return {
-        ...state,
-        commonData: {
-          ...state.commonData,
-          menuConfig: payload
         }
       };
     }
