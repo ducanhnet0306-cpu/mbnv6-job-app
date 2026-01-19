@@ -8,7 +8,7 @@ import {
 } from 'utils/common';
 import SlickStyle from 'styles/slick';
 import { loadFavoriteClassifieds } from 'utils/favorites';
-const router = useRouter();
+
 import {
   classifiedServices,
   commonServices,
@@ -23,6 +23,7 @@ import { handleRedirect } from '@/utils/redirect';
 import { useAppContext } from '@/context';
 import { gaPageView } from '@/utils/ga-pageview';
 import { gaPostItemEvent } from '@/utils/ga';
+import { useRouter } from 'next/navigation';
 
 const Detail = props => {
   loadFavoriteClassifieds();
@@ -46,7 +47,7 @@ const Detail = props => {
   }, []);
 
   useEffect(() => {
-    if (!router.isReady) return;
+    // if (!router.isReady) return;
     if (props.detail?.id && detail.id !== props.detail?.id) {
       setDetail(props.detail);
     }
