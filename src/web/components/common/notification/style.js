@@ -1,11 +1,12 @@
 import { inboxServices, jobServices } from '@/services';
 import styled, { css } from 'styled-components';
 import { Button, ButtonVariant } from '../form';
-import { useRouter } from 'next/router';
+
 import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
 import { useMemo, useState } from 'react';
 import LoginPopup from '../login-popup';
+import { useRouter } from 'next/navigation';
 
 export const NotifyContainer = styled.div`
   background-color: #fff;
