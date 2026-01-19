@@ -44,7 +44,7 @@ import { trackingContact } from '@/utils/listing';
 import { storage } from '@/browser/storage';
 import { InputPasswordItem, InputPhoneItem } from '../common/login-popup/style';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 
 const defaultValues = { phone: '', captcha: '', otp: '', password: '' };
 
