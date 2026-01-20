@@ -193,19 +193,19 @@ export async function generateMetadata({ params, searchParams }) {
     return {
       title: seo?.title || 'Tìm việc làm',
       description: seo?.description || '',
-      keywords: seo?.keywords || '',
+      keywords: seo?.keyword || '',
       openGraph: {
         title: seo?.title || 'Tìm việc làm',
         description: seo?.description || '',
-        images: seo?.image ? [seo.image] : [],
+        images: [],
         url: seo?.canonical || ''
       },
       alternates: {
         canonical: seo?.canonical || ''
       },
       robots: {
-        index: seo?.robots_index !== false,
-        follow: seo?.robots_follow !== false
+        index: true,
+        follow: true
       }
     };
   } catch (error) {
