@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Resources } from '@/resources';
-import Meta from '@/components/common/seo/meta';
 import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
 import SlickStyle from '@/styles/slick';
@@ -117,16 +116,6 @@ export default function DetailClient(props) {
 
   return (
     <>
-      <Meta
-        robots={'index,follow'}
-        title={detail.title}
-        description={detail.summary}
-        canonical={canonical}
-        og_image={firstImg}
-        preloads={preloads}
-        fontCss={true}
-      />
-
       {detail.job_posting && (
         <script
           type="application/ld+json"

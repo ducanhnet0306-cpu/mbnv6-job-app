@@ -7,7 +7,7 @@ import {
 import DetailClient from './detail-client';
 import { getClassifiedProperties } from '@/utils/common';
 import PageWrapper from '@/app/components/layout/wrapper';
-import { Constant } from '@/resources';
+import { Constant, Resources } from '@/resources';
 
 const config = {
   auth: false,
@@ -94,4 +94,44 @@ export default async function Page({ params }) {
       />
     </PageWrapper>
   );
+}
+
+export async function generateMetadata({ params, searchParams }) {
+  const { id } = await params;
+  const classifiedId = getClassifiedId(id);
+
+  try {
+    if (!classifiedId) notFound();
+
+    // 🔹 Fetch detail
+    const resp = await classifiedServices.getDetail({ id: classifiedId });
+    const detail = resp.data || {};
+
+    const canonical = Resources.url.rootUrl + detail.url;
+
+    return {
+      title: detail?.title || 'Chi tiết việc làm',
+      description: detail?.summary || '',
+      keywords: '',
+      openGraph: {
+        title: detail?.title || 'Chi tiết việc làm',
+        description: detail?.summary || '',
+        images: [],
+        url: canonical || ''
+      },
+      alternates: {
+        canonical: canonical || ''
+      },
+      robots: {
+        index: true,
+        follow: true
+      }
+    };
+  } catch (error) {
+    console.error('Error generating metadata:', error);
+    return {
+      title: 'Chi tiết việc làm',
+      description: 'Chi tiết việc làm'
+    };
+  }
 }
