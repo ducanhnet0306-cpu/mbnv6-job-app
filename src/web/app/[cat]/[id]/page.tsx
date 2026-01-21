@@ -1,3 +1,4 @@
+import { Metadata } from 'next';
 import { redirect, notFound } from 'next/navigation';
 import {
   classifiedServices,
@@ -9,7 +10,71 @@ import { getClassifiedProperties } from '@/utils/common';
 import PageWrapper from '@/app/components/layout/wrapper';
 import { Constant, Resources } from '@/resources';
 
-const config = {
+// ============= Type Definitions =============
+
+interface HeaderConfig {
+  main: boolean;
+  mobile: boolean;
+  showSearch: boolean;
+  showBack?: boolean;
+  showLogo?: boolean;
+  showHamburgerMenu?: boolean;
+}
+
+interface DeviceConfig {
+  header: HeaderConfig;
+  footer: boolean;
+  onTop: boolean;
+}
+
+interface LayoutConfig {
+  auth: boolean;
+  layout: string;
+  footer: boolean;
+  desktop: DeviceConfig;
+  mobile: DeviceConfig;
+  isBgr: boolean;
+}
+
+interface ClassifiedDetail {
+  id: number;
+  title: string;
+  summary?: string;
+  url: string;
+  [key: string]: any;
+}
+
+interface SimilarItem {
+  id: number;
+  [key: string]: any;
+}
+
+interface SimilarData {
+  items: SimilarItem[];
+  [key: string]: any;
+}
+
+interface ApiResponse<T> {
+  success: boolean;
+  data?: T;
+  error?: {
+    url?: string;
+    message?: string;
+  };
+}
+
+interface PageParams {
+  cat: string;
+  id: string;
+}
+
+interface PageProps {
+  params: Promise<PageParams>;
+}
+
+// ============= Configuration =============
+
+const config: LayoutConfig = {
   auth: false,
   layout: Constant.layout.style.common,
   footer: true,
@@ -35,21 +100,29 @@ const config = {
   isBgr: true
 };
 
-const getClassifiedId = id => {
+// ============= Helper Functions =============
+
+const getClassifiedId = (id: string): number => {
   const m = id.match(/\d+$/);
   return m ? Number(m[0]) : 0;
 };
 
+// ============= Page Configuration =============
+
 export const dynamic = 'force-dynamic';
 
-export default async function Page({ params }) {
+// ============= Page Component =============
+
+export default async function Page({ params }: PageProps) {
   const { cat, id } = await params;
   const classifiedId = getClassifiedId(id);
 
   if (!classifiedId) notFound();
 
-  // 🔹 Fetch detail
-  const resp = await classifiedServices.getDetail({ id: classifiedId });
+  // Fetch detail
+  const resp: ApiResponse<ClassifiedDetail> = await classifiedServices.getDetail({ 
+    id: classifiedId 
+  });
 
   if (!resp.success) {
     if (resp?.error?.url) redirect(resp.error.url);
@@ -57,6 +130,8 @@ export default async function Page({ params }) {
   }
 
   const detail = resp.data;
+
+  if (!detail) notFound();
 
   const currentUrl = `/${cat}/${id}`;
   if (currentUrl !== detail.url) {
@@ -69,8 +144,14 @@ export default async function Page({ params }) {
     commonServices.getJobConfig()
   ]);
 
-  let similar = similarResp?.success ? similarResp.data : { items: [] };
-  similar.items = similar.items.filter(i => i.id !== classifiedId).slice(0, 9);
+  let similar: SimilarData = similarResp?.success 
+    ? (similarResp.data as SimilarData) 
+    : { items: [] };
+    
+  similar.items = similar.items
+    .filter((i: SimilarItem) => i.id !== classifiedId)
+    .slice(0, 9);
+    
   const menuConfig = commonConfig.config;
 
   return (
@@ -96,18 +177,25 @@ export default async function Page({ params }) {
   );
 }
 
-export async function generateMetadata({ params, searchParams }) {
+// ============= Metadata Generation =============
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const classifiedId = getClassifiedId(id);
 
   try {
     if (!classifiedId) notFound();
 
-    // 🔹 Fetch detail
-    const resp = await classifiedServices.getDetail({ id: classifiedId });
-    const detail = resp.data || {};
+    // Fetch detail
+    const resp: ApiResponse<ClassifiedDetail> = await classifiedServices.getDetail({ 
+      id: classifiedId 
+    });
+    
+    const detail = resp.data || {} as ClassifiedDetail;
 
-    const canonical = Resources.url.rootUrl + detail.url;
+    const canonical = detail.url 
+      ? Resources.url.rootUrl + detail.url 
+      : '';
 
     return {
       title: detail?.title || 'Chi tiết việc làm',

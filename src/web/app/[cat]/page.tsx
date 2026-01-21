@@ -1,3 +1,5 @@
+import { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { Constant } from '@/resources';
 import PageWrapper from '../components/layout/wrapper';
 import {
@@ -8,16 +10,16 @@ import {
   getCommonConfig,
   seoServices
 } from '@/services';
-import { redirect } from 'next/navigation';
 import {
   convertFilterValues,
   convertObjectToObjectByID,
-  convertObjectToParam
+  convertObjectToParam,
+  getSeoParamForCandidate
 } from '@/utils/common';
 import ListingBase from '@/components/listing/listing-base';
 import { getMetadataSeo } from '@/components/common/seo/meta-app';
 
-const getSeoParam = p => {
+const getSeoParam = (p: Object) => {
   let s = '';
   const arr = ['city_id', 'district_id', 'job_type', 'tag_id'];
   arr.forEach(k => {
@@ -26,7 +28,132 @@ const getSeoParam = p => {
   return s;
 };
 
-const config = {
+// ============= Type Definitions =============
+
+interface HeaderConfig {
+  main: boolean;
+  mobile: boolean;
+  showSearch: boolean;
+  showLogo?: boolean;
+  showBack?: boolean;
+  showHamburgerMenu?: boolean;
+}
+
+interface DeviceConfig {
+  header: HeaderConfig;
+  footer: boolean;
+  onTop: boolean;
+}
+
+interface LayoutConfig {
+  auth: boolean;
+  layout: string;
+  footer: boolean;
+  desktop: DeviceConfig;
+  mobile: DeviceConfig;
+  isBgr: boolean;
+}
+
+interface Filters {
+  category_id?: number;
+  [key: string]: any;
+}
+
+interface FilterValues {
+  filters?: Filters;
+  redirect?: number;
+  url?: string;
+  key_query?: string;
+  [key: string]: any;
+}
+
+interface Classified {
+  data?: any[];
+  total?: number;
+  [key: string]: any;
+}
+
+interface Quicklink {
+  [key: string]: any;
+}
+
+interface Specials {
+  data?: any[];
+  [key: string]: any;
+}
+
+interface SEO {
+  title?: string;
+  description?: string;
+  keyword?: string;
+  canonical?: string;
+  [key: string]: any;
+}
+
+interface FilterConfig {
+  [key: string]: any;
+}
+
+interface JobConfig {
+  [key: string]: any;
+}
+
+interface MenuConfig {
+  [key: string]: any;
+}
+
+interface Footer {
+  [key: string]: any;
+}
+
+interface CategoryConfig {
+  [key: string]: any;
+}
+
+interface CitiesConfig {
+  [key: string]: any;
+}
+
+interface CommonConfig {
+  config: MenuConfig;
+  footer: Footer;
+  categories: CategoryConfig;
+  cities: CitiesConfig;
+}
+
+interface ListingConfig {
+  id?: string;
+  classified?: Classified;
+  quicklink?: Quicklink;
+  specials?: Specials;
+  seo?: SEO;
+  filterValues?: FilterValues;
+  filterConfig?: FilterConfig;
+  jobConfig?: JobConfig;
+}
+
+interface PageData extends ListingConfig {
+  menuConfig?: MenuConfig;
+  footer?: Footer;
+  categoryConfig?: CategoryConfig;
+  citiesConfig?: CitiesConfig;
+  notfound?: boolean;
+}
+
+interface SearchParams {
+  page?: string;
+  job_sort?: string;
+  [key: string]: string | string[] | undefined;
+}
+
+interface PageProps {
+  params: Promise<{ cat: string }>;
+  searchParams: Promise<SearchParams>;
+}
+
+// ============= Configuration =============
+
+const config: LayoutConfig = {
   auth: false,
   layout: Constant.layout.style.common,
   footer: true,
@@ -54,12 +181,17 @@ const config = {
   isBgr: true
 };
 
-async function getPageData(cat, searchParams) {
+// ============= Helper Functions =============
+
+async function getPageData(
+  cat: string,
+  searchParams: SearchParams
+): Promise<PageData> {
   try {
-    const commonConfig = await getCommonConfig();
+    const commonConfig: CommonConfig = await getCommonConfig();
     const menuConfig = commonConfig.config;
 
-    let filterValues = {};
+    let filterValues: FilterValues = {};
     const { page, job_sort, ...queryParams } = searchParams;
     const path = `/${cat}`;
 
@@ -73,17 +205,26 @@ async function getPageData(cat, searchParams) {
     }
 
     if (!filterValues.filters) {
-      return { menuConfig, footer: commonConfig.footer, notfound: true };
+      return {
+        menuConfig,
+        footer: commonConfig.footer,
+        notfound: true
+      };
     }
 
-    // Check redirect.
-    if (filterValues.redirect > 0 && filterValues.url) {
+    // Check redirect
+    if (
+      filterValues.redirect &&
+      filterValues.redirect > 0 &&
+      filterValues.url
+    ) {
       if (path !== filterValues.url) {
         redirect(filterValues.url);
       }
     }
 
-    let listingConfig = {};
+    let listingConfig: ListingConfig = {};
+
     if (filterValues.filters && 'category_id' in filterValues.filters) {
       const filters = filterValues.filters;
       const objFilter = convertObjectToObjectByID(filters);
@@ -93,9 +234,9 @@ async function getPageData(cat, searchParams) {
         ...objFilter
       });
 
-      const pageNo = Math.max(1, parseInt(searchParams.page || 1));
-
+      const pageNo = Math.max(1, parseInt(searchParams.page || '1'));
       const offset = Constant.pagination.limit * (pageNo - 1);
+
       const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
         ...convertObjectToParam(objFilter),
         offset,
@@ -103,6 +244,7 @@ async function getPageData(cat, searchParams) {
         job_sort: job_sort || Constant.sort_type_latest,
         limit: Constant.pagination.limit
       });
+
       const specialTask = getApiResp(classifiedServices.getSpecials, {
         ...specialFilter,
         offset: 0,
@@ -111,6 +253,7 @@ async function getPageData(cat, searchParams) {
       });
 
       const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));
+
       const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
       const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
 
@@ -137,6 +280,7 @@ async function getPageData(cat, searchParams) {
         jobConfig
       };
     }
+
     return {
       menuConfig,
       footer: commonConfig.footer,
@@ -150,7 +294,9 @@ async function getPageData(cat, searchParams) {
   }
 }
 
-export default async function Page({ params, searchParams }) {
+// ============= Page Component =============
+
+export default async function Page({ params, searchParams }: PageProps) {
   const query = await searchParams;
   const { cat } = await params;
 
@@ -159,6 +305,7 @@ export default async function Page({ params, searchParams }) {
     config,
     ...pageData
   };
+
   return (
     <PageWrapper layoutConfig={layoutConfig}>
       <ListingBase {...pageData} />
@@ -166,12 +313,21 @@ export default async function Page({ params, searchParams }) {
   );
 }
 
-export async function generateMetadata({ params, searchParams }) {
+// ============= Metadata Generation =============
+
+export async function generateMetadata({
+  params,
+  searchParams
+}: PageProps): Promise<Metadata> {
   const { cat } = await params;
   const query = await searchParams;
+
   const path = `/${cat}`;
+
   let seo = {};
+
   try {
+    // Get filter values for SEO
     const getFilterValuesResp = await filterServices.getFilterValues({
       path,
       ...query
@@ -180,18 +336,33 @@ export async function generateMetadata({ params, searchParams }) {
     if (!getFilterValuesResp.success || !getFilterValuesResp.data?.filters) {
       return getMetadataSeo({ canonical: path });
     }
-    const filterValues = getFilterValuesResp.data;
+
+    const filterValues: FilterValues = getFilterValuesResp.data;
     const filters = filterValues.filters;
+
+    if (!filters) {
+      return {
+        title: 'Tìm việc làm',
+        description: 'Tìm việc làm nhanh'
+      };
+    }
+
     const objFilter = convertObjectToObjectByID(filters);
+
+    // Get SEO data
     const respSeo = await getApiResp(
       seoServices.getSeo,
       getSeoParam(objFilter)
     );
+
     seo = getMetadataSeo(respSeo);
     return seo;
   } catch (error) {
+    console.error('Error generating metadata:', error);
     return getMetadataSeo({ canonical: path });
   }
 }
+
+// ============= Revalidation =============
 
 export const revalidate = 30;

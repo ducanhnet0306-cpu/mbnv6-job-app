@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Resources } from '@/resources';
 import { Breadcrumb, SplitLine } from '@/components/common';
 import PostDetail from '@/components/post-detail';
 import SlickStyle from '@/styles/slick';
@@ -44,20 +43,6 @@ export default function DetailClient(props) {
   }, [detail]);
   if (props.notFound) {
     return null;
-  }
-
-  const canonical = Resources.url.rootUrl + detail.url;
-  const imgDefaultSrc = Resources.images.og_image;
-  const preloads = [];
-  let firstImg = imgDefaultSrc;
-  if (detail.images && detail.images.length > 0) {
-    detail.images.slice(0, 1).map(i => {
-      firstImg = i.thumb_url.replace(
-        /\/images\/thumb-(g?)list\//g,
-        '/images/thumb-detail/'
-      );
-      preloads.push({ desktop: firstImg, mobile: firstImg });
-    });
   }
 
   const jobPostingSchema = {
