@@ -1,4 +1,4 @@
-import { Constant, Resources } from 'resources';
+import { Constant, Resources } from '@/resources';
 import styled, { keyframes } from 'styled-components';
 
 export const ImageUploadBlock = styled.div`

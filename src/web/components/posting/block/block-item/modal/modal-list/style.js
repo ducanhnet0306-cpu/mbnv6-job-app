@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
-import { Constant, Resources } from 'resources';
-import { device } from 'styles/break-points';
-import { removeAccents } from 'utils/common';
+import { Constant, Resources } from '@/resources';
+import { device } from '@/styles/break-points';
+import { removeAccents } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { locationServices } from '@/services';
 

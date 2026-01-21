@@ -1,10 +1,9 @@
 import { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import Link from 'next/link';
-
-import { device } from 'styles/break-points';
-import { Resources } from 'resources';
-import { displayMobile, displayPC } from 'components/common/display';
+import { device } from '@/styles/break-points';
+import { Resources } from '@/resources';
+import { displayMobile, displayPC } from '@/components/common/display';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 

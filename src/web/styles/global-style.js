@@ -1,6 +1,6 @@
 'use client';
 import { createGlobalStyle } from 'styled-components';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 
 const GlobalStyle = createGlobalStyle`
 * {

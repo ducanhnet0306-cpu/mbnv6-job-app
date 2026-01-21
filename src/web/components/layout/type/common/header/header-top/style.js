@@ -1,8 +1,8 @@
 'use client';
 import styled, { css } from 'styled-components';
 import Image from 'next/image';
-import { Resources } from 'resources';
-import { device, size } from 'styles/break-points';
+import { Resources } from '@/resources';
+import { device, size } from '@/styles/break-points';
 import Link from 'next/link';
 import { normalizeUrl } from '@/utils/common';
 

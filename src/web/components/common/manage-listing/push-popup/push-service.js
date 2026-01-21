@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Popup, { PopupType } from '../../popup';
 import { useAppContext } from '@/context';
 import { schedules } from './schedules';

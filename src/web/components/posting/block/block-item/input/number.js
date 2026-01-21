@@ -6,9 +6,9 @@ import {
   IconWrapper,
   ErrorSpan
 } from './style';
-import { validationsPostings } from 'utils/validation';
-import { Constant } from 'resources';
-import { convertNumberToLetter } from 'utils/common';
+import { validationsPostings } from '@/utils/validation';
+import { Constant } from '@/resources';
+import { convertNumberToLetter } from '@/utils/common';
 import styled from 'styled-components';
 import { NumericFormat } from 'react-number-format';
 

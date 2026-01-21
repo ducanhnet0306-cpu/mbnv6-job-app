@@ -1,4 +1,4 @@
-import { PopupType } from 'components/common';
+import { PopupType } from '@/components/common';
 import { ModalContent } from './style';
 import { useAppContext } from '@/context';
 import Popup from '@/components/common/popup';

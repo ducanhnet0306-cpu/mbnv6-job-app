@@ -4,7 +4,7 @@ import {
   MenuMobileListWrapper,
   MenuMobileItem
 } from './style';
-import { useAppContext } from 'context';
+import { useAppContext } from '@/context';
 import { Constant, Resources } from '@/resources';
 
 import { toastUnimplementFeature } from '@/utils/common';

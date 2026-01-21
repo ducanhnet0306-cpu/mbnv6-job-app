@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import styled from 'styled-components';
 import Cropper from 'react-cropper';
-import { Resources } from 'resources';
-import { Button, ButtonVariant } from 'components/common/form';
+import { Resources } from '@/resources';
+import { Button, ButtonVariant } from '@/components/common/form';
 import { toast } from 'react-toastify';
 import 'cropperjs/dist/cropper.css';
 import { mediaServices } from '@/services';

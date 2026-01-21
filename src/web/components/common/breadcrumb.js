@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { Fragment, useEffect, useState } from 'react';
 import styled from 'styled-components';
-import { Resources } from 'resources';
-import { device } from 'styles/break-points';
-import { Container } from 'components/common';
+import { device } from '@/styles/break-points';
+import { Container } from '@/components/common';
+import { Resources } from '@/resources';
 
 const BreadcrumbWrapper = styled(Container)`
   background-color: transparent;

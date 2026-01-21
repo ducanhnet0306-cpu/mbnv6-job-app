@@ -8,7 +8,7 @@ import {
   useState
 } from 'react';
 import { appInitialState, rootReducer } from './reducers';
-import socketConn from 'services/socket';
+import socketConn from '@/services/socket';
 import { chatAction } from './actions/chat-aciton';
 import { Constant } from '@/resources';
 import { storage } from '@/browser/storage';

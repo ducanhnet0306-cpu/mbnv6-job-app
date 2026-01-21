@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
-import { Resources } from 'resources';
-import { device } from 'styles/break-points';
-import { removeAccents } from 'utils/common';
-import { CheckBox } from 'components/common/form';
+import { Resources } from '@/resources';
+import { device } from '@/styles/break-points';
+import { removeAccents } from '@/utils/common';
+import { CheckBox } from '@/components/common/form';
 
 const CheckboxItem = styled.li`
   width: 100%;

@@ -1,6 +1,6 @@
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
-import { Resources } from 'resources';
+import { device } from '@/styles/break-points';
+import { Resources } from '@/resources';
 import { getCandidateStatus, toVnDate } from '@/utils/common';
 import { Button, ButtonVariant } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';

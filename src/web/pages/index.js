@@ -1,7 +1,7 @@
-import { SplitLine } from 'components/common';
+import { SplitLine } from '@/components/common';
 import HomeSearch from '@/components/home/search';
-import Category from 'components/home/category';
-import { Constant, Resources } from 'resources';
+import Category from '@/components/home/category';
+import { Constant, Resources } from '@/resources';
 import {
   bannerServices,
   classifiedServices,
@@ -10,7 +10,7 @@ import {
   getInitCommonConfig,
   orgServices,
   seoServices
-} from 'services';
+} from '@/services';
 import SlickStyle from '@/styles/slick';
 import Banner from '@/components/home/banner';
 import SpecialJob from '@/components/home/special-job';

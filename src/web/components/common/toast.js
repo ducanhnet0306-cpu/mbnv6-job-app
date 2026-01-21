@@ -1,5 +1,5 @@
 import dynamic from 'next/dynamic';
-import ToastifyStyle from 'styles/toastify';
+import ToastifyStyle from '@/styles/toastify';
 
 const ToastContainer = dynamic(
   async () => {

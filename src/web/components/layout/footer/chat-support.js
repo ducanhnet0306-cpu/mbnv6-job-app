@@ -1,8 +1,8 @@
 import dynamic from 'next/dynamic';
-import { useAppContext } from 'context';
+import { useAppContext } from '@/context';
 
 const ChatWidgetScroll = dynamic(
-  () => import('components/common/chat/chat-scroll'),
+  () => import('@/components/common/chat/chat-scroll'),
   { ssr: false }
 );
 

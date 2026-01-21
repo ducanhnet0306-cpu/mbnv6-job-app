@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { Resources } from 'resources';
+import { Resources } from '@/resources';
 import {
   getCandidateStatus,
   getCandidatesLocation,

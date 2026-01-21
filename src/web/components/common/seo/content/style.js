@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components';
-import { Container } from 'components/common';
-import { device } from 'styles/break-points';
+import { Container } from '@/components/common';
+import { device } from '@/styles/break-points';
 
 /* Content Styled */
 const ContentWrapper = styled(Container)`

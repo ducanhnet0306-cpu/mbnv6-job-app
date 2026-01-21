@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
-import { validationsPassword } from 'utils/validation';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
+import { validationsPassword } from '@/utils/validation';
 import {
   Button,
   ButtonVariant,
@@ -11,7 +11,7 @@ import {
   InputWithIcon
 } from 'components/common/form';
 import { useCountdown } from '@/hooks/use-countdown';
-import { Resources } from 'resources';
+import { Resources } from '@/resources';
 import { PageLoader } from 'components/common';
 import { classifiedServices, otpServices, userServices } from '@/services';
 import {

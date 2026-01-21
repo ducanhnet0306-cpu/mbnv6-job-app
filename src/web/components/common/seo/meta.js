@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import { Resources } from 'resources';
+import { Resources } from '@/resources';
 
 const renderPreloads = items => {
   return items.map((item, index) => {

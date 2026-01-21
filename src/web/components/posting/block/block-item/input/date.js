@@ -10,7 +10,7 @@ import {
   MeasureContent,
   TextValue
 } from './style';
-import { toVnDate } from 'utils/common';
+import { toVnDate } from '@/utils/common';
 import DatePickerStyle from '@/styles/date-picker';
 
 const DateWrapper = styled.div`

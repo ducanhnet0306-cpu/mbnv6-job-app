@@ -1,11 +1,11 @@
 // import { useEffect, useRef, useState } from 'react';
-// import { Constant, Resources } from 'resources';
+// import { Constant, Resources } from '@/resources';
 // import Meta from 'components/common/seo/meta';
 // import {
 //   copyJSON,
 //   getClassifiedProperties,
 //   isShowTooltipApply
-// } from 'utils/common';
+// } from '@/utils/common';
 // import SlickStyle from 'styles/slick';
 // import { loadFavoriteClassifieds } from 'utils/favorites';
 

@@ -2,7 +2,7 @@
 import { format } from 'date-fns';
 import queryString from 'query-string';
 import { toast } from 'react-toastify';
-import { Constant, Resources } from 'resources';
+import { Constant, Resources } from '@/resources';
 
 export const isBrowser = typeof window !== 'undefined';
 

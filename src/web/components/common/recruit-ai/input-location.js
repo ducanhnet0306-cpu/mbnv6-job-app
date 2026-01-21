@@ -1,4 +1,4 @@
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import { useEffect, useState } from 'react';
 import { removeAccents } from '@/utils/common';

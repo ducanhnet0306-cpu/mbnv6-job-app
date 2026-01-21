@@ -1,4 +1,3 @@
-import React from 'react';
 import Popup, { PopupType } from '../../popup';
 import { Button, ButtonVariant } from '../../form';
 import { WarningWrapper } from '../style';
