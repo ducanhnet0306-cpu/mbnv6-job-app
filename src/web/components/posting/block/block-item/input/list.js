@@ -7,7 +7,7 @@ import {
   ErrorSpan,
   DescriptionField
 } from './style';
-import { validationsPostings } from 'utils/validation';
+import { validationsPostings } from '@/utils/validation';
 import dynamic from 'next/dynamic';
 const ModalList = dynamic(() => import('../modal/modal-list'));
 

@@ -2,12 +2,12 @@ import {
   SocialLoginGoogle,
   SocialLoginYahoo,
   SocialLoginZalo
-} from 'components/account/style';
+} from '@/components/account/style';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import styled from 'styled-components';
 import { Button, ButtonVariant } from '../form';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import { toast } from 'react-toastify';
 import { STEP } from '.';
 import { AccountOtp } from './common/otp';

@@ -1,4 +1,4 @@
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const Container = styled.div`

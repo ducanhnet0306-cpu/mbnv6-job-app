@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import styled from 'styled-components';
-import { Constant } from 'resources';
-import { device } from 'styles/break-points';
-import { Button, ButtonVariant } from 'components/common/form';
+import { Constant } from '@/resources';
+import { device } from '@/styles/break-points';
+import { Button, ButtonVariant } from '@/components/common/form';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { jobseekerServices, otpServices, userServices } from '@/services';
@@ -11,7 +11,7 @@ import { storage } from '@/browser/storage';
 import { userAction } from '@/context/actions/user-action';
 import OTPInput from '@/components/common/otp-input';
 import PropTypes from 'prop-types';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 
 const SubModalWrapper = styled.div`
   position: fixed;

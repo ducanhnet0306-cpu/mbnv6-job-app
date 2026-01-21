@@ -1,7 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import dynamic from 'next/dynamic';
-import { Constant, Resources } from 'resources';
+import { Constant, Resources } from '@/resources';
 import ChatSupport from './footer/chat-support';
 import { useAppContext, useSocketContext } from '@/context';
 import { commonAction } from '@/context/actions/common-action';
@@ -13,7 +13,7 @@ import { toast } from 'react-toastify';
 import CommonLayout from './type/common';
 import EmployerLayout from './type/employer';
 
-const Toast = dynamic(() => import('components/common/toast.js'), {
+const Toast = dynamic(() => import('@/components/common/toast.js'), {
   ssr: false
 });
 

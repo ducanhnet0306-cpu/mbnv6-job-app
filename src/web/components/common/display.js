@@ -1,4 +1,4 @@
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 
 export const displayMobile = `
   ${device.down.lg`

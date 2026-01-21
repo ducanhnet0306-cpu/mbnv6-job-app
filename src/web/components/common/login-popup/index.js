@@ -1,10 +1,10 @@
 'use client';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import StepLogin from './login';
 import { useEffect, useState } from 'react';
-import { Resources } from 'resources';
-import { Constant } from 'resources/constant';
+import { Resources } from '@/resources';
+import { Constant } from '@/resources/constant';
 import { useAppContext } from '@/context';
 import Popup, { PopupType } from '../popup';
 import { storage } from '@/browser/storage';
@@ -22,7 +22,6 @@ import { toast } from 'react-toastify';
 
 import { PageLoader } from '../loader';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
 const LoginPopupWrapper = styled.div`

@@ -1,4 +1,4 @@
-import { device, size } from 'styles/break-points';
+import { device, size } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const HomeSearchWrapper = styled.div`

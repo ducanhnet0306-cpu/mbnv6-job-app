@@ -1,5 +1,5 @@
 import { AppProvider } from '@/context';
-import Layout, { defaultLayout } from 'components/layout';
+import Layout, { defaultLayout } from '@/components/layout';
 import Head from 'next/head';
 import { StyleSheetManager } from 'styled-components';
 import isPropValid from '@emotion/is-prop-valid';

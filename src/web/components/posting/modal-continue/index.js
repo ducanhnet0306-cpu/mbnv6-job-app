@@ -1,10 +1,16 @@
 import { useEffect } from 'react';
-import { Constant, Resources } from 'resources';
+import { Constant, Resources } from '@/resources';
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
-import { storage } from 'browser/storage';
+import { device } from '@/styles/break-points';
+import { storage } from '@/browser/storage';
 import { Button, ButtonVariant } from '@/components/common/form';
-import { DISPLAY_TYPE } from '..';
+
+const DISPLAY_TYPE = {
+  default: 0,
+  posting: 1,
+  customer: 2,
+  update_name: 3
+};
 
 const ModalBackdrop = styled.div`
   position: fixed;

@@ -1,11 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
-import { Resources } from 'resources';
+import { Resources } from '@/resources';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
 import { PageLoader } from 'components/common';
 import styled from 'styled-components';
 import { otpServices, userServices } from '@/services';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import OTPInput from '@/components/common/otp-input';
 import { useForm } from 'react-hook-form';
 import { useCountdown } from '@/hooks/use-countdown';

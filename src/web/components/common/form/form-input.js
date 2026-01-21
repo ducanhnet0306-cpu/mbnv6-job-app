@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { Resources } from 'resources';
-import { device } from 'styles/break-points';
+import { Resources } from '@/resources';
+import { device } from '@/styles/break-points';
 
 export const Input = styled.input`
   width: 100%;

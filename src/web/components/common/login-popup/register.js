@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useForm } from 'react-hook-form';

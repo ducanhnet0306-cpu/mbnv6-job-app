@@ -1,7 +1,7 @@
 import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';
 import { otpServices, userServices } from '@/services';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';

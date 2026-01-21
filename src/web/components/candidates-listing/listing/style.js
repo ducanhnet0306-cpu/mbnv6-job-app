@@ -19,7 +19,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import styled, { css } from 'styled-components';
 import { InputText } from '@/components/common/recruit-ai';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import OTPInput from '@/components/common/otp-input';
 import { useCountdown } from '@/hooks/use-countdown';
 

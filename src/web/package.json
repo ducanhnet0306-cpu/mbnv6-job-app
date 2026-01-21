@@ -12,6 +12,9 @@
   },
   "dependencies": {
     "@emotion/is-prop-valid": "^1.2.1",
+    "@types/node": "^25.0.9",
+    "@types/react": "^19.2.9",
+    "@types/react-dom": "^19.2.3",
     "blueimp-load-image": "^5.16.0",
     "cookie": "^1.0.2",
     "date-fns": "^2.30.0",
@@ -43,6 +46,7 @@
   "devDependencies": {
     "husky": "^8.0.3",
     "lint-staged": "^14.0.0",
-    "prettier": "^3.0.2"
+    "prettier": "^3.0.2",
+    "typescript": "5.9.3"
   }
 }

@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 
 export const CustomerWrapper = styled.div`
   padding: 40px;

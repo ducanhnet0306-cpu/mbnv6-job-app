@@ -1,6 +1,6 @@
 'use client';
 import { useEffect } from 'react';
-import { Constant, Resources } from 'resources';
+import { Constant, Resources } from '@/resources';
 import { useAppContext, useSocketContext } from '@/context';
 import { commonAction } from '@/context/actions/common-action';
 import { storage } from '@/browser/storage';

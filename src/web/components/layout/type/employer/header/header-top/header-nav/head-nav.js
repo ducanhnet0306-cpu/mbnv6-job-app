@@ -1,5 +1,5 @@
 import { MenuWrapper, TopbarIcon } from './style';
-import { useAppContext } from 'context';
+import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/router';
 import ChatNotification from '@/components/common/notification/chat';

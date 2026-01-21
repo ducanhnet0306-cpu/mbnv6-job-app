@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import { useInView } from 'react-intersection-observer';

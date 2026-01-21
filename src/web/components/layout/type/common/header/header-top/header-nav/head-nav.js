@@ -11,7 +11,7 @@ import {
   Badge,
   WrapperButtonRight
 } from './style';
-import { useAppContext } from 'context';
+import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
 
 import { useEffect, useRef, useState } from 'react';

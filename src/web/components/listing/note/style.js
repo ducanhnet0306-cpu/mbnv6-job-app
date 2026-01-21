@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 
 export const ContentClassifiedEmpty = styled.div`
   display: flex;

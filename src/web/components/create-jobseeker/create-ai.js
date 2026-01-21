@@ -43,7 +43,7 @@ import LoadingApplyAI from '../job-apply/loading';
 
 import ExperienceAI from './step-ai';
 import { VerifiedOTPModal } from '../job-apply/sub-modal/verified-otp';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import { ModalConfirmInfo } from '../job-apply/sub-modal/modal-confirm-info';
 import UploadStep from './step/upload';
 import { LocationModal } from '../common/recruit-ai';

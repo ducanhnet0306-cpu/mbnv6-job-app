@@ -1,4 +1,4 @@
-import { storage } from 'browser/storage';
+import { storage } from '@/browser/storage';
 
 const vln_track_contact = 'vln_track_contact';
 

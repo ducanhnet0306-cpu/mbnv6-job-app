@@ -1,8 +1,7 @@
 import styled, { css } from 'styled-components';
-import { device } from 'styles/break-points';
-import { numberOnly } from 'utils/common';
+import { device } from '@/styles/break-points';
+import { numberOnly } from '@/utils/common';
 import { useEffect, useState } from 'react';
-import { Resources } from 'resources';
 import { validationPassword } from '@/utils/validations/validation-password';
 import { validationPhone } from '@/utils/validations/validation-phone';
 import PropTypes from 'prop-types';

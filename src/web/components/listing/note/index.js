@@ -1,4 +1,4 @@
-import { Resources } from 'resources';
+import { Resources } from '@/resources';
 import { ContentClassifiedEmpty, EmptyText, ExpireText } from './style';
 
 const ClassifiedNote = ({ status }) => {

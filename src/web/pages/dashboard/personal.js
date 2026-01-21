@@ -1,5 +1,5 @@
 import { getCommonConfig } from '@/services';
-import { Constant } from 'resources';
+import { Constant } from '@/resources';
 
 function Personal() {
   return <></>;

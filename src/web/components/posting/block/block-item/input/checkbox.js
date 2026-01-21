@@ -1,4 +1,4 @@
-import { CheckBoxBig, Label } from 'components/common/form';
+import { CheckBoxBig, Label } from '@/components/common/form';
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 

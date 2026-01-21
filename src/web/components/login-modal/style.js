@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 
 export const LoginWrapper = styled.div`
   display: flex;
