@@ -5,10 +5,10 @@ import {
   commonServices,
   getCommonConfig
 } from '@/services';
-import DetailClient from './detail-client';
 import { getClassifiedProperties } from '@/utils/common';
 import PageWrapper from '@/app/components/layout/wrapper';
 import { Constant, Resources } from '@/resources';
+import DetailClient from './detail-client';
 
 // ============= Type Definitions =============
 
@@ -120,9 +120,10 @@ export default async function Page({ params }: PageProps) {
   if (!classifiedId) notFound();
 
   // Fetch detail
-  const resp: ApiResponse<ClassifiedDetail> = await classifiedServices.getDetail({ 
-    id: classifiedId 
-  });
+  const resp: ApiResponse<ClassifiedDetail> =
+    await classifiedServices.getDetail({
+      id: classifiedId
+    });
 
   if (!resp.success) {
     if (resp?.error?.url) redirect(resp.error.url);
@@ -144,14 +145,14 @@ export default async function Page({ params }: PageProps) {
     commonServices.getJobConfig()
   ]);
 
-  let similar: SimilarData = similarResp?.success 
-    ? (similarResp.data as SimilarData) 
+  let similar: SimilarData = similarResp?.success
+    ? (similarResp.data as SimilarData)
     : { items: [] };
-    
+
   similar.items = similar.items
     .filter((i: SimilarItem) => i.id !== classifiedId)
     .slice(0, 9);
-    
+
   const menuConfig = commonConfig.config;
 
   return (
@@ -179,7 +180,9 @@ export default async function Page({ params }: PageProps) {
 
 // ============= Metadata Generation =============
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params
+}: PageProps): Promise<Metadata> {
   const { id } = await params;
   const classifiedId = getClassifiedId(id);
 
@@ -187,15 +190,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!classifiedId) notFound();
 
     // Fetch detail
-    const resp: ApiResponse<ClassifiedDetail> = await classifiedServices.getDetail({ 
-      id: classifiedId 
-    });
-    
-    const detail = resp.data || {} as ClassifiedDetail;
+    const resp: ApiResponse<ClassifiedDetail> =
+      await classifiedServices.getDetail({
+        id: classifiedId
+      });
 
-    const canonical = detail.url 
-      ? Resources.url.rootUrl + detail.url 
-      : '';
+    const detail = resp.data || ({} as ClassifiedDetail);
+
+    const canonical = detail.url ? Resources.url.rootUrl + detail.url : '';
 
     return {
       title: detail?.title || 'Chi tiết việc làm',

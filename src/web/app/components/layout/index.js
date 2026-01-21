@@ -4,17 +4,10 @@ import { Constant, Resources } from '@/resources';
 import { useAppContext, useSocketContext } from '@/context';
 import { commonAction } from '@/context/actions/common-action';
 import { storage } from '@/browser/storage';
-import {
-  commonServices,
-  inboxServices,
-  jobseekerServices,
-  userServices
-} from '@/services';
+import { inboxServices, jobseekerServices, userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import { toast } from 'react-toastify';
-
 import { useRouter, useSearchParams } from 'next/navigation';
-
 import CommonLayout from '@/components/layout/type/common';
 import EmployerLayout from '@/components/layout/type/employer';
 import ChatSupport from '@/components/layout/footer/chat-support';
