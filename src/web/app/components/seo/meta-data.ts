@@ -1,6 +1,21 @@
+import { Metadata } from 'next';
 import { Resources } from '@/resources';
 
-export function getMetadataSeo(props = {}) {
+// ============= Type Definitions =============
+
+interface GetMetadataSeoProps {
+  title?: string;
+  description?: string;
+  keyword?: string;
+  canonical?: string;
+  robots?: string;
+  og_image?: string;
+  onlyTitle?: boolean;
+}
+
+// ============= Function =============
+
+export function getMetadataSeo(props: GetMetadataSeoProps = {}): Metadata {
   const { description, keyword, onlyTitle = false } = props;
 
   const title = props.title || 'Vieclam.net';
@@ -18,6 +33,8 @@ export function getMetadataSeo(props = {}) {
     title: finalTitle,
     ...(description && { description }),
     ...(keyword && { keywords: keyword }),
+
+    // ✅ Fix: robots phải là object với boolean values
     robots: {
       index: robots.includes('index'),
       follow: robots.includes('follow'),
@@ -33,7 +50,9 @@ export function getMetadataSeo(props = {}) {
     authors: [{ name: 'Công ty Cổ phần Định Anh' }],
     creator: 'Công ty Cổ phần Định Anh',
     publisher: 'Công ty Cổ phần Định Anh',
-    applicationName: 'Vieclam.net',
+
+    // ✅ Fix: applicationName không phải là field của Metadata
+    // applicationName: 'Vieclam.net', // Remove this line
 
     openGraph: {
       siteName: 'Vieclam.net',
@@ -63,6 +82,7 @@ export function getMetadataSeo(props = {}) {
       canonical
     },
 
+    // ✅ Fix: other fields phải match Metadata['other']
     other: {
       msnbot: robots,
       copyright: 'Công ty Cổ phần Định Anh',
@@ -75,5 +95,5 @@ export function getMetadataSeo(props = {}) {
       'dcterms.dateCopyrighted': '2009',
       'fb:app_id': Resources.config.FB_APP_ID
     }
-  };
+  } satisfies Metadata; // ✅ Use 'satisfies' to ensure type safety
 }

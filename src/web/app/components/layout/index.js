@@ -20,10 +20,7 @@ const Toast = dynamic(() => import('@/components/common/toast'), {
 const LayoutApp = props => {
   const {
     state: {
-      user: { authorized },
-      common: {
-        commonData: { menuConfig, footer }
-      }
+      user: { authorized }
     },
     dispatch
   } = useAppContext();

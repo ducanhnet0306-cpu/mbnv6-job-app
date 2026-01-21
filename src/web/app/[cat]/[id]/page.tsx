@@ -107,10 +107,6 @@ const getClassifiedId = (id: string): number => {
   return m ? Number(m[0]) : 0;
 };
 
-// ============= Page Configuration =============
-
-export const dynamic = 'force-dynamic';
-
 // ============= Page Component =============
 
 export default async function Page({ params }: PageProps) {

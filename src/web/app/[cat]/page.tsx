@@ -13,11 +13,10 @@ import {
 import {
   convertFilterValues,
   convertObjectToObjectByID,
-  convertObjectToParam,
-  getSeoParamForCandidate
+  convertObjectToParam
 } from '@/utils/common';
 import ListingBase from '@/components/listing/listing-base';
-import { getMetadataSeo } from '@/components/common/seo/meta-app';
+import { getMetadataSeo } from '../components/seo/meta-data';
 
 const getSeoParam = (p: Object) => {
   let s = '';
@@ -28,8 +27,10 @@ const getSeoParam = (p: Object) => {
   return s;
 };
 
-// ============= Type Definitions =============
+// ============= Revalidation =============
+export const revalidate = 60;
 
+// ============= Type Definitions =============
 interface HeaderConfig {
   main: boolean;
   mobile: boolean;
@@ -362,7 +363,3 @@ export async function generateMetadata({
     return getMetadataSeo({ canonical: path });
   }
 }
-
-// ============= Revalidation =============
-
-export const revalidate = 30;

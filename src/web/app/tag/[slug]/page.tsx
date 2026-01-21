@@ -17,6 +17,16 @@ import {
   getSeoParamForCandidate
 } from '@/utils/common';
 import PageWrapper from '@/app/components/layout/wrapper';
+import { getMetadataSeo } from '@/app/components/seo/meta-data';
+
+const getSeoParam = (p: Object) => {
+  let s = '';
+  const arr = ['city_id', 'district_id', 'job_type', 'tag_id'];
+  arr.forEach(k => {
+    if (p[k]) s += (s === '' ? '' : '&') + `${k}=${p[k]}`;
+  });
+  return s;
+};
 
 // ============= Type Definitions =============
 
@@ -347,34 +357,16 @@ export async function generateMetadata({
     const objFilter = convertObjectToObjectByID(filters);
 
     // Get SEO data
-    const seo: SEO = await getApiResp(
+    const respSeo: SEO = await getApiResp(
       seoServices.getSeo,
-      getSeoParamForCandidate(objFilter)
+      getSeoParam(objFilter)
     );
 
-    return {
-      title: seo?.title || 'Tìm việc làm',
-      description: seo?.description || '',
-      keywords: seo?.keyword || '',
-      openGraph: {
-        title: seo?.title || 'Tìm việc làm',
-        description: seo?.description || '',
-        images: [],
-        url: seo?.canonical || ''
-      },
-      alternates: {
-        canonical: seo?.canonical || ''
-      },
-      robots: {
-        index: true,
-        follow: true
-      }
-    };
+    const seo = getMetadataSeo(respSeo);
+
+    return seo;
   } catch (error) {
     console.error('Error generating metadata:', error);
-    return {
-      title: 'Tìm việc làm',
-      description: 'Tìm việc làm nhanh'
-    };
+    return getMetadataSeo({ canonical: path });
   }
 }
