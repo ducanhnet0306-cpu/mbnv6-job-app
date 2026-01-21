@@ -12,10 +12,19 @@ import { redirect } from 'next/navigation';
 import {
   convertFilterValues,
   convertObjectToObjectByID,
-  convertObjectToParam,
-  getSeoParamForCandidate
+  convertObjectToParam
 } from '@/utils/common';
 import ListingBase from '@/components/listing/listing-base';
+import { getMetadataSeo } from '@/components/common/seo/meta-app';
+
+const getSeoParam = p => {
+  let s = '';
+  const arr = ['city_id', 'district_id', 'job_type', 'tag_id'];
+  arr.forEach(k => {
+    if (p[k]) s += (s === '' ? '' : '&') + `${k}=${p[k]}`;
+  });
+  return s;
+};
 
 const config = {
   auth: false,
@@ -101,10 +110,7 @@ async function getPageData(cat, searchParams) {
         job_sort: job_sort || Constant.sort_type_latest
       });
 
-      const seoTask = getApiResp(
-        seoServices.getSeo,
-        getSeoParamForCandidate(objFilter)
-      );
+      const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));
       const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
       const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
 
@@ -163,57 +169,28 @@ export default async function Page({ params, searchParams }) {
 export async function generateMetadata({ params, searchParams }) {
   const { cat } = await params;
   const query = await searchParams;
-
   const path = `/${cat}`;
-
+  let seo = {};
   try {
-    // Get filter values for SEO
     const getFilterValuesResp = await filterServices.getFilterValues({
       path,
       ...query
     });
 
     if (!getFilterValuesResp.success || !getFilterValuesResp.data?.filters) {
-      return {
-        title: 'Tìm việc làm',
-        description: 'Tìm việc làm nhanh'
-      };
+      return getMetadataSeo({ canonical: path });
     }
-
     const filterValues = getFilterValuesResp.data;
     const filters = filterValues.filters;
     const objFilter = convertObjectToObjectByID(filters);
-
-    // Get SEO data
-    const seo = await getApiResp(
+    const respSeo = await getApiResp(
       seoServices.getSeo,
-      getSeoParamForCandidate(objFilter)
+      getSeoParam(objFilter)
     );
-
-    return {
-      title: seo?.title || 'Tìm việc làm',
-      description: seo?.description || '',
-      keywords: seo?.keyword || '',
-      openGraph: {
-        title: seo?.title || 'Tìm việc làm',
-        description: seo?.description || '',
-        images: [],
-        url: seo?.canonical || ''
-      },
-      alternates: {
-        canonical: seo?.canonical || ''
-      },
-      robots: {
-        index: true,
-        follow: true
-      }
-    };
+    seo = getMetadataSeo(respSeo);
+    return seo;
   } catch (error) {
-    console.error('Error generating metadata:', error);
-    return {
-      title: 'Tìm việc làm',
-      description: 'Tìm việc làm nhanh'
-    };
+    return getMetadataSeo({ canonical: path });
   }
 }
 
