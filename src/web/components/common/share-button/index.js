@@ -6,7 +6,7 @@ import dynamic from 'next/dynamic';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const ContentPopup = dynamic(() =>
-  import('components/common/share-button/content-popup')
+  import('@/components/common/share-button/content-popup')
 );
 
 const ShareButton = ({

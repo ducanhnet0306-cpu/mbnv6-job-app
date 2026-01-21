@@ -24,11 +24,11 @@ import {
   SubTitle,
   Title
 } from './style';
-import { Constant, MBNUrl, Resources } from 'resources';
+import { Constant, MBNUrl, Resources } from '@/resources';
 import { useForm } from 'react-hook-form';
 import { useRef, useState } from 'react';
-import OTPInput from 'components/common/otp-input';
-import GoogleRecaptcha from 'components/common/captcha/google-recaptcha';
+import OTPInput from '@/components/common/otp-input';
+import GoogleRecaptcha from '@/components/common/captcha/google-recaptcha';
 import { toast } from 'react-toastify';
 import {
   inboxServices,
