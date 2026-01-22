@@ -1,8 +1,14 @@
 'use client';
 
 import { useEffect } from 'react';
+import type { CSSProperties } from 'react';
 
-export default function Error({ error, reset }) {
+interface ErrorProps {
+  error: Error & { digest?: string };
+  reset: () => void;
+}
+
+export default function Error({ error, reset }: ErrorProps) {
   useEffect(() => {
     // Log error to monitoring service
     console.error('App Error:', error);
@@ -19,7 +25,7 @@ export default function Error({ error, reset }) {
   );
 }
 
-const styles = {
+const styles: { [key: string]: CSSProperties } = {
   container: {
     minHeight: '100vh',
     display: 'flex',

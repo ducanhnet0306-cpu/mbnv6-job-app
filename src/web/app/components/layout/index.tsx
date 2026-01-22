@@ -1,24 +1,71 @@
 'use client';
+
 import { useEffect } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import dynamic from 'next/dynamic';
+import { toast } from 'react-toastify';
 import { Constant, Resources } from '@/resources';
 import { useAppContext, useSocketContext } from '@/context';
 import { commonAction } from '@/context/actions/common-action';
+import { userAction } from '@/context/actions/user-action';
 import { storage } from '@/browser/storage';
 import { inboxServices, jobseekerServices, userServices } from '@/services';
-import { userAction } from '@/context/actions/user-action';
-import { toast } from 'react-toastify';
-import { useRouter, useSearchParams } from 'next/navigation';
 import CommonLayout from '@/components/layout/type/common';
 import EmployerLayout from '@/components/layout/type/employer';
 import ChatSupport from '@/components/layout/footer/chat-support';
-import dynamic from 'next/dynamic';
 import GlobalStyle from '@/styles/global-style';
 
 const Toast = dynamic(() => import('@/components/common/toast'), {
   ssr: false
 });
 
-const LayoutApp = props => {
+// Types
+interface LayoutConfig {
+  auth: boolean;
+  layout: string;
+  isBgr?: boolean;
+  footer?: boolean;
+  desktop?: Record<string, any>;
+  mobile?: Record<string, any>;
+}
+
+interface LayoutAppProps {
+  children: React.ReactNode;
+  config?: LayoutConfig;
+  menuConfig?: Record<string, any>;
+  footer?: Record<string, any>;
+  categoryConfig?: Record<string, any>;
+  citiesConfig?: Record<string, any>;
+}
+
+interface UserSelf {
+  user_uid: string;
+  id: number | string;
+  [key: string]: any;
+}
+
+interface InboxData {
+  total_unreads?: number;
+  total?: number;
+  has_new?: boolean;
+  candidate?: {
+    has_new?: boolean;
+    [key: string]: any;
+  };
+  common?: {
+    has_new?: boolean;
+    [key: string]: any;
+  };
+  [key: string]: any;
+}
+
+interface ApiResponse<T = any> {
+  success: boolean;
+  data?: T;
+  [key: string]: any;
+}
+
+const LayoutApp = (props: LayoutAppProps) => {
   const {
     state: {
       user: { authorized },
@@ -28,20 +75,19 @@ const LayoutApp = props => {
   } = useAppContext();
 
   const { config } = props;
-
   const router = useRouter();
-
   const searchParams = useSearchParams();
   const { socket } = useSocketContext();
 
-  function handleResize() {
+  function handleResize(): void {
     const size = { width: window.innerWidth, height: window.innerHeight };
     const isMobile = size.width < Constant.layout.width.lg;
     setIsMobile(isMobile);
   }
 
-  const setIsMobile = isMobile =>
+  const setIsMobile = (isMobile: boolean): void => {
     dispatch({ type: commonAction.RESIZE, payload: { isMobile } });
+  };
 
   useEffect(() => {
     const isMobile = window.innerWidth < Constant.layout.width.lg;
@@ -52,7 +98,7 @@ const LayoutApp = props => {
   }, []);
 
   useEffect(() => {
-    const key = searchParams.get('key');
+    const key = searchParams?.get('key');
 
     dispatch({ type: userAction.SET_LOADING_AUTHORIZED, payload: {} });
 
@@ -68,12 +114,14 @@ const LayoutApp = props => {
     }
 
     dispatch({ type: userAction.SET_LOADED_AUTHORIZED, payload: {} });
-  }, [config.auth]);
+  }, [config?.auth]);
 
-  const checkLogin = async tokenKey => {
-    const resp = await userServices.getToken({ request_id: tokenKey });
+  const checkLogin = async (tokenKey: string): Promise<void> => {
+    const resp: ApiResponse<{ token: string }> = await userServices.getToken({
+      request_id: tokenKey
+    });
 
-    if (resp.success && resp.data.token) {
+    if (resp.success && resp.data?.token) {
       storage.setCache(Constant.storageKey.token, resp.data.token);
       await validToken();
 
@@ -88,10 +136,10 @@ const LayoutApp = props => {
     router.replace(url.toString());
   };
 
-  const validToken = async () => {
-    const resp = await userServices.validToken();
+  const validToken = async (): Promise<void> => {
+    const resp: ApiResponse<UserSelf> = await userServices.validToken();
 
-    if (resp && resp.success) {
+    if (resp && resp.success && resp.data) {
       dispatch({
         type: userAction.LOGIN,
         payload: { self: { ...resp.data } }
@@ -102,8 +150,8 @@ const LayoutApp = props => {
     }
   };
 
-  const actionsIfNotLogin = () => {
-    if (config.auth) {
+  const actionsIfNotLogin = (): void => {
+    if (config?.auth) {
       const returnUrl = window.location.pathname + window.location.search;
       window.location.href = Resources.mbnPages.login(returnUrl);
     } else {
@@ -112,31 +160,31 @@ const LayoutApp = props => {
     }
   };
 
-  const actionsAfterLoginSuccess = self => {
+  const actionsAfterLoginSuccess = (self: UserSelf): void => {
     connectChatSocket(self);
     getJobSeeker();
     getLoginInfo();
     getUnreadInboxesAuthorized();
   };
 
-  const dispatchUnreadInbox = unread => {
+  const dispatchUnreadInbox = (unread: number): void => {
     dispatch({ type: userAction.SET_UNREAD_INBOX, payload: { unread } });
   };
 
-  const getUnreadInboxesAuthorized = async () => {
-    const resp = await inboxServices.getLatestPrivateInboxes();
+  const getUnreadInboxesAuthorized = async (): Promise<void> => {
+    const resp: ApiResponse<InboxData> =
+      await inboxServices.getLatestPrivateInboxes();
 
-    if (resp.success) {
-      dispatchUnreadInbox(resp.data.total_unreads);
-
+    if (resp.success && resp.data) {
+      dispatchUnreadInbox(resp.data.total_unreads || 0);
       actionUpdateInbox(resp.data);
       dispatchSetInboxes(resp.data);
     }
   };
 
-  const getLoginInfo = async () => {
-    const resp = await userServices.getLoginInfo();
-    if (resp.success) {
+  const getLoginInfo = async (): Promise<void> => {
+    const resp: ApiResponse = await userServices.getLoginInfo();
+    if (resp.success && resp.data) {
       dispatch({
         type: userAction.SET_LOGIN_INFO,
         payload: { loginInfo: { ...resp.data } }
@@ -144,11 +192,12 @@ const LayoutApp = props => {
     }
   };
 
-  const getUnreadInboxesUnAuthorized = async () => {
-    const resp = await inboxServices.getLatestPublicInboxes();
-    if (resp.success) {
-      dispatchUnreadInbox(resp.data.total);
-      const hasNew = resp?.data?.has_new || false;
+  const getUnreadInboxesUnAuthorized = async (): Promise<void> => {
+    const resp: ApiResponse<InboxData> =
+      await inboxServices.getLatestPublicInboxes();
+    if (resp.success && resp.data) {
+      dispatchUnreadInbox(resp.data.total || 0);
+      const hasNew = resp.data.has_new || false;
       dispatch({
         type: userAction.SET_HAS_NEW_INBOX,
         payload: { hasNewInbox: hasNew }
@@ -157,7 +206,7 @@ const LayoutApp = props => {
     }
   };
 
-  const actionUpdateInbox = items => {
+  const actionUpdateInbox = (items: InboxData): void => {
     const { candidate, common } = items;
     const hasNew = common?.has_new || candidate?.has_new || false;
     dispatch({
@@ -166,15 +215,15 @@ const LayoutApp = props => {
     });
   };
 
-  const connectChatSocket = self => {
+  const connectChatSocket = (self: UserSelf): void => {
     const { user_uid, id } = self;
     socket.emit(Constant.event.join_room, { user_uid, user_id: id });
   };
 
-  const getJobSeeker = async () => {
+  const getJobSeeker = async (): Promise<void> => {
     dispatch({ type: userAction.SET_LOADING_JOBSEEKER, payload: {} });
 
-    const resp = await jobseekerServices.getSelf();
+    const resp: ApiResponse = await jobseekerServices.getSelf();
     if (resp.success && resp.data) {
       dispatch({
         type: userAction.SET_JOBSEEKER,
@@ -185,12 +234,12 @@ const LayoutApp = props => {
     }
   };
 
-  const dispatchSetInboxes = data => {
+  const dispatchSetInboxes = (data: InboxData): void => {
     dispatch({ type: userAction.SET_INBOXES, payload: data });
   };
 
-  const renderLayout = () => {
-    switch (config.layout) {
+  const renderLayout = (): React.ReactNode => {
+    switch (config?.layout) {
       case Constant.layout.style.common:
         return <CommonLayout {...props} filterValues={filterListing} />;
 
@@ -204,11 +253,12 @@ const LayoutApp = props => {
 
   return (
     <>
-      <GlobalStyle isBgr={config.isBgr} />
+      <GlobalStyle isBgr={config?.isBgr} />
       {renderLayout()}
       <Toast />
       <ChatSupport />
     </>
   );
 };
+
 export default LayoutApp;

@@ -18,7 +18,7 @@ import {
 import ListingBase from '@/components/listing/listing-base';
 import { getMetadataSeo } from '@/app/components/seo/meta-data';
 
-const getSeoParam = (p: Object) => {
+const getSeoParam = (p: Record<string, any>): string => {
   let s = '';
   const arr = ['city_id', 'district_id', 'job_type', 'tag_id'];
   arr.forEach(k => {

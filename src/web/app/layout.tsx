@@ -1,17 +1,19 @@
-// app/layout.js
+// app/layout.tsx
+import type { PropsWithChildren } from 'react';
+import type { Viewport } from 'next';
+import Script from 'next/script';
 import { Resources } from '@/resources';
 import StyledComponentsRegistry from './registry';
-import Script from 'next/script';
 
 const API_ROOT = process.env.NEXT_PUBLIC_API_ROOT || '';
 const CDN_URL = process.env.NEXT_PUBLIC_CDN_URL || '';
 
-export const viewport = {
+export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html lang="vi">
       <head>
@@ -57,6 +59,7 @@ export default function RootLayout({ children }) {
           crossOrigin=""
         />
         <link rel="dns-prefetch" href="https://bid.g.doubleclick.net" />
+
         <Script
           id="datalayer-init"
           strategy="beforeInteractive"

@@ -8,6 +8,7 @@ import {
 import { getClassifiedProperties } from '@/utils/common';
 import { Constant, Resources } from '@/resources';
 import DetailClient from './detail-client';
+import { getMetadataSeo } from '@/app/components/seo/meta-data';
 
 // ============= Type Definitions =============
 
@@ -71,34 +72,6 @@ interface PageProps {
   params: Promise<PageParams>;
 }
 
-// ============= Configuration =============
-
-const config: LayoutConfig = {
-  auth: false,
-  layout: Constant.layout.style.common,
-  footer: true,
-  desktop: {
-    header: {
-      main: true,
-      mobile: false,
-      showSearch: true
-    },
-    footer: true,
-    onTop: true
-  },
-  mobile: {
-    header: {
-      main: true,
-      mobile: false,
-      showSearch: false,
-      showBack: true
-    },
-    footer: true,
-    onTop: false
-  },
-  isBgr: true
-};
-
 // ============= Helper Functions =============
 
 const getClassifiedId = (id: string): number => {
@@ -148,8 +121,6 @@ export default async function Page({ params }: PageProps) {
     .filter((i: SimilarItem) => i.id !== classifiedId)
     .slice(0, 9);
 
-  const menuConfig = commonConfig.config;
-
   return (
     <DetailClient
       detail={detail}
@@ -184,29 +155,18 @@ export async function generateMetadata({
 
     const canonical = detail.url ? Resources.url.rootUrl + detail.url : '';
 
-    return {
+    const dataSeo = {
       title: detail?.title || 'Chi tiết việc làm',
-      description: detail?.summary || '',
-      keywords: '',
-      openGraph: {
-        title: detail?.title || 'Chi tiết việc làm',
-        description: detail?.summary || '',
-        images: [],
-        url: canonical || ''
-      },
-      alternates: {
-        canonical: canonical || ''
-      },
-      robots: {
-        index: true,
-        follow: true
-      }
+      description: detail?.title || '',
+      canonical: canonical
     };
+
+    return getMetadataSeo(dataSeo);
   } catch (error) {
     console.error('Error generating metadata:', error);
-    return {
+    return getMetadataSeo({
       title: 'Chi tiết việc làm',
       description: 'Chi tiết việc làm'
-    };
+    });
   }
 }
