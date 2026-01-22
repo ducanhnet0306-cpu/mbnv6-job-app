@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { Constant } from '@/resources';
-import PageWrapper from '../components/layout/wrapper';
+
 import {
   classifiedServices,
   commonServices,
@@ -16,7 +16,7 @@ import {
   convertObjectToParam
 } from '@/utils/common';
 import ListingBase from '@/components/listing/listing-base';
-import { getMetadataSeo } from '../components/seo/meta-data';
+import { getMetadataSeo } from '@/app/components/seo/meta-data';
 
 const getSeoParam = (p: Object) => {
   let s = '';
@@ -190,7 +190,6 @@ async function getPageData(
 ): Promise<PageData> {
   try {
     const commonConfig: CommonConfig = await getCommonConfig();
-    const menuConfig = commonConfig.config;
 
     let filterValues: FilterValues = {};
     const { page, job_sort, ...queryParams } = searchParams;
@@ -207,8 +206,6 @@ async function getPageData(
 
     if (!filterValues.filters) {
       return {
-        menuConfig,
-        footer: commonConfig.footer,
         notfound: true
       };
     }
@@ -283,8 +280,6 @@ async function getPageData(
     }
 
     return {
-      menuConfig,
-      footer: commonConfig.footer,
       categoryConfig: commonConfig.categories,
       citiesConfig: commonConfig.cities,
       ...listingConfig
@@ -302,16 +297,8 @@ export default async function Page({ params, searchParams }: PageProps) {
   const { cat } = await params;
 
   const pageData = await getPageData(cat, query || {});
-  const layoutConfig = {
-    config,
-    ...pageData
-  };
 
-  return (
-    <PageWrapper layoutConfig={layoutConfig}>
-      <ListingBase {...pageData} />
-    </PageWrapper>
-  );
+  return <ListingBase {...pageData} />;
 }
 
 // ============= Metadata Generation =============

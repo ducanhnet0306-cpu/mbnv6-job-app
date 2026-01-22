@@ -6,7 +6,6 @@ import {
   getCommonConfig
 } from '@/services';
 import { getClassifiedProperties } from '@/utils/common';
-import PageWrapper from '@/app/components/layout/wrapper';
 import { Constant, Resources } from '@/resources';
 import DetailClient from './detail-client';
 
@@ -152,25 +151,15 @@ export default async function Page({ params }: PageProps) {
   const menuConfig = commonConfig.config;
 
   return (
-    <PageWrapper
-      layoutConfig={{
-        config,
-        menuConfig,
-        footer: commonConfig.footer,
-        categoryConfig: commonConfig.categories,
-        citiesConfig: commonConfig.cities
-      }}
-    >
-      <DetailClient
-        detail={detail}
-        similar={similar}
-        menuConfig={commonConfig.config}
-        footer={commonConfig.footer}
-        categoryConfig={commonConfig.categories}
-        citiesConfig={commonConfig.cities}
-        jobConfig={jobConfigResp?.data || {}}
-      />
-    </PageWrapper>
+    <DetailClient
+      detail={detail}
+      similar={similar}
+      menuConfig={commonConfig.config}
+      footer={commonConfig.footer}
+      categoryConfig={commonConfig.categories}
+      citiesConfig={commonConfig.cities}
+      jobConfig={jobConfigResp?.data || {}}
+    />
   );
 }
 

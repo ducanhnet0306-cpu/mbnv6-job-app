@@ -40,6 +40,7 @@ import SuggestBottomBar from '../common/suggest-bottom-bar';
 import { toast } from 'react-toastify';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAsPath } from '@/hooks/use-as-path';
+import { filterAction } from '@/context/actions/filter';
 
 const LoginPopup = dynamic(() => import('../common/login-popup'), {
   ssr: false
@@ -80,19 +81,20 @@ export const getUrlWithQuery = (filtersData, sort) => {
   }
 };
 
-const URL_WHITE_LIST = ['tuyen-dung'];
-
 const ListingBase = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
   const asPath = useAsPath();
-  const query = useSearchParams();
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page');
+  const job_sort = searchParams.get('job_sort');
 
   const {
     state: {
       user: { authorized, self, jobseeker },
       common: { isMobile }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const {
@@ -118,7 +120,7 @@ const ListingBase = props => {
 
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
-  const [currentPage, setCurrentPage] = useState(parseInt(query?.page || 1));
+  const [currentPage, setCurrentPage] = useState(parseInt(page || 1));
 
   /* Record filter */
   const [filters, setFilters] = useState(() =>
@@ -137,7 +139,7 @@ const ListingBase = props => {
   const [isShowSuggestPosting, setIsShowSuggestPosting] = useState(false);
   const [isShowSuggestEmail, setIsShowSuggestEmail] = useState(false);
   const [sortValue, setSortValue] = useState(
-    +query?.job_sort || Constant.sort_type_latest
+    +job_sort || Constant.sort_type_latest
   );
   const [openLogin, setOpenLogin] = useState(false);
   const [step, setStep] = useState('');
@@ -201,17 +203,18 @@ const ListingBase = props => {
       setFilters(filters);
       setCurrentFilterValues(filterValues);
       setDetail(null);
+      updateFilterValue(filterValues);
     }
   }, [props.id]);
 
   useEffect(() => {
     setClassifiedList(props.classified);
     setSpecialList(props.specials);
-
-    const page = Math.max(1, parseInt(query.page || 1));
-    if (page != currentPage) {
+    updateFilterValue(filterValues);
+    const pageUpdate = Math.max(1, parseInt(page || 1));
+    if (pageUpdate != currentPage) {
       setDetail(null);
-      setCurrentPage(page);
+      setCurrentPage(pageUpdate);
     }
   }, [asPath]);
 
@@ -235,6 +238,11 @@ const ListingBase = props => {
       sessionStorage.setItem(Constant.storageKey.hidden_auto_apply, true);
     };
   }, []);
+
+  const updateFilterValue = data => {
+    const value = data || {};
+    dispatch({ type: filterAction.SET_FILTER_VALUES, payload: { ...value } });
+  };
 
   const tagId = currentFilterValues?.filters?.tag_id || 0;
   const hasClassified = classifiedList?.total > 0;
@@ -512,9 +520,7 @@ const ListingBase = props => {
 
           <SplitLine heightMobile={12} heightDesktop={22} />
 
-          {!router.query?.page || router.query?.page < 2 ? (
-            <SEO data={seoData} />
-          ) : null}
+          {page || page < 2 ? <SEO data={seoData} /> : null}
 
           <SplitLine heightMobile={14} heightDesktop={30} />
         </Container>

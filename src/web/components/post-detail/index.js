@@ -193,6 +193,7 @@ const PostDetail = ({
   const [isTracking, setIsTracking] = useState(false);
   const [toggleEmail, setToggleEmail] = useState(false);
   const [isActiveToggleEmail, setIsActiveToggleEmail] = useState(false);
+  const mount = useRef(false);
 
   const pinnedRef = useRef();
   const expandRef = useRef();
@@ -224,13 +225,13 @@ const PostDetail = ({
 
   useEffect(() => {
     setLiked(favoriteClassifieds.includes(detail.id));
-  }, [detail, favoriteClassifieds]);
+  }, [favoriteClassifieds]);
 
   useEffect(() => {
-    if (detail) {
-      getDetailUser();
-    }
-  }, [detail]);
+    if (mount.current) return;
+    mount.current = true;
+    getDetailUser();
+  }, []);
 
   useEffect(() => {
     if (showShareMethod && isMobile) {
@@ -294,12 +295,12 @@ const PostDetail = ({
     };
   }, [showTooltipCopy]);
 
-  useEffect(() => {
-    if (asPath) {
-      setPhoneDetail('');
-      setShowTooltipCopy(false);
-    }
-  }, [asPath]);
+  // useEffect(() => {
+  //   if (asPath) {
+  //     setPhoneDetail('');
+  //     setShowTooltipCopy(false);
+  //   }
+  // }, [asPath]);
 
   const getPhoneDetail = async () => {
     const phone =
@@ -327,6 +328,7 @@ const PostDetail = ({
     };
     if (!detail.is_anonymous && detail.user_id > 0) {
       const res = await classifiedServices.getProfile({ id: detail.user_id });
+
       if (res.success && res.data.post_hidden_microsite === false) {
         res.data.full_name = contact.full_name;
         setUserInfo({

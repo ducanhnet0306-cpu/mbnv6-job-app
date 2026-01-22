@@ -16,7 +16,6 @@ import {
   convertObjectToParam,
   getSeoParamForCandidate
 } from '@/utils/common';
-import PageWrapper from '@/app/components/layout/wrapper';
 import { getMetadataSeo } from '@/app/components/seo/meta-data';
 
 const getSeoParam = (p: Object) => {
@@ -307,16 +306,8 @@ export default async function Page({ params, searchParams }: PageProps) {
   const { slug } = await params;
 
   const pageData = await getPageData(slug, query || {});
-  const layoutConfig = {
-    config,
-    ...pageData
-  };
 
-  return (
-    <PageWrapper layoutConfig={layoutConfig}>
-      <ListingBase {...pageData} />
-    </PageWrapper>
-  );
+  return <ListingBase {...pageData} />;
 }
 
 // ============= Metadata Generation =============

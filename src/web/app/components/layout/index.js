@@ -12,6 +12,7 @@ import CommonLayout from '@/components/layout/type/common';
 import EmployerLayout from '@/components/layout/type/employer';
 import ChatSupport from '@/components/layout/footer/chat-support';
 import dynamic from 'next/dynamic';
+import GlobalStyle from '@/styles/global-style';
 
 const Toast = dynamic(() => import('@/components/common/toast'), {
   ssr: false
@@ -20,7 +21,8 @@ const Toast = dynamic(() => import('@/components/common/toast'), {
 const LayoutApp = props => {
   const {
     state: {
-      user: { authorized }
+      user: { authorized },
+      filter: { filterListing }
     },
     dispatch
   } = useAppContext();
@@ -190,7 +192,7 @@ const LayoutApp = props => {
   const renderLayout = () => {
     switch (config.layout) {
       case Constant.layout.style.common:
-        return <CommonLayout {...props} />;
+        return <CommonLayout {...props} filterValues={filterListing} />;
 
       case Constant.layout.style.employer:
         return <EmployerLayout {...props} />;
@@ -202,6 +204,7 @@ const LayoutApp = props => {
 
   return (
     <>
+      <GlobalStyle isBgr={config.isBgr} />
       {renderLayout()}
       <Toast />
       <ChatSupport />

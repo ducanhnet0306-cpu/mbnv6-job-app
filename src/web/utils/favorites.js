@@ -4,7 +4,7 @@ import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';
 import { Constant } from '@/resources';
 import { userServices } from '@/services';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { toast } from 'react-toastify';
 
 export const favoriteType = { candidate: 1, classified: 2 };
@@ -16,6 +16,7 @@ export const loadFavoriteClassifieds = () => {
     },
     dispatch
   } = useAppContext();
+  const hasFetchedRef = useRef(false);
 
   const getLocalFavorites = () => {
     const favorites = storage.getCache(
@@ -41,9 +42,13 @@ export const loadFavoriteClassifieds = () => {
   };
 
   useEffect(() => {
+    if (hasFetchedRef.current) return;
+
     if (authorized) {
+      hasFetchedRef.current = true;
       getFavorites();
     } else {
+      hasFetchedRef.current = true;
       getLocalFavorites();
     }
   }, [authorized]);
