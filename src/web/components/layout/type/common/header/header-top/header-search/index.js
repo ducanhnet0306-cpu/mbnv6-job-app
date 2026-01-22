@@ -22,14 +22,17 @@ const limitForPopular = 10;
 
 const HeaderSearch = ({ config, filterValues }) => {
   const {
-    state: { common }
+    state: {
+      common,
+      filter: { filterListing }
+    }
   } = useAppContext();
   const { isMobile } = common;
   const router = useRouter();
 
   const [isShowSearch, setIsShowSearch] = useState(false);
   const [valueInput, setValueInput] = useState(
-    filterValues?.filters?.q?.value || ''
+    filterValues?.filters?.q?.value || filterListing?.filters?.q?.value || ''
   );
   const [isHaveInput, setIsHaveInput] = useState(false);
   const [listKeyword, setListKeyword] = useState([]);
@@ -53,12 +56,10 @@ const HeaderSearch = ({ config, filterValues }) => {
   }, [valueInput]);
 
   useEffect(() => {
-    if (filterValues?.filters?.q?.value) {
-      setValueInput(filterValues?.filters?.q?.value);
-    } else {
-      setValueInput('');
-    }
-  }, [filterValues]);
+    const value =
+      filterValues?.filters?.q?.value || filterListing?.filters?.q?.value || '';
+    setValueInput(value);
+  }, [filterValues, filterListing]);
 
   useEffect(() => {
     const popular = getPopularSearches(limitForPopular);
