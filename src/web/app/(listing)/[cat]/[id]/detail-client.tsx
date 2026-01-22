@@ -136,6 +136,7 @@ interface DetailClientProps {
   citiesConfig: CitiesConfig;
   jobConfig: JobConfig;
   notFound?: boolean;
+  url: string;
 }
 
 // ============= Component =============

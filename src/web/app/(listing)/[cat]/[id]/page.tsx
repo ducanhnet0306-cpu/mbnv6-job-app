@@ -84,9 +84,7 @@ const getClassifiedId = (id: string): number => {
 export default async function Page({ params }: PageProps) {
   const { cat, id } = await params;
   const classifiedId = getClassifiedId(id);
-
-  if (!classifiedId) notFound();
-
+  const listingPage = `${Resources.pages.listing}`;
   // Fetch detail
   const resp: ApiResponse<ClassifiedDetail> =
     await classifiedServices.getDetail({
@@ -94,16 +92,16 @@ export default async function Page({ params }: PageProps) {
     });
 
   if (!resp.success) {
-    if (resp?.error?.url) redirect(resp.error.url);
-    notFound();
+    if (resp?.error?.url) {
+      redirect(resp.error.url);
+    } else {
+      redirect(listingPage);
+    }
   }
-
-  const detail = resp.data;
-
-  if (!detail) notFound();
-
+  const detail = resp.data || { url: '' };
+  // Nếu url từ browser khác detail.url -> redirect đến detail.url.
   const currentUrl = `/${cat}/${id}`;
-  if (currentUrl !== detail.url) {
+  if (currentUrl !== detail?.url) {
     redirect(detail.url);
   }
 
