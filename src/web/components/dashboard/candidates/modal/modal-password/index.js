@@ -9,10 +9,10 @@ import {
   ButtonVariant,
   Input,
   InputWithIcon
-} from 'components/common/form';
+} from '@/components/common/form';
 import { useCountdown } from '@/hooks/use-countdown';
 import { Resources } from '@/resources';
-import { PageLoader } from 'components/common';
+import { PageLoader } from '@/components/common';
 import { classifiedServices, otpServices, userServices } from '@/services';
 import {
   BackIcon,

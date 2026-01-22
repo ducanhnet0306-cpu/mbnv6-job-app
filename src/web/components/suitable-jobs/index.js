@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
-import Meta from 'components/common/seo/meta';
+import Meta from '@/components/common/seo/meta';
 import styled, { css } from 'styled-components';
 import { Constant, MBNUrl, Resources } from '@/resources';
 import { device } from '@/styles/break-points';
@@ -10,7 +10,7 @@ import { CardItemMobile } from '../card/item-mobile';
 import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
-import { PageLoader } from 'components/common';
+import { PageLoader } from '@/components/common';
 import AutoApply from '../common/auto-apply';
 import { typeList } from '@/pages/cong-viec-phu-hop';
 import { userAction } from '@/context/actions/user-action';

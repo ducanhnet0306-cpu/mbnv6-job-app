@@ -26,6 +26,12 @@
       "@/browser/*": ["./browser/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "context/app-context.tsx"
+  ],
   "exclude": ["node_modules"]
 }

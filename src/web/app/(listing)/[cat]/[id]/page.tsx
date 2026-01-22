@@ -6,7 +6,7 @@ import {
   getCommonConfig
 } from '@/services';
 import { getClassifiedProperties } from '@/utils/common';
-import { Constant, Resources } from '@/resources';
+import { Resources } from '@/resources';
 import DetailClient from './detail-client';
 import { getMetadataSeo } from '@/app/components/seo/meta-data';
 
@@ -98,11 +98,11 @@ export default async function Page({ params }: PageProps) {
       redirect(listingPage);
     }
   }
-  const detail = resp.data || { url: '' };
+  const detail = resp.data || ({} as ClassifiedDetail);
   // Nếu url từ browser khác detail.url -> redirect đến detail.url.
   const currentUrl = `/${cat}/${id}`;
   if (currentUrl !== detail?.url) {
-    redirect(detail.url);
+    redirect(detail?.url);
   }
 
   const [commonConfig, similarResp, jobConfigResp] = await Promise.all([
@@ -123,8 +123,6 @@ export default async function Page({ params }: PageProps) {
     <DetailClient
       detail={detail}
       similar={similar}
-      menuConfig={commonConfig.config}
-      footer={commonConfig.footer}
       categoryConfig={commonConfig.categories}
       citiesConfig={commonConfig.cities}
       jobConfig={jobConfigResp?.data || {}}

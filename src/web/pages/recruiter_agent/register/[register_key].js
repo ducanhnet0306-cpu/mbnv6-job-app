@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
-import { storage } from 'browser/storage';
-import { PageLoader } from 'components/common';
+import { storage } from '@/browser/storage';
+import { PageLoader } from '@/components/common';
 import { Constant, Resources } from '@/resources';
 import { getCommonConfig, userServices } from '@/services';
 import { ConfirmSwitchAccountModal } from '@/components/recruit-agent/modal';

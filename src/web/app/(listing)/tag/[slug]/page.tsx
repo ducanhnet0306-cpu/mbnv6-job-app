@@ -153,36 +153,6 @@ interface PageProps {
   searchParams: Promise<SearchParams>;
 }
 
-// ============= Configuration =============
-
-const config: LayoutConfig = {
-  auth: false,
-  layout: Constant.layout.style.common,
-  footer: true,
-  desktop: {
-    header: {
-      main: true,
-      mobile: false,
-      showSearch: true
-    },
-    footer: true,
-    onTop: true
-  },
-  mobile: {
-    header: {
-      main: true,
-      mobile: false,
-      showSearch: true,
-      showLogo: false,
-      showBack: true,
-      showHamburgerMenu: true
-    },
-    footer: true,
-    onTop: false
-  },
-  isBgr: true
-};
-
 // ============= Helper Functions =============
 
 async function getPageData(

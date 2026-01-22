@@ -58,14 +58,6 @@ interface ClassifiedDetail {
   [key: string]: any;
 }
 
-interface MenuConfig {
-  [key: string]: any;
-}
-
-interface Footer {
-  [key: string]: any;
-}
-
 interface CategoryConfig {
   [key: string]: any;
 }
@@ -130,13 +122,11 @@ interface JobPostingSchema {
 interface DetailClientProps {
   detail: ClassifiedDetail;
   similar: SimilarData;
-  menuConfig: MenuConfig;
-  footer: Footer;
   categoryConfig: CategoryConfig;
   citiesConfig: CitiesConfig;
   jobConfig: JobConfig;
   notFound?: boolean;
-  url: string;
+  url?: string;
 }
 
 // ============= Component =============

@@ -38,7 +38,12 @@ const LoadingScreen = () => {
     </LoadingWrapper>
   );
 };
-const EmployerLayout = ({ children, config, footer, menuConfig }) => {
+const EmployerLayout = ({
+  children,
+  config = {},
+  footer = {},
+  menuConfig = {}
+}) => {
   const {
     state: {
       user: { account, authorized, self, loadingAuthorized },

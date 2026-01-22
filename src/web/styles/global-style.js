@@ -122,7 +122,7 @@ body {
   font-family: Arial;
   font-weight: 400;
   line-height: 22px;
-  ${props => (props.isBgr ? 'background: #f4f4f4;' : null)}
+  ${props => (props?.isBgr ? 'background: #f4f4f4;' : null)}
 }
 
 h1 {

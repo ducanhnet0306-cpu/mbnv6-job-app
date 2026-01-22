@@ -157,7 +157,7 @@ const PostDetail = ({
   refTooltip,
   openTooltip,
   jobConfig,
-  suggests
+  suggests = []
 }) => {
   const {
     state: {
