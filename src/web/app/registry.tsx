@@ -1,25 +1,20 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useState, type PropsWithChildren, type ComponentType } from 'react';
 import { useServerInsertedHTML } from 'next/navigation';
-import {
-  ServerStyleSheet,
-  StyleSheetManager,
-  type ShouldForwardProp
-} from 'styled-components';
+import { ServerStyleSheet, StyleSheetManager } from 'styled-components';
 import isPropValid from '@emotion/is-prop-valid';
 
-interface StyledComponentsRegistryProps {
-  children: ReactNode;
-}
+type ShouldForwardProp = (
+  prop: string,
+  elementToBeRendered: string | ComponentType<any>
+) => boolean;
 
 export default function StyledComponentsRegistry({
   children
-}: StyledComponentsRegistryProps) {
+}: PropsWithChildren) {
   // Only create stylesheet once with lazy initial state
-  const [styledComponentsStyleSheet] = useState<ServerStyleSheet>(
-    () => new ServerStyleSheet()
-  );
+  const [styledComponentsStyleSheet] = useState(() => new ServerStyleSheet());
 
   useServerInsertedHTML(() => {
     const styles = styledComponentsStyleSheet.getStyleElement();
@@ -27,12 +22,9 @@ export default function StyledComponentsRegistry({
     return <>{styles}</>;
   });
 
-  // Fix error: invalid DOM props (camelCase, custom props)
-  const shouldForwardProp: ShouldForwardProp = (
-    prop: string,
-    elementToBeRendered: string | React.ComponentType<any>
-  ) => {
-    // Allow styled-components internals & React components
+  // Fix error: name props camelCase
+  const shouldForwardProp: ShouldForwardProp = (prop, elementToBeRendered) => {
+    // Allow styled-components internals
     if (typeof elementToBeRendered !== 'string') {
       return true;
     }
