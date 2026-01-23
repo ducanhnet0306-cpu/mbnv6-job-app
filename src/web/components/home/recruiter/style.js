@@ -239,7 +239,7 @@ const shimmer = keyframes`
   }
 `;
 
-export const ViewAll = styled.a`
+export const ViewAll = styled(Link)`
   display: flex;
   gap: 4px;
   align-items: center;

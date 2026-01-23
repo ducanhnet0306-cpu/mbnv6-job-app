@@ -27,7 +27,7 @@ export function getMetadataSeo(props: GetMetadataSeoProps = {}): Metadata {
     (canonical.startsWith('http') ? '' : Resources.url.rootUrl) + canonical;
 
   const finalTitle = onlyTitle ? title : `${title} - Vieclam.net`;
-  const ogTitle = onlyTitle ? title : `${title} - Vieclam.net`;
+  const ogTitle = onlyTitle ? title : `${title}`;
 
   return {
     title: finalTitle,

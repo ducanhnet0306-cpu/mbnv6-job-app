@@ -30,10 +30,10 @@ const TypeLatestItem = {
 
 const LatestJob = ({
   title,
-  items = [],
+  items,
   total = 0,
   categoryConfig = {},
-  trackingIds = [],
+  trackingIds,
   typeItem = ''
 }) => {
   const {

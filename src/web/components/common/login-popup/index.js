@@ -53,12 +53,12 @@ export const STEP = {
 const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
 
 const LoginPopup = ({
-  open,
+  open = false,
   setOpen,
   returnUrl = '',
   currentStep = 'login',
   isTracking = false,
-  tracking,
+  tracking = () => {},
   isSubModal = false
 }) => {
   const {

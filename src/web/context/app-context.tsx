@@ -35,6 +35,7 @@ interface FilterState {
 
 interface CommonState {
   isMobile: boolean;
+  commonData?: any;
 }
 
 interface ChatState {
