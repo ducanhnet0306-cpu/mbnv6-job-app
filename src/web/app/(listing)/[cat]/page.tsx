@@ -17,6 +17,7 @@ import {
 } from '@/utils/common';
 import ListingBase from '@/components/listing/listing-base';
 import { getMetadataSeo } from '@/components/common/seo/meta-data';
+import { Suspense } from 'react';
 
 const getSeoParam = (p: Record<string, any>): string => {
   let s = '';
@@ -259,7 +260,11 @@ export default async function Page({ params, searchParams }: PageProps) {
 
   const pageData = await getPageData(cat, query || {});
 
-  return <ListingBase {...pageData} />;
+  return (
+    <Suspense fallback={null}>
+      <ListingBase {...pageData} />
+    </Suspense>
+  );
 }
 
 // ============= Metadata Generation =============

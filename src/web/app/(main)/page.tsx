@@ -11,6 +11,7 @@ import { getPopularSearches } from '@/components/home/search/data';
 import HomeClient from '@/components/client/home/client';
 import { Metadata } from 'next';
 import { getMetadataSeo } from '@/components/common/seo/meta-data';
+import { Suspense } from 'react';
 
 async function getPageData() {
   try {
@@ -87,7 +88,11 @@ async function getPageData() {
 
 export default async function HomePage() {
   const pageData = await getPageData();
-  return <HomeClient {...pageData} />;
+  return (
+    <Suspense fallback={null}>
+      <HomeClient {...pageData} />
+    </Suspense>
+  );
 }
 
 export async function generateMetadata(): Promise<Metadata> {
