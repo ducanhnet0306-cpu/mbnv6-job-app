@@ -2,7 +2,7 @@
 
 import { PropsWithChildren } from 'react';
 import { AppProvider } from '@/context';
-import LayoutApp from '../components/layout';
+import LayoutApp from '@/components/layout/layout-app';
 
 interface LayoutClientProps {
   // Thêm các props khác nếu có

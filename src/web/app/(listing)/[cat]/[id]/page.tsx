@@ -8,7 +8,7 @@ import {
 import { getClassifiedProperties } from '@/utils/common';
 import { Resources } from '@/resources';
 import DetailClient from './detail-client';
-import { getMetadataSeo } from '@/app/components/seo/meta-data';
+import { getMetadataSeo } from '@/components/common/seo/meta-data';
 
 // ============= Type Definitions =============
 

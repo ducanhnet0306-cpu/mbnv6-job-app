@@ -16,7 +16,7 @@ import {
   convertObjectToParam,
   getSeoParamForCandidate
 } from '@/utils/common';
-import { getMetadataSeo } from '@/app/components/seo/meta-data';
+import { getMetadataSeo } from '@/components/common/seo/meta-data';
 
 const getSeoParam = (p: Record<string, any>): string => {
   let s = '';
