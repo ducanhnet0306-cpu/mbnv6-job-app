@@ -106,7 +106,8 @@ const ListingBase = props => {
     filterConfig = {},
     categoryConfig = {},
     citiesConfig = {},
-    jobConfig = {}
+    jobConfig = {},
+    isHideTopAds = false
   } = props;
 
   /* Config */
@@ -175,7 +176,7 @@ const ListingBase = props => {
   useEffect(() => {
     const isShowOnce = sessionStorage.getItem('is_show_email_once');
     const timer = setTimeout(() => {
-      if (!isShowOnce && classifiedList?.items.length === 0) {
+      if (!isShowOnce && classifiedList?.items?.length === 0) {
         setIsShowSuggestEmail(true);
       }
     }, 3000);
@@ -486,6 +487,7 @@ const ListingBase = props => {
                 activeToggleEmail={isActiveToggleEmail}
                 setActiveToggleEmail={setIsActiveToggleEmail}
                 hasBackground={bgConfig.hasBackground}
+                isHideTopAds={isHideTopAds}
               />
             </ListingMain>
 

@@ -110,7 +110,8 @@ const ListingPosting = ({
   setToggleEmail,
   activeToggleEmail,
   setActiveToggleEmail,
-  hasBackground
+  hasBackground,
+  isHideTopAds
 }) => {
   const {
     state: {
@@ -361,7 +362,7 @@ const ListingPosting = ({
           ))}
         </SortByRadioWrapper>
       </SortByWrapper> */}
-        {classifieds.length > 0 && (
+        {classifieds.length > 0 && !isHideTopAds && (
           <SpecialJob
             specials={specials}
             jobConfig={jobConfig}
@@ -386,7 +387,7 @@ const ListingPosting = ({
 
         {classifieds.length > 0 && (
           <JobListWrapper
-            emptySpecialList={emptySpecialList}
+            emptySpecialList={emptySpecialList || isHideTopAds}
             hasMore={nextTotal > 0}
             hasBackground={hasBackground}
           >
