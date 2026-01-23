@@ -12,12 +12,12 @@ import MBPayWallet from './mbpay';
 import Personal from './personal';
 import { Resources } from '@/resources';
 import { MBN_VLN_MAPPINGS } from '@/utils/common';
-import { useRouter } from 'next/router';
 import { classifiedServices } from '@/services';
 import { toast } from 'react-toastify';
 import { useState } from 'react';
 import LoginPopup from '@/components/common/login-popup';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
+import { useRouter } from 'next/navigation';
 
 const Sidebar = ({ account, data, authorized, menuConfig }) => {
   const router = useRouter();
