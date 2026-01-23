@@ -1,7 +1,7 @@
 import { PropsWithChildren } from 'react';
 import { Constant } from '@/resources';
-import LayoutClient from './layout-client';
 import { getCommonConfig } from '@/services';
+import LayoutClient from '@/components/layout/layout-client';
 
 // Types cho config structure
 interface HeaderConfig {
@@ -69,11 +69,9 @@ const config: LayoutConfig = {
   isBgr: true
 };
 
-export default async function CategoryLayout({ 
-  children 
-}: PropsWithChildren) {
+export default async function CategoryLayout({ children }: PropsWithChildren) {
   const commonConfig: CommonConfigResponse = await getCommonConfig();
-  
+
   const pageProps: PageProps = {
     config,
     menuConfig: commonConfig.config || {},
