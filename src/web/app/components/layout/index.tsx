@@ -13,7 +13,7 @@ import { inboxServices, jobseekerServices, userServices } from '@/services';
 import CommonLayout from '@/components/layout/type/common';
 import EmployerLayout from '@/components/layout/type/employer';
 import ChatSupport from '@/components/layout/footer/chat-support';
-import GlobalStyle from '@/styles/global-style';
+import GlobalStyleApp from '@/styles/global-style-app';
 
 const Toast = dynamic(() => import('@/components/common/toast'), {
   ssr: false
@@ -253,7 +253,7 @@ const LayoutApp = (props: LayoutAppProps) => {
 
   return (
     <>
-      <GlobalStyle isBgr={config?.isBgr} />
+      <GlobalStyleApp isBgr={config?.isBgr} />
       {renderLayout()}
       <Toast />
       <ChatSupport />
