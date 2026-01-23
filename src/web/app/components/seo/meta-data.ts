@@ -93,7 +93,7 @@ export function getMetadataSeo(props: GetMetadataSeoProps = {}): Metadata {
       'revisit-after': '1 days',
       'dcterms.rightsHolder': 'Vieclam.net',
       'dcterms.dateCopyrighted': '2009',
-      'fb:app_id': Resources.config.FB_APP_ID
+      'fb:app_id': Resources.config.FB_APP_ID || ''
     }
   } satisfies Metadata; // ✅ Use 'satisfies' to ensure type safety
 }
