@@ -7,8 +7,8 @@ import {
 } from '@/services';
 import { getClassifiedProperties } from '@/utils/common';
 import { Resources } from '@/resources';
-import DetailClient from './detail-client';
 import { getMetadataSeo } from '@/components/common/seo/meta-data';
+import DetailClient from '@/components/client/post-detail';
 
 // ============= Type Definitions =============
 

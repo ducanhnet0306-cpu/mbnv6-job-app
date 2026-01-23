@@ -7,11 +7,10 @@ import {
 import { Constant, Resources } from '@/resources';
 import { storage } from '@/browser/storage';
 import { userServices } from '@/services';
-import { useRouter } from 'next/router';
+import { usePathname } from 'next/navigation';
 
 const Personal = ({ data, onClickMenuItem, authorized }) => {
-  const router = useRouter();
-
+  const pathname = usePathname();
   const onLogout = async () => {
     await userServices.logout();
     storage.removeCache(Constant.storageKey.token);
@@ -40,7 +39,7 @@ const Personal = ({ data, onClickMenuItem, authorized }) => {
             isLogout={item.action === Constant.menu.action.signOut}
             isAuthorized={authorized}
             onClick={() => onClickItem(item)}
-            isActive={item?.url && router.pathname.startsWith(item.url)}
+            isActive={item?.url && pathname.startsWith(item.url)}
           >
             <img src={item.icon_url} width={24} height={24} alt="" />
             <span className="content">{item.name}</span>
