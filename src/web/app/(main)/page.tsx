@@ -8,7 +8,7 @@ import {
   seoServices
 } from '@/services';
 import { getPopularSearches } from '@/components/home/search/data';
-import HomeClient from '@/components/components-client/home/home-client';
+import HomeClient from '@/components/client/home/client';
 import { Metadata } from 'next';
 import { getMetadataSeo } from '@/components/common/seo/meta-data';
 
