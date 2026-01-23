@@ -61,17 +61,6 @@ export default function RootLayout({ children }: PropsWithChildren) {
         <link rel="dns-prefetch" href="https://bid.g.doubleclick.net" />
 
         <Script
-          id="datalayer-init"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              window.adsbygoogle = window.adsbygoogle || [];
-            `
-          }}
-        />
-
-        <Script
           id="gtm"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
