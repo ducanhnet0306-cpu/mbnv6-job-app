@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { validationsPostings } from 'utils/validation';
+import { validationsPostings } from '@/utils/validation';
 import {
   Input,
   InputPlaceholder,

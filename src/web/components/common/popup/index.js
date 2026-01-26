@@ -1,3 +1,4 @@
+'use client';
 import { bodyOverflow } from '@/utils/common';
 import { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
@@ -23,29 +24,38 @@ export const PopupType = {
   pinBottom70Percent: 'pin_bottom_70_percent'
 };
 
+// Define constants
+const DEFAULT_WIDTH = '522px';
+const DEFAULT_TYPE = PopupType.mobileFull;
+const noop = () => void 0;
+
+const DEFAULT_SCROLL_CONFIG = Object.freeze({
+  scrollable: false
+});
+
 /**
  * Popup thay thế cho Modal, các Modal sau này khuyến khích thay bằng Popup.
  */
 const Popup = ({
-  open,
-  closeWhenClickOutside,
-  scrollBody,
-  onClose,
-  headerConfig,
-  isSubModal,
-  body,
-  footer,
-  footerStyle,
-  type,
-  width,
-  height,
-  zIndex,
-  onScrollBody,
-  scrollConfig,
-  pinMarginTop,
-  hasAnimation,
-  callbackRef,
-  subBackdrop
+  open = false,
+  closeWhenClickOutside = true,
+  scrollBody = true,
+  onClose = noop,
+  headerConfig = null,
+  isSubModal = false,
+  body = null,
+  footer = null,
+  footerStyle = null,
+  type = DEFAULT_TYPE,
+  width = DEFAULT_WIDTH,
+  height = '',
+  zIndex = null,
+  onScrollBody = noop,
+  scrollConfig = DEFAULT_SCROLL_CONFIG,
+  pinMarginTop = null,
+  hasAnimation = false,
+  callbackRef = null,
+  subBackdrop = false
 }) => {
   const {
     state: {
@@ -271,20 +281,6 @@ Popup.propTypes = {
   /** footerStyle. */
   footerStyle: PropTypes.object,
   subBackdrop: PropTypes.bool
-};
-
-Popup.defaultProps = {
-  closeWhenClickOutside: true,
-  scrollBody: true,
-  onClose: () => void 0,
-  headerConfig: null,
-  type: PopupType.mobileFull,
-  width: '522px',
-  height: '',
-  onScrollBody: () => void 0,
-  scrollConfig: { scrollable: false },
-  footerStyle: null,
-  subBackdrop: false
 };
 
 export default Popup;

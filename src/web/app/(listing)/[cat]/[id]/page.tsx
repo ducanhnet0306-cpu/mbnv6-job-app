@@ -1,0 +1,146 @@
+import { Metadata } from 'next';
+import { redirect, notFound } from 'next/navigation';
+import {
+  classifiedServices,
+  commonServices,
+  getCommonConfig
+} from '@/services';
+import { getClassifiedProperties } from '@/utils/common';
+import { Resources } from '@/resources';
+import { getMetadataSeo } from '@/components/common/seo/meta-data';
+import DetailClient from '@/components/client/listing/detail/client';
+import { Suspense } from 'react';
+
+// ============= Type Definitions =============
+interface ClassifiedDetail {
+  id: number;
+  title: string;
+  summary?: string;
+  url: string;
+  [key: string]: any;
+}
+
+interface SimilarItem {
+  id: number;
+  [key: string]: any;
+}
+
+interface SimilarData {
+  items: SimilarItem[];
+  [key: string]: any;
+}
+
+interface ApiResponse<T> {
+  success: boolean;
+  data?: T;
+  error?: {
+    url?: string;
+    message?: string;
+  };
+}
+
+interface PageParams {
+  cat: string;
+  id: string;
+}
+
+interface PageProps {
+  params: Promise<PageParams>;
+}
+
+// ============= Helper Functions =============
+
+const getClassifiedId = (id: string): number => {
+  const m = id.match(/\d+$/);
+  return m ? Number(m[0]) : 0;
+};
+
+// ============= Page Component =============
+
+export default async function Page({ params }: PageProps) {
+  const { cat, id } = await params;
+  const classifiedId = getClassifiedId(id);
+  const listingPage = `${Resources.pages.listing}`;
+  // Fetch detail
+  const resp: ApiResponse<ClassifiedDetail> =
+    await classifiedServices.getDetail({
+      id: classifiedId
+    });
+
+  if (!resp.success) {
+    if (resp?.error?.url) {
+      redirect(resp.error.url);
+    } else {
+      redirect(listingPage);
+    }
+  }
+  const detail = resp.data || ({} as ClassifiedDetail);
+  // Nếu url từ browser khác detail.url -> redirect đến detail.url.
+  const currentUrl = `/${cat}/${id}`;
+  if (currentUrl !== detail?.url) {
+    redirect(detail?.url);
+  }
+
+  const [commonConfig, similarResp, jobConfigResp] = await Promise.all([
+    getCommonConfig(),
+    classifiedServices.getSimilars(getClassifiedProperties(detail, [])),
+    commonServices.getJobConfig()
+  ]);
+
+  let similar: SimilarData = similarResp?.success
+    ? (similarResp.data as SimilarData)
+    : { items: [] };
+
+  similar.items = similar.items
+    .filter((i: SimilarItem) => i.id !== classifiedId)
+    .slice(0, 9);
+
+  return (
+    <Suspense fallback={null}>
+      <DetailClient
+        detail={detail}
+        similar={similar}
+        categoryConfig={commonConfig.categories}
+        citiesConfig={commonConfig.cities}
+        jobConfig={jobConfigResp?.data || {}}
+      />
+    </Suspense>
+  );
+}
+
+// ============= Metadata Generation =============
+
+export async function generateMetadata({
+  params
+}: PageProps): Promise<Metadata> {
+  const { id } = await params;
+  const classifiedId = getClassifiedId(id);
+
+  try {
+    if (!classifiedId) notFound();
+
+    // Fetch detail
+    const resp: ApiResponse<ClassifiedDetail> =
+      await classifiedServices.getDetail({
+        id: classifiedId
+      });
+
+    const detail = resp.data || ({} as ClassifiedDetail);
+
+    const canonical = detail.url ? Resources.url.rootUrl + detail.url : '';
+
+    const dataSeo = {
+      title: detail?.title || 'Chi tiết việc làm',
+      description: detail?.title || '',
+      canonical: canonical
+    };
+
+    return getMetadataSeo(dataSeo);
+  } catch (error) {
+    console.error('Error generating metadata:', error);
+    return getMetadataSeo({
+      title: 'Chi tiết việc làm',
+      description: 'Chi tiết việc làm'
+    });
+  }
+}

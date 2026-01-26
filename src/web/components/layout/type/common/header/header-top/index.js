@@ -9,7 +9,7 @@ import {
 } from './style';
 import HeadNavBlock from './header-nav';
 import HeaderSearch from './header-search';
-import { useRouter } from 'next/router';
+
 import HamburgerMenu from './hamburger-menu';
 import OtherBtn from './other-btn';
 import { useEffect, useState } from 'react';
@@ -17,9 +17,11 @@ import { useAppContext } from '@/context';
 import { commonServices, locationServices } from '@/services';
 import PersonalMobile from '../../personal-mobile';
 import { Drawer } from '@/components/common';
+import { usePathname, useRouter } from 'next/navigation';
 
 const HeaderTop = ({ config, filterValues, menuConfig }) => {
   const router = useRouter();
+  const pathname = usePathname();
 
   const {
     state: {
@@ -71,7 +73,7 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
 
   useEffect(() => {
     setShowMenu(false);
-  }, [router.pathname]);
+  }, [pathname]);
 
   const onBack = () => {
     if (history.length === 1) {
@@ -97,12 +99,12 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
 
   return (
     <>
-      <HeaderTopWrapper config={config} isVisible={isVisible}>
-        <LeftContent hiddenRightIcon={config.desktop.header.hiddenRightIcon}>
+      <HeaderTopWrapper config={config} $isVisible={isVisible}>
+        <LeftContent $hiddenRightIcon={config.desktop.header.hiddenRightIcon}>
           <BackIcon
             src="/icons/chevron-left.svg"
             alt="back"
-            showBack={config.mobile.header.showBack}
+            $showBack={config.mobile.header.showBack}
             onClick={onBack}
           />
 

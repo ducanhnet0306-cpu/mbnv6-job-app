@@ -12,7 +12,7 @@ import { Button, ButtonVariant } from '../common/form';
 import { InputRender } from '../common/recruit-ai/input-render';
 import ModalDetailAI from './info-apply/modal-detail';
 import { VerifiedOTPModal } from './sub-modal/verified-otp';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import { useCountdown } from '@/hooks/use-countdown';
 import { useAppContext } from '@/context';
 import {

@@ -1,10 +1,10 @@
 import { useAppContext } from '@/context';
 import { NotiNum, OtherBtnWrapper } from './style';
 import Image from 'next/image';
-import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import { useEffect, useState } from 'react';
 import LoginPopup from '@/components/common/login-popup';
+import { useRouter } from 'next/navigation';
 
 const maxBadge = 99;
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';

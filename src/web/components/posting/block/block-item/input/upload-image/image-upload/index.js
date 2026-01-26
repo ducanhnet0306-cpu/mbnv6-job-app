@@ -1,4 +1,4 @@
-import { Constant } from 'resources';
+import { Constant } from '@/resources';
 import {
   ButtonRemove,
   IconError,

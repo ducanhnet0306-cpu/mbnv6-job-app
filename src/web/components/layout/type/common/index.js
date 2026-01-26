@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { LayoutWrapper } from './style';
 import dynamic from 'next/dynamic';
 import Header from './header';
@@ -10,10 +10,10 @@ const Footer = dynamic(() => import('../../footer'), { ssr: true });
 
 const CommonLayout = ({
   children,
-  config,
-  footer,
-  menuConfig,
-  filterValues
+  config = {},
+  footer = {},
+  menuConfig = {},
+  filterValues = {}
 }) => {
   const {
     state: {

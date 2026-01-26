@@ -18,8 +18,32 @@ import { SpinnerLoading } from '@/components/common';
 import { useCommon, UseCommonType } from '@/hooks/use-common';
 
 const Footer = dynamic(() => import('../../footer'), { ssr: true });
+const LoadingScreen = () => {
+  return (
+    <LoadingWrapper>
+      <span className="content">
+        <SpinnerLoading />
 
-const EmployerLayout = ({ children, config, footer, menuConfig }) => {
+        <Image
+          src={Resources.icon.logo}
+          alt="Việc làm"
+          title="Việc làm"
+          className="logo"
+          width={180}
+          height={30}
+          unoptimized={true}
+          priority={true}
+        />
+      </span>
+    </LoadingWrapper>
+  );
+};
+const EmployerLayout = ({
+  children,
+  config = {},
+  footer = {},
+  menuConfig = {}
+}) => {
   const {
     state: {
       user: { account, authorized, self, loadingAuthorized },
@@ -117,24 +141,3 @@ const EmployerLayout = ({ children, config, footer, menuConfig }) => {
 };
 
 export default EmployerLayout;
-
-const LoadingScreen = () => {
-  return (
-    <LoadingWrapper>
-      <span className="content">
-        <SpinnerLoading />
-
-        <Image
-          src={Resources.icon.logo}
-          alt="Việc làm"
-          title="Việc làm"
-          className="logo"
-          width={180}
-          height={30}
-          unoptimized={true}
-          priority={true}
-        />
-      </span>
-    </LoadingWrapper>
-  );
-};

@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
-import { validationsPassword } from 'utils/validation';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
+import { validationsPassword } from '@/utils/validation';
 import { userServices } from '@/services';
 import { EyeIcon, RegisterPasswordContent } from './style';
 import {

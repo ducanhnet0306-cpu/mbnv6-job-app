@@ -2,9 +2,9 @@ import { Button, ButtonVariant, Input, Label } from 'components/common/form';
 import { CustomerWrapper, CustomerContentWrapper, ErrorSpan } from './style';
 
 import { useForm } from 'react-hook-form';
-import { validationsFullName, validationsPhone } from 'utils/validation';
-import { numberOnly } from 'utils/common';
-import { Constant } from 'resources';
+import { validationsFullName, validationsPhone } from '@/utils/validation';
+import { numberOnly } from '@/utils/common';
+import { Constant } from '@/resources';
 import { toast } from 'react-toastify';
 const CustomerInfor = props => {
   const { setType, record, setRecord } = props;

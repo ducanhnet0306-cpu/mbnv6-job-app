@@ -1,8 +1,8 @@
 import styled, { css } from 'styled-components';
 import { useEffect, useState } from 'react';
-import { Constant } from 'resources';
-import { Label } from 'components/common/form';
-import { device } from 'styles/break-points';
+import { Constant } from '@/resources';
+import { Label } from '@/components/common/form';
+import { device } from '@/styles/break-points';
 
 const Input = styled.input`
   padding: 25px 9px 13px 13px;

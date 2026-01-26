@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 
 export const ContentClassifiedEmpty = styled.div`
   display: flex;
@@ -12,7 +12,7 @@ export const ContentClassifiedEmpty = styled.div`
   background-color: var(--state-white);
 
   ${props =>
-    props.isNotFound &&
+    props.$isNotFound &&
     css`
       margin: 8px 0;
     `}

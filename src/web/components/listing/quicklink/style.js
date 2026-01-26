@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 import Link from 'next/link';
 import { useState } from 'react';
 

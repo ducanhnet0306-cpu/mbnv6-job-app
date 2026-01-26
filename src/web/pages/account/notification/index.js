@@ -1,4 +1,4 @@
-import { Constant } from 'resources';
+import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
 import Notification from '@/components/common/notification';
 import styled from 'styled-components';

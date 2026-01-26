@@ -18,7 +18,7 @@ const slidesToShowPc = 3;
 const slidesToShowMobile = 1;
 
 // props total tạm thời chưa sử dụng
-const Recruiter = ({ title, items = [], total = 0 }) => {
+const Recruiter = ({ title, items, total = 0 }) => {
   const {
     state: {
       common: { isMobile }

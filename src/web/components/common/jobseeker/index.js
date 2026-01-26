@@ -14,7 +14,7 @@ import Applied from './applied';
 import { EditInfoModal } from './edit-info';
 import { ResetPasswordModal } from './reset-password';
 import { Constant, Resources } from '@/resources';
-import { useRouter } from 'next/router';
+
 import {
   AccountContainer,
   AccountContentWrapper,
@@ -30,6 +30,7 @@ import PerformanceAndAutoApply from './performance-and-auto-apply';
 import dynamic from 'next/dynamic';
 import LoginPopup from '../login-popup';
 import { gaPageView } from '@/utils/ga-pageview';
+import { usePathname, useRouter } from 'next/navigation';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../auto-apply/info-auto-apply'),
@@ -68,6 +69,7 @@ const Jobseeker = props => {
   } = useAppContext();
 
   const router = useRouter();
+  const pathname = usePathname();
 
   const [openAddPassword, setOpenAddPassword] = useState(false);
   const [dataResetPassword, setDataResetPassword] = useState(null);
@@ -144,7 +146,7 @@ const Jobseeker = props => {
       if (hash.open_edit && !hash.return_url) {
         delete hash.open_edit;
         const hashString = queryString.stringify(hash);
-        router.replace({ pathname: router.pathname, hash: hashString });
+        router.replace({ pathname: pathname, hash: hashString });
       }
     }
   };

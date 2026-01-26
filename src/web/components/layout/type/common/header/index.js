@@ -1,3 +1,4 @@
+'use client';
 import dynamic from 'next/dynamic';
 import HeaderTop from './header-top';
 import { HeaderWrapper, HeaderMain } from './style';

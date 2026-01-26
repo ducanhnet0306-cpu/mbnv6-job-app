@@ -54,7 +54,7 @@ const StyledButton = styled.button`
   white-space: nowrap;
 
   ${props => {
-    switch (props.desktopSize) {
+    switch (props.$desktopSize) {
       case 'large':
         return largeCss;
       case 'medium':
@@ -299,20 +299,33 @@ const Buttons = {
   [ButtonVariant.outlineGreen]: OutlineGreenButton
 };
 
-export const Button = props => {
-  const { spinner, variant, disabled, size, style } = props;
-  const className = props.className + (spinner ? ' button-spinner' : '');
+export const Button = ({
+  variant = 'default',
+  spinner = false,
+  disabled = false,
+  desktopSize,
+  mobileSize,
+  type = 'button',
+  className = '',
+  style,
+  children,
+  ...rest
+}) => {
   const RenderButton = Buttons[variant];
+  const $desktopSize = desktopSize || 'large';
+  const $mobileSize = mobileSize || 'large';
 
   return (
     <RenderButton
-      style={style}
-      className={className}
-      {...props}
+      {...rest}
+      type={type}
+      className={`${className}${spinner ? ' button-spinner' : ''}`}
       disabled={spinner || disabled}
-      size={size}
+      $desktopSize={$desktopSize}
+      $mobileSize={$mobileSize}
+      style={style}
     >
-      {props.children}
+      {children}
     </RenderButton>
   );
 };
@@ -353,13 +366,4 @@ Button.propTypes = {
   /** JSX style. */
   style: PropTypes.object,
   className: PropTypes.string
-};
-
-Button.defaultProps = {
-  variant: 'default',
-  spinner: false,
-  disabled: false,
-  desktopSize: 'large',
-  mobileSize: 'large',
-  type: 'button'
 };

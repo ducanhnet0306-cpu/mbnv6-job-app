@@ -27,10 +27,11 @@ import ListingPagination from '../pagination';
 import LoginModal from '@/components/login-modal';
 import SortListing from '../sort';
 import { getUrlWithQuery } from '../listing-base';
-import { useRouter } from 'next/router';
+
 import { CardItem } from '@/components/card/item';
 import { CardItemMobile } from '@/components/card/item-mobile';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/navigation';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('@/components/common/auto-apply/info-auto-apply'),
@@ -337,14 +338,9 @@ const ListingPosting = ({
   const getListingBySort = async sortId => {
     const newUrl = getUrlWithQuery(currentFilterValues, sortId);
 
-    router.push(newUrl, undefined, { shallow: false, scroll: true });
+    router.push(newUrl, { scroll: true });
   };
 
-  const onShowContact = () => {
-    const v = allowShowContact(detail.id);
-    setShowLogin(!v);
-    return v;
-  };
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
   return (
     <JobListingContainer
@@ -395,7 +391,7 @@ const ListingPosting = ({
             hasMore={nextTotal > 0}
             hasBackground={hasBackground}
           >
-            {!isListingSpecial && (
+            <div style={{ display: isListingSpecial ? 'none' : 'block' }}>
               <SortListing
                 sortList={jobConfig?.job_sort || []}
                 sortValue={sortValue}
@@ -405,7 +401,8 @@ const ListingPosting = ({
                 activeToggleEmail={activeToggleEmail}
                 setActiveToggleEmail={setActiveToggleEmail}
               />
-            )}
+            </div>
+
             {classifieds?.map(item => (
               <ImpressionTrackingWrapper
                 key={item.id}

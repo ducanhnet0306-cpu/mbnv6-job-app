@@ -1,7 +1,8 @@
+'use client';
 import styled, { css } from 'styled-components';
 import Image from 'next/image';
-import { Resources } from 'resources';
-import { device, size } from 'styles/break-points';
+import { Resources } from '@/resources';
+import { device, size } from '@/styles/break-points';
 import Link from 'next/link';
 import { normalizeUrl } from '@/utils/common';
 
@@ -20,7 +21,7 @@ export const HeaderTopWrapper = styled.div`
   gap: 8px;
   height: 80px;
   background-color: #ffffff;
-  ${props => !props.isVisible && cssHeaderScrollUp}
+  ${props => !props.$isVisible && cssHeaderScrollUp}
 
   ${device.down.lg`
     position: fixed;
@@ -132,7 +133,7 @@ export const BackIcon = styled.img`
   display: none;
 
   @media (max-width: ${size.lg - 0.2}px) {
-    display: ${props => (props.showBack ? 'block' : 'none')};
+    display: ${props => (props.$showBack ? 'block' : 'none')};
   }
 `;
 
@@ -162,7 +163,7 @@ export const LeftContent = styled.div`
     max-width: 100%;
   `}
   max-width: calc(100% - 630px - 50px);
-  ${props => props?.hiddenRightIcon && `max-width: calc(100% - 320px)`}
+  ${props => props?.$hiddenRightIcon && `max-width: calc(100% - 320px)`}
 `;
 
 export const RightContent = styled.div`

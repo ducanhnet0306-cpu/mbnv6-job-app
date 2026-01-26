@@ -1,6 +1,6 @@
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
-import { displayMobile, displayPC } from 'components/common/display';
+import { device } from '@/styles/break-points';
+import { displayMobile, displayPC } from '@/components/common/display';
 
 const headerMobileMainDisplay = `
   ${device.down.lg`

@@ -1,5 +1,5 @@
 import Document, { Html, Head, Main, NextScript } from 'next/document';
-import { Resources } from 'resources';
+import { Resources } from '@/resources';
 import { ServerStyleSheet } from 'styled-components';
 
 const API_ROOT = process.env.NEXT_PUBLIC_API_ROOT || '';

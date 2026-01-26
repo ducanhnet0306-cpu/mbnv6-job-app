@@ -1,6 +1,7 @@
 import { LineHR } from '@/components/common';
 import { device } from '@/styles/break-points';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
+
 import { Fragment } from 'react';
 import styled from 'styled-components';
 

@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
-import { Button, ButtonVariant } from 'components/common/form';
+import { Button, ButtonVariant } from '@/components/common/form';
 import { toast } from 'react-toastify';
 import OTPInput from './otp-input';
 import { OtpCountdown } from '../../otp-countdown';

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useImperativeHandle, useState } from 'react';
-import { Constant } from 'resources';
+import { Constant } from '@/resources';
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 import { useAppContext } from '@/context';
 import { userServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';

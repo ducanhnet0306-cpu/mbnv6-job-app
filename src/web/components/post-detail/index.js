@@ -69,13 +69,16 @@ import {
 import ReportViolation from './report-violation';
 import LoginModal from '../login-modal';
 import { getEncryptedPhone } from '@/utils/detail';
-import { useRouter } from 'next/router';
+
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import CommonJobItemHome from '../common/common-job-item-home';
+
+import { useAsPath } from '@/hooks/use-as-path';
+import { useRouter } from 'next/navigation';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -154,7 +157,7 @@ const PostDetail = ({
   refTooltip,
   openTooltip,
   jobConfig,
-  suggests
+  suggests = []
 }) => {
   const {
     state: {
@@ -169,6 +172,7 @@ const PostDetail = ({
     }
   } = useAppContext();
   const router = useRouter();
+  const asPath = useAsPath();
 
   const [liked, setLiked] = useState(false);
   const [userInfo, setUserInfo] = useState({});
@@ -189,6 +193,7 @@ const PostDetail = ({
   const [isTracking, setIsTracking] = useState(false);
   const [toggleEmail, setToggleEmail] = useState(false);
   const [isActiveToggleEmail, setIsActiveToggleEmail] = useState(false);
+  const mount = useRef(false);
 
   const pinnedRef = useRef();
   const expandRef = useRef();
@@ -220,13 +225,13 @@ const PostDetail = ({
 
   useEffect(() => {
     setLiked(favoriteClassifieds.includes(detail.id));
-  }, [detail, favoriteClassifieds]);
+  }, [favoriteClassifieds]);
 
   useEffect(() => {
-    if (detail) {
-      getDetailUser();
-    }
-  }, [detail]);
+    if (mount.current) return;
+    mount.current = true;
+    getDetailUser();
+  }, []);
 
   useEffect(() => {
     if (showShareMethod && isMobile) {
@@ -290,12 +295,12 @@ const PostDetail = ({
     };
   }, [showTooltipCopy]);
 
-  useEffect(() => {
-    if (router.asPath) {
-      setPhoneDetail('');
-      setShowTooltipCopy(false);
-    }
-  }, [router.asPath]);
+  // useEffect(() => {
+  //   if (asPath) {
+  //     setPhoneDetail('');
+  //     setShowTooltipCopy(false);
+  //   }
+  // }, [asPath]);
 
   const getPhoneDetail = async () => {
     const phone =
@@ -323,6 +328,7 @@ const PostDetail = ({
     };
     if (!detail.is_anonymous && detail.user_id > 0) {
       const res = await classifiedServices.getProfile({ id: detail.user_id });
+
       if (res.success && res.data.post_hidden_microsite === false) {
         res.data.full_name = contact.full_name;
         setUserInfo({

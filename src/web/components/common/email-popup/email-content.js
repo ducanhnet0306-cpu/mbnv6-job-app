@@ -1,5 +1,5 @@
 import { device } from '@/styles/break-points';
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import styled from 'styled-components';
 

@@ -18,11 +18,11 @@ const limitMobile = 3;
 const limitPC = 6;
 
 const SpecialJob = ({
-  items = [],
+  items,
   total = 0,
   title,
   categoryConfig = {},
-  trackingIds = []
+  trackingIds
 }) => {
   const {
     state: {

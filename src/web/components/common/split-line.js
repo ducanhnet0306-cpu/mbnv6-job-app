@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const SplitLine = ({ heightDesktop, heightMobile, bgrcolor }) => (
+export const SplitLine = ({ heightDesktop, heightMobile, bgrcolor = '' }) => (
   <StyledSplitLine
     heightDesktop={heightDesktop}
     heightMobile={heightMobile}

@@ -1,9 +1,8 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { format } from 'date-fns';
 import queryString from 'query-string';
-import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
-import { Constant, Resources } from 'resources';
+import { Constant, Resources } from '@/resources';
 
 export const isBrowser = typeof window !== 'undefined';
 
@@ -11,21 +10,29 @@ export const numberOnly = value => value.replace(/[^0-9]/g, '');
 
 let scrollbarWidth = 0;
 let scrollPosition = 0;
+let isLocked = false;
+
 export const bodyOverflow = active => {
+  if (typeof window === 'undefined') return;
+
   const w = window;
   const d = document;
   const de = d.documentElement;
   const db = d.body;
 
-  if (active) {
-    if (scrollPosition === 0) {
-      scrollPosition = w.scrollY || 0;
-    }
+  if (active && !isLocked) {
+    isLocked = true;
 
+    // Save current scroll position
+    scrollPosition =
+      w.pageYOffset || w.scrollY || de.scrollTop || db.scrollTop || 0;
+
+    // Calculate scrollbar width
     if (scrollbarWidth === 0) {
       scrollbarWidth = w.innerWidth - de.clientWidth;
     }
 
+    // Lock body
     db.style.position = 'fixed';
     db.style.top = `-${scrollPosition}px`;
     db.style.left = '0';
@@ -33,26 +40,35 @@ export const bodyOverflow = active => {
     db.style.width = '100%';
     db.style.overflow = 'hidden';
 
-    if (
-      window.innerWidth > Constant.layout.width.lg &&
-      db.scrollHeight > de.clientHeight
-    ) {
+    // Handle scrollbar width compensation
+    if (window.innerWidth > 1024 && db.scrollHeight > de.clientHeight) {
       const scrollbarWidthAsString = `${scrollbarWidth}px`;
-      db.style.setProperty('padding-right', scrollbarWidthAsString);
+      db.style.setProperty(
+        'padding-right',
+        scrollbarWidthAsString,
+        'important'
+      );
       de.style.setProperty('--missing-scrollbar-width', scrollbarWidthAsString);
     }
-  } else {
-    // Reset
-    const currentScrollPosition = scrollPosition;
+  } else if (!active && isLocked) {
+    isLocked = false;
 
+    const savedScrollPosition = scrollPosition;
+
+    // Reset styles
     scrollbarWidth = 0;
     de.style.setProperty('--missing-scrollbar-width', '0px');
     db.removeAttribute('style');
     scrollPosition = 0;
 
-    if (currentScrollPosition > 0) {
+    // Restore scroll position
+    if (savedScrollPosition > 0) {
+      w.scrollTo(0, savedScrollPosition);
+
       requestAnimationFrame(() => {
-        w.scrollTo(0, currentScrollPosition);
+        w.scrollTo(0, savedScrollPosition);
+        de.scrollTop = savedScrollPosition;
+        db.scrollTop = savedScrollPosition;
       });
     }
   }
@@ -78,28 +94,6 @@ export const convertObjectToObjectByID = records => {
     }
   }
   return {};
-};
-
-export const handleOutSideClickMenu = (el, initialState) => {
-  const [isActive, setIsActive] = useState(initialState);
-
-  useEffect(() => {
-    const onClick = e => {
-      if (el.current && !el.current.contains(e.target)) {
-        setIsActive(!isActive);
-      }
-    };
-
-    if (isActive) {
-      window.addEventListener('click', onClick);
-    }
-
-    return () => {
-      window.removeEventListener('click', onClick);
-    };
-  }, [isActive, el]);
-
-  return [isActive, setIsActive];
 };
 
 export const getHash = hashStr => {
