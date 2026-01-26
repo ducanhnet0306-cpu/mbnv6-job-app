@@ -17,7 +17,6 @@ import {
 } from '@/utils/common';
 import ListingBase from '@/components/listing/listing-base';
 import { getMetadataSeo } from '@/components/common/seo/meta-data';
-import { Suspense } from 'react';
 
 const getSeoParam = (p: Record<string, any>): string => {
   let s = '';
@@ -32,21 +31,6 @@ const getSeoParam = (p: Record<string, any>): string => {
 export const revalidate = 60;
 
 // ============= Type Definitions =============
-interface HeaderConfig {
-  main: boolean;
-  mobile: boolean;
-  showSearch: boolean;
-  showLogo?: boolean;
-  showBack?: boolean;
-  showHamburgerMenu?: boolean;
-}
-
-interface DeviceConfig {
-  header: HeaderConfig;
-  footer: boolean;
-  onTop: boolean;
-}
-
 interface Filters {
   category_id?: number;
   [key: string]: any;
@@ -260,11 +244,7 @@ export default async function Page({ params, searchParams }: PageProps) {
 
   const pageData = await getPageData(cat, query || {});
 
-  return (
-    <Suspense fallback={null}>
-      <ListingBase {...pageData} />
-    </Suspense>
-  );
+  return <ListingBase {...pageData} />;
 }
 
 // ============= Metadata Generation =============

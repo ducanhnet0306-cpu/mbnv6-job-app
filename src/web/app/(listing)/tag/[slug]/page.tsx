@@ -28,31 +28,6 @@ const getSeoParam = (p: Record<string, any>): string => {
 };
 
 // ============= Type Definitions =============
-
-interface HeaderConfig {
-  main: boolean;
-  mobile: boolean;
-  showSearch: boolean;
-  showLogo?: boolean;
-  showBack?: boolean;
-  showHamburgerMenu?: boolean;
-}
-
-interface DeviceConfig {
-  header: HeaderConfig;
-  footer: boolean;
-  onTop: boolean;
-}
-
-interface LayoutConfig {
-  auth: boolean;
-  layout: string;
-  footer: boolean;
-  desktop: DeviceConfig;
-  mobile: DeviceConfig;
-  isBgr: boolean;
-}
-
 interface Filters {
   category_id?: number;
   [key: string]: any;

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { toast } from 'react-toastify';
 import { Constant, Resources } from '@/resources';
@@ -76,7 +76,6 @@ const LayoutApp = (props: LayoutAppProps) => {
 
   const { config } = props;
   const router = useRouter();
-  const searchParams = useSearchParams();
   const { socket } = useSocketContext();
 
   function handleResize(): void {
@@ -98,7 +97,7 @@ const LayoutApp = (props: LayoutAppProps) => {
   }, []);
 
   useEffect(() => {
-    const key = searchParams?.get('key');
+    const key = localStorage.getItem('auth_request_key');
 
     dispatch({ type: userAction.SET_LOADING_AUTHORIZED, payload: {} });
 
@@ -133,6 +132,7 @@ const LayoutApp = (props: LayoutAppProps) => {
     const url = new URL(decodeURIComponent(window.location.href));
     url.searchParams.delete('key');
     url.searchParams.delete('return_from');
+    localStorage.removeItem('auth_request_key');
     router.replace(url.toString());
   };
 
