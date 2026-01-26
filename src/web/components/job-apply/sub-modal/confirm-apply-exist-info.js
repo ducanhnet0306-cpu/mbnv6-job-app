@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { Resources } from 'resources';
+import { Resources } from '@/resources';
 import {
   getCandidateStatus,
   getCandidatesLocation,
@@ -9,7 +9,7 @@ import { Button, ButtonVariant } from '@/components/common/form';
 import { ProfileStatus } from '@/components/jobseeker-box/style';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 
 const ContentWrapper = styled.div`
   display: flex;

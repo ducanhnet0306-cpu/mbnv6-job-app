@@ -1,8 +1,8 @@
 import { useRouter } from 'next/router';
-import { Resources, Constant } from 'resources';
-import { AccountNavigator } from 'components/account/style';
-import Meta from 'components/common/seo/meta';
-import { getHash } from 'utils/common';
+import { Resources, Constant } from '@/resources';
+import { AccountNavigator } from '@/components/account/style';
+import Meta from '@/components/common/seo/meta';
+import { getHash } from '@/utils/common';
 import { AddPhoneWithAutoSendOTP } from '@/components/account/phones/add-phone-with-auto-send-otp';
 import { getCommonConfig } from '@/services';
 

@@ -1,19 +1,20 @@
+'use client';
+
 import queryString from 'query-string';
 import PropTypes from 'prop-types';
-import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { useAppContext } from '@/context';
 import { Constant, Resources } from '@/resources';
 import {
   convertObjectToObjectByID,
   convertObjectToParam,
+  isBrowser,
   scrollToTopSmoothly
 } from '@/utils/common';
 import { loadFavoriteClassifieds } from '@/utils/favorites';
 import { gaPostItemEvent } from '@/utils/ga';
 import { trackingContact, trackingImpression } from '@/utils/listing';
 import { classifiedServices, filterServices, getApiResp } from '@/services';
-import Meta from '../common/seo/meta';
 import ClassifiedNote from './note';
 import ListingPosting from './post';
 import ListingQuickLink from './quicklink';
@@ -37,6 +38,9 @@ import { gaPageView } from '@/utils/ga-pageview';
 import dynamic from 'next/dynamic';
 import SuggestBottomBar from '../common/suggest-bottom-bar';
 import { toast } from 'react-toastify';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useAsPath } from '@/hooks/use-as-path';
+import { filterAction } from '@/context/actions/filter';
 
 const LoginPopup = dynamic(() => import('../common/login-popup'), {
   ssr: false
@@ -80,12 +84,17 @@ export const getUrlWithQuery = (filtersData, sort) => {
 const ListingBase = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
+  const asPath = useAsPath();
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page');
+  const job_sort = searchParams.get('job_sort');
 
   const {
     state: {
       user: { authorized, self, jobseeker },
       common: { isMobile }
-    }
+    },
+    dispatch
   } = useAppContext();
 
   const {
@@ -101,8 +110,6 @@ const ListingBase = props => {
     isHideTopAds = false
   } = props;
 
-  const { query, asPath } = router;
-
   /* Config */
   const [currentId, setCurrentId] = useState(props.id);
 
@@ -114,7 +121,7 @@ const ListingBase = props => {
 
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
-  const [currentPage, setCurrentPage] = useState(parseInt(query.page || 1));
+  const [currentPage, setCurrentPage] = useState(parseInt(page || 1));
 
   /* Record filter */
   const [filters, setFilters] = useState(() =>
@@ -133,7 +140,7 @@ const ListingBase = props => {
   const [isShowSuggestPosting, setIsShowSuggestPosting] = useState(false);
   const [isShowSuggestEmail, setIsShowSuggestEmail] = useState(false);
   const [sortValue, setSortValue] = useState(
-    +query?.job_sort || Constant.sort_type_latest
+    +job_sort || Constant.sort_type_latest
   );
   const [openLogin, setOpenLogin] = useState(false);
   const [step, setStep] = useState('');
@@ -197,23 +204,25 @@ const ListingBase = props => {
       setFilters(filters);
       setCurrentFilterValues(filterValues);
       setDetail(null);
+      updateFilterValue(filterValues);
     }
   }, [props.id]);
 
   useEffect(() => {
-    if (!router.isReady) return;
-
     setClassifiedList(props.classified);
     setSpecialList(props.specials);
-
-    const page = Math.max(1, parseInt(query.page || 1));
-    if (page != currentPage) {
+    updateFilterValue(filterValues);
+    const pageUpdate = Math.max(1, parseInt(page || 1));
+    if (pageUpdate != currentPage) {
       setDetail(null);
-      setCurrentPage(page);
+      setCurrentPage(pageUpdate);
     }
-  }, [router]);
+  }, [asPath]);
 
   useEffect(() => {
+    if (!isBrowser) {
+      return;
+    }
     if (classifiedList?.items?.length === 0) {
       dataLayer.push({
         event: 'search_no_result',
@@ -230,6 +239,11 @@ const ListingBase = props => {
       sessionStorage.setItem(Constant.storageKey.hidden_auto_apply, true);
     };
   }, []);
+
+  const updateFilterValue = data => {
+    const value = data || {};
+    dispatch({ type: filterAction.SET_FILTER_VALUES, payload: { ...value } });
+  };
 
   const tagId = currentFilterValues?.filters?.tag_id || 0;
   const hasClassified = classifiedList?.total > 0;
@@ -261,7 +275,7 @@ const ListingBase = props => {
         newUrl = newUrl + `?page=${page}` + `&job_sort=${sortValue}`;
       }
 
-      router.push(newUrl, undefined, { scroll: false });
+      router.push(newUrl, { scroll: false });
       scrollToTopSmoothly(500);
     }
   };
@@ -288,7 +302,7 @@ const ListingBase = props => {
 
       let newUrl = getUrlWithQuery(filterValuesResp, sortValue);
 
-      router.push(newUrl, undefined, { shallow: false, scroll: true });
+      router.push(newUrl, { scroll: true });
     }
   };
 
@@ -380,7 +394,7 @@ const ListingBase = props => {
 
   const DRIVER_ROUTES = ['/tag/viec-lam-tet'];
   const getBackgroundConfig = path => {
-    if (DRIVER_ROUTES.some(route => path.includes(route))) {
+    if (DRIVER_ROUTES.some(route => path?.includes(route))) {
       return {
         hasBackground: true,
         bgDesktop: Resources.images.bgDesktop,
@@ -389,15 +403,13 @@ const ListingBase = props => {
     }
     return { hasBackground: false, bgDesktop: null, bgMobile: null };
   };
-  const bgConfig = getBackgroundConfig(router.asPath);
+  const bgConfig = getBackgroundConfig(asPath);
 
   const isEmpty = classifiedList?.items?.length === 0;
 
   return (
     <>
       <ListingWrapper {...bgConfig}>
-        <Meta {...seoData} />
-
         <SlickStyle />
 
         <Filter
@@ -510,9 +522,7 @@ const ListingBase = props => {
 
           <SplitLine heightMobile={12} heightDesktop={22} />
 
-          {!router.query?.page || router.query?.page < 2 ? (
-            <SEO data={seoData} />
-          ) : null}
+          {+page < 2 ? <SEO data={seoData} /> : null}
 
           <SplitLine heightMobile={14} heightDesktop={30} />
         </Container>

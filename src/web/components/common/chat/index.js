@@ -1,6 +1,6 @@
 import Script from 'next/script';
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 
 const ChatWrapper = styled.div`
   ${device.down.md`

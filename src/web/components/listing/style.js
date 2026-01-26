@@ -1,6 +1,6 @@
 import styled, { css, keyframes } from 'styled-components';
 import { filterServices } from '@/services';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 
 export const ListingContent = styled.div`
   display: flex;

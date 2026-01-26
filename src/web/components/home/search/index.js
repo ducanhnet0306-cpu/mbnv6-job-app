@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   HomeSearchContent,
@@ -46,7 +46,7 @@ const slideSettings = {
   ]
 };
 
-const HomeSearch = ({ citiesConfig = {}, popularSearches = [] }) => {
+const HomeSearch = ({ citiesConfig = {}, popularSearches }) => {
   const router = useRouter();
 
   const [input, setInput] = useState('');
@@ -181,7 +181,7 @@ const HomeSearch = ({ citiesConfig = {}, popularSearches = [] }) => {
                 <PopularWrapper>
                   <Slider {...slideSettings}>
                     {popularSearches.map((item, index) => (
-                      <Fragment key={index}>
+                      <div key={index}>
                         <Link href={item.url}>
                           <ItemPopularWrapper>
                             <img
@@ -193,7 +193,7 @@ const HomeSearch = ({ citiesConfig = {}, popularSearches = [] }) => {
                             <ItemPopular>{item.name}</ItemPopular>
                           </ItemPopularWrapper>
                         </Link>
-                      </Fragment>
+                      </div>
                     ))}
                   </Slider>
                 </PopularWrapper>

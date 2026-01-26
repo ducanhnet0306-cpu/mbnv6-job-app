@@ -1,3 +1,4 @@
+'use client';
 import { useEffect, useState } from 'react';
 import {
   SearchButton,
@@ -11,23 +12,27 @@ import ModalSearch from './modal-search';
 import SearchDetail from './search-detail';
 import { filterServices, searchServices } from '@/services';
 import { convertObjectToObjectByID } from '@/utils/common';
-import { useRouter } from 'next/router';
+
 import { getPopularSearches } from '@/components/home/search/data';
 import { Resources } from '@/resources';
+import { useRouter } from 'next/navigation';
 
 const limit = 5;
 const limitForPopular = 10;
 
 const HeaderSearch = ({ config, filterValues }) => {
   const {
-    state: { common }
+    state: {
+      common,
+      filter: { filterListing }
+    }
   } = useAppContext();
   const { isMobile } = common;
   const router = useRouter();
 
   const [isShowSearch, setIsShowSearch] = useState(false);
   const [valueInput, setValueInput] = useState(
-    filterValues?.filters?.q?.value || ''
+    filterValues?.filters?.q?.value || filterListing?.filters?.q?.value || ''
   );
   const [isHaveInput, setIsHaveInput] = useState(false);
   const [listKeyword, setListKeyword] = useState([]);
@@ -51,12 +56,10 @@ const HeaderSearch = ({ config, filterValues }) => {
   }, [valueInput]);
 
   useEffect(() => {
-    if (filterValues?.filters?.q?.value) {
-      setValueInput(filterValues?.filters?.q?.value);
-    } else {
-      setValueInput('');
-    }
-  }, [filterValues]);
+    const value =
+      filterValues?.filters?.q?.value || filterListing?.filters?.q?.value || '';
+    setValueInput(value);
+  }, [filterValues, filterListing]);
 
   useEffect(() => {
     const popular = getPopularSearches(limitForPopular);
@@ -126,10 +129,10 @@ const HeaderSearch = ({ config, filterValues }) => {
 
   return (
     <SearchWrapper
-      showSearchPC={config?.desktop?.header?.showSearch}
-      showSearchMobile={config?.mobile?.header?.showSearch}
+      $showSearchPC={config?.desktop?.header?.showSearch}
+      $showSearchMobile={config?.mobile?.header?.showSearch}
     >
-      <SearchInner iconSearch={config.mobile.header.iconSearch}>
+      <SearchInner $iconSearch={config.mobile.header.iconSearch}>
         <SearchInput>
           <img
             src="/icons/search.svg"

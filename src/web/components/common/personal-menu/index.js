@@ -10,9 +10,10 @@ import {
 import { JobseekerBox } from '@/components/jobseeker-box';
 import { useAppContext } from '@/context';
 import { Button, ButtonVariant } from '../form';
-import { useRouter } from 'next/router';
+
 import GroupMenu from '../group-menu';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export const JobseekerCard = ({
   authorized,
@@ -68,7 +69,7 @@ export const JobseekerCard = ({
   };
 
   return (
-    <JobseekerWrapper auth={authorized}>
+    <JobseekerWrapper className={authorized ? 'auth' : ''}>
       {!authorized && (
         <>
           <Button variant={ButtonVariant.solidBlue} onClick={onLogin}>
@@ -149,7 +150,7 @@ const PersonalMenu = ({
   return (
     <div>
       <GroupMenu
-        data={menuConfig.utilities_jobseeker}
+        data={menuConfig?.utilities_jobseeker || []}
         title="Tiện ích"
         suffixIcon="/icons/arrow-right.svg"
         authorized={authorized}
@@ -159,7 +160,7 @@ const PersonalMenu = ({
       />
 
       <GroupMenu
-        data={menuConfig.personal_jobseeker}
+        data={menuConfig?.personal_jobseeker || []}
         title="Cá nhân"
         suffixIcon="/icons/arrow-right.svg"
         authorized={authorized}

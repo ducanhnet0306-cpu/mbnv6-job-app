@@ -137,7 +137,7 @@ const BackgroundImage = styled.div`
   border-radius: 12px;
   border: 1px solid var(--cement-lighter);
   background-origin: content-box;
-  background-position: ${props => props.position};
+  background-position: ${props => props.position || '0px 0px'};
 
   > .hot {
     position: absolute;
@@ -174,26 +174,27 @@ const BackgroundImage = styled.div`
   }}
 `;
 
-export const ListingLinkItem = ({ item, setOpenPopup, sortValue }) => {
+const ListingLinkItem = ({ item, setOpenPopup, sortValue }) => {
   const onViewAll = () => {
     setOpenPopup(true);
   };
+
+  const position = item.icon_pos
+    ? `-${item.icon_pos.x}px -${item.icon_pos.y}px`
+    : '0px 0px';
+
   return (
     <Fragment key={item.id}>
       {item.id !== 0 ? (
         <ListingLinkItemWrapper href={getUrlWithQuery(item, sortValue)}>
-          <BackgroundImage
-            position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
-          >
+          <BackgroundImage position={position}>
             {item.hot && <span className="hot">HOT</span>}
           </BackgroundImage>
           <span className="title">{item.name}</span>
         </ListingLinkItemWrapper>
       ) : (
         <ListingViewAllItemWrapper onClick={onViewAll}>
-          <BackgroundImage
-            position={`-${item.icon_pos?.x}px -${item.icon_pos?.y}px`}
-          >
+          <BackgroundImage position={position}>
             {item.hot && <span className="hot">HOT</span>}
           </BackgroundImage>
           <span className="title">{item.name}</span>
@@ -202,3 +203,4 @@ export const ListingLinkItem = ({ item, setOpenPopup, sortValue }) => {
     </Fragment>
   );
 };
+export default ListingLinkItem;

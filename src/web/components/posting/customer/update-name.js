@@ -1,7 +1,7 @@
-import { Button, ButtonVariant } from 'components/common/form';
+import { Button, ButtonVariant } from '@/components/common/form';
 import { CustomerWrapper } from './style';
 import { useForm } from 'react-hook-form';
-import { Constant, Resources } from 'resources';
+import { Constant, Resources } from '@/resources';
 import { toast } from 'react-toastify';
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';

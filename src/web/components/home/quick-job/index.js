@@ -12,7 +12,7 @@ import dynamic from 'next/dynamic';
 
 const PopupJobs = dynamic(() => import('./popup-jobs'), { ssr: false });
 
-const QuickJob = ({ title, quickJobs = [] }) => {
+const QuickJob = ({ title, quickJobs }) => {
   const [openJobs, setOpenJobs] = useState(false);
   const [listFind, setListFind] = useState(quickJobs);
 

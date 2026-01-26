@@ -1,5 +1,5 @@
+'use client';
 import { createGlobalStyle } from 'styled-components';
-
 const ToastifyStyle = createGlobalStyle`
 :root {
     --toastify-color-light: #fff;
@@ -110,7 +110,7 @@ const ToastifyStyle = createGlobalStyle`
     display: -ms-flexbox;
     display: flex;
     -ms-flex-pack: justify;
-        justify-content: space-between;
+        justify-content: flex-start;
     max-height: var(--toastify-toast-max-height);
     overflow: hidden;
     font-family: var(--toastify-font-family);

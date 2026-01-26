@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react';
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import { device } from '@/styles/break-points';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import {
   Button,
   ButtonVariant,
   Input,
   InputError
-} from 'components/common/form';
+} from '@/components/common/form';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { useCountdown } from '@/hooks/use-countdown';

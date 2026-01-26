@@ -21,7 +21,7 @@ const FILTERS_NOT_RENDER = ['category_id', 'subcategory_id', 'sort', 'city_id'];
 const FILTERS_SHOW_INLINE = ['city_id'];
 
 const getCountRecord = (listFilter = {}, recordFilter) => {
-  if (!listFilter.ids.length > 0) return 0;
+  if (!listFilter?.ids?.length > 0) return 0;
   const filters = listFilter.filters;
   let count = 0;
   for (const key in filters) {

@@ -10,7 +10,7 @@ import {
   UpdateField
 } from './style';
 import { Resources } from '@/resources';
-import { useRouter } from 'next/router';
+
 import { Switch } from '../common/form';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
@@ -18,6 +18,7 @@ import { toast } from 'react-toastify';
 import { useAppContext } from '@/context';
 import { jobseekerServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
+import { useRouter } from 'next/navigation';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -198,11 +199,11 @@ export const JobseekerBox = ({
 
           <Switch
             checked={jobseeker?.apply_auto}
-            isSmall
+            $isSmall
             onChange={() =>
               !isJobTypeDelete && !loading && handleAutoApply(jobseeker?.email)
             }
-            isAutoApply={true}
+            $isAutoApply={true}
             isDisable={isJobTypeDelete}
           />
         </AutoApplyJobWrapper>

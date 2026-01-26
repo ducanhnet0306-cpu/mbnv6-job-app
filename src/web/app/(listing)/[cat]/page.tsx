@@ -1,0 +1,298 @@
+import { Metadata } from 'next';
+import { redirect } from 'next/navigation';
+import { Constant } from '@/resources';
+
+import {
+  classifiedServices,
+  commonServices,
+  filterServices,
+  getApiResp,
+  getCommonConfig,
+  seoServices
+} from '@/services';
+import {
+  convertFilterValues,
+  convertObjectToObjectByID,
+  convertObjectToParam
+} from '@/utils/common';
+import ListingBase from '@/components/listing/listing-base';
+import { getMetadataSeo } from '@/components/common/seo/meta-data';
+
+const getSeoParam = (p: Record<string, any>): string => {
+  let s = '';
+  const arr = ['city_id', 'district_id', 'job_type', 'tag_id'];
+  arr.forEach(k => {
+    if (p[k]) s += (s === '' ? '' : '&') + `${k}=${p[k]}`;
+  });
+  return s;
+};
+
+// ============= Revalidation =============
+export const revalidate = 60;
+
+// ============= Type Definitions =============
+interface Filters {
+  category_id?: number;
+  [key: string]: any;
+}
+
+interface FilterValues {
+  filters?: Filters;
+  redirect?: number;
+  url?: string;
+  key_query?: string;
+  [key: string]: any;
+}
+
+interface Classified {
+  data?: any[];
+  total?: number;
+  [key: string]: any;
+}
+
+interface Quicklink {
+  [key: string]: any;
+}
+
+interface Specials {
+  data?: any[];
+  [key: string]: any;
+}
+
+interface SEO {
+  title?: string;
+  description?: string;
+  keyword?: string;
+  canonical?: string;
+  [key: string]: any;
+}
+
+interface FilterConfig {
+  [key: string]: any;
+}
+
+interface JobConfig {
+  [key: string]: any;
+}
+
+interface MenuConfig {
+  [key: string]: any;
+}
+
+interface Footer {
+  [key: string]: any;
+}
+
+interface CategoryConfig {
+  [key: string]: any;
+}
+
+interface CitiesConfig {
+  [key: string]: any;
+}
+
+interface CommonConfig {
+  config: MenuConfig;
+  footer: Footer;
+  categories: CategoryConfig;
+  cities: CitiesConfig;
+}
+
+interface ListingConfig {
+  id?: string;
+  classified?: Classified;
+  quicklink?: Quicklink;
+  specials?: Specials;
+  seo?: SEO;
+  filterValues?: FilterValues;
+  filterConfig?: FilterConfig;
+  jobConfig?: JobConfig;
+}
+
+interface PageData extends ListingConfig {
+  menuConfig?: MenuConfig;
+  footer?: Footer;
+  categoryConfig?: CategoryConfig;
+  citiesConfig?: CitiesConfig;
+  notfound?: boolean;
+}
+
+interface SearchParams {
+  page?: string;
+  job_sort?: string;
+  [key: string]: string | string[] | undefined;
+}
+
+interface PageProps {
+  params: Promise<{ cat: string }>;
+  searchParams: Promise<SearchParams>;
+}
+
+// ============= Helper Functions =============
+
+async function getPageData(
+  cat: string,
+  searchParams: SearchParams
+): Promise<PageData> {
+  try {
+    const commonConfig: CommonConfig = await getCommonConfig();
+
+    let filterValues: FilterValues = {};
+    const { page, job_sort, ...queryParams } = searchParams;
+    const path = `/${cat}`;
+
+    const getFilterValuesResp = await filterServices.getFilterValues({
+      path,
+      ...queryParams
+    });
+
+    if (getFilterValuesResp.success) {
+      filterValues = getFilterValuesResp.data || {};
+    }
+
+    if (!filterValues.filters) {
+      return {
+        notfound: true
+      };
+    }
+
+    // Check redirect
+    if (
+      filterValues.redirect &&
+      filterValues.redirect > 0 &&
+      filterValues.url
+    ) {
+      if (path !== filterValues.url) {
+        redirect(filterValues.url);
+      }
+    }
+
+    let listingConfig: ListingConfig = {};
+
+    if (filterValues.filters && 'category_id' in filterValues.filters) {
+      const filters = filterValues.filters;
+      const objFilter = convertObjectToObjectByID(filters);
+      const specialFilter = convertFilterValues(filters);
+
+      const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {
+        ...objFilter
+      });
+
+      const pageNo = Math.max(1, parseInt(searchParams.page || '1'));
+      const offset = Constant.pagination.limit * (pageNo - 1);
+
+      const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
+        ...convertObjectToParam(objFilter),
+        offset,
+        sort: 0,
+        job_sort: job_sort || Constant.sort_type_latest,
+        limit: Constant.pagination.limit
+      });
+
+      const specialTask = getApiResp(classifiedServices.getSpecials, {
+        ...specialFilter,
+        offset: 0,
+        limit: 3,
+        job_sort: job_sort || Constant.sort_type_latest
+      });
+
+      const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));
+
+      const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
+      const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
+
+      const [classified, quicklink, specials, seo, filterConfig, jobConfig] =
+        await Promise.all([
+          classifiedTask,
+          quicklinkTask,
+          specialTask,
+          seoTask,
+          filterConfigTask,
+          jobConfigTask
+        ]);
+
+      const id = filterValues.key_query;
+
+      listingConfig = {
+        id,
+        classified,
+        quicklink,
+        specials,
+        seo,
+        filterValues,
+        filterConfig,
+        jobConfig
+      };
+    }
+
+    return {
+      categoryConfig: commonConfig.categories,
+      citiesConfig: commonConfig.cities,
+      ...listingConfig
+    };
+  } catch (err) {
+    console.error(err);
+    return { notfound: true };
+  }
+}
+
+// ============= Page Component =============
+
+export default async function Page({ params, searchParams }: PageProps) {
+  const query = await searchParams;
+  const { cat } = await params;
+
+  const pageData = await getPageData(cat, query || {});
+
+  return <ListingBase {...pageData} />;
+}
+
+// ============= Metadata Generation =============
+
+export async function generateMetadata({
+  params,
+  searchParams
+}: PageProps): Promise<Metadata> {
+  const { cat } = await params;
+  const query = await searchParams;
+
+  const path = `/${cat}`;
+
+  let seo = {};
+
+  try {
+    // Get filter values for SEO
+    const getFilterValuesResp = await filterServices.getFilterValues({
+      path,
+      ...query
+    });
+
+    if (!getFilterValuesResp.success || !getFilterValuesResp.data?.filters) {
+      return getMetadataSeo({ canonical: path });
+    }
+
+    const filterValues: FilterValues = getFilterValuesResp.data;
+    const filters = filterValues.filters;
+
+    if (!filters) {
+      return {
+        title: 'Tìm việc làm',
+        description: 'Tìm việc làm nhanh'
+      };
+    }
+
+    const objFilter = convertObjectToObjectByID(filters);
+
+    // Get SEO data
+    const respSeo = await getApiResp(
+      seoServices.getSeo,
+      getSeoParam(objFilter)
+    );
+
+    seo = getMetadataSeo(respSeo);
+    return seo;
+  } catch (error) {
+    console.error('Error generating metadata:', error);
+    return getMetadataSeo({ canonical: path });
+  }
+}

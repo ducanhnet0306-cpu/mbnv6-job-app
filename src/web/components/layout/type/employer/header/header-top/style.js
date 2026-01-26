@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components';
-import { device, size } from 'styles/break-points';
+import { device, size } from '@/styles/break-points';
 
 /* Header Styled */
 export const HeaderTopWrapper = styled.div`

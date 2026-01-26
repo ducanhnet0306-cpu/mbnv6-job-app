@@ -24,11 +24,11 @@ import {
   SubTitle,
   Title
 } from './style';
-import { Constant, MBNUrl, Resources } from 'resources';
+import { Constant, MBNUrl, Resources } from '@/resources';
 import { useForm } from 'react-hook-form';
 import { useRef, useState } from 'react';
-import OTPInput from 'components/common/otp-input';
-import GoogleRecaptcha from 'components/common/captcha/google-recaptcha';
+import OTPInput from '@/components/common/otp-input';
+import GoogleRecaptcha from '@/components/common/captcha/google-recaptcha';
 import { toast } from 'react-toastify';
 import {
   inboxServices,
@@ -44,7 +44,7 @@ import { trackingContact } from '@/utils/listing';
 import { storage } from '@/browser/storage';
 import { InputPasswordItem, InputPhoneItem } from '../common/login-popup/style';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 
 const defaultValues = { phone: '', captcha: '', otp: '', password: '' };
 

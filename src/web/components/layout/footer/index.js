@@ -1,4 +1,5 @@
-import { Container } from 'components/common';
+'use client';
+import { Container } from '@/components/common';
 import { FooterWrapper, FooterContent } from './style';
 import { useState } from 'react';
 import LoginPopup from '@/components/common/login-popup';

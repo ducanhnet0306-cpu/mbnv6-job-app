@@ -1,9 +1,10 @@
-import { device } from 'styles/break-points';
+'use client';
+import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import StepLogin from './login';
 import { useEffect, useState } from 'react';
-import { Resources } from 'resources';
-import { Constant } from 'resources/constant';
+import { Resources } from '@/resources';
+import { Constant } from '@/resources/constant';
 import { useAppContext } from '@/context';
 import Popup, { PopupType } from '../popup';
 import { storage } from '@/browser/storage';
@@ -18,10 +19,10 @@ import StepForgotPassword from './forgot-password';
 import StepRegister from './register';
 import StepChangePassword from './change-password';
 import { toast } from 'react-toastify';
-import { useRouter } from 'next/router';
+
 import { PageLoader } from '../loader';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
-import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 const LoginPopupWrapper = styled.div`
   display: flex;
@@ -52,12 +53,12 @@ export const STEP = {
 const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
 
 const LoginPopup = ({
-  open,
+  open = false,
   setOpen,
   returnUrl = '',
   currentStep = 'login',
   isTracking = false,
-  tracking,
+  tracking = () => {},
   isSubModal = false
 }) => {
   const {

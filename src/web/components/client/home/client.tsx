@@ -1,16 +1,10 @@
-import { SplitLine } from 'components/common';
+'use client';
+
+import { SplitLine } from '@/components/common';
 import HomeSearch from '@/components/home/search';
-import Category from 'components/home/category';
-import { Constant, Resources } from 'resources';
-import {
-  bannerServices,
-  classifiedServices,
-  filterServices,
-  getApiResp,
-  getInitCommonConfig,
-  orgServices,
-  seoServices
-} from 'services';
+import Category from '@/components/home/category';
+import { Constant, Resources } from '@/resources';
+import { classifiedServices } from '@/services';
 import SlickStyle from '@/styles/slick';
 import Banner from '@/components/home/banner';
 import SpecialJob from '@/components/home/special-job';
@@ -28,27 +22,158 @@ import { toast } from 'react-toastify';
 import { trackingImpression } from '@/utils/listing';
 import QuickJob from '@/components/home/quick-job';
 import Recruiter from '@/components/home/recruiter';
-import { getPopularSearches } from '@/components/home/search/data';
 import { useCommon, UseCommonType } from '@/hooks/use-common';
 import { useAppContext } from '@/context';
 import { gaPageView } from '@/utils/ga-pageview';
 import dynamic from 'next/dynamic';
 import SuggestBottomBar from '@/components/common/suggest-bottom-bar';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
+import { MouseEvent } from 'react';
 
 const LoginPopup = dynamic(() => import('@/components/common/login-popup'), {
   ssr: false
 });
 
-const trackingIds = [];
+// Type Definitions
+interface QuickJobProps {
+  id: string | number;
+  name: string;
+  url?: string;
+  icon_pos: { x: string; y: string };
+  [key: string]: any;
+}
 
-const Home = props => {
+interface BannerProps {
+  id: string | number;
+  image: string;
+  url?: string;
+  alt?: string;
+  [key: string]: any;
+}
+
+interface JobItem {
+  id: string | number;
+  title: string;
+  org?: { id: number; is_partner: boolean; org_level: number };
+  category_id?: string | number;
+  category_ids?: number[];
+  url?: string;
+  city_id?: number;
+  district_id?: number;
+  covers?: string[];
+  is_company?: boolean;
+  is_expired?: boolean;
+  job_sort?: number;
+  job_types?: number[];
+  location?: string;
+  price?: number;
+  price_display?: string;
+  publish_at?: string;
+  publish_display?: string;
+  service_end?: string;
+  service_id?: number;
+  service_ids?: number[];
+  site_id?: number;
+  sort?: number;
+  subcategory_id?: number;
+  total_images?: number;
+  user_id?: number;
+  company_image?: string;
+  company_name?: string;
+  [key: string]: any;
+}
+
+interface JobList {
+  items: JobItem[];
+  total: number;
+  [key: string]: any;
+}
+
+interface Organization {
+  id: string | number;
+  name: string;
+  logo?: string;
+  slug?: string;
+  [key: string]: any;
+}
+
+interface OrganizationList {
+  items: Organization[];
+  total: number;
+  [key: string]: any;
+}
+
+interface PopularSearch {
+  url: string;
+  name: string;
+}
+
+interface SEOData {
+  id: number;
+  title?: string;
+  keywords?: string;
+  canonical?: string;
+  head_title?: string;
+  [key: string]: any;
+}
+
+interface HomeClientProps {
+  quickJobs?: QuickJobProps[];
+  banners?: BannerProps[];
+  specialJobs?: JobList;
+  latestJobs?: JobList;
+  seo?: SEOData;
+  organizations?: OrganizationList;
+  popularSearches?: PopularSearch[];
+  latestEnterprises?: JobList;
+}
+
+interface OrganizationSchema {
+  '@context': string;
+  '@graph': Array<{
+    '@type': string;
+    '@id': string;
+    name: string;
+    legalName: string;
+    url: string;
+    logo: string;
+    image: string;
+    telephone: string;
+    priceRange: string;
+    contactPoint: {
+      '@type': string;
+      telephone: string;
+      contactType: string;
+      email: string;
+      availableLanguage: string[];
+    };
+    address: {
+      '@type': string;
+      streetAddress: string;
+      addressLocality: string;
+      addressRegion: string;
+      postalCode: string;
+      addressCountry: string;
+    };
+    openingHoursSpecification: Array<{
+      '@type': string;
+      dayOfWeek: string[];
+      opens: string;
+      closes: string;
+    }>;
+    sameAs: string[];
+    foundingDate: string;
+  }>;
+}
+
+const trackingIds: string[] = [];
+
+export default function HomeClient(props: HomeClientProps) {
   const {
     quickJobs,
     banners,
     specialJobs,
     latestJobs,
-
     seo,
     organizations,
     popularSearches,
@@ -69,12 +194,13 @@ const Home = props => {
     }
   } = useAppContext();
 
-  const [openLogin, setOpenLogin] = useState(false);
-  const [step, setStep] = useState('');
-  const [returnUrl, setReturnUrl] = useState('');
-  const [isShowSuggestPosting, setIsShowSuggestPosting] = useState(false);
+  const [openLogin, setOpenLogin] = useState<boolean>(false);
+  const [step, setStep] = useState<string>('');
+  const [returnUrl, setReturnUrl] = useState<string>('');
+  const [isShowSuggestPosting, setIsShowSuggestPosting] =
+    useState<boolean>(false);
 
-  const organizationSchema = {
+  const organizationSchema: OrganizationSchema = {
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -148,13 +274,13 @@ const Home = props => {
 
   useEffect(() => {
     gaPageView('Home', null, self);
-  }, []);
+  }, [self]);
 
   useEffect(() => {
-    let t = setInterval(() => {
+    const timer = setInterval(() => {
       trackingImpression(trackingIds);
     }, 300);
-    return () => clearInterval(t);
+    return () => clearInterval(timer);
   }, []);
 
   // Xử lý hiển thị bottom bar đăng tin miễn phí
@@ -169,7 +295,9 @@ const Home = props => {
     return () => clearTimeout(timer);
   }, []);
 
-  const handlePosting = async e => {
+  const handlePosting = async (
+    e: MouseEvent<HTMLAnchorElement>
+  ): Promise<void> => {
     e.preventDefault();
 
     if (!authorized) {
@@ -188,9 +316,9 @@ const Home = props => {
     }
   };
 
-  const handleClose = () => {
+  const handleClose = (): void => {
     setIsShowSuggestPosting(false);
-    sessionStorage.setItem('is_show_posting_home_once', true);
+    sessionStorage.setItem('is_show_posting_home_once', 'true');
   };
 
   if (isBrowser) {
@@ -216,18 +344,21 @@ const Home = props => {
 
       <SlickStyle />
 
-      <HomeSearch citiesConfig={cities} popularSearches={popularSearches} />
+      <HomeSearch
+        citiesConfig={cities}
+        popularSearches={popularSearches || ([] as PopularSearch[])}
+      />
 
       <SplitLine heightMobile={16} heightDesktop={12} />
 
       <QuickJob
         title="Tìm việc nhanh theo ngành nghề"
-        quickJobs={quickJobs || []}
+        quickJobs={quickJobs || ([] as QuickJobProps[])}
       />
 
       <Recruiter
         title="Doanh nghiệp nổi bật"
-        items={organizations?.items || []}
+        items={organizations?.items}
         total={organizations?.total}
       />
 
@@ -235,21 +366,21 @@ const Home = props => {
         title="Việc làm nổi bật"
         items={specialJobs?.items || []}
         categoryConfig={categories}
-        trackingIds={trackingIds}
+        trackingIds={trackingIds || []}
         total={specialJobs?.total}
       />
 
-      {banners?.length > 0 && <Banner items={banners} />}
+      {banners && banners.length > 0 && <Banner items={banners} />}
 
-      {latestEnterprises?.items?.length > 0 && (
+      {latestEnterprises?.items && latestEnterprises.items.length > 0 && (
         <>
           <SplitLine heightMobile={16} heightDesktop={32} />
           <LatestJob
             title="Tin từ doanh nghiệp"
-            items={latestEnterprises?.items || []}
-            total={latestEnterprises?.total}
+            items={latestEnterprises.items || []}
+            total={latestEnterprises.total}
             categoryConfig={categories}
-            trackingIds={trackingIds}
+            trackingIds={trackingIds || []}
             typeItem="business"
           />
         </>
@@ -310,109 +441,4 @@ const Home = props => {
       )}
     </>
   );
-};
-
-Home.config = {
-  auth: false,
-  layout: Constant.layout.style.common,
-  footer: true,
-  desktop: {
-    header: {
-      main: true,
-      mobile: false,
-      showSearch: false
-    },
-    footer: true,
-    onTop: true
-  },
-  mobile: {
-    header: {
-      main: true,
-      mobile: false,
-      showSearch: false,
-      showHamburgerMenu: true,
-      showOtherBtn: true
-    },
-    footer: true,
-    onTop: false
-  },
-  isBgr: true
-};
-
-Home.getInitialProps = async () => {
-  const commonConfigTask = getInitCommonConfig();
-  const filterValuesTask = getApiResp(filterServices.getFilterValues, {
-    category_id: 2,
-    subcategory_id: 3
-  });
-  const bannerTask = getApiResp(bannerServices.getBanners, {
-    code: 'job-home'
-  });
-  const specialJobTask = getApiResp(classifiedServices.getSpecials, {
-    offset: 0,
-    limit: 6,
-    category_id: Constant.catId,
-    page_type: 'home'
-  });
-  const latestJobTask = getApiResp(classifiedServices.getLatestJobs, {
-    offset: 0,
-    limit: 9
-  });
-
-  const organizationsTask = getApiResp(orgServices.getOrganizations, {
-    offset: 0,
-    limit: 18
-  });
-
-  const seoTask = getApiResp(seoServices.getHomeSeo, null);
-
-  const popularSearches = getPopularSearches();
-
-  const latestEnterpriseTask = getApiResp(
-    classifiedServices.getLatestEnterprise,
-    {
-      offset: 0,
-      limit: 9
-    }
-  );
-
-  const [
-    commonConfig,
-    filterValues,
-    banners,
-    specialJobs,
-    latestJobs,
-    seo,
-    organizations,
-    latestEnterprises
-  ] = await Promise.all([
-    commonConfigTask,
-    filterValuesTask,
-    bannerTask,
-    specialJobTask,
-    latestJobTask,
-    seoTask,
-    organizationsTask,
-    latestEnterpriseTask
-  ]);
-
-  const menuConfig = commonConfig.config;
-
-  const quickJobs = filterValues?.links || [];
-
-  return {
-    menuConfig,
-    footer: commonConfig.footer,
-
-    quickJobs,
-    banners,
-    specialJobs,
-    latestJobs,
-    seo,
-    organizations,
-    popularSearches,
-    latestEnterprises
-  };
-};
-
-export default Home;
+}
