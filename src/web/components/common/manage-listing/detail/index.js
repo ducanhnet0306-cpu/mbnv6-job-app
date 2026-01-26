@@ -334,6 +334,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
         setInfoConfirmBox={setInfoConfirmBox}
         categoryConfig={categoryConfig}
         setWarningJobType={setWarningJobType}
+        setLoading={setLoadingDetail}
         setOpenPushService={setOpenPushService}
       />
 

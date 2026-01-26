@@ -9,7 +9,6 @@ import { getClassifiedProperties } from '@/utils/common';
 import { Resources } from '@/resources';
 import { getMetadataSeo } from '@/components/common/seo/meta-data';
 import DetailClient from '@/components/client/listing/detail/client';
-import { Suspense } from 'react';
 
 // ============= Type Definitions =============
 interface ClassifiedDetail {
@@ -96,15 +95,13 @@ export default async function Page({ params }: PageProps) {
     .slice(0, 9);
 
   return (
-    <Suspense fallback={null}>
-      <DetailClient
-        detail={detail}
-        similar={similar}
-        categoryConfig={commonConfig.categories}
-        citiesConfig={commonConfig.cities}
-        jobConfig={jobConfigResp?.data || {}}
-      />
-    </Suspense>
+    <DetailClient
+      detail={detail}
+      similar={similar}
+      categoryConfig={commonConfig.categories}
+      citiesConfig={commonConfig.cities}
+      jobConfig={jobConfigResp?.data || {}}
+    />
   );
 }
 
