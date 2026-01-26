@@ -194,8 +194,6 @@ const EmailPopup = ({
       } else {
         toast.error(resp.error.message);
       }
-
-      console.log('ninh');
     }
   };
 

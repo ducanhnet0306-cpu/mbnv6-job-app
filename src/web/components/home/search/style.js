@@ -88,6 +88,10 @@ export const InputWrapper = styled.div`
   ${device.down.lg`
     height: 40px;
     width: 100%;
+
+    > input {
+      font-size: 16px !important;
+    }
   `}
 `;
 
