@@ -6,6 +6,7 @@ import { Constant } from '@/resources';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { LineHR } from '@/components/common';
+import { device } from '@/styles/break-points';
 
 export const InputWrapper = styled.div`
   padding: 0px 16px;
@@ -256,4 +257,7 @@ export const Input = styled.input.attrs(props => ({
   font-size: 14px;
   color: #777777;
   font-weight: normal;
+  ${device.down.lg`
+     font-size: 16px;
+  `}
 `;
