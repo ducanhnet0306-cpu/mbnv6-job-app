@@ -62,7 +62,7 @@ const Jobseeker = props => {
   const { citiesConfig = {}, menuConfig = {}, config } = props;
   const {
     state: {
-      user: { authorized, self, jobseeker, authType, loadJobseekerError },
+      user: { authorized, self, jobseeker, authType, loadingJobseeker },
       common: { isMobile }
     },
     dispatch
@@ -96,10 +96,10 @@ const Jobseeker = props => {
   }, [jobseeker]);
 
   useEffect(() => {
-    if (!jobseeker) {
+    if (!jobseeker && !loadingJobseeker) {
       router.replace(`${Resources.pages.createJobseeker}?is_reader=true`);
     }
-  }, [jobseeker]);
+  }, [jobseeker, loadingJobseeker]);
 
   useEffect(() => {
     if (authorized) {

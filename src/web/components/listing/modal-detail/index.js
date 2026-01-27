@@ -476,6 +476,7 @@ export const ModalDetail = ({
             showShareMethod={showShareMethod}
             setShowShareMethod={setShowShareMethod}
             turnOffOverflowWhenClose={false}
+            scrollOver={scrollOver}
           />
         </Buttons>
 
