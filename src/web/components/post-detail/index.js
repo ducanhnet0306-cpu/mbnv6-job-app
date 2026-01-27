@@ -69,16 +69,15 @@ import {
 import ReportViolation from './report-violation';
 import LoginModal from '../login-modal';
 import { getEncryptedPhone } from '@/utils/detail';
-
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import CommonJobItemHome from '../common/common-job-item-home';
-
 import { useAsPath } from '@/hooks/use-as-path';
 import { useRouter } from 'next/navigation';
+import JobDescriptionClient from './job-description-client';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -460,7 +459,7 @@ const PostDetail = ({
       const msg =
         checkReadResp?.error?.message ||
         'Bạn đã ứng tuyển tin đăng này trước đó';
-      toast.info(msg);
+      toast.error(msg);
     }
 
     setLoadingApply(false);
@@ -844,9 +843,12 @@ const PostDetail = ({
 
               <JobDescription>
                 <h2 className="title">Mô tả công việc</h2>
-                <JobDescriptionContent
-                  dangerouslySetInnerHTML={{ __html: detail.body }}
-                  ref={detectPhone}
+                <JobDescriptionClient
+                  body={detail.body}
+                  detail={detail}
+                  self={self}
+                  authorized={authorized}
+                  setShowLogin={setShowLogin}
                 />
               </JobDescription>
 

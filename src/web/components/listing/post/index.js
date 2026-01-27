@@ -273,7 +273,7 @@ const ListingPosting = ({
       const msg =
         checkApplyResp?.error?.message ||
         'Bạn đã ứng tuyển tin đăng này trước đó';
-      toast.info(msg);
+      toast.error(msg);
     }
 
     setLoadingApply(false);

@@ -116,6 +116,8 @@ const ToastifyStyle = createGlobalStyle`
     font-family: var(--toastify-font-family);
     cursor: pointer;
     direction: ltr;
+    width: 100%;
+    padding-right: 12px;
   }
   .Toastify__toast--rtl {
     direction: rtl;
@@ -221,7 +223,7 @@ const ToastifyStyle = createGlobalStyle`
     opacity: 0.7;
     transition: 0.3s ease;
     -ms-flex-item-align: start;
-        align-self: flex-start;
+    align-self: flex-start;
   }
   .Toastify__close-button--light {
     color: #000;

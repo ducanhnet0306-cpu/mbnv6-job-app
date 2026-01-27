@@ -400,7 +400,6 @@ const CandidatesListing = props => {
               <h1>{seoData?.title || ''}</h1>
             </ListingTitle>
           </ContentSEO>
-
           <CandidatesFilter
             jobFilterConfig={jobConfig}
             setParams={filter}
@@ -408,7 +407,6 @@ const CandidatesListing = props => {
             citiesConfig={citiesConfig}
             filterConfig={filterConfig}
           />
-
           <CandidateTotalViewWrapper>
             <CandidateTotalView onBuyView={onBuyView} totalView={totalView} />
             <OptionsBuyView>

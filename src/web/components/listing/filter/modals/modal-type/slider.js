@@ -1,4 +1,4 @@
-import  { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { ModalFooter } from '../style';
 import styled from 'styled-components';
 import { Constant } from '@/resources';
@@ -6,6 +6,7 @@ import { NumericFormat } from 'react-number-format';
 import { convertNumberToLetter } from '@/utils/common';
 import { useAppContext } from '@/context';
 import Popup, { PopupType } from '@/components/common/popup';
+import { device } from '@/styles/break-points';
 
 const TopContent = styled.div`
   padding: 24px 16px 6px 16px;
@@ -55,6 +56,9 @@ const InputNumberWrapper = styled.div`
     font-size: 14px;
     font-family: Arial;
     background: none;
+    ${device.down.lg`
+      font-size: 16px;
+    `}
   }
 `;
 

@@ -2,7 +2,7 @@ import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const ShareButtonWrapper = styled.div`
-  position: absolute;
+  position: relative;
   ${device.up.lg`
     top: 0;
     right: 0;
