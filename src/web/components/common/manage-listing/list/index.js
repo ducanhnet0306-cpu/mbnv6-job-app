@@ -5,9 +5,9 @@ import ManageListingListPC from './desktop';
 import queryString from 'query-string';
 import { toast } from 'react-toastify';
 import { manageServices } from '@/services/manage-services';
-import { useRouter } from 'next/router';
 import { Constant } from '@/resources';
 import { isAccountHasDeposit } from '@/utils/common';
+import { usePathname, useRouter } from 'next/navigation';
 
 const defaultConfirmBox = {
   image: '',
@@ -31,6 +31,7 @@ const ManageListingList = ({
     }
   } = useAppContext();
   const router = useRouter();
+  const pathName = usePathname();
 
   const [isBuySucceed, setIsBuySucceed] = useState(false);
   const [activeHistory, setActiveHistory] = useState(false);
@@ -58,7 +59,7 @@ const ManageListingList = ({
         delete hash.payment_success;
 
         router.replace({
-          pathname: router.pathname,
+          pathname: pathName,
           hash: queryString.stringify(hash)
         });
       }

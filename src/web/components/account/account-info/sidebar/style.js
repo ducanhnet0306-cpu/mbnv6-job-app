@@ -1,10 +1,11 @@
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
-import { useRouter } from 'next/router';
 import styled from 'styled-components';
 import { Resources } from '@/resources';
 import { Button, ButtonVariant } from '@/components/common/form';
 import { JobseekerBox } from '@/components/jobseeker-box';
+import { useRouter } from 'next/navigation';
+import { useAsPath } from '@/hooks/use-as-path';
 
 const displayPC = `
   ${device.up.lg`
@@ -170,6 +171,7 @@ export const JobseekerInfo = ({
   setReturnUrl
 }) => {
   const router = useRouter();
+  const asPath = useAsPath();
 
   const {
     state: {
@@ -191,7 +193,7 @@ export const JobseekerInfo = ({
         <Button
           variant={ButtonVariant.outlineGray}
           onClick={() => {
-            router.push(Resources.mbnPages.login(router.asPath));
+            router.push(Resources.mbnPages.login(asPath));
           }}
         >
           <span>Đăng nhập</span>
