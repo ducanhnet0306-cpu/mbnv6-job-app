@@ -1,8 +1,9 @@
 import Popup, { PopupType } from '@/components/common/popup';
 import styled from 'styled-components';
 import { Button, ButtonVariant } from '../common/form';
-import { useRouter } from 'next/router';
+
 import { Resources } from '@/resources';
+import { useRouter } from 'next/navigation';
 
 const Buttons = styled.div`
   display: flex;
