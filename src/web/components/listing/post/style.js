@@ -157,6 +157,7 @@ export const MoreOptions = styled.div`
   overflow: hidden;
   cursor: pointer;
   width: max-content;
+  z-index: 1;
 `;
 
 export const Option = styled.div`
