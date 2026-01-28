@@ -28,7 +28,7 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
-import { Constant, Resources } from '@/resources';
+import { Constant } from '@/resources';
 import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
@@ -39,8 +39,7 @@ import OrganizationInfo from './organization-info';
 import { getEncryptedPhone } from '@/utils/detail';
 import {
   PartnerBadgeWrapper,
-  PartnerDescriptionCard,
-  SplitLine
+  PartnerDescriptionCard
 } from '@/components/common';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { MoreOptions, Option } from '../post/style';
@@ -50,6 +49,7 @@ import {
   NoteServiceWrapper
 } from '@/components/post-detail/style';
 import { friendlyOrgUrl } from '@/utils/organization';
+import JobDescriptionClient from '@/components/post-detail/job-description-client';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -149,58 +149,6 @@ export const SidebarDetail = ({
     setPhoneDetail(phone);
 
     return phone;
-  };
-
-  const showPhoneHandle = child => {
-    if (!authorized) {
-      setShowLogin(true);
-      return;
-    }
-
-    child.querySelectorAll('span').forEach(async item => {
-      if (item.dataset.phone) {
-        item.innerText = item.dataset.phone;
-        copyToClipboard(item.textContent);
-        trackingContact(
-          detail.id,
-          detail.user_id,
-          Constant.tracking_contact_type.call
-        );
-      } else if (item.dataset.phoneEnc) {
-        const phone = await getEncryptedPhone(
-          detail.id,
-          item.dataset.phoneEnc,
-          self?.id
-        );
-        if (phone) {
-          item.innerText = phone;
-          copyToClipboard(item.textContent);
-        }
-        trackingContact(
-          detail.id,
-          detail.user_id,
-          Constant.tracking_contact_type.call
-        );
-      }
-      if (item.classList.value == 'tool-tips') {
-        item.classList.add('show');
-        setTimeout(() => {
-          item.classList.remove('show');
-        }, 6000);
-      }
-    });
-  };
-
-  const detectPhone = el => {
-    let f = false;
-    if (!el) return f;
-    el.querySelectorAll('div.phone-wrapper').forEach(child => {
-      child.onclick = () => {
-        handleWithServiceEnd(() => showPhoneHandle(child));
-      };
-      f = true;
-    });
-    return f;
   };
 
   const gaPostDetail = (event, others) => {
@@ -507,9 +455,13 @@ export const SidebarDetail = ({
           <Divider />
           <DetailBlock>
             <h3>Mô tả công việc</h3>
-            <JobDescription
-              dangerouslySetInnerHTML={{ __html: detail.body }}
-              ref={detectPhone}
+
+            <JobDescriptionClient
+              body={detail.body}
+              detail={detail}
+              self={self}
+              authorized={authorized}
+              setShowLogin={setShowLogin}
             />
           </DetailBlock>
           {detail.job_skills && (

@@ -774,6 +774,7 @@ const PostDetail = ({
                 showShareMethod={showShareMethod}
                 setShowShareMethod={setShowShareMethod}
                 turnOffOverflowWhenClose={false}
+                scrollOver={scrollOver}
               />
             </Buttons>
 

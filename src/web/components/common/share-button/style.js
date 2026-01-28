@@ -83,20 +83,31 @@ export const ShareMethodItem = styled.div`
 export const CopyAlertContent = styled.div`
   position: absolute;
   margin-top: 8px;
-  right: 0;
+  bottom: -33px;
+  right: 17px;
   width: 177px;
   height: 25px;
   background-color: #454749;
   border-radius: 2px;
   padding: 6px;
-
   font-size: 12px;
   font-weight: 400;
   line-height: 14px;
   color: #fff;
   text-align: center;
-
   display: ${props => (props.show ? 'block' : 'none')};
+  ${device.down.lg`
+   right: 8px;
+  `}
+  ${props => {
+    if (props.scrollOver) {
+      return device.down.md(
+        `
+           top: -40px;
+        `
+      );
+    }
+  }}
 `;
 
 export const BackDrop = styled.div`

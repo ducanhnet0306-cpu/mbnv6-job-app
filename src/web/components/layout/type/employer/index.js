@@ -6,7 +6,7 @@ import {
   MainContent,
   SidebarWrapper
 } from './style';
-import dynamic from 'next/dynamic';
+
 import Header from './header';
 import { useAppContext } from '@/context';
 import Sidebar from './sidebar';
@@ -16,8 +16,8 @@ import { userServices, walletServices } from '@/services';
 import Image from 'next/image';
 import { SpinnerLoading } from '@/components/common';
 import { useCommon, UseCommonType } from '@/hooks/use-common';
+import Footer from '../../footer';
 
-const Footer = dynamic(() => import('../../footer'), { ssr: true });
 const LoadingScreen = () => {
   return (
     <LoadingWrapper>

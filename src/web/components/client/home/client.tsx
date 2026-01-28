@@ -295,8 +295,6 @@ export default function HomeClient(props: HomeClientProps) {
     return () => clearTimeout(timer);
   }, []);
 
-  console.log('specialJobs: ', specialJobs);
-
   const handlePosting = async (
     e: MouseEvent<HTMLAnchorElement>
   ): Promise<void> => {
