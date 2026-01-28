@@ -197,8 +197,7 @@ const ButtonsClassified = ({
 }) => {
   const {
     state: {
-      common: { isMobile },
-      user: { self, loyalty }
+      common: { isMobile }
     }
   } = useAppContext();
 
@@ -220,7 +219,7 @@ const ButtonsClassified = ({
 
           if (resp.success) {
             toast.success(`${item.label} thành công`);
-            fetchAfterAction();
+            fetchAfterAction(0);
           } else {
             toast.error(resp.error.message);
           }
@@ -277,7 +276,7 @@ const ButtonsClassified = ({
     const resp = await manageServices.showClassified(classified.id);
 
     if (resp.success) {
-      await fetchAfterAction(true);
+      await fetchAfterAction(8000);
       await updateDataTracking(classified.id);
       toast.success(`${item.label} thành công`);
     } else {

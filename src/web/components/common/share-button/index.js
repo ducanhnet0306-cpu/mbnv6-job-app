@@ -13,7 +13,8 @@ const ShareButton = ({
   turnOffOverflowWhenClose,
   detail,
   showShareMethod,
-  setShowShareMethod
+  setShowShareMethod,
+  scrollOver
 }) => {
   const {
     state: {
@@ -49,7 +50,7 @@ const ShareButton = ({
         />
       )}
 
-      <CopyAlertContent show={showCopyAlert}>
+      <CopyAlertContent show={showCopyAlert} scrollOver={scrollOver}>
         Đã sao chép liên kết
       </CopyAlertContent>
     </ShareButtonWrapper>

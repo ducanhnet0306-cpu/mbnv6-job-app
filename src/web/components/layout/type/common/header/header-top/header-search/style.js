@@ -50,7 +50,6 @@ export const SearchInput = styled.div`
     }
 
     ${device.down.md`
-      font-size: 14px;
       font-weight: 400;
       line-height: 21px;
     `}
