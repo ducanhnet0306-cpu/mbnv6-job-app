@@ -28,7 +28,7 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
-import { Constant, Resources } from '@/resources';
+import { Constant } from '@/resources';
 import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
@@ -39,8 +39,7 @@ import OrganizationInfo from './organization-info';
 import { getEncryptedPhone } from '@/utils/detail';
 import {
   PartnerBadgeWrapper,
-  PartnerDescriptionCard,
-  SplitLine
+  PartnerDescriptionCard
 } from '@/components/common';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { MoreOptions, Option } from '../post/style';
@@ -50,6 +49,7 @@ import {
   NoteServiceWrapper
 } from '@/components/post-detail/style';
 import { friendlyOrgUrl } from '@/utils/organization';
+import JobDescriptionClient from '@/components/post-detail/job-description-client';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -507,9 +507,13 @@ export const SidebarDetail = ({
           <Divider />
           <DetailBlock>
             <h3>Mô tả công việc</h3>
-            <JobDescription
-              dangerouslySetInnerHTML={{ __html: detail.body }}
-              ref={detectPhone}
+
+            <JobDescriptionClient
+              body={detail.body}
+              detail={detail}
+              self={self}
+              authorized={authorized}
+              setShowLogin={setShowLogin}
             />
           </DetailBlock>
           {detail.job_skills && (
