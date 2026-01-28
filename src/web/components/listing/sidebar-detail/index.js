@@ -151,58 +151,6 @@ export const SidebarDetail = ({
     return phone;
   };
 
-  const showPhoneHandle = child => {
-    if (!authorized) {
-      setShowLogin(true);
-      return;
-    }
-
-    child.querySelectorAll('span').forEach(async item => {
-      if (item.dataset.phone) {
-        item.innerText = item.dataset.phone;
-        copyToClipboard(item.textContent);
-        trackingContact(
-          detail.id,
-          detail.user_id,
-          Constant.tracking_contact_type.call
-        );
-      } else if (item.dataset.phoneEnc) {
-        const phone = await getEncryptedPhone(
-          detail.id,
-          item.dataset.phoneEnc,
-          self?.id
-        );
-        if (phone) {
-          item.innerText = phone;
-          copyToClipboard(item.textContent);
-        }
-        trackingContact(
-          detail.id,
-          detail.user_id,
-          Constant.tracking_contact_type.call
-        );
-      }
-      if (item.classList.value == 'tool-tips') {
-        item.classList.add('show');
-        setTimeout(() => {
-          item.classList.remove('show');
-        }, 6000);
-      }
-    });
-  };
-
-  const detectPhone = el => {
-    let f = false;
-    if (!el) return f;
-    el.querySelectorAll('div.phone-wrapper').forEach(child => {
-      child.onclick = () => {
-        handleWithServiceEnd(() => showPhoneHandle(child));
-      };
-      f = true;
-    });
-    return f;
-  };
-
   const gaPostDetail = (event, others) => {
     gaPostItemEvent(
       event,

@@ -199,6 +199,85 @@ export const DetailBlock = styled.div`
     line-height: 24px;
     color: #000;
   }
+  .phone-wrapper {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    height: 22px;
+    color: var(--rug-default);
+    span:first-child {
+      font-weight: 700;
+    }
+    .phone-hidden {
+      display: flex;
+      span:last-child {
+        font-weight: 400;
+      }
+    }
+
+    .show-phone {
+      height: 22px;
+      color: var(--rug-default);
+      border: 1px solid var(--rug-default);
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 22px;
+      padding: 0 8px;
+      margin-left: 4px;
+      &:hover {
+        background-color: var(--cement-lightest);
+      }
+    }
+  }
+
+  .tool-tips {
+    display: none;
+    position: absolute;
+    top: -40px;
+    left: 0;
+    padding: 5px 10px;
+    font-size: 14px;
+    color: var(--cement-darker);
+    background-color: var(--lightest);
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    cursor: unset;
+    &.show {
+      display: block;
+      animation: fadeout 5s ease-in-out 1 forwards;
+    }
+  }
+
+  .phone-contact {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    margin: 10px 0;
+    .phone-wrapper {
+      padding-left: 10px;
+      color: var(--rug-default);
+      height: unset;
+    }
+    span:first-child {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .phone-hidden {
+      align-items: center;
+      span:last-child {
+        font-weight: 400;
+      }
+    }
+    .show-phone {
+      height: 32px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      font-size: 14px;
+      border-radius: 8px;
+    }
+  }
 `;
 
 export const ParameterList = styled.div`
