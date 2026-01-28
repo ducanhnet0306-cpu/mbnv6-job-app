@@ -2,6 +2,7 @@ import type { PropsWithChildren } from 'react';
 import type { Viewport } from 'next';
 import Script from 'next/script';
 import { Resources } from '@/resources';
+import '@/styles/globals.css';
 import StyledComponentsRegistry from './registry';
 
 const API_ROOT = process.env.NEXT_PUBLIC_API_ROOT || '';
