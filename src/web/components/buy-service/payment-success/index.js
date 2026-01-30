@@ -61,7 +61,9 @@ const PaymentSuccess = ({ classified, categoryConfig }) => {
             eventPurchase.cart,
             eventPurchase.coupon
           );
-          localStorage.removeItem('event-purchase');
+          setTimeout(() => {
+            localStorage.removeItem('event-purchase');
+          }, 5000);
         }
       } catch (error) {
         if (!isMounted) return;
