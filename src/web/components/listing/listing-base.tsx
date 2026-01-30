@@ -1,8 +1,6 @@
 'use client';
-
 import queryString from 'query-string';
-import PropTypes from 'prop-types';
-import { useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useAppContext } from '@/context';
 import { Constant, Resources } from '@/resources';
 import {
@@ -28,7 +26,6 @@ import SlickStyle from '@/styles/slick';
 import {
   CharacterDecoration,
   ListingContent,
-  ListingMain,
   ListingSidebar,
   ListingTitleWrapper,
   ListingWrapper,
@@ -41,6 +38,15 @@ import { toast } from 'react-toastify';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAsPath } from '@/hooks/use-as-path';
 import { filterAction } from '@/context/actions/filter';
+import {
+  ClassifiedItem,
+  ClassifiedList,
+  Filters,
+  FilterValues,
+  ListingBaseProps,
+  SpecialList
+} from '@/types/listing.types';
+import { pushDataLayer } from '@/utils/data-layer';
 
 const LoginPopup = dynamic(() => import('../common/login-popup'), {
   ssr: false
@@ -49,29 +55,15 @@ const EmailPopup = dynamic(() => import('../common/email-popup'), {
   ssr: false
 });
 
-const trackingIds = [];
+const trackingIds: number[] = [];
 
-const propTypes = {
-  /** Filter values. */
-  filterValues: PropTypes.object,
-  /** Danh sách tin đăng có phân trang. */
-  classified: PropTypes.object,
-  /** Tin nổi bật có phân trang */
-  specials: PropTypes.object,
-  /** Filter config. */
-  filterConfig: PropTypes.object,
-  /** Category config. */
-  categoryConfig: PropTypes.object
-};
-
-export const getUrl = f => {
+export const getUrl = (f: FilterValues) => {
   return f.url + (f.query !== '' && !f.filters?.tag_id ? '?' + f.query : '');
 };
 
-export const getUrlWithQuery = (filtersData, sort) => {
+export const getUrlWithQuery = (filtersData: FilterValues, sort: number) => {
   let url = filtersData.url;
-
-  const filtersDataQuery = queryString.parse(filtersData?.query);
+  const filtersDataQuery = queryString.parse(filtersData?.query || '');
 
   // query value
   if (Object.keys(filtersDataQuery).length > 0) {
@@ -81,13 +73,13 @@ export const getUrlWithQuery = (filtersData, sort) => {
   }
 };
 
-const ListingBase = props => {
+const ListingBase: FC<ListingBaseProps> = props => {
   loadFavoriteClassifieds();
   const router = useRouter();
   const asPath = useAsPath();
   const searchParams = useSearchParams();
-  const page = searchParams.get('page');
-  const job_sort = searchParams.get('job_sort');
+  const page = searchParams?.get('page') ?? '1';
+  const jobSort = searchParams?.get('job_sort') || '0';
 
   const {
     state: {
@@ -110,24 +102,21 @@ const ListingBase = props => {
     isHideTopAds = false
   } = props;
 
-  /* Config */
   const [currentId, setCurrentId] = useState(props.id);
-
-  /* Classified */
-  const [classifiedList, setClassifiedList] = useState(
+  const [classifiedList, setClassifiedList] = useState<ClassifiedList>(
     props.classified || { total: 0, items: [] }
   );
-  const [specialList, setSpecialList] = useState(specials || {});
-
+  const [specialList, setSpecialList] = useState<SpecialList>(
+    specials || { total: 0, items: [] }
+  );
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
-  const [currentPage, setCurrentPage] = useState(parseInt(page || 1));
+  const [currentPage, setCurrentPage] = useState(+page || 1);
 
-  /* Record filter */
-  const [filters, setFilters] = useState(() =>
+  const [filters, setFilters] = useState<Filters>(() =>
     convertObjectToObjectByID(filterValues?.filters)
   );
-  const [currentFilterValues, setCurrentFilterValues] = useState(
+  const [currentFilterValues, setCurrentFilterValues] = useState<FilterValues>(
     filterValues ?? {
       url: '',
       query: '',
@@ -136,11 +125,11 @@ const ListingBase = props => {
       breadcrumbs: []
     }
   );
-  const [detail, setDetail] = useState(null);
+  const [detail, setDetail] = useState<ClassifiedItem | null>(null);
   const [isShowSuggestPosting, setIsShowSuggestPosting] = useState(false);
   const [isShowSuggestEmail, setIsShowSuggestEmail] = useState(false);
   const [sortValue, setSortValue] = useState(
-    +job_sort || Constant.sort_type_latest
+    parseInt(jobSort) || Constant.sort_type_latest
   );
   const [openLogin, setOpenLogin] = useState(false);
   const [step, setStep] = useState('');
@@ -151,7 +140,7 @@ const ListingBase = props => {
 
   useEffect(() => {
     gaPageView('Listing', null, self);
-  }, []);
+  }, [self]);
 
   // Xử lý hiển thị bottom bar đăng tin miễn phí chỉ xuất hiện 1 lần và khi chưa filter
   useEffect(() => {
@@ -165,7 +154,7 @@ const ListingBase = props => {
     const timer = setTimeout(() => {
       if (!isShowOnce && Object.keys(filters || {}).length <= 2) {
         setIsShowSuggestPosting(true);
-        sessionStorage.setItem('is_show_posting_once', true);
+        sessionStorage.setItem('is_show_posting_once', 'true');
       }
     }, 3000);
 
@@ -194,10 +183,9 @@ const ListingBase = props => {
   useEffect(() => {
     if (props.id && props.id !== currentId) {
       const filters = convertObjectToObjectByID(filterValues?.filters);
-
       setCurrentId(props.id);
-      setClassifiedList(classified);
-      setSpecialList(specials);
+      classified && setClassifiedList(classified);
+      specials && setSpecialList(specials);
       setSeoData(seo);
       setQuickLinks(quicklink);
       trackingSearch(filters);
@@ -209,11 +197,11 @@ const ListingBase = props => {
   }, [props.id]);
 
   useEffect(() => {
-    setClassifiedList(props.classified);
-    setSpecialList(props.specials);
+    props.classified && setClassifiedList(props.classified);
+    props.specials && setSpecialList(props.specials);
     updateFilterValue(filterValues);
-    const pageUpdate = Math.max(1, parseInt(page || 1));
-    if (pageUpdate != currentPage) {
+    const pageUpdate = Math.max(1, +page);
+    if (pageUpdate !== currentPage) {
       setDetail(null);
       setCurrentPage(pageUpdate);
     }
@@ -224,7 +212,7 @@ const ListingBase = props => {
       return;
     }
     if (classifiedList?.items?.length === 0) {
-      dataLayer.push({
+      pushDataLayer({
         event: 'search_no_result',
         search_term: filters.q,
         user_id: self?.id ?? null
@@ -236,25 +224,26 @@ const ListingBase = props => {
   // Chỉ hiện 1 lần trong phiên đăng nhập của user
   useEffect(() => {
     return () => {
-      sessionStorage.setItem(Constant.storageKey.hidden_auto_apply, true);
+      sessionStorage.setItem(Constant.storageKey.hidden_auto_apply, 'true');
     };
   }, []);
 
-  const updateFilterValue = data => {
+  const updateFilterValue = (data: FilterValues) => {
     const value = data || {};
     dispatch({ type: filterAction.SET_FILTER_VALUES, payload: { ...value } });
   };
 
   const tagId = currentFilterValues?.filters?.tag_id || 0;
   const hasClassified = classifiedList?.total > 0;
-
-  const hasShowTags = hasClassified && currentFilterValues.tags?.length > 0;
+  const hasShowTags =
+    hasClassified && (currentFilterValues?.tags?.length ?? 0) > 0;
 
   const isShowLinks =
     hasClassified &&
     !hasShowTags &&
     tagId == 0 &&
-    currentFilterValues.links?.length > 0;
+    currentFilterValues?.links &&
+    currentFilterValues?.links?.length > 0;
 
   if (props.notfound) {
     return (
@@ -264,23 +253,21 @@ const ListingBase = props => {
     );
   }
 
-  const onPageChange = async page => {
-    if (page > 0 && page !== currentPage) {
+  const onPageChange = async (newPage: number) => {
+    if (newPage > 0 && newPage !== currentPage) {
       let newUrl = getUrl(currentFilterValues);
       const asPathObject = queryString.parse(asPath?.split('?')[1]);
-
       if (Object.keys(asPathObject).length > 0 && currentFilterValues?.query) {
-        newUrl = newUrl + `&page=${page}` + `&job_sort=${sortValue}`;
+        newUrl = newUrl + `&page=${newPage}` + `&job_sort=${sortValue}`;
       } else {
-        newUrl = newUrl + `?page=${page}` + `&job_sort=${sortValue}`;
+        newUrl = newUrl + `?page=${newPage}` + `&job_sort=${sortValue}`;
       }
-
       router.push(newUrl, { scroll: false });
       scrollToTopSmoothly(500);
     }
   };
 
-  const onFilterChanged = async filter => {
+  const onFilterChanged = async (filter: Filters) => {
     setDetail(null);
     setFilters(filter);
     setIsActiveToggleEmail(false);
@@ -306,7 +293,7 @@ const ListingBase = props => {
     }
   };
 
-  const trackingSearch = filters => {
+  const trackingSearch = (filters: Filters) => {
     if (filters.q || filters.city_id || filters.district_id) {
       let location = [];
       if (filters.district_id) {
@@ -316,7 +303,7 @@ const ListingBase = props => {
         location.push(citiesConfig[filters.city_id]?.name || '');
       }
 
-      dataLayer.push({
+      pushDataLayer({
         event: 'view_search_result',
         search_term: filters.q,
         location: location.join(', '),
@@ -325,7 +312,7 @@ const ListingBase = props => {
     }
   };
 
-  const onTrackingGA = (item, post_listing) => {
+  const onTrackingGA = (item: any, post_listing: any) => {
     gaPostItemEvent(
       'select_job',
       categoryConfig,
@@ -336,16 +323,16 @@ const ListingBase = props => {
     );
   };
 
-  const handleClose = type => {
+  const handleClose = (type: string) => {
     switch (type) {
       case 'posting':
         setIsShowSuggestPosting(false);
-        sessionStorage.setItem('is_show_posting_once', true);
+        sessionStorage.setItem('is_show_posting_once', 'true');
         break;
 
       case 'email':
         setIsShowSuggestEmail(false);
-        sessionStorage.setItem('is_show_email_once', true);
+        sessionStorage.setItem('is_show_email_once', 'true');
         break;
 
       default:
@@ -353,7 +340,7 @@ const ListingBase = props => {
     }
   };
 
-  const handlePosting = async e => {
+  const handlePosting = async (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
 
     if (!authorized) {
@@ -376,7 +363,7 @@ const ListingBase = props => {
   const handleCollectEmail = () => {
     setToggleEmail(true);
 
-    dataLayer.push({
+    pushDataLayer({
       event: 'email_collect',
       user_id: self?.id ?? 0,
       page_category_lv1: 'Danh sách tin',
@@ -393,7 +380,7 @@ const ListingBase = props => {
   };
 
   const DRIVER_ROUTES = ['/tag/viec-lam-tet'];
-  const getBackgroundConfig = path => {
+  const getBackgroundConfig = (path: string) => {
     if (DRIVER_ROUTES.some(route => path?.includes(route))) {
       return {
         hasBackground: true,
@@ -404,7 +391,6 @@ const ListingBase = props => {
     return { hasBackground: false, bgDesktop: null, bgMobile: null };
   };
   const bgConfig = getBackgroundConfig(asPath);
-
   const isEmpty = classifiedList?.items?.length === 0;
 
   return (
@@ -422,20 +408,21 @@ const ListingBase = props => {
         />
 
         <Container>
-          <Breadcrumb
-            data={currentFilterValues.breadcrumbs}
-            layoutStyle={Constant.layout.style.common}
-          />
+          <Breadcrumb data={currentFilterValues.breadcrumbs} />
 
           <ListingTitleWrapper>
             <h1>{seoData?.title || ''}</h1>
           </ListingTitleWrapper>
 
           <ListingContent>
-            <ListingMain showDetail={!!detail}>
+            <div
+              className={`w-full flex flex-col gap-2  ${
+                !!detail ? 'max-w-full' : 'max-w-[846px]'
+              }`}
+            >
               {hasShowTags && (
                 <ListingTag
-                  items={currentFilterValues.tags}
+                  items={currentFilterValues?.tags || []}
                   hasBackground={bgConfig.hasBackground}
                 />
               )}
@@ -452,7 +439,6 @@ const ListingBase = props => {
                   <Jobseeker
                     jobseeker={jobseeker}
                     authorized={authorized}
-                    self={self}
                     citiesConfig={citiesConfig}
                     jobConfig={jobConfig}
                     sourceCode="vln-listing"
@@ -489,14 +475,13 @@ const ListingBase = props => {
                 hasBackground={bgConfig.hasBackground}
                 isHideTopAds={isHideTopAds}
               />
-            </ListingMain>
+            </div>
 
             {!detail && (
               <ListingSidebar>
                 <Jobseeker
                   jobseeker={jobseeker}
                   authorized={authorized}
-                  self={self}
                   citiesConfig={citiesConfig}
                   jobConfig={jobConfig}
                   sourceCode="vln-listing"
@@ -522,7 +507,7 @@ const ListingBase = props => {
 
           <SplitLine heightMobile={12} heightDesktop={22} />
 
-          {+page < 2 ? <SEO data={seoData} /> : null}
+          {+(page || 0) < 2 ? <SEO data={seoData} /> : null}
 
           <SplitLine heightMobile={14} heightDesktop={30} />
         </Container>
@@ -542,7 +527,7 @@ const ListingBase = props => {
           />
         )}
 
-        {isShowSuggestEmail && classifiedList?.items.length === 0 && (
+        {isShowSuggestEmail && classifiedList?.items?.length === 0 && (
           <SuggestBottomBar
             content={() => (
               <SuggestTitle>
@@ -568,11 +553,13 @@ const ListingBase = props => {
             returnUrl={returnUrl}
             currentStep={step}
             isTracking={isTracking}
-            tracking={trackingContact(
-              detail?.id,
-              detail?.user_id,
-              Constant.tracking_contact_type.chat
-            )}
+            tracking={() =>
+              trackingContact(
+                detail?.id,
+                detail?.user_id,
+                Constant.tracking_contact_type.chat
+              )
+            }
             isSubModal={toggleEmail}
           />
         )}
@@ -588,20 +575,13 @@ const ListingBase = props => {
             setStep={setStep}
             setReturnUrl={setReturnUrl}
             setIsTracking={setIsTracking}
+            titleBody={null}
             filters={filterValues?.filters}
           />
         )}
       </ListingWrapper>
     </>
   );
-};
-
-ListingBase.propTypes = propTypes;
-
-ListingBase.defaultProps = {
-  classified: { total: 0, items: [] },
-  specials: { total: 0, items: [] },
-  jobConfig: {}
 };
 
 export default ListingBase;

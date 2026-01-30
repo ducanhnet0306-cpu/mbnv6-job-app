@@ -20,8 +20,8 @@ const EmailPopup = ({
   setStep,
   setReturnUrl,
   setIsTracking,
-  titleBody,
-  filters = null
+  titleBody = null,
+  filters = {}
 }) => {
   const {
     state: {
