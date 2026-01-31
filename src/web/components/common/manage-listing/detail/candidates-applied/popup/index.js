@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { jobServices } from '@/services';
 import { useEffect, useState } from 'react';
@@ -89,7 +89,7 @@ const PopupCandidateApplied = ({
 
   const renderFooter = () => (
     <ButtonWrapper>
-      <Button variant={ButtonVariant.outline} onClick={onChat}>
+      <Button variant={'outline'} onClick={onChat}>
         <img
           alt=""
           src="/icons/message-solid-blue.svg"

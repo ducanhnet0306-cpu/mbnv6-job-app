@@ -16,7 +16,6 @@ import {
 } from './style';
 import {
   Button,
-  ButtonVariant,
   Input,
   InputError,
   InputWithIcon
@@ -108,12 +107,12 @@ export const ResetPasswordModal = ({ onClose, data, dispatch }) => {
                   )}
                 </div>
 
-                <Button type="submit" variant={ButtonVariant.solidBlue}>
+                <Button type="submit" variant={'solidBlue'}>
                   Tạo mật khẩu
                 </Button>
 
                 <div>
-                  <Button variant={ButtonVariant.ghost} onClick={onClose}>
+                  <Button variant={'ghost'} onClick={onClose}>
                     Bỏ qua
                   </Button>
                 </div>

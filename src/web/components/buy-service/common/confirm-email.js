@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import OTPInput from '@/components/common/otp-input';
 import { OTPCountdown } from '@/components/common/otp-input/style';
 import Popup, { PopupType } from '@/components/common/popup';
@@ -261,7 +261,7 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
           <WrapperButton>
             <Button
               className="left"
-              variant={ButtonVariant.outlineGreen}
+              variant={'outlineGreen'}
               onClick={() => onClose()}
             >
               Thoát
@@ -270,7 +270,7 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
               form={FormId}
               className="right"
               type="submit"
-              variant={ButtonVariant.solidBlue}
+              variant={'solidBlue'}
               disabled={isDisable}
             >
               Tiếp tục

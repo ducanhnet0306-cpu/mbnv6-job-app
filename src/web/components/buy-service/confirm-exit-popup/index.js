@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
@@ -41,10 +41,10 @@ const ConfirmExitPopup = ({ onClose, onConfirmExit }) => {
         Giỏ hàng sẽ không được lưu lại nếu bạn thoát trang.
       </WarningText>
       <ButtonWrapper>
-        <Button onClick={onClose} variant={ButtonVariant.outlineDarker}>
+        <Button onClick={onClose} variant={'outlineDarker'}>
           Ở lại
         </Button>
-        <Button onClick={onConfirmExit} variant={ButtonVariant.solidDarker}>
+        <Button onClick={onConfirmExit} variant={'solidDarker'}>
           Thoát
         </Button>
       </ButtonWrapper>

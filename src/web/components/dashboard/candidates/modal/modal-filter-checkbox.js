@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { ModalFooter } from '@/components/common/jobseeker/view-profile/style';
 import { IconActive } from '@/components/job-apply/sub-modal/option-recruit';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
@@ -219,11 +219,7 @@ const ModalFilterCheckboxType = props => {
             )}
 
             <ModalFooter>
-              <Button
-                onClick={onApply}
-                type="button"
-                variant={ButtonVariant.solidBlue}
-              >
+              <Button onClick={onApply} type="button" variant={'solidBlue'}>
                 Áp dụng
               </Button>
             </ModalFooter>

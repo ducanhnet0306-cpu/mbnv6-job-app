@@ -432,3 +432,43 @@
     }
   }
 }
+
+@layer components {
+  .buy-service-slider .slick-list {
+    @apply overflow-hidden md:rounded-2xl lg:rounded-none;
+  }
+
+  .buy-service-slider .slick-track {
+    @apply flex h-full;
+  }
+
+  .buy-service-slider .slick-arrow {
+    @apply hidden;
+  }
+
+  .buy-service-slider:hover .slick-arrow {
+    @apply block;
+  }
+
+  .buy-service-slider .slick-slider .slick-dots {
+    @apply absolute bottom-[14px] left-1/2 -translate-x-1/2 flex gap-2;
+  }
+
+  .buy-service-slider .slick-dots li button:before {
+    display: none;
+  }
+
+  .buy-service-slider .slick-dots li {
+    @apply m-0;
+  }
+
+  /* dot mặc định */
+  .buy-service-slider .dot {
+    @apply h-2 w-2 rounded-full bg-gray-300 transition-all duration-300;
+  }
+
+  /* dot active → thanh dài */
+  .buy-service-slider .slick-dots li.slick-active .dot {
+    @apply w-6 rounded-full bg-blue-600;
+  }
+}

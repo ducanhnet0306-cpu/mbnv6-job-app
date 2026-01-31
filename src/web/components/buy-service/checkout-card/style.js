@@ -15,8 +15,8 @@ export const PurchasePaymentContentWrapper = styled.div`
   padding: 12px 12px 16px 12px;
 
   ${device.up.lg`
-    max-width: 798px;
-      padding: 12px 0;
+    max-width: 1080px;
+    padding: 12px 0;
   `};
 `;
 

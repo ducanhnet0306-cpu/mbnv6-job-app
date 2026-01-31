@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Popup, { PopupType } from '../../popup';
 import { useAppContext } from '@/context';
 import styled from 'styled-components';
-import { Button, ButtonVariant } from '../../form';
+import { Button } from '../../form';
 import { useForm } from 'react-hook-form';
 import { validationsEmail } from '@/utils/validation';
 import { toast } from 'react-toastify';
@@ -268,7 +268,7 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {}, sourceCode = '' }) => {
               {jobseeker && !jobseeker?.email ? (
                 <Button
                   type="submit"
-                  variant={ButtonVariant.solidBlue}
+                  variant={'solidBlue'}
                   style={{ width: '100%' }}
                   form="email"
                   disabled={loading}
@@ -277,7 +277,7 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {}, sourceCode = '' }) => {
                 </Button>
               ) : (
                 <Button
-                  variant={ButtonVariant.solidBlue}
+                  variant={'solidBlue'}
                   style={{ width: '100%' }}
                   onClick={onAutoApplyWithEmail}
                   disabled={loading}

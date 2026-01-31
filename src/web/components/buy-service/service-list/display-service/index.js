@@ -1,186 +1,195 @@
-import { memo, useEffect, useImperativeHandle, useState } from 'react';
-import {
-  CheckboxWrapper,
-  DisplayInfo,
-  InfoDisplay,
-  OptionsWrapper,
-  PurchaseDisplayWrapper,
-  ShowDisplay
-} from './style';
-import Image from 'next/image';
-import DisplayItems from '../../common/display-items';
-import { Constant } from '@/resources';
-import { getDisplayServiceType } from '@/utils/common';
+import { SERVICE_ID } from '@/resources';
+import { memo } from 'react';
+
+const ServiceItems = ({
+  items,
+  getBadgeById,
+  onClickService,
+  getActiveService,
+  onShowDetail
+}) => {
+  const SHOW_PRIMiUMS = items.length > 0;
+  return (
+    <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
+      {SHOW_PRIMiUMS &&
+        items.map(item => {
+          return (
+            <div
+              key={item.service_id}
+              className={`flex flex-col border border-[#DADCDF] border-solid rounded-lg gap-1 p-4 cursor-pointer select-none ${
+                getActiveService(item) && `border-[#078959] bg-[#F7FFF7]`
+              }`}
+              onClick={() => onShowDetail(item)}
+            >
+              <div className="flex justify-between items-center">
+                <div className="flex gap-2 items-center">
+                  <span className="text-black text-[15px] lg:text-lg font-semibold">
+                    {item.name}
+                  </span>
+
+                  {getBadgeById(item.service_id) && (
+                    <div
+                      className={`flex justify-center items-center border border-solid rounded-[4px] px-[6px] py-[2px] ${
+                        item.service_id === SERVICE_ID.TOP_ADS
+                          ? 'border-[#FFC400] bg-[#FFF5C7]'
+                          : 'border-[#2DC26D] bg-[#D7FAE0]'
+                      }`}
+                    >
+                      <p className="text-xs leading-[18px]">
+                        {getBadgeById(item.service_id)}
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <img
+                  src={`${
+                    getActiveService(item)
+                      ? '/icons/form/radio-green-check.svg'
+                      : '/icons/form/radio-uncheck.svg'
+                  }`}
+                  alt=""
+                  className="cursor-pointer"
+                  onClick={e => onClickService(item, e)}
+                />
+              </div>
+              <p
+                className="text-[12px] lg:text-[14px] lg:leading-[18px] text-[#425466]"
+                dangerouslySetInnerHTML={{ __html: item.description }}
+              ></p>
+              <div className="flex gap-1 items-center">
+                <p className="text-[#084AB9] text-[15px] lg:text-lg leading-[22.5px] font-semibold lg:leading-[30px]">
+                  {item.amount}
+                </p>
+                <p className="text-[13px] lg:text-[15px] leading-[19.5px] lg:leading-[22.5px] text-[#767676] line-through">
+                  {item.display_amount}
+                </p>
+                {item.discount > 0 && (
+                  <div className="flex items-center justify-center gap-[10px] px-1 rounded bg-[#D93843]">
+                    <p className="text-white text-[10px] font-semibold leading-[15px]">
+                      -{item.discount}%
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })}
+    </div>
+  );
+};
 
 const DisplayService = ({
-  classified,
   onAddToCart,
-  onRemoveFromCart,
-  config,
   serviceSettings,
   cart,
-  serviceRefDisplay
+  onShowDetail,
+  setExpanded
 }) => {
-  const [isCheckDisplay, setIsCheckDisplay] = useState(false);
-  const [valueDisplay, setValueDisplay] = useState(null);
-
-  // Thêm cờ is_disabled vào list prices
-  const mapOptions = config?.prices?.map(price => {
-    const disabled =
-      price.is_free && price.used >= price.max_limit ? true : false;
-
-    return {
-      ...price,
-      is_disabled: disabled
-    };
-  });
-
-  useImperativeHandle(
-    serviceRefDisplay,
-    () => {
-      return {
-        updateOption() {
-          onChangeOptionsDisplay(config?.prices[1]);
-        }
-      };
-    },
-    [cart]
-  );
-
-  //--------------------------Effects--------------------------
-  useEffect(() => {
-    // Set default value.
-    if (serviceSettings && !valueDisplay) {
-      setValueDisplay(config?.prices[1]);
-    }
-  }, [serviceSettings]);
-
-  useEffect(() => {
-    if (classified?.is_expired) {
-      setValueDisplay(config?.prices[1]);
-      onAddToCart({
-        ...config?.prices[1],
-        service_id: config?.service_id,
-        service_type: getDisplayServiceType(config.prices[1])
+  const scrollToCompare = () => {
+    const compareElement = document.getElementById('compare');
+    if (!compareElement) return;
+    setExpanded(true);
+    setTimeout(() => {
+      compareElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+        inline: 'nearest'
       });
-    } else {
-      setValueDisplay(null);
-      onRemoveFromCart({ service_id: config?.service_id });
-    }
-  }, [classified?.is_expired]);
-
-  // Nếu có item "Hiển thị" trong cart thì sẽ check dịch vụ tương ứng
-  useEffect(() => {
-    const newItem = cart?.items.find(
-      item => item.service_id === Constant.serviceIds.display
-    );
-    if (newItem) {
-      setIsCheckDisplay(true);
-      setValueDisplay(newItem);
-    } else {
-      setIsCheckDisplay(false);
-      setValueDisplay(null);
-    }
-  }, [cart]);
-
-  //--------------------------Functions--------------------------
-  const onChangeOptionsDisplay = item => {
-    setValueDisplay(item);
-
-    if (!classified?.is_expired) {
-      setIsCheckDisplay(true);
-    }
-
-    onAddToCart({
-      ...item,
-      service_id: config?.service_id,
-      service_type: getDisplayServiceType(item)
-    });
+    }, 200);
   };
 
-  const onChangeCheck = () => {
-    if (!classified?.is_expired) {
-      if (isCheckDisplay) {
-        setIsCheckDisplay(false);
-        setValueDisplay(null);
-        onRemoveFromCart({ service_id: config?.service_id });
-      } else {
-        setIsCheckDisplay(true);
-        setValueDisplay(config?.prices[1]);
+  const getBadgeById = id => {
+    if (id === SERVICE_ID.TOP_ADS) return 'Xem nhiều nhất';
+    if (id === SERVICE_ID.PRO) return 'Mua nhiều nhất';
 
-        onAddToCart({
-          ...config?.prices[1],
-          service_id: config?.service_id,
-          service_type: getDisplayServiceType(config?.prices[1])
-        });
-      }
+    return '';
+  };
+
+  const onClickService = (service, e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    onAddToCart(service);
+  };
+
+  const getActiveService = item => {
+    let ids = [];
+    cart?.items?.forEach(i => ids.push(i.service_id));
+
+    if (ids.includes(item?.service_id)) {
+      return true;
+    } else {
+      return false;
     }
   };
 
   return (
-    <PurchaseDisplayWrapper>
-      <ShowDisplay>
-        <CheckboxWrapper onClick={onChangeCheck}>
-          {classified?.is_expired ? (
-            <Image
-              src="/icons/checkbox-icon-active-disable.svg"
-              width={20}
-              height={20}
-              alt=""
-            />
-          ) : isCheckDisplay ? (
-            <Image
-              src="/icons/checkbox-icon-active.svg"
-              width={20}
-              height={20}
-              alt=""
-            />
-          ) : (
-            <Image
-              src="/icons/checkbox-icon.svg"
-              width={20}
-              height={20}
-              alt=""
-            />
-          )}
-          <p>Chọn mua dịch vụ hiển thị</p>
-        </CheckboxWrapper>
-        <DisplayInfo>
-          <p>Số ngày hiển thị:</p>
-          <OptionsWrapper>
-            <DisplayItems
-              onChange={onChangeOptionsDisplay}
-              options={mapOptions}
-              value={valueDisplay}
-            />
-          </OptionsWrapper>
-          <InfoDisplay>
-            <p>
-              Số ngày hiển thị còn lại:{' '}
-              <b>
-                {classified?.datas?.length > 0
-                  ? classified?.datas?.find(
-                      i => i.service_id === Constant.serviceIds.display
-                    )?.quantity
-                  : 0}{' '}
-                ngày
-              </b>
-            </p>
-          </InfoDisplay>
+    <div className="flex flex-col gap-4 p-4 lg:p-6 lg:rounded-2xl bg-white mb-4">
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center gap-2">
+          <img src="/icons/buy-service/service-display.svg" alt="" />
+          <span className="text-black text-[18px] lg:text-2xl font-semibold leading-9">
+            Dịch vụ tuyển dụng
+          </span>
+        </div>
+        <p className="text-[15px] lg:text-base leading-6 text-[#425466] font-sans">
+          Nâng tầm tin tuyển dụng của bạn với các gói hiển thị nổi bật, giúp
+          tăng lượt xem và tỷ lệ ứng tuyển.
+        </p>
+        <div
+          className="flex gap-1 items-center cursor-pointer justify-end lg:hidden"
+          onClick={scrollToCompare}
+        >
+          <p className="text-[14px] leading-[21px] text-[#084AB9]">
+            So sánh các gói Combo
+          </p>
+          <img src="/icons/24/arrow-down-more.svg" alt="" />
+        </div>
+      </div>
 
-          {classified?.is_expired && (
-            <span className="show-required">
-              <p>
-                <i>
-                  *Bạn cần mua thêm ngày hiển thị để có thể mua thêm các dịch vụ
-                  add-on khác
-                </i>
-              </p>
-            </span>
-          )}
-        </DisplayInfo>
-      </ShowDisplay>
-    </PurchaseDisplayWrapper>
+      <div className="w-full h-[1px] bg-[#DADCDF]"></div>
+
+      <div className="flex flex-col gap-4 mb-4">
+        <div className="flex justify-between gap-2 items-center">
+          <p className="text-black text-xl font-semibold leading-[30px]">
+            Tuyển hiệu suất cao
+          </p>
+          <div
+            className="lg:flex hidden gap-1 items-center cursor-pointer"
+            onClick={scrollToCompare}
+          >
+            <p className="text-[14px] leading-[21px] text-[#084AB9]">
+              So sánh các gói Combo
+            </p>
+            <img src="/icons/24/arrow-down-more.svg" alt="" />
+          </div>
+        </div>
+
+        <ServiceItems
+          items={serviceSettings?.premiums || []}
+          getBadgeById={getBadgeById}
+          onClickService={onClickService}
+          getActiveService={getActiveService}
+          onShowDetail={onShowDetail}
+        />
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-between gap-2 items-center">
+          <p className="text-black text-xl font-semibold leading-[30px]">
+            Tuyển tiết kiệm
+          </p>
+        </div>
+
+        <ServiceItems
+          items={serviceSettings?.standards || []}
+          getBadgeById={getBadgeById}
+          onClickService={onClickService}
+          getActiveService={getActiveService}
+          onShowDetail={onShowDetail}
+        />
+      </div>
+    </div>
   );
 };
 

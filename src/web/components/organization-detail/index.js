@@ -27,7 +27,7 @@ import { gaPostItemEvent } from '@/utils/ga';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/router';
 import { classifiedServices } from '@/services';
-import { Button, ButtonVariant } from '../common/form';
+import { Button } from '../common/form';
 import { PartnerDescriptionCard, Breadcrumb } from '../common';
 import { BreadcrumbBusiness, CoverList } from './data';
 
@@ -223,10 +223,7 @@ const OrganizationDetail = ({
                       ))}
                       {isLoadMore() && (
                         <WrapperButton>
-                          <Button
-                            variant={ButtonVariant.solidAqua}
-                            onClick={loadMore}
-                          >
+                          <Button variant={'solidAqua'} onClick={loadMore}>
                             Xem thêm
                             <img
                               src="/icons/24/arrow-down-more.svg"

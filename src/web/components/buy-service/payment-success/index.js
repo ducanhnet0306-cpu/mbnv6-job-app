@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import {
   PaymentSuccessContainer,
   PaymentSuccessContent,
@@ -105,7 +105,7 @@ const PaymentSuccess = ({ classified, categoryConfig }) => {
         </PaymentSuccessWrapper>
 
         <Button
-          variant={ButtonVariant.solidDarker}
+          variant={'solidDarker'}
           style={{ width: isMobile ? '270px' : '320px' }}
           onClick={() => router.push(Resources.pages.manageListing)}
         >

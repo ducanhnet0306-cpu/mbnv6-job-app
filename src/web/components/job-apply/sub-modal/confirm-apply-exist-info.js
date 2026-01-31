@@ -5,7 +5,7 @@ import {
   getCandidatesLocation,
   numberWithDots
 } from '@/utils/common';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { ProfileStatus } from '@/components/jobseeker-box/style';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
@@ -282,7 +282,7 @@ export const ConfirmApplyExistInfoModal = ({
           <ModalFooter>
             {isJobTypeDelete ? (
               <Button
-                variant={ButtonVariant.solidGreen}
+                variant={'solidGreen'}
                 onClick={() =>
                   router.push(Resources.pages.jobseeker + '#open_edit=1')
                 }
@@ -292,17 +292,11 @@ export const ConfirmApplyExistInfoModal = ({
             ) : (
               <>
                 {' '}
-                <Button
-                  variant={ButtonVariant.solidGreen}
-                  onClick={onApplyExistInfo}
-                >
+                <Button variant={'solidGreen'} onClick={onApplyExistInfo}>
                   {/* <img src="/icons/apply.svg" alt="apply" /> */}
                   Ứng tuyển bằng hồ sơ
                 </Button>
-                <Button
-                  variant={ButtonVariant.outline}
-                  onClick={onOpenCreateNewInfo}
-                >
+                <Button variant={'outline'} onClick={onOpenCreateNewInfo}>
                   <span>Tạo hồ sơ mới</span>
                   {/* {missingFieldCount && <EditBadge>{missingFieldCount}</EditBadge>} */}
                 </Button>

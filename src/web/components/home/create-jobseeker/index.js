@@ -1,5 +1,5 @@
 import { Container } from '@/components/common';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { Resources } from '@/resources';
 import { useRouter } from 'next/navigation';
 import {
@@ -48,10 +48,7 @@ const CreateJobseekerHome = ({ setOpenLogin, setStep, setReturnUrl }) => {
               việc làm nhanh chóng tại vieclam.net
             </span>
 
-            <Button
-              variant={ButtonVariant.solidBlue}
-              onClick={onClickCreateJobseeker}
-            >
+            <Button variant={'solidBlue'} onClick={onClickCreateJobseeker}>
               <span>Tạo hồ sơ ngay</span>
             </Button>
           </CreateJobseekerHomeContentTitle>

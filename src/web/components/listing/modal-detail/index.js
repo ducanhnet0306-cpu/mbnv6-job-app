@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import {
   Buttons,
   DetailBlock,
@@ -330,7 +330,7 @@ export const ModalDetail = ({
           {!isJobDelete && (
             <WrapperTooltipApply style={{ width: '100%' }}>
               <Button
-                variant={ButtonVariant.solidGreen}
+                variant={'solidGreen'}
                 onClick={() => {
                   pushApplyGA();
                   handleWithServiceEnd(onApply);
@@ -353,7 +353,7 @@ export const ModalDetail = ({
 
           <WrapperTooltipApply style={{ width: '100%' }}>
             <Button
-              variant={ButtonVariant.outlineGreen}
+              variant={'outlineGreen'}
               onClick={() => {
                 handleWithServiceEnd(onClickPhone);
               }}
@@ -377,7 +377,7 @@ export const ModalDetail = ({
 
           <div style={{ position: 'relative' }} ref={expandRef}>
             <Button
-              variant={ButtonVariant.default}
+              variant={'default'}
               style={{ border: 'none', width: 40, height: 40 }}
               onClick={() => setExpand(!expand)}
             >

@@ -1,4 +1,4 @@
-import { Button, ButtonVariant, InputError } from '@/components/common/form';
+import { Button, InputError } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { useEffect, useState } from 'react';
@@ -170,11 +170,7 @@ export const CandidateService = ({
   const onInputChange = e => onQuantityChange(+numberOnly(e.target.value));
 
   const footer = (
-    <Button
-      type="submit"
-      variant={ButtonVariant.solidDarker}
-      onClick={onPreCheckAddToCart}
-    >
+    <Button type="submit" variant={'solidDarker'} onClick={onPreCheckAddToCart}>
       {hasUpdate ? 'Cập nhật giỏ hàng' : 'Thêm vào giỏ hàng'}
     </Button>
   );

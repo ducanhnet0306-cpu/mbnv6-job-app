@@ -9,7 +9,7 @@ import {
 } from './style';
 import { JobseekerBox } from '@/components/jobseeker-box';
 import { useAppContext } from '@/context';
-import { Button, ButtonVariant } from '../form';
+import { Button } from '../form';
 
 import GroupMenu from '../group-menu';
 import Link from 'next/link';
@@ -72,14 +72,11 @@ export const JobseekerCard = ({
     <JobseekerWrapper className={authorized ? 'auth' : ''}>
       {!authorized && (
         <>
-          <Button variant={ButtonVariant.solidBlue} onClick={onLogin}>
+          <Button variant={'solidBlue'} onClick={onLogin}>
             <span>Đăng nhập</span>
           </Button>
 
-          <Button
-            variant={ButtonVariant.outlineGray}
-            onClick={onCreateJobseeker}
-          >
+          <Button variant={'outlineGray'} onClick={onCreateJobseeker}>
             <span>Tạo hồ sơ</span>
           </Button>
         </>
@@ -129,7 +126,7 @@ export const JobseekerCard = ({
         </>
       )}
 
-      {/* <Button variant={ButtonVariant.solidGreen} onClick={onClickSwitch}>
+      {/* <Button variant={'solidGreen'} onClick={onClickSwitch}>
         <span>Đăng tin / Tìm ứng viên</span>
         <img alt="switch" src="/icons/menus/switch.svg" />
       </Button> */}

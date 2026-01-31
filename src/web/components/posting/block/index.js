@@ -14,7 +14,7 @@ import {
 import { useForm } from 'react-hook-form';
 import { BlockFooter, BlockWrapper, WrapperItem } from './styled';
 import BlockItem from './block-item';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { gaPostItemEvent } from '@/utils/ga';
 import { toast } from 'react-toastify';
 import dynamic from 'next/dynamic';
@@ -246,17 +246,13 @@ const BlockPosting = props => {
             </div>
             <BlockFooter>
               <Button
-                variant={ButtonVariant.outline}
+                variant={'outline'}
                 type="submit"
                 onClick={() => setSubmitType('preview')}
               >
                 Xem trước
               </Button>
-              <Button
-                variant={ButtonVariant.solidBlue}
-                type="submit"
-                onClick={checkConfig}
-              >
+              <Button variant={'solidBlue'} type="submit" onClick={checkConfig}>
                 <span>{isEdit ? 'Lưu chỉnh sửa' : 'Tiếp tục'}</span>
                 <img
                   alt=""

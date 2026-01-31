@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import {
   Banner,
@@ -92,7 +92,7 @@ const AddonService = ({
   const footer = (
     <Button
       type="submit"
-      variant={ButtonVariant.solidDarker}
+      variant={'solidDarker'}
       onClick={onPreSave}
       disabled={!selectedPrice}
     >

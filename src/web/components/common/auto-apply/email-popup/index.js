@@ -3,7 +3,7 @@ import Popup, { PopupType } from '../../popup';
 import { useAppContext } from '@/context';
 import styled from 'styled-components';
 import { validationsEmail } from '@/utils/validation';
-import { Button, ButtonVariant } from '../../form';
+import { Button } from '../../form';
 import { useForm } from 'react-hook-form';
 import { jobseekerServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
@@ -167,7 +167,7 @@ const EmailPopup = ({ onClose, sourceCode = '' }) => {
       footer={
         <Button
           type="submit"
-          variant={ButtonVariant.solidBlue}
+          variant={'solidBlue'}
           style={{ width: '100%' }}
           form="email"
           disabled={loading}

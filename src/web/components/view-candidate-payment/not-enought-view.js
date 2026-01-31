@@ -1,5 +1,5 @@
 import Popup, { PopupType } from '../common/popup';
-import { Button, ButtonVariant } from '../common/form';
+import { Button } from '../common/form';
 import styled from 'styled-components';
 import { useAppContext } from '@/context';
 
@@ -77,7 +77,7 @@ const NotEnoughView = ({
               </h3>
 
               <Button
-                variant={ButtonVariant.solidBlue}
+                variant={'solidBlue'}
                 onClick={handleOpenNotEnoughView}
                 style={{ width: '252px' }}
               >

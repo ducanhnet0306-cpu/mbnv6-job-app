@@ -1,4 +1,4 @@
-import { Button, ButtonVariant, RadioGroup } from '@/components/common/form';
+import { Button, RadioGroup } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import styled from 'styled-components';
 import { useState } from 'react';
@@ -117,10 +117,10 @@ export const BuyDisplayPopup = ({ onClose, displayOptions, onAddToCart }) => {
       />
 
       <DisplayButtons>
-        <Button variant={ButtonVariant.outlineDarker} onClick={onClose}>
+        <Button variant={'outlineDarker'} onClick={onClose}>
           Bỏ qua
         </Button>
-        <Button variant={ButtonVariant.solidDarker} onClick={onUpdateCart}>
+        <Button variant={'solidDarker'} onClick={onUpdateCart}>
           Cập nhật giỏ hàng
         </Button>
       </DisplayButtons>

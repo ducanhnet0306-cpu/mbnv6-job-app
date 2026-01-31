@@ -1,5 +1,5 @@
 import { SplitLine } from '@/components/common';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
 import { device } from '@/styles/break-points';
@@ -64,7 +64,7 @@ function NotFound() {
         </Description>
 
         <Link href="/">
-          <Button variant={ButtonVariant.solidBlue} style={{ width: 163 }}>
+          <Button variant={'solidBlue'} style={{ width: 163 }}>
             Quay về trang chủ
           </Button>
         </Link>

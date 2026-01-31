@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { Fragment } from 'react';
@@ -28,11 +28,7 @@ const Payment = ({
   } = useAppContext();
 
   const footer = (
-    <Button
-      variant={ButtonVariant.solidGreen}
-      onClick={onPayment}
-      spinner={loading}
-    >
+    <Button variant={'solidGreen'} onClick={onPayment} spinner={loading}>
       Thanh toán ngay
     </Button>
   );

@@ -20,7 +20,7 @@ import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { commonServices, locationServices } from '@/services';
 import ChatNotification from '@/components/common/notification/chat';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import GroupMenu from '@/components/common/group-menu';
 import { UnderlineButton } from '../../../style';
 import LoginPopup from '@/components/common/login-popup';
@@ -293,7 +293,7 @@ const HeadNav = ({ menuConfig, config }) => {
           <WrapperButtonRight>
             <Button
               className="btn-posting"
-              variant={ButtonVariant.solidGreen}
+              variant={'solidGreen'}
               onClick={redirectToManageListing}
               size="small"
             >

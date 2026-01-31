@@ -6,7 +6,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import styled from 'styled-components';
-import { Button, ButtonVariant } from '../form';
+import { Button } from '../form';
 import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import { toast } from 'react-toastify';
 import { STEP } from '.';
@@ -322,7 +322,7 @@ const StepLogin = ({ onClose, onResolved, onSetStep, parentStep }) => {
               <InputGroupItem>
                 <Button
                   type="submit"
-                  variant={ButtonVariant.solidBlue}
+                  variant={'solidBlue'}
                   spinner={isSubmitting}
                 >
                   <span>Đăng nhập</span>

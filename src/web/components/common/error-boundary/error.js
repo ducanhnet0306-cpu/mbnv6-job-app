@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
@@ -59,11 +59,11 @@ function ErrorComponent() {
       <p>Có lỗi xảy ra trong quá trình xử lý, xin vui lòng thử lại sau</p>
 
       <ButtonWrapper>
-        <Button variant={ButtonVariant.solidBlue} onClick={refreshPage}>
+        <Button variant={'solidBlue'} onClick={refreshPage}>
           Tải lại trang
         </Button>
 
-        <Button variant={ButtonVariant.outlineDarker} onClick={goToHome}>
+        <Button variant={'outlineDarker'} onClick={goToHome}>
           Về trang chủ
         </Button>
       </ButtonWrapper>

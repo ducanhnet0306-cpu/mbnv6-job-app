@@ -8,7 +8,7 @@ import {
   TotalPrice
 } from './style';
 import Image from 'next/image';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { useAppContext } from '@/context';
 import { toVND } from '@/utils/common';
 
@@ -66,7 +66,7 @@ const CheckoutCard = ({
             <Button
               style={{ width: isMobile ? 'fit-content' : '160px' }}
               disabled={disabledPayment}
-              variant={ButtonVariant.solidGreen}
+              variant={'solidGreen'}
               onClick={onOpenPayment}
               spinner={loading}
             >

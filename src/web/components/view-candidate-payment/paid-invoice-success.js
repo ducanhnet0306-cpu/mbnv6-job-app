@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import styled from 'styled-components';
 import Popup, { PopupType } from '../common/popup';
 
@@ -58,7 +58,7 @@ export const PaidInvoiceSuccessModal = ({ isMobile, onClose }) => (
       </Content>
     }
     footer={
-      <Button variant={ButtonVariant.solidBlue} onClick={onClose}>
+      <Button variant={'solidBlue'} onClick={onClose}>
         Quay lại hồ sơ
       </Button>
     }

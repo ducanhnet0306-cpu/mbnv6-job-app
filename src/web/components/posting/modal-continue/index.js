@@ -3,7 +3,7 @@ import { Constant, Resources } from '@/resources';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import { storage } from '@/browser/storage';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 
 const DISPLAY_TYPE = {
   default: 0,
@@ -157,18 +157,10 @@ const ModalContinue = ({
               <h2>Khôi phục lại nội dung tin đăng</h2>
 
               <WrapperButton>
-                <Button
-                  variant={ButtonVariant.solidBlue}
-                  type="submit"
-                  onClick={onRestore}
-                >
+                <Button variant={'solidBlue'} type="submit" onClick={onRestore}>
                   Khôi phục
                 </Button>
-                <Button
-                  variant={ButtonVariant.outline}
-                  type="submit"
-                  onClick={onContinue}
-                >
+                <Button variant={'outline'} type="submit" onClick={onContinue}>
                   Tin đăng mới
                 </Button>
               </WrapperButton>

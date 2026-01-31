@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import Image from 'next/image';
@@ -143,7 +143,7 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
 
   const footer = (
     <Button
-      variant={ButtonVariant.solidDarker}
+      variant={'solidDarker'}
       onClick={() => onApplyCoupon()}
       disabled={coupons.length === 0}
     >

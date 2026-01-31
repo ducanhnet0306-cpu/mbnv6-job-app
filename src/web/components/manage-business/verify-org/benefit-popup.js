@@ -2,7 +2,7 @@ import { useAppContext } from '@/context';
 import styled from 'styled-components';
 import Image from 'next/image';
 import Popup, { PopupType } from '@/components/common/popup';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 
 const BenefitWrapper = styled.div`
   display: flex;
@@ -130,7 +130,7 @@ const BenefitPopup = ({ onClose }) => {
 
   const footer = (
     <Button
-      variant={ButtonVariant.solidDarker}
+      variant={'solidDarker'}
       onClick={onClose}
       style={{ width: '220px', margin: '0 auto' }}
     >

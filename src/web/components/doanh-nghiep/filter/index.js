@@ -9,7 +9,7 @@ import {
 } from './style';
 import { LineHR } from '@/components/common';
 import Popup, { PopupType } from '@/components/common/popup';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { orgServices } from '@/services';
 import FilterInputCompanies from './input-companies';
 import { useAppContext } from '@/context';
@@ -275,7 +275,7 @@ const BusinessFilter = ({
           footer={
             <FooterWrapper>
               <Button
-                variant={ButtonVariant.outline}
+                variant={'outline'}
                 onClick={onResetValueMobile}
                 disabled={disabledDisplay}
               >
@@ -287,7 +287,7 @@ const BusinessFilter = ({
                 />
                 Đặt lại
               </Button>
-              <Button variant={ButtonVariant.solidBlue} onClick={onSubmit}>
+              <Button variant={'solidBlue'} onClick={onSubmit}>
                 Áp dụng {countDisplay > 0 && `(${Math.floor(countDisplay)})`}
               </Button>
             </FooterWrapper>

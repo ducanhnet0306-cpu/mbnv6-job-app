@@ -3,7 +3,7 @@ import Meta from '@/components/common/seo/meta';
 import styled, { css } from 'styled-components';
 import { Constant, MBNUrl, Resources } from '@/resources';
 import { device } from '@/styles/break-points';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { CardItem } from '../card/item';
 import { useAppContext } from '@/context';
 import { CardItemMobile } from '../card/item-mobile';
@@ -829,14 +829,14 @@ const SuggestSuitableJobs = props => {
 
                     <div className="button">
                       <Button
-                        variant={ButtonVariant.outlineGreen}
+                        variant={'outlineGreen'}
                         onClick={() => router.push(Resources.pages.jobseeker)}
                         className="left"
                       >
                         Quản lý hồ sơ
                       </Button>
                       <Button
-                        variant={ButtonVariant.solidGreen}
+                        variant={'solidGreen'}
                         onClick={() => router.push(listJos.redirect_url)}
                       >
                         Xem các tin đăng khác
@@ -965,13 +965,13 @@ const SuggestSuitableJobs = props => {
               <div className="wrapper">
                 <Button
                   className="button-cancel"
-                  variant={ButtonVariant.outlineGreen}
+                  variant={'outlineGreen'}
                   onClick={onCancel}
                 >
                   Bỏ chọn
                 </Button>
                 <Button
-                  variant={ButtonVariant.solidGreen}
+                  variant={'solidGreen'}
                   onClick={onApply}
                   spinner={loadingButton}
                 >

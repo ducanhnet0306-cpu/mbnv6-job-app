@@ -47,7 +47,7 @@ import {
   isServiceExpired,
   toastUnimplementFeature
 } from '@/utils/common';
-import { Button, ButtonVariant } from '../common/form';
+import { Button } from '../common/form';
 import { useAppContext } from '@/context';
 import {
   addFavoriteClassified,
@@ -658,7 +658,7 @@ const PostDetail = ({
               {!isJobDelete && (
                 <WrapperTooltipApply style={{ width: '100%' }}>
                   <Button
-                    variant={ButtonVariant.solidGreen}
+                    variant={'solidGreen'}
                     onClick={() => {
                       pushApplyGA();
                       handleWithServiceEnd(onApply);
@@ -670,7 +670,7 @@ const PostDetail = ({
                   </Button>
 
                   <Button
-                    variant={ButtonVariant.solidGreen}
+                    variant={'solidGreen'}
                     onClick={() => {
                       pushApplyGA();
                       handleWithServiceEnd(onApply);
@@ -695,7 +695,7 @@ const PostDetail = ({
 
               <WrapperTooltipApply style={{ width: '100%' }}>
                 <Button
-                  variant={ButtonVariant.outlineGreen}
+                  variant={'outlineGreen'}
                   onClick={() => {
                     handleWithServiceEnd(onClickPhone);
                   }}
@@ -721,7 +721,7 @@ const PostDetail = ({
 
               <div style={{ position: 'relative' }} ref={expandRef}>
                 <Button
-                  variant={ButtonVariant.default}
+                  variant={'default'}
                   style={{ border: 'none', width: 40, height: 40 }}
                   onClick={() => setExpand(!expand)}
                 >

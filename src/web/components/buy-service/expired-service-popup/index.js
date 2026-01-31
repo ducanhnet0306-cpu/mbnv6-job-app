@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
@@ -52,7 +52,7 @@ const ExpiredServicePopup = ({ onClose, onReSelectQuantity }) => {
         toán.
       </WarningText>
 
-      <Button onClick={onReSelectQuantity} variant={ButtonVariant.solidDarker}>
+      <Button onClick={onReSelectQuantity} variant={'solidDarker'}>
         Chọn lại
       </Button>
     </Content>
