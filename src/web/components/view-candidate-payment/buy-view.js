@@ -537,11 +537,12 @@ export const BuyViewModal = ({
       const paymentResult = resp.data;
       if (paymentResult.is_paid) {
         trackingPurchase(resp.data);
-        setPaymentSuccess(true);
-
-        if (successCallback) {
-          successCallback();
-        }
+        setTimeout(() => {
+          setPaymentSuccess(true);
+          if (successCallback) {
+            successCallback();
+          }
+        }, 5000);
       } else {
         setDataPayment(paymentResult);
         setOpenOtherPayment(true);
