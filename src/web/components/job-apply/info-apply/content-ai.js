@@ -32,7 +32,7 @@ const WrapperDescription = styled.div`
 
   &::before {
     content: ' ';
-    top: -17px;
+    top: -13px;
     width: 12px;
     height: 15px;
     background-color: #fff2e8;

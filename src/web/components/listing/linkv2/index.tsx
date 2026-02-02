@@ -1,46 +1,56 @@
-import { LinkJobsPopup, ListingLinkWrapper } from './style';
-import { Container } from '@/components/common';
+'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, ChangeEvent } from 'react';
+import { Container } from '@/components/common';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { removeAccents } from '@/utils/common';
+import { LinkJobsPopup, ListingLinkWrapper } from './style';
 import ListingLinkItem from '../link/style';
+import { LinkItem } from '@/types/link.types';
 
-const ListingLinkV2 = ({ items = [], sortValue, setSortValue }) => {
+interface ListingLinkV2Props {
+  items?: LinkItem[];
+  sortValue: number;
+}
+
+const ListingLinkV2: React.FC<ListingLinkV2Props> = ({
+  items = [],
+  sortValue
+}) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
 
-  const [openPopup, setOpenPopup] = useState(false);
-  const [listFind, setListFind] = useState([]);
+  const [openPopup, setOpenPopup] = useState<boolean>(false);
+  const [listFind, setListFind] = useState<LinkItem[]>([]);
 
   useEffect(() => {
-    if (items) {
-      setListFind(items);
-    }
+    setListFind(items);
   }, [items]);
 
-  const onClose = () => {
+  const onClose = (): void => {
     setOpenPopup(false);
   };
 
-  const search = e => {
+  const search = (e: ChangeEvent<HTMLInputElement>): void => {
     const keyword = removeAccents(e.target.value);
-    let listFinding = items.filter(e => {
-      const name = removeAccents(e.name);
+
+    const listFinding = items.filter(item => {
+      const name = removeAccents(item.name);
       return name.includes(keyword);
     });
+
     setListFind(listFinding);
   };
 
-  const topItems = useMemo(() => {
-    const results = [];
-    if (items?.length > 0) {
-      results.push(...items.slice(0, 5));
+  const topItems = useMemo<LinkItem[]>(() => {
+    const results: LinkItem[] = [];
 
+    if (items.length > 0) {
+      results.push(...items.slice(0, 5));
       if (items.length > results.length) {
         results.push({
           id: 0,
@@ -72,7 +82,7 @@ const ListingLinkV2 = ({ items = [], sortValue, setSortValue }) => {
           open
           scrollBody
           width="522px"
-          height={!isMobile ? '620px' : null}
+          height={!isMobile ? '620px' : undefined}
           onClose={onClose}
           type={isMobile ? PopupType.mobileFull : PopupType.center}
           closeWhenClickOutside

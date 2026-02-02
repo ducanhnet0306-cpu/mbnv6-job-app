@@ -69,6 +69,8 @@ const LogoWrapper = styled.div`
 
   img {
     display: block;
+    max-width: 180px;
+    max-height: 30px;
   }
 
   @media (max-width: ${size.lg}px) {

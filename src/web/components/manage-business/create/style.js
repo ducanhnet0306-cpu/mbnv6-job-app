@@ -40,6 +40,10 @@ export const ContentListInput = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+  font-size: 14px;
+  ${device.down.lg`
+   font-size: 16px;
+  `}
 `;
 
 export const WrapperButton = styled.div`
