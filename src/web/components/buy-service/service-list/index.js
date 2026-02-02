@@ -4,7 +4,13 @@ import PriceCompare from './price-compare/price-compare';
 import { useState } from 'react';
 import AddonService from './addon-service';
 
-const ServiceList = ({ onShowDetail, serviceSettings, onAddToCart, cart }) => {
+const ServiceList = ({
+  onShowDetail,
+  serviceSettings,
+  onAddToCart,
+  cart,
+  classified
+}) => {
   const [expanded, setExpanded] = useState(false);
   return (
     <>
@@ -15,6 +21,7 @@ const ServiceList = ({ onShowDetail, serviceSettings, onAddToCart, cart }) => {
         cart={cart}
         onShowDetail={onShowDetail}
         setExpanded={setExpanded}
+        classified={classified}
       />
 
       {/* Các loại dịch vụ khác (addon). */}

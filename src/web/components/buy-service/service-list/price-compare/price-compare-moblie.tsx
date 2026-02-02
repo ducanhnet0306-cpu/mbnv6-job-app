@@ -65,7 +65,9 @@ const PriceCompareMobile = ({
     swipe: true,
     appendDots: dots => (
       <div className="mt-4">
-        <ul className="flex items-center justify-center gap-2"> {dots} </ul>
+        <ul className="flex items-center justify-center gap-2 list-none p-0 m-0">
+          {dots}{' '}
+        </ul>
       </div>
     ),
     customPaging: () => <div className="dot" />

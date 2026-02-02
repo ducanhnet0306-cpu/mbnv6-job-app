@@ -6,24 +6,50 @@ const ServiceItems = ({
   getBadgeById,
   onClickService,
   getActiveService,
-  onShowDetail
+  onShowDetail,
+  classified
 }) => {
-  const SHOW_PRIMiUMS = items.length > 0;
+  const SHOW_ITEMS = items && items?.length > 0;
+
+  const getCheckbox = (isDisabled, item) => {
+    if (isDisabled) return '/icons/form/radio-disabled.svg';
+
+    if (getActiveService(item)) {
+      if (classified.is_expired) {
+        return '/icons/form/radio-green-check.svg';
+      } else {
+        return '/icons/form/tick-green.svg';
+      }
+    } else {
+      return '/icons/form/radio-uncheck.svg';
+    }
+  };
+
   return (
     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
-      {SHOW_PRIMiUMS &&
+      {SHOW_ITEMS &&
         items.map(item => {
+          const isDisabled =
+            item.service_id === SERVICE_ID.FREE && !item.has_free;
           return (
             <div
               key={item.service_id}
-              className={`flex flex-col border border-[#DADCDF] border-solid rounded-lg gap-1 p-4 cursor-pointer select-none ${
-                getActiveService(item) && `border-[#078959] bg-[#F7FFF7]`
-              }`}
-              onClick={() => onShowDetail(item)}
+              className={`flex flex-col border  border-solid rounded-lg gap-1 p-4 cursor-pointer select-none ${
+                getActiveService(item)
+                  ? `border-[#078959] bg-[#F7FFF7]`
+                  : 'border-[#DADCDF]'
+              } ${isDisabled && 'cursor-default'}`}
+              onClick={() => {
+                if (!isDisabled) onShowDetail(item);
+              }}
             >
               <div className="flex justify-between items-center">
                 <div className="flex gap-2 items-center">
-                  <span className="text-black text-[15px] lg:text-lg font-semibold">
+                  <span
+                    className={`text-black text-[15px] lg:text-lg font-semibold ${
+                      isDisabled && 'text-[rgba(0,0,0,0.12)]'
+                    }`}
+                  >
                     {item.name}
                   </span>
 
@@ -43,22 +69,26 @@ const ServiceItems = ({
                 </div>
 
                 <img
-                  src={`${
-                    getActiveService(item)
-                      ? '/icons/form/radio-green-check.svg'
-                      : '/icons/form/radio-uncheck.svg'
-                  }`}
+                  src={getCheckbox(isDisabled, item)}
                   alt=""
-                  className="cursor-pointer"
-                  onClick={e => onClickService(item, e)}
+                  className={`cursor-pointer ${isDisabled && 'cursor-default'}`}
+                  onClick={e => {
+                    if (!isDisabled) onClickService(item, e);
+                  }}
                 />
               </div>
               <p
-                className="text-[12px] lg:text-[14px] lg:leading-[18px] text-[#425466]"
+                className={`text-[12px] lg:text-[14px] lg:leading-[18px] text-[#425466] ${
+                  isDisabled && 'text-[#b1b3b5]'
+                }`}
                 dangerouslySetInnerHTML={{ __html: item.description }}
               ></p>
               <div className="flex gap-1 items-center">
-                <p className="text-[#084AB9] text-[15px] lg:text-lg leading-[22.5px] font-semibold lg:leading-[30px]">
+                <p
+                  className={`text-[#084AB9] text-[15px] lg:text-lg leading-[22.5px] font-semibold lg:leading-[30px] ${
+                    isDisabled && 'text-[rgba(0,0,0,0.12)]'
+                  }`}
+                >
                   {item.amount}
                 </p>
                 <p className="text-[13px] lg:text-[15px] leading-[19.5px] lg:leading-[22.5px] text-[#767676] line-through">
@@ -84,7 +114,8 @@ const DisplayService = ({
   serviceSettings,
   cart,
   onShowDetail,
-  setExpanded
+  setExpanded,
+  classified
 }) => {
   const scrollToCompare = () => {
     const compareElement = document.getElementById('compare');
@@ -171,6 +202,7 @@ const DisplayService = ({
           onClickService={onClickService}
           getActiveService={getActiveService}
           onShowDetail={onShowDetail}
+          classified={classified}
         />
       </div>
 
@@ -187,6 +219,7 @@ const DisplayService = ({
           onClickService={onClickService}
           getActiveService={getActiveService}
           onShowDetail={onShowDetail}
+          classified={classified}
         />
       </div>
     </div>

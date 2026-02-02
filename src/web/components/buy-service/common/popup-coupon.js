@@ -4,6 +4,7 @@ import { useAppContext } from '@/context';
 import Image from 'next/image';
 import { useState } from 'react';
 import styled from 'styled-components';
+import CouponList from '../../common/coupon-list';
 
 const CouponWrapper = styled.div`
   display: flex;
@@ -124,26 +125,18 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
     }
   };
 
-  const getActivated = item => item.id === coupon?.id;
-
-  const emptyCoupon = (
-    <EmptyCoupon>
-      <div className="content">
-        <div className="image">
-          <Image
-            src="/images/buy-service/empty-coupon.png"
-            alt="empty coupon"
-            fill
-          />
-        </div>
-        <p>Bạn chưa có mã giảm giá nào</p>
-      </div>
-    </EmptyCoupon>
-  );
+  const getActiveCheckbox = c => {
+    if (c?.id == coupon?.id) {
+      return '/icons/form/tick-green.svg';
+    } else {
+      return '/icons/form/radio-uncheck.svg';
+    }
+  };
 
   const footer = (
     <Button
-      variant={'solidDarker'}
+      variant={'solidGreen'}
+      style={{ width: '360px' }}
       onClick={() => onApplyCoupon()}
       disabled={coupons.length === 0}
     >
@@ -152,44 +145,11 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
   );
 
   const body = (
-    <>
-      {coupons.length > 0 ? (
-        <CouponWrapper>
-          {coupons.map(coupon => (
-            <CouponItem
-              key={coupon.id}
-              className={`${coupon.is_disabled ? 'disabled' : ''} ${
-                getActivated(coupon) ? 'activated' : ''
-              } `}
-              onClick={() => onSelectCoupon(coupon)}
-            >
-              <CouponTitle>
-                <RadioIcon>
-                  {coupon.is_disabled ? (
-                    <Image src="/icons/radio-disable.svg" fill alt="" />
-                  ) : getActivated(coupon) ? (
-                    <Image src="/icons/radio-tick-check.svg" fill alt="" />
-                  ) : (
-                    <Image src="/icons/radio-uncheck.svg" fill alt="" />
-                  )}
-                </RadioIcon>
-                <span className="code">{coupon.code}</span>
-                <span className="sub-desc">{coupon.amount_display}</span>
-              </CouponTitle>
-              <CouponContent>
-                <ul>
-                  {coupon.descriptions?.map(desc => (
-                    <li key={desc}>{desc}</li>
-                  ))}
-                </ul>
-              </CouponContent>
-            </CouponItem>
-          ))}
-        </CouponWrapper>
-      ) : (
-        emptyCoupon
-      )}
-    </>
+    <CouponList
+      coupons={coupons}
+      onSelect={onSelectCoupon}
+      getActive={getActiveCheckbox}
+    />
   );
 
   return (
@@ -198,12 +158,13 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
       scrollBody
       onClose={onClose}
       isSubModal={true}
-      width="400px"
-      height={!isMobile ? '540px' : null}
+      width="560px"
+      height={isMobile ? null : '640px'}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       closeWhenClickOutside
       pinMarginTop="248px"
       headerConfig={{ title: 'Mã khuyến mãi' }}
+      footerStyle={{ borderTop: 'none', justifyContent: 'center' }}
       footer={footer}
       body={body}
     />
