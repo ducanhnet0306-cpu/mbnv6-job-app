@@ -47,7 +47,7 @@ const getBgColor = index => {
   }
 };
 
-const ListingTag = ({ items = [], hasBackground }) => {
+const ListingTag = ({ items, hasBackground }) => {
   const breakNameListingCat = name => {
     let nameArr = name.split(' ');
     if (nameArr.length > 3) {
@@ -59,14 +59,16 @@ const ListingTag = ({ items = [], hasBackground }) => {
     }
   };
 
-  const listTags = items.map((item, index) => (
-    <SliderWrapper key={item.id} bgColor={getBgColor((index + 1) % 5)}>
-      <Link
-        href={item.url}
-        dangerouslySetInnerHTML={{ __html: breakNameListingCat(item.name) }}
-      />
-    </SliderWrapper>
-  ));
+  const listTags =
+    items?.length > 0 &&
+    items.map((item, index) => (
+      <SliderWrapper key={item.id} bgColor={getBgColor((index + 1) % 5)}>
+        <Link
+          href={item.url}
+          dangerouslySetInnerHTML={{ __html: breakNameListingCat(item.name) }}
+        />
+      </SliderWrapper>
+    ));
 
   return (
     <ListingCatWrapper hasBackground={hasBackground}>

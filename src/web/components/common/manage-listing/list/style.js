@@ -558,6 +558,7 @@ const RenderExpand = ({
                     width={80}
                     height={11}
                     alt={b.code}
+                    className="max-w-20 h-[11px]"
                   />
                 )}
               {b.code == Constant.manage_listing.keyCode.upHistory &&
@@ -765,6 +766,7 @@ const RenderExpandMobile = ({
                     width={80}
                     height={11}
                     alt={item.code}
+                    className="max-w-20 h-[11px]"
                   />
                 )}
 
@@ -831,7 +833,7 @@ const ButtonClassifiedExpand = ({
   return (
     <>
       <ButtonExpand onClick={handleExpand}>
-        <img src="/icons/3-dot.svg" alt="" />
+        <img src="/icons/3-dot.svg" alt="" className="max-w-6 h-6" />
 
         {!isMobile && (
           <RenderExpand

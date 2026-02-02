@@ -183,12 +183,14 @@ export const ManageListingListPCItem = ({
               <ClassifiedFromMBNWrapper>
                 <span>
                   Tin từ{' '}
-                  <img
-                    src="/images/logo-mbn.png"
-                    width={80}
-                    height={12}
-                    alt="logo MBN"
-                  />
+                  <div className="inline-block">
+                    <img
+                      src="/images/logo-mbn.png"
+                      width={80}
+                      height={12}
+                      alt="logo MBN"
+                    />
+                  </div>
                 </span>
 
                 {isCateDelete ? (

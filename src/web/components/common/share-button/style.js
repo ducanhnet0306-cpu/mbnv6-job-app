@@ -17,7 +17,7 @@ export const ShareMethodWrapper = styled.div`
   border-radius: 8px;
   background-color: #fff;
   z-index: 200;
-
+  width: max-content;
   display: ${props => (props.show ? 'block' : 'none')};
 
   ${device.up.lg`
@@ -30,6 +30,7 @@ export const ShareMethodWrapper = styled.div`
     bottom: 0;
     border-radius: 16px 16px 0 0;
     left: 0;
+    width: 100%;
   `}
 `;
 

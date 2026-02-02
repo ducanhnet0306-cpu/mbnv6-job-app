@@ -351,7 +351,13 @@ export const SidebarDetail = ({
               style={{ border: 'none', width: 40, height: 40 }}
               onClick={() => setExpand(!expand)}
             >
-              <img alt="more" src="/icons/3-dot.svg" width={32} height={32} />
+              <img
+                alt="more"
+                src="/icons/3-dot.svg"
+                width={32}
+                height={32}
+                className="max-w-6 h-6"
+              />
             </Button>
 
             {expand && (

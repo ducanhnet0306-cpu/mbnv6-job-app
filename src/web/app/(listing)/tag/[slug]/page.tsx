@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import ListingBase from '@/components/listing/listing-base';
+
 import { Constant } from '@/resources';
 import {
   classifiedServices,
@@ -17,6 +17,14 @@ import {
   getSeoParamForCandidate
 } from '@/utils/common';
 import { getMetadataSeo } from '@/components/common/seo/meta-data';
+import ListingBase from '@/components/listing/listing-base';
+import {
+  FilterValues,
+  ListingBaseProps,
+  SearchParams
+} from '@/types/listing.types';
+import { CommonConfigData } from '@/types/config.types';
+import { SEOData } from '@/types/seo.types';
 
 const getSeoParam = (p: Record<string, any>): string => {
   let s = '';
@@ -27,116 +35,21 @@ const getSeoParam = (p: Record<string, any>): string => {
   return s;
 };
 
-// ============= Type Definitions =============
-interface Filters {
-  category_id?: number;
-  [key: string]: any;
-}
+export const revalidate = 60;
 
-interface FilterValues {
-  filters?: Filters;
-  redirect?: number;
-  url?: string;
-  key_query?: string;
-  [key: string]: any;
-}
-
-interface Classified {
-  // Define classified structure based on your API response
-  data?: any[];
-  total?: number;
-  [key: string]: any;
-}
-
-interface Quicklink {
-  // Define quicklink structure
-  [key: string]: any;
-}
-
-interface Specials {
-  // Define specials structure
-  data?: any[];
-  [key: string]: any;
-}
-
-interface SEO {
-  title?: string;
-  description?: string;
-  keyword?: string;
-  canonical?: string;
-  [key: string]: any;
-}
-
-interface FilterConfig {
-  [key: string]: any;
-}
-
-interface JobConfig {
-  [key: string]: any;
-}
-
-interface MenuConfig {
-  [key: string]: any;
-}
-
-interface Footer {
-  [key: string]: any;
-}
-
-interface CategoryConfig {
-  [key: string]: any;
-}
-
-interface CitiesConfig {
-  [key: string]: any;
-}
-
-interface CommonConfig {
-  config: MenuConfig;
-  footer: Footer;
-  categories: CategoryConfig;
-  cities: CitiesConfig;
-}
-
-interface ListingConfig {
-  id?: string;
-  classified?: Classified;
-  quicklink?: Quicklink;
-  specials?: Specials;
-  seo?: SEO;
-  filterValues?: FilterValues;
-  filterConfig?: FilterConfig;
-  jobConfig?: JobConfig;
-}
-
-interface PageData extends ListingConfig {
-  menuConfig?: MenuConfig;
-  footer?: Footer;
-  categoryConfig?: CategoryConfig;
-  citiesConfig?: CitiesConfig;
-  notfound?: boolean;
-}
-
-interface SearchParams {
-  page?: string;
-  job_sort?: string;
-  [key: string]: string | string[] | undefined;
-}
+interface PageData extends ListingBaseProps {}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
   searchParams: Promise<SearchParams>;
 }
 
-// ============= Helper Functions =============
-
 async function getPageData(
   slug: string,
   searchParams: SearchParams
 ): Promise<PageData> {
   try {
-    const commonConfig: CommonConfig = await getCommonConfig();
-    const menuConfig = commonConfig.config;
+    const commonConfig: CommonConfigData = await getCommonConfig();
 
     let filterValues: FilterValues = {};
     const { page, job_sort, ...queryParams } = searchParams;
@@ -153,8 +66,7 @@ async function getPageData(
 
     if (!filterValues.filters) {
       return {
-        menuConfig,
-        footer: commonConfig.footer,
+        filterValues: {},
         notfound: true
       };
     }
@@ -170,7 +82,7 @@ async function getPageData(
       }
     }
 
-    let listingConfig: ListingConfig = {};
+    let listingConfig: ListingBaseProps = { filterValues: {} };
 
     if (filterValues.filters && 'category_id' in filterValues.filters) {
       const filters = filterValues.filters;
@@ -232,15 +144,13 @@ async function getPageData(
     }
 
     return {
-      menuConfig,
-      footer: commonConfig.footer,
       categoryConfig: commonConfig.categories,
       citiesConfig: commonConfig.cities,
       ...listingConfig
     };
   } catch (err) {
     console.error(err);
-    return { notfound: true };
+    return { notfound: true, filterValues: {} };
   }
 }
 
@@ -293,7 +203,7 @@ export async function generateMetadata({
     const objFilter = convertObjectToObjectByID(filters);
 
     // Get SEO data
-    const respSeo: SEO = await getApiResp(
+    const respSeo: SEOData = await getApiResp(
       seoServices.getSeo,
       getSeoParam(objFilter)
     );
