@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { Constant } from '@/resources';
-
 import {
   classifiedServices,
   commonServices,
@@ -17,6 +16,12 @@ import {
 } from '@/utils/common';
 import ListingBase from '@/components/listing/listing-base';
 import { getMetadataSeo } from '@/components/common/seo/meta-data';
+import {
+  FilterValues,
+  ListingBaseProps,
+  SearchParams
+} from '@/types/listing.types';
+import { CommonConfigData } from '@/types/config.types';
 
 const getSeoParam = (p: Record<string, any>): string => {
   let s = '';
@@ -27,101 +32,9 @@ const getSeoParam = (p: Record<string, any>): string => {
   return s;
 };
 
-// ============= Revalidation =============
 export const revalidate = 60;
 
-// ============= Type Definitions =============
-interface Filters {
-  category_id?: number;
-  [key: string]: any;
-}
-
-interface FilterValues {
-  filters?: Filters;
-  redirect?: number;
-  url?: string;
-  key_query?: string;
-  [key: string]: any;
-}
-
-interface Classified {
-  data?: any[];
-  total?: number;
-  [key: string]: any;
-}
-
-interface Quicklink {
-  [key: string]: any;
-}
-
-interface Specials {
-  data?: any[];
-  [key: string]: any;
-}
-
-interface SEO {
-  title?: string;
-  description?: string;
-  keyword?: string;
-  canonical?: string;
-  [key: string]: any;
-}
-
-interface FilterConfig {
-  [key: string]: any;
-}
-
-interface JobConfig {
-  [key: string]: any;
-}
-
-interface MenuConfig {
-  [key: string]: any;
-}
-
-interface Footer {
-  [key: string]: any;
-}
-
-interface CategoryConfig {
-  [key: string]: any;
-}
-
-interface CitiesConfig {
-  [key: string]: any;
-}
-
-interface CommonConfig {
-  config: MenuConfig;
-  footer: Footer;
-  categories: CategoryConfig;
-  cities: CitiesConfig;
-}
-
-interface ListingConfig {
-  id?: string;
-  classified?: Classified;
-  quicklink?: Quicklink;
-  specials?: Specials;
-  seo?: SEO;
-  filterValues?: FilterValues;
-  filterConfig?: FilterConfig;
-  jobConfig?: JobConfig;
-}
-
-interface PageData extends ListingConfig {
-  menuConfig?: MenuConfig;
-  footer?: Footer;
-  categoryConfig?: CategoryConfig;
-  citiesConfig?: CitiesConfig;
-  notfound?: boolean;
-}
-
-interface SearchParams {
-  page?: string;
-  job_sort?: string;
-  [key: string]: string | string[] | undefined;
-}
+interface PageData extends ListingBaseProps {}
 
 interface PageProps {
   params: Promise<{ cat: string }>;
@@ -135,7 +48,7 @@ async function getPageData(
   searchParams: SearchParams
 ): Promise<PageData> {
   try {
-    const commonConfig: CommonConfig = await getCommonConfig();
+    const commonConfig: CommonConfigData = await getCommonConfig();
 
     let filterValues: FilterValues = {};
     const { page, job_sort, ...queryParams } = searchParams;
@@ -152,13 +65,13 @@ async function getPageData(
 
     if (!filterValues.filters) {
       return {
+        filterValues: {},
         notfound: true
       };
     }
 
-    // Check redirect
     if (
-      filterValues.redirect &&
+      filterValues?.redirect &&
       filterValues.redirect > 0 &&
       filterValues.url
     ) {
@@ -167,7 +80,7 @@ async function getPageData(
       }
     }
 
-    let listingConfig: ListingConfig = {};
+    let listingConfig: ListingBaseProps = { filterValues: {} };
 
     if (filterValues.filters && 'category_id' in filterValues.filters) {
       const filters = filterValues.filters;
@@ -232,7 +145,7 @@ async function getPageData(
     };
   } catch (err) {
     console.error(err);
-    return { notfound: true };
+    return { notfound: true, filterValues: {} };
   }
 }
 
@@ -255,7 +168,6 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { cat } = await params;
   const query = await searchParams;
-
   const path = `/${cat}`;
 
   let seo = {};

@@ -124,6 +124,8 @@ const InputLocationWrapper = styled.div`
 
   > img {
     flex: none;
+    max-width: 20px;
+    height: 20px;
   }
 `;
 

@@ -728,8 +728,7 @@ const PostDetail = ({
                   <img
                     alt="more"
                     src="/icons/3-dot.svg"
-                    width={32}
-                    height={32}
+                    className="max-w-6 h-6"
                   />
                 </Button>
 

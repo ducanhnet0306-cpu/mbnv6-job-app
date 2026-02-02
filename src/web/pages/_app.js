@@ -4,6 +4,7 @@ import Head from 'next/head';
 import { StyleSheetManager } from 'styled-components';
 import isPropValid from '@emotion/is-prop-valid';
 import ErrorBoundary from '@/components/common/error-boundary';
+import '@/styles/globals.css';
 import GlobalStyle from '@/styles/global-style';
 import { Fragment } from 'react';
 

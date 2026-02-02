@@ -3,14 +3,10 @@ import styled, { css } from 'styled-components';
 
 export const ModalBackDrop = styled.div`
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: -1;
   background-color: #000;
   display: none;
-
   opacity: 0;
   transition: opacity 0.4s ease-in;
 
@@ -25,6 +21,7 @@ export const ModalBackDrop = styled.div`
   &.closing {
     opacity: 0;
   }
+
   &.sub-backdrop {
     @media (min-width: ${size.lg}px) {
       border-radius: 16px;
@@ -33,7 +30,13 @@ export const ModalBackDrop = styled.div`
   }
 `;
 
-export const ModalWrapper = styled.div`
+interface ModalWrapperProps {
+  zIndex?: number;
+  isSubModal?: boolean;
+  open: boolean;
+}
+
+export const ModalWrapper = styled.div<ModalWrapperProps>`
   position: fixed;
   z-index: ${props =>
     props.zIndex ? props.zIndex : props.isSubModal ? 1301 : 1300};
@@ -41,7 +44,12 @@ export const ModalWrapper = styled.div`
   display: ${props => (props.open ? 'block' : 'none')};
 `;
 
-export const ModalDialog = styled.div`
+interface ModalDialogProps {
+  width?: string;
+  marginTop?: string;
+}
+
+export const ModalDialog = styled.div<ModalDialogProps>`
   position: absolute;
   top: 50%;
   left: 50%;
@@ -134,7 +142,12 @@ export const ModalDialog = styled.div`
   }
 `;
 
-export const ModalContent = styled.div`
+interface ModalContentProps {
+  height?: string;
+  hasAnimation?: boolean;
+}
+
+export const ModalContent = styled.div<ModalContentProps>`
   position: relative;
   display: flex;
   flex-direction: column;
@@ -162,6 +175,10 @@ export const ModalContent = styled.div`
     `}
 `;
 
+/* =====================
+   Header / Body / Footer
+===================== */
+
 export const ModalHeader = styled.div`
   display: flex;
   flex-shrink: 0;
@@ -187,8 +204,7 @@ export const ModalFooter = styled.div`
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  padding: 8px;
-  padding-bottom: 24px;
+  padding: 8px 8px 24px;
   border-top: 1px solid rgb(235, 235, 240);
 `;
 

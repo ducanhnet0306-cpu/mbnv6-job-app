@@ -91,9 +91,9 @@ const Similar = ({
 };
 
 const ListingPosting = ({
-  classifieds = [],
-  similars = [],
-  specials = [],
+  classifieds,
+  similars,
+  specials,
   total = 0,
   activePage,
   onPageChange,
@@ -317,7 +317,7 @@ const ListingPosting = ({
     );
   };
 
-  const nextTotal = total - classifieds.length;
+  const nextTotal = classifieds?.length && total - classifieds.length;
 
   useOnClickOutside(refTooltip, () => {
     setOpenTooltip(false);
@@ -331,7 +331,7 @@ const ListingPosting = ({
   const onCloseFormReport = () => setOpenFormReport(false);
   const onOpenFormReport = () => setOpenFormReport(true);
 
-  const emptySpecialList = specials.length === 0;
+  const emptySpecialList = specials?.length === 0;
 
   const isListingSpecial = useMemo(() => specials?.length > 0, [specials]);
 
@@ -344,7 +344,7 @@ const ListingPosting = ({
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
   return (
     <JobListingContainer
-      empty={classifieds.length === 0 && similars.length === 0}
+      empty={classifieds?.length === 0 && similars?.length === 0}
     >
       <JobListing showDetail={!!detail}>
         {/* <SortByWrapper>
@@ -362,7 +362,7 @@ const ListingPosting = ({
           ))}
         </SortByRadioWrapper>
       </SortByWrapper> */}
-        {classifieds.length > 0 && !isHideTopAds && (
+        {classifieds?.length > 0 && !isHideTopAds && (
           <SpecialJob
             specials={specials}
             jobConfig={jobConfig}
@@ -385,7 +385,7 @@ const ListingPosting = ({
           />
         )}
 
-        {classifieds.length > 0 && (
+        {classifieds?.length > 0 && (
           <JobListWrapper
             emptySpecialList={emptySpecialList || isHideTopAds}
             hasMore={nextTotal > 0}
@@ -436,7 +436,7 @@ const ListingPosting = ({
           </JobListWrapper>
         )}
 
-        {classifieds.length > 0 && similars.length > 0 && (
+        {classifieds.length > 0 && similars?.length > 0 && (
           <SplitLine heightDesktop={32} heightMobile={24} />
         )}
 
