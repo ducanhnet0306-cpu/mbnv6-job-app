@@ -13,7 +13,7 @@ import { LineGrey } from '../../jobseeker/style';
 import { RowItem } from '@/components/jobseeker-box/style';
 import { WrapperNotFound } from '../style';
 import { ManageListingNotFound } from '../list/style';
-import { Button, ButtonVariant } from '../../form';
+import { Button } from '../../form';
 import { FavoriteWrapper } from '../../favorite-icon/style';
 import { Fragment, useRef, useState } from 'react';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
@@ -1011,7 +1011,7 @@ export const ContentNotFound = ({ onClick, isMobile, isShowButton = true }) => {
         <ManageListingNotFound />
 
         {isShowButton && (
-          <Button variant={ButtonVariant.outline} onClick={onClick}>
+          <Button variant={'outline'} onClick={onClick}>
             <span>Tìm kiếm hồ sơ phù hợp</span>
           </Button>
         )}

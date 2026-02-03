@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { CustomerWrapper } from './style';
 import { useForm } from 'react-hook-form';
 import { Constant, Resources } from '@/resources';
@@ -98,7 +98,7 @@ const UpdateName = ({ user }) => {
           errors={errors}
         />
         <div className="wrapper-button">
-          <Button variant={ButtonVariant.solidBlue} type="submit">
+          <Button variant={'solidBlue'} type="submit">
             <span>Tiếp tục</span>
             <img alt="arrow" src="/icons/arrow-right-white.svg" />
           </Button>

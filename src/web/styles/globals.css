@@ -287,6 +287,53 @@
     );
     animation: mockupLoading 1s infinite;
   }
+  .block-spinner {
+    position: relative;
+  }
+
+  .block-spinner * {
+    visibility: hidden;
+  }
+
+  .block-spinner::after {
+    visibility: visible;
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    border: 4px solid transparent;
+    border-top-color: var(--default);
+    border-radius: 50%;
+    animation: block-spinner-rotate 1s ease infinite;
+  }
+
+  .block-skeleton {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .block-skeleton * {
+    visibility: hidden;
+  }
+
+  .block-skeleton::after {
+    visibility: visible;
+    content: '';
+    position: absolute;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    background-color: var(--cement-lighter);
+    animation: pulse 1.5s ease-in-out 0.5s infinite;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+  }
 }
 
 @layer utilities {
@@ -329,5 +376,45 @@ fix tạm
   }
   ol {
     list-style: decimal;
+  }
+}
+
+@layer components {
+  .buy-service-slider .slick-list {
+    @apply overflow-hidden md:rounded-2xl lg:rounded-none;
+  }
+
+  .buy-service-slider .slick-track {
+    @apply flex h-full;
+  }
+
+  .buy-service-slider .slick-arrow {
+    @apply hidden;
+  }
+
+  .buy-service-slider:hover .slick-arrow {
+    @apply block;
+  }
+
+  .buy-service-slider .slick-slider .slick-dots {
+    @apply absolute bottom-[14px] left-1/2 -translate-x-1/2 flex gap-2;
+  }
+
+  .buy-service-slider .slick-dots li button:before {
+    display: none;
+  }
+
+  .buy-service-slider .slick-dots li {
+    @apply m-0;
+  }
+
+  /* dot mặc định */
+  .buy-service-slider .dot {
+    @apply h-2 w-2 rounded-full bg-gray-300 transition-all duration-300;
+  }
+
+  /* dot active → thanh dài */
+  .buy-service-slider .slick-dots li.slick-active .dot {
+    @apply w-6 rounded-full bg-blue-600;
   }
 }

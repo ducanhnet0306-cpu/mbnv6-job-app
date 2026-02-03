@@ -9,7 +9,7 @@ import {
 import { useAppContext } from '@/context';
 import { CandidatesMoreList } from '../../style';
 import { toastUnimplementFeature } from '@/utils/common';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import queryString from 'query-string';
@@ -190,7 +190,7 @@ const CandidatesSuggestion = ({
         <CandidatesMoreList mobile={isMobile}>
           {!isMobile ? (
             <>
-              <Button variant={ButtonVariant.ghost} onClick={clickMore}>
+              <Button variant={'ghost'} onClick={clickMore}>
                 <span>Hiển thị thêm hồ sơ</span>
                 <img src="/icons/quick-view-blue.svg" alt="" />
               </Button>{' '}

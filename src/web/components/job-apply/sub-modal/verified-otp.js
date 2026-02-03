@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import styled from 'styled-components';
 import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { jobseekerServices, otpServices, userServices } from '@/services';
@@ -331,11 +331,7 @@ const RenderPhone = ({
             </OTPcountdown>
           </div>
 
-          <Button
-            type="submit"
-            disabled={disableButton}
-            variant={ButtonVariant.solidBlue}
-          >
+          <Button type="submit" disabled={disableButton} variant={'solidBlue'}>
             Xác thực
           </Button>
 

@@ -12,7 +12,7 @@ import {
 } from '@/utils/common';
 import { device, size } from '@/styles/break-points';
 import { toast } from 'react-toastify';
-import { Button, ButtonVariant } from '../common/form';
+import { Button } from '../common/form';
 import { Fragment } from 'react';
 import { getCandidateGA } from '@/utils/ga';
 import { Resources } from '@/resources';
@@ -578,7 +578,7 @@ export const LeftColumn = ({
 
         <div className="buy-button">
           {detail.is_paid ? (
-            <Button variant={ButtonVariant.solidBlue} onClick={onChat}>
+            <Button variant={'solidBlue'} onClick={onChat}>
               <img
                 alt=""
                 src="/icons/candidate-message.svg"
@@ -588,10 +588,7 @@ export const LeftColumn = ({
               <span>Nhắn tin</span>
             </Button>
           ) : (
-            <Button
-              variant={ButtonVariant.solidBlue}
-              onClick={onUnlockCandidate}
-            >
+            <Button variant={'solidBlue'} onClick={onUnlockCandidate}>
               <img
                 alt=""
                 src="/icons/locked-white.svg"

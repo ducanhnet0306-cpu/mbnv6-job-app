@@ -1,9 +1,16 @@
+'use client';
+
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import queryString from 'query-string';
-import { useRouter } from 'next/router';
 import Meta from '../common/seo/meta';
-import { Constant, Resources } from '@/resources';
+import {
+  ADDON_SERVICE,
+  Constant,
+  DISPLAY_SERVICE,
+  Resources,
+  SERVICE_ID
+} from '@/resources';
 import { useAppContext } from '@/context';
 import { AccountNavigator } from '../account/style';
 import ServiceList from './service-list';
@@ -20,18 +27,17 @@ import {
   userServices
 } from '@/services';
 import PopupCoupon from './common/popup-coupon';
-import Cart from './cart';
 import ConfirmExitPopup from './confirm-exit-popup';
 import ExpiredServicePopup from './expired-service-popup';
 import { userAction } from '@/context/actions/user-action';
-import {
-  LoadingWrapper,
-  PurchaseServiceContainer,
-  PurchaseTitle
-} from './style';
+import { LoadingWrapper } from './style';
 import dynamic from 'next/dynamic';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import { gaPurchase } from '@/utils/ga-checkout';
+import { usePathname, useRouter } from 'next/navigation';
+import { useAsPath } from '@/hooks/use-as-path';
+import ProgressBar from '../common/progress-bar/progress-bar';
+import useNavigationGuard from '@/hooks/use-navigation';
 
 const ConfirmEmail = dynamic(() => import('./common/confirm-email'), {
   ssr: false
@@ -56,6 +62,7 @@ const URL_WHITE_LIST = ['deposit#invoice_id'];
 
 const BuyService = props => {
   const router = useRouter();
+  const asPath = useAsPath();
   const {
     state: {
       common: { isMobile },
@@ -69,7 +76,6 @@ const BuyService = props => {
   const [detailClassified, setDetailClassified] = useState({});
 
   const [cart, setCart] = useState(DEFAULT_CART);
-  const [openCart, setOpenCart] = useState(false);
 
   const [openExpiredService, setOpenExpiredService] = useState(false);
   const [invalidServiceIds, setInvalidServiceIds] = useState([]);
@@ -84,10 +90,8 @@ const BuyService = props => {
   const [serviceSettings, setServiceSettings] = useState(null);
   // Tất cả loại dịch vụ.
   const [services, setServices] = useState([]);
-
-  const [allowChangeUrl, setAllowChangeUrl] = useState(false);
-  const [needConfirmChangeUrl, setNeedConfirmChangeUrl] = useState(false);
   const [urlToChange, setUrlToChange] = useState('');
+  const [needConfirmChangeUrl, setNeedConfirmChangeUrl] = useState(false);
   const [openWarningChangeUrl, setOpenWarningChangeUrl] = useState(false);
   const [categoryConfig, setCategoryConfig] = useState(null);
 
@@ -95,18 +99,16 @@ const BuyService = props => {
 
   const [openPayment, setOpenPayment] = useState(false);
   const [loadingPayment, setLoadingPayment] = useState(false);
-  // Cờ xác định update giỏ hàng
-  const [hasUpdate, setHasUpdate] = useState(false);
   const [openEmail, setOpenEmail] = useState(false);
+  const [showProgressBar, setShowProgressBar] = useState(false);
   const serviceRefDisplay = useRef(null);
 
-  const isAddEmail = useMemo(
-    () =>
-      self.id === classified?.user_id &&
-      !self?.email &&
-      classified?.is_second_free,
-    [self, classified]
-  );
+  const { confirmNavigation } = useNavigationGuard({
+    needConfirmChangeUrl,
+    URL_WHITE_LIST,
+    setOpenWarningChangeUrl,
+    setUrlToChange
+  });
 
   useEffect(() => {
     getCategoryConfig();
@@ -129,8 +131,12 @@ const BuyService = props => {
           getServiceSetting();
         }
       }
+
+      if (hash.show_progress_bar) {
+        setShowProgressBar(hash.show_progress_bar);
+      }
     }
-  }, [location.hash]);
+  }, [location?.hash]);
 
   useEffect(() => {
     if (cart.amount > 0) {
@@ -138,62 +144,61 @@ const BuyService = props => {
     }
   }, [cart.amount]);
 
-  useEffect(() => {
-    setNeedConfirmChangeUrl(cart.items.length > 0);
-  }, [cart.items.length]);
-
-  useEffect(() => {
-    if (needConfirmChangeUrl) {
-      router.events.on('routeChangeStart', onRouterChange);
-      window.addEventListener('beforeunload', preventUserCloseTab);
-
-      return () => {
-        router.events.off('routeChangeStart', onRouterChange);
-        window.removeEventListener('beforeunload', preventUserCloseTab);
-      };
-    }
-  }, [needConfirmChangeUrl]);
-
-  useEffect(() => {
-    // User xác nhận thoát trang.
-    if (allowChangeUrl && urlToChange) {
-      router.push(urlToChange);
-    }
-  }, [allowChangeUrl, urlToChange]);
+  const isAddEmail = useMemo(
+    () =>
+      self?.id === classified?.user_id &&
+      !self?.email &&
+      classified?.is_second_free,
+    [self, classified]
+  );
 
   useEffect(() => {
     if (isAddEmail) {
       const itemServiceDisplay = cart?.items.find(
-        item => item.service_id === Constant.serviceIds.display
+        item => item.service_id === SERVICE_ID.FREE
       );
-      if (itemServiceDisplay?.is_free) {
+      if (itemServiceDisplay?.has_free) {
         setOpenEmail(true);
       }
     }
   }, [isAddEmail, cart]);
 
-  const validateUrl = url => URL_WHITE_LIST.some(u => u.indexOf(url) >= 0);
+  useEffect(() => {
+    setNeedConfirmChangeUrl(cart?.items.length > 0);
+  }, [cart?.items]);
 
-  const onRouterChange = url => {
-    if (!validateUrl(url)) {
-      router.events.on('routeChangeError');
-      setOpenWarningChangeUrl(true);
-      setUrlToChange(url);
-      throw 'cancelled route change';
+  useEffect(() => {
+    if (Object.keys(classified || {}).length === 0) return;
+    if (!serviceSettings) return;
+    if (!classified.is_expired) return;
+
+    let newItems = [];
+
+    const allServiceDisplay = [
+      ...serviceSettings.premiums,
+      ...serviceSettings.standards
+    ];
+
+    const recentService = allServiceDisplay.find(
+      i => i.service_id === classified.recent_service
+    );
+
+    if (recentService) {
+      newItems.push(recentService);
+    } else {
+      newItems = [allServiceDisplay[0]];
     }
-  };
+
+    const price = calculatePrice(newItems, null, invalidServiceIds);
+    const newCart = { ...cart, items: newItems, ...price, coupon: null };
+    setCart(newCart);
+  }, [classified, serviceSettings]);
 
   const getCategoryConfig = async () => {
     const resp = await categoryServices.getConfig();
     if (resp.success) {
       setCategoryConfig(resp.data);
     }
-  };
-
-  const preventUserCloseTab = event => {
-    event.preventDefault();
-    event.returnValue = '';
-    return null;
   };
 
   const getClassified = async id => {
@@ -214,8 +219,8 @@ const BuyService = props => {
     });
     if (resp.success && resp.data) {
       setServiceSettings({ ...resp.data });
-      const { displays, addons, candidates } = resp.data;
-      setServices([...displays, ...addons, ...candidates]);
+      const { premiums, addons, standards } = resp.data;
+      setServices([...premiums, ...addons, ...standards]);
     } else {
       toast.error(resp.error?.message || Resources.generalError);
     }
@@ -241,17 +246,60 @@ const BuyService = props => {
 
   const onAddToCart = service => {
     // Update cart items.
-    const items = [...cart.items];
-    const existedIndex = items.findIndex(
-      item => item.service_id === service.service_id
-    );
-    if (existedIndex >= 0) {
-      items[existedIndex] = service;
-    } else {
-      items.push(service);
+    const serviceId = service.service_id;
+
+    const isDisplayService = DISPLAY_SERVICE.includes(serviceId);
+    const isAddonService = ADDON_SERVICE.includes(serviceId);
+
+    if (!isDisplayService && !isAddonService) {
+      return;
     }
 
-    onCartChanged(items, service);
+    let newItems = [...cart.items];
+
+    const existingIndex = newItems.findIndex(
+      item => item.service_id === serviceId
+    );
+
+    if (isDisplayService) {
+      const currentDisplayItem = newItems.find(item =>
+        DISPLAY_SERVICE.includes(item.service_id)
+      );
+
+      // ===== CASE: Tin hết hạn =====
+      if (classified.is_expired) {
+        if (currentDisplayItem?.service_id === serviceId) {
+        } else {
+          newItems = newItems.filter(
+            item => !DISPLAY_SERVICE.includes(item.service_id)
+          );
+          newItems.push(service);
+        }
+      } else {
+        // ===== CASE: Tin chưa hết hạn =====
+        // Nếu click lại item đang chọn → bỏ chọn
+        if (currentDisplayItem?.service_id === serviceId) {
+          newItems = newItems.filter(item => item.service_id !== serviceId);
+        } else {
+          newItems = newItems.filter(
+            item => !DISPLAY_SERVICE.includes(item.service_id)
+          );
+          newItems.push(service);
+        }
+      }
+    } else if (isAddonService) {
+      // Nếu là ADDON_SERVICE: được chọn nhiều
+      if (existingIndex !== -1) {
+        // Nếu đã tồn tại thì remove (toggle behavior)
+        newItems.splice(existingIndex, 1);
+      } else {
+        // Nếu chưa có thì thêm vào
+        newItems.push(service);
+      }
+    }
+
+    onCartChanged(newItems, service);
+    setOpenDetailService(false);
   };
 
   const onCartChanged = (newItems, service) => {
@@ -279,9 +327,9 @@ const BuyService = props => {
     items.forEach(item => {
       // Không tính tiền dịch vụ miễn phí và dịch vụ không hợp lệ.
       if (!item.is_free && !excludeServices.includes(item.service_id)) {
-        amount += item.amount;
+        amount += item.amount_value;
+        total += item.amount_value;
         discount_amount += item.discount_amount;
-        total += item.amount - item.discount_amount;
       }
     });
 
@@ -323,13 +371,17 @@ const BuyService = props => {
   };
 
   const onOpenPayment = () => {
-    setOpenPayment(true);
+    if (cart?.items?.length > 0) {
+      setOpenPayment(true);
+    } else {
+      toast.error('Cần chọn ít nhất 1 dịch vụ để tiếp tục');
+    }
   };
 
   const preparePaymentBody = () => {
     const serviceCart = cart.items?.map(item => {
-      const { service_id, quantity, service_type } = item;
-      return { service_id, quantity, service_type };
+      const { service_id, service_type } = item;
+      return { service_id, service_type, quantity: 1 };
     });
 
     const body = {
@@ -364,8 +416,6 @@ const BuyService = props => {
         return 'Bán nhanh nhất';
       case serviceSettings.addons[1]?.service_id:
         return 'Mua Bán đề xuất';
-      case serviceSettings.candidates[0]?.service_id:
-        return 'Lượt mở khóa hồ sơ';
       default:
         return 'Các gói dịch vụ đăng tin khác';
     }
@@ -447,16 +497,13 @@ const BuyService = props => {
 
       // Tính lại giá tiền, xóa coupon nếu có dịch vụ hết hạn.
       const price = calculatePrice(cart.items, null, invalid_service_ids);
-      setCart({ ...cart, ...price });
+      setCart({ ...cart, ...price, items: [], coupon: null });
 
       await getClassified(classified.id);
     } else {
       // Không đủ tiền thanh toán.
-      const returnUrl = decodeURIComponent(
-        `${Resources.url.rootUrl}${router.asPath}`
-      );
+      const returnUrl = decodeURIComponent(`${Resources.url.rootUrl}${asPath}`);
       setNeedConfirmChangeUrl(false);
-      setAllowChangeUrl(true);
       const url = Resources.mbnPages.deposit({
         invoice_id,
         is_manage_VLN: true,
@@ -464,10 +511,6 @@ const BuyService = props => {
       });
       redirectToMBN(url, true, false);
     }
-  };
-
-  const onClickCart = () => {
-    setOpenCart(true);
   };
 
   const getDetailClassified = async id => {
@@ -486,29 +529,22 @@ const BuyService = props => {
     setCart({ ...cart, ...price, coupon });
   };
 
-  const onShowDetail = (service_id, isUpdate = false) => {
+  const onShowDetail = service => {
     setOpenDetailService(true);
-    const service = services.find(s => s.service_id === service_id);
     setDetailService(service);
-    setHasUpdate(isUpdate);
   };
 
   const onConfirmExit = () => {
-    // Sau khi xác nhận thoát set 2 cờ sau để hoạt động đúng.
-    setNeedConfirmChangeUrl(false);
-    setAllowChangeUrl(true);
+    setOpenWarningChangeUrl(false);
+    confirmNavigation(urlToChange);
   };
 
   const onReSelectQuantity = () => {
     setOpenExpiredService(false);
     setOpenPayment(false);
-    setOpenCart(true);
   };
 
   const HAS_COUPON = coupons?.some(c => !c.is_disabled);
-
-  const DISABLED_PAYMENT =
-    cart.items.length === 0 || invalidServiceIds.length > 0;
 
   const onCancelModalEmail = (isSuccess = false) => {
     if (!isSuccess) {
@@ -531,69 +567,36 @@ const BuyService = props => {
 
   const renderBuyService = () => (
     <>
-      <AccountNavigator
-        title="Mua dịch vụ"
-        btnLeft
-        btnRight={() => {}}
-        onPrev={onBack}
-      />
+      <AccountNavigator title="Đăng tin tuyển dụng" onBack={onBack} />
 
-      <PurchaseServiceContainer>
-        {!isMobile && (
-          <PurchaseTitle>
-            <h1>Mua dịch vụ</h1>
-            <p>Tuyển dụng hiệu quả với giá ưu đãi cùng Vieclam.net</p>
-          </PurchaseTitle>
-        )}
+      {showProgressBar && <ProgressBar currentStep={2} />}
 
+      <div className="max-w-[1080px] mx-auto lg:mt-4 mb-[200px] relative pt-px mt-0 lg:mb-[140px]">
         <ServiceList
-          classified={classified}
           onShowDetail={onShowDetail}
           onAddToCart={onAddToCart}
-          onRemoveFromCart={onRemoveFromCart}
           serviceSettings={serviceSettings}
           cart={cart}
-          serviceRefDisplay={serviceRefDisplay}
+          classified={classified}
         />
-      </PurchaseServiceContainer>
+      </div>
 
       {openDetailService && (
         <ServiceDetail
           onClose={() => setOpenDetailService(false)}
           service={detailService}
-          classified={classified}
           onAddToCart={onAddToCart}
-          cart={cart}
-          serviceSettings={serviceSettings}
-          isSubModal={openCart}
-          hasUpdate={hasUpdate}
-        />
-      )}
-
-      {openCart && (
-        <Cart
-          cart={cart}
-          onAddToCart={onAddToCart}
-          onClose={() => setOpenCart(false)}
-          serviceSettings={serviceSettings}
-          services={services}
-          onOpenCoupon={() => setOpenCoupon(true)}
-          onOpenServiceDetail={onShowDetail}
-          onOpenPayment={onOpenPayment}
-          onRemoveFromCart={onRemoveFromCart}
-          hasCoupon={HAS_COUPON}
-          classified={classified}
-          invalidServiceIds={invalidServiceIds}
-          disabledPayment={DISABLED_PAYMENT}
         />
       )}
 
       <CheckoutCard
         onOpenPayment={onOpenPayment}
-        onClickCart={onClickCart}
+        onChangeCoupon={onChangeCoupon}
+        onRemoveFromCart={onRemoveFromCart}
         cart={cart}
         loading={loadingPayment}
-        disabledPayment={DISABLED_PAYMENT}
+        classified={classified}
+        coupons={coupons}
       />
 
       {openPayment && (

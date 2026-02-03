@@ -17,7 +17,7 @@ import {
 import { LocationModal } from '../common/recruit';
 import { Constant, Resources } from '@/resources';
 import { ModalOptionRecruit } from '../job-apply/sub-modal/option-recruit';
-import { Button, ButtonVariant } from '../common/form';
+import { Button } from '../common/form';
 import {
   AddEmailModal,
   AddPhoneModal
@@ -85,16 +85,16 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
 
       <StepUploadButtonWrapper>
         {avatar ? (
-          <Button onClick={onNext} variant={ButtonVariant.solidBlue}>
+          <Button onClick={onNext} variant={'solidBlue'}>
             Tiếp tục
           </Button>
         ) : (
-          <Button onClick={handleOpenParent} variant={ButtonVariant.solidBlue}>
+          <Button onClick={handleOpenParent} variant={'solidBlue'}>
             Thêm ảnh đại diện
           </Button>
         )}
 
-        <Button onClick={onIgnore} variant={ButtonVariant.ghost}>
+        <Button onClick={onIgnore} variant={'ghost'}>
           Bỏ qua, tôi sẽ làm sau
         </Button>
       </StepUploadButtonWrapper>
@@ -476,20 +476,13 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
           {!isUpload && (
             <StepButtonWrapper>
               {showNext && (
-                <Button
-                  onClick={onValidateAndNext}
-                  variant={ButtonVariant.solidBlue}
-                >
+                <Button onClick={onValidateAndNext} variant={'solidBlue'}>
                   Tiếp tục
                 </Button>
               )}
 
               {showSubmit && (
-                <Button
-                  type="submit"
-                  variant={ButtonVariant.solidBlue}
-                  form={formId}
-                >
+                <Button type="submit" variant={'solidBlue'} form={formId}>
                   Tạo hồ sơ
                 </Button>
               )}

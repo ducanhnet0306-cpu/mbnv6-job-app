@@ -50,8 +50,85 @@ export const classifiedServices = {
       ...p,
       site_id: 3
     }),
-  getBuyService: p =>
-    privateApi(`/listing/v1/jobclassifieds/${p.id}/buy-service`, method.get),
+  // getBuyService: p =>
+  //   privateApi(`/listing/v1/jobclassifieds/${p.id}/buy-service`, method.get),
+  getBuyService: p => {
+    return new Promise(resolve =>
+      resolve({
+        success: true,
+        data: {
+          id: 2773605,
+          datas: [
+            {
+              service_id: 9032,
+              quantity: 14
+            },
+            {
+              service_id: 9016,
+              quantity: 0
+            },
+            {
+              service_id: 9008,
+              quantity: 0
+            },
+            {
+              service_id: 9004,
+              quantity: 0
+            },
+            {
+              service_id: 9002,
+              quantity: 0
+            },
+            {
+              service_id: 9001,
+              quantity: 495
+            },
+            {
+              service_id: 10016,
+              quantity: 0
+            },
+            {
+              service_id: 10008,
+              quantity: 0
+            },
+            {
+              service_id: 10004,
+              quantity: 0
+            },
+            {
+              service_id: 10002,
+              quantity: 0
+            },
+            {
+              service_id: 10001,
+              quantity: 0
+            }
+          ],
+          is_expired: false,
+          is_staff: false,
+          user_id: 4107,
+          title: 'Tuyển nhân viên thu ngân cho tiệm bánh',
+          url: '/viec-lam/ke-toan-quan-1-ho-chi-minh/tuyen-nhan-vien-thu-ngan-cho-tiem-banh-id2773605',
+          price_display: 'Thỏa thuận',
+          job_types: [5],
+          location: 'Quận 1, TP.HCM',
+          benefits: [
+            'Tham gia BHXH, BHYT, BHTN.',
+            'Lương tháng 13.',
+            'Hưởng các phúc lợi đầy đủ: Chế độ phép năm, chế độ đi du lịch, tặng quà khi lễ, tết'
+          ],
+          org_id: 143,
+          company_name:
+            'Công ty TNHH MTV Xổ số điện toán Việt Nam (tên thương mại Vietlott)',
+          company_image:
+            'https://stagingcdn.muaban.net/orgs/2024/10/29/470/cfe147bc417a4025a5b77152627785f6.png',
+          is_partner: false,
+          recent_service: 0,
+          is_second_free: true
+        }
+      })
+    );
+  },
   putClassified: p =>
     privateApi(`/listing/v1/classifieds/${p.id}`, method.put, p),
   postClassified: (p, user_id) =>

@@ -13,7 +13,7 @@ import { useForm } from 'react-hook-form';
 import { Constant } from '@/resources';
 import { MessageWrapper } from '@/components/job-apply/style';
 import { toast } from 'react-toastify';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { AddPhonVerifiedBusiness } from '../validate-phone';
 import InputsBusiness from '../input';
 import { InputSteps, StepsType } from '../input/data';
@@ -750,7 +750,7 @@ const InfoBusiness = ({
                     >
                       {StepsType.INFO !== step && (
                         <Button
-                          variant={ButtonVariant.ghostBlueColor}
+                          variant={'ghostBlueColor'}
                           className="button-left"
                           onClick={handleBackForm}
                         >
@@ -765,7 +765,7 @@ const InfoBusiness = ({
                       )}
 
                       <Button
-                        variant={ButtonVariant.solidDarker}
+                        variant={'solidDarker'}
                         type="submit"
                         form={FormInfoBusiness}
                         className={`button-right ${

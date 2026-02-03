@@ -3,7 +3,7 @@ import Popup, { PopupType } from '../../popup';
 import { useAppContext } from '@/context';
 import { useForm } from 'react-hook-form';
 import styled from 'styled-components';
-import { Button, ButtonVariant } from '../../form';
+import { Button } from '../../form';
 import { InputPlaceholder, InputTextSub } from '../../recruit/style';
 import { jobseekerServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
@@ -327,15 +327,11 @@ const TurnOffPopup = ({ onClose, jobseeker, sourceCode = '' }) => {
       }
       footer={
         <ButtonWrapper>
-          <Button
-            variant={ButtonVariant.outline}
-            onClick={onClose}
-            disabled={loading}
-          >
+          <Button variant={'outline'} onClick={onClose} disabled={loading}>
             Bỏ qua
           </Button>
           <Button
-            variant={ButtonVariant.solidBlue}
+            variant={'solidBlue'}
             type="submit"
             form="turn-off-form"
             disabled={loading}

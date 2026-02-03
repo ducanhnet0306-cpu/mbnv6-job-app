@@ -14,7 +14,7 @@ import { manageServices } from '@/services/manage-services';
 import { toast } from 'react-toastify';
 import { device } from '@/styles/break-points';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import { Button, ButtonVariant } from '../../form';
+import { Button } from '../../form';
 import Table from '../../table';
 import queryString from 'query-string';
 import Image from 'next/image';
@@ -1112,7 +1112,7 @@ export const PopupSucceed = ({ open, setOpen, setActiveHistory }) => {
                 <span className="title">Mua đẩy tin thành công</span>
               </BodySucceedContent>
 
-              <Button variant={ButtonVariant.solidBlue} onClick={handleClick}>
+              <Button variant={'solidBlue'} onClick={handleClick}>
                 <span>Xem lịch đẩy tin</span>
               </Button>
             </BodySucceedContentWrapper>
@@ -2318,14 +2318,14 @@ export const BoxError = ({ message, item }) => {
           footer={
             <ButtonFooterWrapper>
               <Button
-                variant={ButtonVariant.outlineDarker}
+                variant={'outlineDarker'}
                 style={{ width: isMobile && '100%' }}
                 onClick={() => handleClickButton(item, 'new')}
               >
                 Đăng tin mới
               </Button>
               <Button
-                variant={ButtonVariant.solidDarker}
+                variant={'solidDarker'}
                 style={{ width: '100%' }}
                 onClick={() => handleClickButton(item, 'edit')}
               >

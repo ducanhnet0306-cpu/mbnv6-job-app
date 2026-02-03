@@ -14,7 +14,7 @@ import {
   UpdateStatus
 } from './style';
 import { getCandidateStatus, getMissingFields } from '@/utils/common';
-import { Button, ButtonVariant, Switch } from '../../form';
+import { Button, Switch } from '../../form';
 import { useAppContext } from '@/context';
 import { ProfileStatus } from '@/components/jobseeker-box/style';
 import { UploadAvatarJobseeker } from '../upload-image';
@@ -239,7 +239,7 @@ const JobseekerProfile = ({
                       {!isMobile && (
                         <div className="button">
                           <Button
-                            variant={ButtonVariant.solidBlue}
+                            variant={'solidBlue'}
                             mobileSize="small"
                             onClick={onEdit}
                             style={{ position: 'relative' }}
@@ -257,7 +257,7 @@ const JobseekerProfile = ({
 
                     <div className="button">
                       <Button
-                        variant={ButtonVariant.outline}
+                        variant={'outline'}
                         size="small"
                         mobileSize="small"
                         onClick={onClickCard}

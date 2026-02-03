@@ -21,7 +21,7 @@ import {
   DepositBadge
 } from './style';
 import { EmployerLogo } from '../common/logo';
-import { Button, ButtonVariant } from '../common/form';
+import { Button } from '../common/form';
 import {
   isAccountHasDeposit,
   MBN_VLN_MAPPINGS,
@@ -180,7 +180,7 @@ const EmployerHome = ({ menuConfig }) => {
     <EmployerHeader>
       <EmployerLogo />
       <Button
-        variant={ButtonVariant.outlineGray}
+        variant={'outlineGray'}
         style={{ color: '#01163A', borderColor: '#01163A', width: '120px' }}
         onClick={onAddPosting}
       >

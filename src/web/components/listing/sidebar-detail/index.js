@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import {
   Buttons,
   DetailBodyMain,
@@ -303,7 +303,7 @@ export const SidebarDetail = ({
           <WrapperTooltipApply>
             {!isJobDelete && (
               <Button
-                variant={ButtonVariant.solidGreen}
+                variant={'solidGreen'}
                 onClick={() => {
                   pushApplyGA();
                   handleWithServiceEnd(onApply);
@@ -323,7 +323,7 @@ export const SidebarDetail = ({
 
           <WrapperTooltipApply>
             <Button
-              variant={ButtonVariant.outlineGreen}
+              variant={'outlineGreen'}
               onClick={() => {
                 handleWithServiceEnd(onClickPhone);
               }}
@@ -347,7 +347,7 @@ export const SidebarDetail = ({
 
           <div style={{ position: 'relative' }} ref={expandRef}>
             <Button
-              variant={ButtonVariant.default}
+              variant={'default'}
               style={{ border: 'none', width: 40, height: 40 }}
               onClick={() => setExpand(!expand)}
             >

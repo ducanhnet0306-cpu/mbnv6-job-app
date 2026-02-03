@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import { Divider } from './style';
 import { toVND } from '@/utils/common';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { SelectCoupon } from '../common/select-coupon';
 
 const CheckoutWrapper = styled.div`
@@ -95,7 +95,7 @@ export const CheckoutRegion = ({
         </div>
         <Button
           style={{ width: '113px' }}
-          variant={ButtonVariant.solidGreen}
+          variant={'solidGreen'}
           disabled={disabledPayment}
           onClick={onCheckOpenPayment}
         >

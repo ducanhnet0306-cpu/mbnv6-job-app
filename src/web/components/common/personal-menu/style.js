@@ -1,7 +1,6 @@
 import { Resources } from '@/resources';
-
-import styled, { css } from 'styled-components';
-import { Button, ButtonVariant } from '../form';
+import styled from 'styled-components';
+import { Button } from '../form';
 import { useRouter } from 'next/router';
 
 export const JobseekerWrapper = styled.div`
@@ -118,7 +117,7 @@ export const PersonalButtons = () => {
   return (
     <ButtonWrapper>
       <Button
-        variant={ButtonVariant.solidBlue}
+        variant={'solidBlue'}
         mobileSize="medium"
         onClick={() => {
           router.push(Resources.mbnPages.login(Resources.pages.personal));
@@ -127,7 +126,7 @@ export const PersonalButtons = () => {
         <span>Đăng nhập</span>
       </Button>
       <Button
-        variant={ButtonVariant.outline}
+        variant={'outline'}
         mobileSize="medium"
         onClick={() => {
           router.push(Resources.mbnPages.register);

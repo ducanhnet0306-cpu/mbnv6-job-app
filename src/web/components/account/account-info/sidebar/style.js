@@ -2,7 +2,7 @@ import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import { Resources } from '@/resources';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { JobseekerBox } from '@/components/jobseeker-box';
 import { useRouter } from 'next/navigation';
 import { useAsPath } from '@/hooks/use-as-path';
@@ -191,7 +191,7 @@ export const JobseekerInfo = ({
     <JobseekerWrapper>
       {!authorized && (
         <Button
-          variant={ButtonVariant.outlineGray}
+          variant={'outlineGray'}
           onClick={() => {
             router.push(Resources.mbnPages.login(asPath));
           }}

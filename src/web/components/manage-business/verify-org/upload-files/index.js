@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import UploadMultiType from '@/components/common/upload-multi-type';
 import Image from 'next/image';
 import { Fragment, useRef } from 'react';
@@ -63,7 +63,7 @@ const UploadFiles = ({ files, setFiles, removeFile, setError, orgData }) => {
           ))}
         {files.length < 5 && isCanUpload() && (
           <Button
-            variant={ButtonVariant.outline}
+            variant={'outline'}
             onClick={handleOpenUpload}
             style={{ width: '97px', height: '32px' }}
           >

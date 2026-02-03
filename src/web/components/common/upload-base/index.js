@@ -12,7 +12,7 @@ import {
 } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { PopupType } from '../popup';
-import { Button, ButtonVariant } from '../form';
+import { Button } from '../form';
 import { Cropper } from 'react-cropper';
 import 'cropperjs/dist/cropper.css';
 
@@ -294,19 +294,16 @@ export const UploadBase = forwardRef((props, ref) => {
       <>
         {imageUpload ? (
           <WrapperButton>
-            <Button variant={ButtonVariant.outline} onClick={rotateClick}>
+            <Button variant={'outline'} onClick={rotateClick}>
               <img alt="" src="/icons/lineal-primary.svg" />
               <span>Xoay hình</span>
             </Button>
-            <Button
-              variant={ButtonVariant.solidBlue}
-              onClick={handleSaveUpload}
-            >
+            <Button variant={'solidBlue'} onClick={handleSaveUpload}>
               <span>Lưu</span>
             </Button>
           </WrapperButton>
         ) : (
-          <Button variant={ButtonVariant.solidBlue} onClick={handleUpload}>
+          <Button variant={'solidBlue'} onClick={handleUpload}>
             <span>Tải ảnh lên</span>
           </Button>
         )}

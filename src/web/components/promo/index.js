@@ -4,7 +4,7 @@ import { Container } from '../common';
 import Image from 'next/image';
 import styled, { css } from 'styled-components';
 import { device } from '@/styles/break-points';
-import { Button, ButtonVariant } from '../common/form';
+import { Button } from '../common/form';
 import { candidatesData, recruitmentSolutions, serviceData } from './data';
 import { useAppContext } from '@/context';
 import { useState } from 'react';
@@ -612,7 +612,7 @@ const PromoComponent = () => {
         </BlockContentDetail>
         <div className="button-candidate">
           <Button
-            variant={ButtonVariant.solidBlue}
+            variant={'solidBlue'}
             onClick={() => onChangeRouter(Resources.pages.candidates, true)}
           >
             <span>Trải nghiệm ngay</span>
@@ -652,7 +652,7 @@ const PromoComponent = () => {
             </span>
             <WrapperButton className="desktop">
               <Button
-                variant={ButtonVariant.solidBlue}
+                variant={'solidBlue'}
                 onClick={() => onChangeRouter(Resources.pages.postingFlow)}
               >
                 <span>Đăng tin miễn phí</span>
@@ -685,7 +685,7 @@ const PromoComponent = () => {
 
         <WrapperButton className="mobile">
           <Button
-            variant={ButtonVariant.solidBlue}
+            variant={'solidBlue'}
             onClick={() => onChangeRouter(Resources.pages.postingFlow)}
           >
             <span>Đăng tin miễn phí</span>

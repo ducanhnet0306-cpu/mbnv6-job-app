@@ -5,7 +5,7 @@ import { toast } from 'react-toastify';
 import { ButtonWrapper, CallButton, CandidateContent, Loading } from './style';
 import { useAppContext } from '@/context';
 import { getCoverBackgroundColor } from '@/utils/common';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { getCandidateGA } from '@/utils/ga';
 import { Constant, Resources } from '@/resources';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
@@ -161,7 +161,7 @@ const SuggestionCandidateInfo = ({
   const renderButton = () => (
     <Buttons>
       <Button
-        variant={ButtonVariant.solidBlue}
+        variant={'solidBlue'}
         onClick={onUnlockCandidate}
         disabled={loading || unlocking}
       >
@@ -175,7 +175,7 @@ const SuggestionCandidateInfo = ({
     <>
       {detail.is_paid ? (
         <ButtonWrapper>
-          <Button variant={ButtonVariant.outline} onClick={onChat}>
+          <Button variant={'outline'} onClick={onChat}>
             <img
               alt=""
               src="/icons/message-solid-blue.svg"

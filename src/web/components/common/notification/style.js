@@ -1,6 +1,6 @@
 import { inboxServices, jobServices } from '@/services';
 import styled, { css } from 'styled-components';
-import { Button, ButtonVariant } from '../form';
+import { Button } from '../form';
 
 import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
@@ -357,7 +357,7 @@ const NeedAuthorized = ({ description, setOpenLogin, setReturnUrl }) => {
             <p>{description}</p>
           </div>
         </EmptyDescription>
-        <Button variant={ButtonVariant.solidBlue} onClick={onLogin}>
+        <Button variant={'solidBlue'} onClick={onLogin}>
           Đăng nhập ngay
         </Button>
       </EmptyContent>

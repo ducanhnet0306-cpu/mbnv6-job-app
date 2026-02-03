@@ -1,4 +1,4 @@
-import { Button, ButtonVariant, Input, Label } from 'components/common/form';
+import { Button, Input, Label } from 'components/common/form';
 import { CustomerWrapper, CustomerContentWrapper, ErrorSpan } from './style';
 
 import { useForm } from 'react-hook-form';
@@ -67,7 +67,7 @@ const CustomerInfor = props => {
             <ErrorSpan>{errors[`${Constant.posting.phone}`].message}</ErrorSpan>
           )}
         </CustomerContentWrapper>
-        <Button type="submit" variant={ButtonVariant.solidBlue}>
+        <Button type="submit" variant={'solidBlue'}>
           Tiếp tục
         </Button>
       </form>
