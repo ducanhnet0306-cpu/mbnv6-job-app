@@ -561,7 +561,9 @@ export const BuyViewModal = ({
         <CloseIcon onClick={onClose} />
       </div>
       <h3>Mua lượt xem thành công</h3>
-      <img alt="payment success" src="/images/payment-success.png" />
+      <div className="flex w-full items-center justify-center">
+        <img alt="payment success" src="/images/payment-success.png" />
+      </div>
 
       <div className="title_decs">
         Bạn có <span>{totalView} lượt xem</span> có thể sử dụng

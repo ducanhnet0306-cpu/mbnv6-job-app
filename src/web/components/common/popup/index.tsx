@@ -231,6 +231,7 @@ const Popup = ({
           'max-lg:items-end',
           'max-lg:m-0',
           'max-lg:max-w-screen',
+          'max-lg:h-full',
           'max-lg:[&>.modal-content]:h-full',
           'max-lg:[&>.modal-content]:rounded-bl-none',
           'max-lg:[&>.modal-content]:rounded-br-none'
@@ -352,9 +353,17 @@ const Popup = ({
             ? ({ ['--dialog-width' as any]: width } as CSSProperties)
             : {})
         }}
-        className={`${
-          pinMarginTop ? 'max-lg:max-h-[calc(100%-var(--mt))]' : ''
-        }  max-w-[var(--dialog-width)] h-[var(--dialog-height)] ${getDialogClass()}
+        className={`
+        ${
+          type === PopupType.pinBottom
+            ? `${
+                pinMarginTop
+                  ? '[&>.modal-content]:max-lg:max-h-[calc(100%-var(--mt))]'
+                  : '[&>.modal-content]:max-lg:max-h-[480px]'
+              } `
+            : ''
+        }
+        max-w-[var(--dialog-width)] h-[var(--dialog-height)] ${getDialogClass()}
   `}
       >
         <div className={getModalContentClass()} style={contentStyle}>
