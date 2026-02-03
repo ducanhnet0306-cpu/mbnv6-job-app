@@ -5,15 +5,50 @@ import { Fragment } from 'react';
 import { numberWithDots, toVND } from '@/utils/common';
 import Image from 'next/image';
 
+interface CartItem {
+  service_id: number;
+  amount_value: number;
+  is_free?: boolean;
+}
+
+interface Cart {
+  items: CartItem[];
+  amount: number;
+  discount_amount: number;
+  coupon_amount: number;
+  total: number;
+  coupon?: string | null;
+}
+
+interface Service {
+  service_id: number;
+  name: string;
+}
+
+interface PaymentProps {
+  onPayment?: () => void;
+  onClose?: () => void;
+  onOpenPopupCoupon?: () => void;
+  cart?: Cart;
+  services: Service[];
+  loading?: boolean;
+}
+
 const Payment = ({
   onPayment,
   onClose,
   onOpenPopupCoupon,
-  cart,
-  hasCoupon,
+  cart = {
+    items: [],
+    amount: 0,
+    discount_amount: 0,
+    coupon_amount: 0,
+    total: 0,
+    coupon: null
+  },
   services,
   loading
-}) => {
+}: PaymentProps) => {
   const {
     state: {
       common: { isMobile }
@@ -26,10 +61,11 @@ const Payment = ({
     </Button>
   );
 
-  const getService = service_id =>
+  const getService = (service_id: number) =>
     services.find(s => s.service_id === service_id);
 
   const discountWithoutCoupon = cart.discount_amount - cart.coupon_amount;
+  
   const body = (
     <div className="flex flex-col py-6">
       <div className="flex flex-col gap-3 px-4 mb-6 cursor-default">
@@ -96,36 +132,21 @@ const Payment = ({
         <span className="text-[15px] font-semibold leading-[22.5px]">
           Chi tiết thanh toán
         </span>
-        <div className="flex items-center justify-between">
-          <span className="text-[14px] leading-[21px]">Tổng tiền dịch vụ</span>
-          <span className="text-[14px] leading-[21px]">
-            {toVND(cart.amount)}
-          </span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-[14px] leading-[21px]">Chiết khấu</span>
-          <span className="text-[14px] leading-[21px]">
-            {discountWithoutCoupon > 0 && '-'}
-            {toVND(discountWithoutCoupon)}
-          </span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-[14px] leading-[21px]">Mã giảm giá</span>
-          <span className="text-[14px] leading-[21px]">
-            {cart.coupon_amount > 0 && '-'}
-            {toVND(cart.coupon_amount)}
-          </span>
-        </div>
+        <Row label="Tổng tiền dịch vụ" value={toVND(cart.amount)} />
+        <Row
+          label="Chiết khấu"
+          value={`${discountWithoutCoupon > 0 ? '-' : ''}${toVND(
+            discountWithoutCoupon
+          )}`}
+        />
+        <Row
+          label="Mã giảm giá"
+          value={`${cart.coupon_amount > 0 ? '-' : ''}${toVND(
+            cart.coupon_amount
+          )}`}
+        />
         <div className="bg-[#ecedef] w-full h-[1px]" />
-
-        <div className="flex items-center justify-between">
-          <span className="text-[15px] font-semibold leading-[22.5px]">
-            Tổng thanh toán
-          </span>
-          <span className="text-[15px] font-semibold leading-[22.5px]">
-            {toVND(cart.total)}
-          </span>
-        </div>
+        <Row label="Tổng thanh toán" value={toVND(cart.total)} bold />
       </div>
     </div>
   );
@@ -138,7 +159,7 @@ const Payment = ({
       closeWhenClickOutside
       type={isMobile ? PopupType.mobileFull : PopupType.center}
       width="480px"
-      height={!isMobile ? '640px' : null}
+      height={!isMobile ? '640px' : undefined}
       headerConfig={{ title: 'Thanh toán' }}
       footer={footer}
       body={body}
@@ -146,11 +167,29 @@ const Payment = ({
   );
 };
 
-Payment.defaultProps = {
-  cart: { items: [] },
-  onPayment: () => void 0,
-  onClose: () => void 0,
-  onOpenCoupon: () => void 0
-};
-
 export default Payment;
+
+interface RowProps {
+  label: string;
+  value: string;
+  bold?: boolean;
+}
+
+const Row = ({ label, value, bold }: RowProps) => (
+  <div className="flex items-center justify-between">
+    <span
+      className={`leading-[21px] ${
+        bold ? 'text-[15px] font-semibold leading-[22.5px]' : 'text-[14px]'
+      }`}
+    >
+      {label}
+    </span>
+    <span
+      className={`leading-[21px] ${
+        bold ? 'text-[15px] font-semibold leading-[22.5px]' : 'text-[14px]'
+      }`}
+    >
+      {value}
+    </span>
+  </div>
+);

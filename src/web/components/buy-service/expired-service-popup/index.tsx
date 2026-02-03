@@ -2,7 +2,15 @@ import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 
-const ExpiredServicePopup = ({ onClose, onReSelectQuantity }) => {
+interface ExpiredServicePopupProps {
+  onClose: () => void;
+  onReSelectQuantity: () => void;
+}
+
+const ExpiredServicePopup = ({
+  onClose,
+  onReSelectQuantity
+}: ExpiredServicePopupProps) => {
   const {
     state: {
       common: { isMobile }

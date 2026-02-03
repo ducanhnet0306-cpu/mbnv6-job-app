@@ -2,7 +2,15 @@ import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 
-const ConfirmExitPopup = ({ onClose, onConfirmExit }) => {
+interface ConfirmExitPopupProps {
+  onClose: () => void;
+  onConfirmExit: () => void;
+}
+
+const ConfirmExitPopup = ({
+  onClose,
+  onConfirmExit
+}: ConfirmExitPopupProps) => {
   const {
     state: {
       common: { isMobile }
