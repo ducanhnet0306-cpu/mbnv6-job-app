@@ -6,7 +6,7 @@ import {
   RightColumn
 } from './style';
 import { Constant } from '@/resources';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 
 const ModalDetailAI = ({
@@ -31,20 +31,17 @@ const ModalDetailAI = ({
     <>
       {customFooter ? (
         <ButtonWrapperCustom>
-          <Button
-            variant={ButtonVariant.outline}
-            onClick={onRedirectToJobseeker}
-          >
+          <Button variant={'outline'} onClick={onRedirectToJobseeker}>
             Đến quản lý hồ sơ
           </Button>
 
-          <Button variant={ButtonVariant.solidBlue} onClick={onClose}>
+          <Button variant={'solidBlue'} onClick={onClose}>
             Tạo hồ sơ mới
           </Button>
         </ButtonWrapperCustom>
       ) : (
         <ButtonWrapper>
-          <Button variant={ButtonVariant.outline} onClick={onClose}>
+          <Button variant={'outline'} onClick={onClose}>
             <span>
               {Constant.status_cv.old === statusCV ||
               Constant.status_cv.old_for_create == statusCV
@@ -54,24 +51,15 @@ const ModalDetailAI = ({
           </Button>
 
           {Constant.status_cv.old === statusCV ? (
-            <Button
-              variant={ButtonVariant.solidGreen}
-              onClick={onApplyExistInfo}
-            >
+            <Button variant={'solidGreen'} onClick={onApplyExistInfo}>
               Ứng tuyển CV cũ
             </Button>
           ) : Constant.status_cv.old_for_create == statusCV ? (
-            <Button
-              variant={ButtonVariant.solidGreen}
-              onClick={onCreateExistJobseeker}
-            >
+            <Button variant={'solidGreen'} onClick={onCreateExistJobseeker}>
               <span>Gửi hồ sơ cũ</span>
             </Button>
           ) : (
-            <Button
-              variant={ButtonVariant.solidGreen}
-              onClick={onApplyJobWithData}
-            >
+            <Button variant={'solidGreen'} onClick={onApplyJobWithData}>
               <img src="/icons/apply.svg" alt="apply" />
               <span>Ứng tuyển ngay</span>
             </Button>

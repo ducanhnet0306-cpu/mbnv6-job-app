@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { device } from '@/styles/break-points';
 import styled, { css } from 'styled-components';
@@ -81,14 +81,14 @@ const ConfirmPopup = ({
       <ButtonWrapper popupUnlinkOrg={popupUnlinkOrg}>
         <Button
           onClick={onConfirm}
-          variant={ButtonVariant.solidDarker}
+          variant={'solidDarker'}
           className="btn-confirm"
         >
           {titleConfirm}
         </Button>
         <Button
           onClick={onConfirmExit}
-          variant={ButtonVariant.ghostBlueColor}
+          variant={'ghostBlueColor'}
           className="back-button"
         >
           {titleUnConfirm}

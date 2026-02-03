@@ -16,7 +16,7 @@ import {
   readSalary
 } from '@/utils/common';
 import { Resources } from '@/resources';
-import { Button, ButtonVariant } from '../../form';
+import { Button } from '../../form';
 import { toast } from 'react-toastify';
 import { Fragment } from 'react';
 import Popup, { PopupType } from '../../popup';
@@ -288,7 +288,7 @@ export const ViewProfileModal = ({
   onEditProfile
 }) => {
   const renderFooter = () => (
-    <Button onClick={onEdit} variant={ButtonVariant.solidBlue}>
+    <Button onClick={onEdit} variant={'solidBlue'}>
       Sửa hồ sơ
     </Button>
   );

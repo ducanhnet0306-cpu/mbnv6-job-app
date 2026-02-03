@@ -1,40 +1,44 @@
 import DisplayService from './display-service';
-import ServiceItem from './common-service';
-import { CandidateLink, ServiceWrapper } from './style';
-import { Resources } from '@/resources';
+import { PRICE_COMPARE_DATA } from './price-compare/price-compare-data';
+import PriceCompare from './price-compare/price-compare';
+import { useState } from 'react';
+import AddonService from './addon-service';
 
 const ServiceList = ({
-  classified,
   onShowDetail,
   serviceSettings,
   onAddToCart,
-  onRemoveFromCart,
   cart,
-  serviceRefDisplay
+  classified
 }) => {
-  const displayService = serviceSettings?.displays?.[0];
-
+  const [expanded, setExpanded] = useState(false);
   return (
     <>
       {/* Dịch vụ hiển thị. */}
       <DisplayService
         onAddToCart={onAddToCart}
-        onRemoveFromCart={onRemoveFromCart}
-        classified={classified}
-        config={displayService}
         serviceSettings={serviceSettings}
         cart={cart}
-        serviceRefDisplay={serviceRefDisplay}
+        onShowDetail={onShowDetail}
+        setExpanded={setExpanded}
+        classified={classified}
       />
 
       {/* Các loại dịch vụ khác (addon). */}
-      <ServiceWrapper>
-        <ServiceItem
-          title="Gia tăng hiệu quả"
-          items={serviceSettings?.addons}
-          onShowDetail={onShowDetail}
-        />
-      </ServiceWrapper>
+      <AddonService
+        items={serviceSettings?.addons}
+        cart={cart}
+        onAddToCart={onAddToCart}
+      />
+
+      {/** Bảng so sánh gói Combo */}
+      <PriceCompare
+        data={PRICE_COMPARE_DATA}
+        onAddToCart={onAddToCart}
+        cartItems={cart.items}
+        expanded={expanded}
+        setExpanded={setExpanded}
+      />
     </>
   );
 };

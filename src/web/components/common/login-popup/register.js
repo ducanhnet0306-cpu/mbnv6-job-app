@@ -16,7 +16,7 @@ import {
   StepWrapper
 } from './style';
 import Link from 'next/link';
-import { Button, ButtonVariant } from '../form';
+import { Button } from '../form';
 import { STEP } from '.';
 import {
   SocialLoginGoogle,
@@ -469,7 +469,7 @@ const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
               <InputGroupItem>
                 <Button
                   type="submit"
-                  variant={ButtonVariant.solidBlue}
+                  variant={'solidBlue'}
                   spinner={isSubmitting}
                 >
                   <span>Đăng ký</span>

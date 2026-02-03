@@ -8,7 +8,7 @@ import { storage } from '@/browser/storage';
 import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
 import Popup, { PopupType } from '../common/popup';
-import { Button, ButtonVariant } from '../common/form';
+import { Button } from '../common/form';
 import { InputRender } from '../common/recruit-ai/input-render';
 import ModalDetailAI from './info-apply/modal-detail';
 import { VerifiedOTPModal } from './sub-modal/verified-otp';
@@ -425,11 +425,7 @@ const JobApplyInfoAI = props => {
               type="submit"
               form={ApplyFormId}
               style={{ width: '480px' }}
-              variant={
-                step === STEP.AUTH
-                  ? ButtonVariant.solidBlue
-                  : ButtonVariant.solidGreen
-              }
+              variant={step === STEP.AUTH ? 'solidBlue' : 'solidGreen'}
               disabled={loading}
             >
               <span>

@@ -1,6 +1,6 @@
 import Popup, { PopupType } from '@/components/common/popup';
 import styled from 'styled-components';
-import { Button, ButtonVariant } from '../common/form';
+import { Button } from '../common/form';
 
 import { Resources } from '@/resources';
 import { useRouter } from 'next/navigation';
@@ -53,10 +53,10 @@ const WarningInvalidInfoModal = ({ onClose }) => {
       width="344px"
       footer={
         <Buttons>
-          <Button variant={ButtonVariant.outline} onClick={onClose}>
+          <Button variant={'outline'} onClick={onClose}>
             Thoát
           </Button>
-          <Button variant={ButtonVariant.solidBlue} onClick={onEditProfile}>
+          <Button variant={'solidBlue'} onClick={onEditProfile}>
             Sửa hồ sơ
           </Button>
         </Buttons>

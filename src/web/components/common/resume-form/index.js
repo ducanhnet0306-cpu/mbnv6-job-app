@@ -1,5 +1,5 @@
 import { FormContainer, FormTitle, InputContent, WrapperButton } from './style';
-import { Button, ButtonVariant } from '../form';
+import { Button } from '../form';
 import { Constant, Resources } from '@/resources';
 import { InputText } from '../recruit-ai';
 import { useForm } from 'react-hook-form';
@@ -146,11 +146,7 @@ const ResumeForm = ({
         </InputContent>
       </form>
       <WrapperButton isListing={isListing} isOpenDetail={isOpenDetail}>
-        <Button
-          type="submit"
-          form={FormFillJobseeker}
-          variant={ButtonVariant.solidGreen}
-        >
+        <Button type="submit" form={FormFillJobseeker} variant={'solidGreen'}>
           <span>Tạo hồ sơ miễn phí</span>
         </Button>
       </WrapperButton>

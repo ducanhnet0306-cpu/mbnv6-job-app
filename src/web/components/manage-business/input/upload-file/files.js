@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import UploadMultiType from '@/components/common/upload-multi-type';
 import Image from 'next/image';
 import { Fragment, useEffect, useRef } from 'react';
@@ -144,7 +144,7 @@ const UploadFiles = ({
 
           {files.length < 5 && (
             <UploadStyledButton
-              variant={ButtonVariant.default}
+              variant={'default'}
               onClick={handleOpenUpload}
               style={{ width: '97px', height: '32px', border: '1px ' }}
             >

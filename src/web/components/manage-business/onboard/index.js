@@ -5,7 +5,7 @@ import {
   WrapperOnboard
 } from './styled';
 import Image from 'next/image';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 
 const OnboardData = {
   title:
@@ -72,7 +72,7 @@ const OnboardView = ({ handleNextStep }) => {
         ))}
 
         <WrapperButton>
-          <Button onClick={handleNextStep} variant={ButtonVariant.solidDarker}>
+          <Button onClick={handleNextStep} variant={'solidDarker'}>
             Bắt đầu ngay
           </Button>
         </WrapperButton>

@@ -2,7 +2,7 @@ import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const PurchaseServiceContainer = styled.div`
-  max-width: 798px;
+  max-width: 1080px;
   margin: 48px auto 120px;
   position: relative;
   padding: 0;

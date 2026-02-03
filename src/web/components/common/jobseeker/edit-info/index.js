@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { useForm } from 'react-hook-form';
 import { jobseekerServices } from '@/services';
 import { toast } from 'react-toastify';
@@ -289,7 +289,7 @@ export const EditInfoModal = ({
       <Button
         type="submit"
         form="edit-info"
-        variant={ButtonVariant.solidBlue}
+        variant={'solidBlue'}
         spinner={loading}
         disabled={disableSave}
       >

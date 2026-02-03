@@ -47,7 +47,7 @@ import {
   isServiceExpired,
   toastUnimplementFeature
 } from '@/utils/common';
-import { Button, ButtonVariant } from '../common/form';
+import { Button } from '../common/form';
 import { useAppContext } from '@/context';
 import {
   addFavoriteClassified,
@@ -78,6 +78,10 @@ import CommonJobItemHome from '../common/common-job-item-home';
 import { useAsPath } from '@/hooks/use-as-path';
 import { useRouter } from 'next/navigation';
 import JobDescriptionClient from './job-description-client';
+
+import { getServiceCardAddon } from '@/utils/service';
+import { BlockJobBenefit } from '../card/common-card';
+import { IconContent } from '../common/button/icon/icon-content';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -574,6 +578,7 @@ const PostDetail = ({
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
   const isJobDelete = detail?.is_job_delete || false;
   const isExpiredOver30 = detail?.expired_over_30d || false;
+  const serviceAddon = getServiceCardAddon(detail.service_ids);
 
   const handleScrollToBoxPosting = () => {
     const header = document.getElementById('header-wrapper');
@@ -658,7 +663,7 @@ const PostDetail = ({
               {!isJobDelete && (
                 <WrapperTooltipApply style={{ width: '100%' }}>
                   <Button
-                    variant={ButtonVariant.solidGreen}
+                    variant={'solidBlue'}
                     onClick={() => {
                       pushApplyGA();
                       handleWithServiceEnd(onApply);
@@ -666,11 +671,11 @@ const PostDetail = ({
                     disabled={loadingApply}
                     className="pc-only"
                   >
-                    Ứng tuyển ngay
+                    Ứng tuyển
                   </Button>
 
                   <Button
-                    variant={ButtonVariant.solidGreen}
+                    variant={'solidBlue'}
                     onClick={() => {
                       pushApplyGA();
                       handleWithServiceEnd(onApply);
@@ -695,18 +700,13 @@ const PostDetail = ({
 
               <WrapperTooltipApply style={{ width: '100%' }}>
                 <Button
-                  variant={ButtonVariant.outlineGreen}
+                  variant={'outline'}
                   onClick={() => {
                     handleWithServiceEnd(onClickPhone);
                   }}
                   style={{ width: '100%', height: '40px' }}
                 >
-                  <img
-                    alt="Call"
-                    src="/icons/24/phone-green.svg"
-                    width={24}
-                    height={24}
-                  />
+                  <IconContent icon="/icons/phone.svg" size={24} />
                   {!phoneDetail && detail.phone_display
                     ? detail.phone_display
                     : phoneDetail}
@@ -721,15 +721,11 @@ const PostDetail = ({
 
               <div style={{ position: 'relative' }} ref={expandRef}>
                 <Button
-                  variant={ButtonVariant.default}
+                  variant={'outline'}
                   style={{ border: 'none', width: 40, height: 40 }}
                   onClick={() => setExpand(!expand)}
                 >
-                  <img
-                    alt="more"
-                    src="/icons/3-dot.svg"
-                    className="max-w-6 h-6"
-                  />
+                  <IconContent icon="/icons/24/dot-blue.svg" size={30} />
                 </Button>
 
                 {expand && (
@@ -838,11 +834,13 @@ const PostDetail = ({
                   </ParameterList>
                 </ParameterListWrapper>
               </ParameterWrapper>
-
+              {serviceAddon.hasTreat && (
+                <BlockJobBenefit list={detail.benefits} hasTreat={true} />
+              )}
               <Divider />
 
-              <JobDescription>
-                <h2 className="title">Mô tả công việc</h2>
+              <JobDescription gap="0">
+                <h2 className="title mb-3 ">Mô tả công việc</h2>
                 <JobDescriptionClient
                   body={detail.body}
                   detail={detail}
@@ -850,29 +848,40 @@ const PostDetail = ({
                   authorized={authorized}
                   setShowLogin={setShowLogin}
                 />
+                <div>
+                  {detail.job_skills && (
+                    <>
+                      <div className="flex flex-col">
+                        <h3 className="text-base font-bold">
+                          Yêu cầu ứng viên:
+                        </h3>
+                        <JobDescriptionContent
+                          dangerouslySetInnerHTML={{
+                            __html: detail.job_skills
+                          }}
+                        />
+                      </div>
+                    </>
+                  )}
+                  {detail.job_benefits && (
+                    <>
+                      <div className="flex flex-col">
+                        <h3 className="text-base font-bold">Quyền lợi:</h3>
+                        <JobDescriptionContent
+                          dangerouslySetInnerHTML={{
+                            __html: detail.job_benefits
+                          }}
+                        />
+                      </div>
+                    </>
+                  )}
+                </div>
               </JobDescription>
 
-              {detail.job_skills && (
+              {!serviceAddon.hasTreat && (
                 <>
                   <Divider />
-                  <DetailBlock>
-                    <h3 className="title">Yêu cầu ứng viên</h3>
-                    <JobDescriptionContent
-                      dangerouslySetInnerHTML={{ __html: detail.job_skills }}
-                    />
-                  </DetailBlock>
-                </>
-              )}
-
-              {detail.job_benefits && (
-                <>
-                  <Divider />
-                  <DetailBlock>
-                    <h3 className="title">Quyền lợi</h3>
-                    <JobDescriptionContent
-                      dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
-                    />
-                  </DetailBlock>
+                  <BlockJobBenefit list={detail.benefits} hasTreat={false} />
                 </>
               )}
 

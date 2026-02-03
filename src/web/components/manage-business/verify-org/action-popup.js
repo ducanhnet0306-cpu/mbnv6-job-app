@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import styled from 'styled-components';
@@ -48,14 +48,14 @@ const ActionPopup = ({ title, body, titleButton, open, onClose, onAction }) => {
           <FooterWrapper>
             <Button
               style={{ width: isMobile ? '304px' : '248px', height: '40px' }}
-              variant={ButtonVariant.solidDarker}
+              variant={'solidDarker'}
               onClick={handleAction}
             >
               {titleButton}
             </Button>
             <Button
               style={{ width: isMobile ? '304px' : '248px', height: '40px' }}
-              variant={ButtonVariant.ghost}
+              variant={'ghost'}
               onClick={onClose}
             >
               Quay lại

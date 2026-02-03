@@ -14,7 +14,7 @@ import { Constant, Resources } from '@/resources';
 import { useRouter } from 'next/router';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { toast } from 'react-toastify';
 import { useAppContext } from '@/context';
 import Popup, { PopupType } from '@/components/common/popup';
@@ -162,7 +162,7 @@ const ModalDetail = ({
   const renderButton = () => (
     <Buttons isFixed={scrollOver}>
       <Button
-        variant={ButtonVariant.solidBlue}
+        variant={'solidBlue'}
         onClick={onUnlockCandidate}
         disabled={loading || unlocking}
       >
@@ -185,7 +185,7 @@ const ModalDetail = ({
     <>
       {detail.is_paid ? (
         <ButtonWrapper>
-          <Button variant={ButtonVariant.outline} onClick={onChat}>
+          <Button variant={'outline'} onClick={onChat}>
             <img
               alt=""
               src="/icons/message-solid-blue.svg"

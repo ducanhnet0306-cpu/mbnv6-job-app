@@ -10,7 +10,7 @@ import {
   StyledInput,
   Tooltip
 } from './style';
-import { Button, ButtonVariant, InputSelect } from '../form';
+import { Button, InputSelect } from '../form';
 import { useWatch } from 'react-hook-form';
 import {
   IconActive,
@@ -520,11 +520,7 @@ export const LocationModal = ({
         headerConfig={{ title: item.label }}
         footer={
           openDistrict && (
-            <Button
-              type="button"
-              variant={ButtonVariant.solidBlue}
-              onClick={onCloseModal}
-            >
+            <Button type="button" variant={'solidBlue'} onClick={onCloseModal}>
               Xác nhận
             </Button>
           )

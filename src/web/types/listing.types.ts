@@ -30,6 +30,7 @@ export interface ClassifiedItem {
   user_id: number;
   title: string;
   [key: string]: any;
+  price_display?: string;
 }
 
 export interface ClassifiedList {

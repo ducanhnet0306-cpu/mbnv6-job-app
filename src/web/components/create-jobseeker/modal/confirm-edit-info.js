@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import { Resources } from '@/resources';
 import { getCandidateStatus, toVnDate } from '@/utils/common';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 
 const SubModalContent = styled.div`
@@ -203,11 +203,11 @@ export const ConfirmEditInfoModal = ({
       </Content>
 
       <ModalFooter>
-        <Button variant={ButtonVariant.solidBlue} onClick={onEditExistInfo}>
+        <Button variant={'solidBlue'} onClick={onEditExistInfo}>
           Không, tạo hồ sơ mới
         </Button>
 
-        <Button variant={ButtonVariant.ghost} onClick={onKeepOldInfo}>
+        <Button variant={'ghost'} onClick={onKeepOldInfo}>
           <span>Có, sử dụng hồ sơ cũ</span>
         </Button>
       </ModalFooter>

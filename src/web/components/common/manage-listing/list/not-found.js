@@ -1,7 +1,7 @@
 import { device } from '@/styles/break-points';
 import { Resources } from '@/resources';
 import styled from 'styled-components';
-import { Button, ButtonVariant } from '../../form';
+import { Button } from '../../form';
 import { useRouter } from 'next/router';
 import BoxDeposit from './box-deposit';
 
@@ -63,7 +63,7 @@ export const ListingNotFound = ({
         </div>
 
         <Button
-          variant={ButtonVariant.solidBlue}
+          variant={'solidBlue'}
           type="submit"
           className="link-post"
           onClick={() => router.push(Resources.pages.postingFlow)}

@@ -13,7 +13,7 @@ import {
   UserMenuItem,
   UserMenuWrapper
 } from '@/components/layout/type/common/header/header-top/header-nav/style';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import GroupMenu from '@/components/common/group-menu';
 import { useEffect, useRef, useState } from 'react';
@@ -269,7 +269,7 @@ const HeadNav = ({ menuConfig, config }) => {
       ) : (
         <Button
           className="btn-switch"
-          variant={ButtonVariant.solidBlue}
+          variant={'solidBlue'}
           onClick={redirectToPosting}
         >
           <span>Đăng tin miễn phí!</span>

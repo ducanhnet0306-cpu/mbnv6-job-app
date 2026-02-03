@@ -1,10 +1,5 @@
 import { storage } from '@/browser/storage';
-import {
-  Button,
-  ButtonVariant,
-  CheckBoxBig,
-  Label
-} from '@/components/common/form';
+import { Button, CheckBoxBig, Label } from '@/components/common/form';
 import { Constant } from '@/resources';
 import styled from 'styled-components';
 import Popup, { PopupType } from '../common/popup';
@@ -110,7 +105,7 @@ export const ConfirmViewModal = ({
               <h3>Bạn có muốn dùng 1 lượt xem để mở khoá liên hệ hồ sơ này?</h3>
 
               <Button
-                variant={ButtonVariant.solidBlue}
+                variant={'solidBlue'}
                 onClick={onClickConfirm}
                 style={{ width: '252px' }}
               >

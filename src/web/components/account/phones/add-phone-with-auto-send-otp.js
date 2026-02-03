@@ -9,7 +9,7 @@ import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import OTPInput from '@/components/common/otp-input';
 import { useForm } from 'react-hook-form';
 import { useCountdown } from '@/hooks/use-countdown';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 
 const PageLoadingWrapper = styled.ul``;
 
@@ -211,11 +211,7 @@ export const AddPhoneWithAutoSendOTP = ({
               )}
             </OTPCountdown>
 
-            <Button
-              variant={ButtonVariant.solidBlue}
-              type="submit"
-              disabled={submitting}
-            >
+            <Button variant={'solidBlue'} type="submit" disabled={submitting}>
               Xác thực OTP
             </Button>
           </Form>

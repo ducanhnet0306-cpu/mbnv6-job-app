@@ -8,7 +8,7 @@ import {
   TitleCandidatesTabsWrapper
 } from '../style';
 import { CandidatesMoreList } from '../../style';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { useRouter } from 'next/router';
 import { Constant, Resources } from '@/resources';
 import queryString from 'query-string';
@@ -155,7 +155,7 @@ const CandidatesApplied = ({
         <CandidatesMoreList mobile={isMobile}>
           {!isMobile ? (
             <>
-              <Button variant={ButtonVariant.ghost} onClick={clickMore}>
+              <Button variant={'ghost'} onClick={clickMore}>
                 <span>Tất cả hồ sơ</span>
                 <img src="/icons/quick-view-blue.svg" alt="" />
               </Button>{' '}

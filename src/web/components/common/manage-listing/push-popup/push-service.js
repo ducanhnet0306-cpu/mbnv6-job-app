@@ -4,7 +4,7 @@ import { useAppContext } from '@/context';
 import { schedules } from './schedules';
 import { manageServices } from '@/services';
 import { BodyCoupon } from './style';
-import { Button, ButtonVariant } from '../../form';
+import { Button } from '../../form';
 import { RankInfo } from '@/utils/common';
 import { Resources } from '@/resources';
 import { NotEnoughMoney } from '.';
@@ -543,7 +543,7 @@ const PushService = ({
           footerStyle={{ borderTop: 'none', justifyContent: 'center' }}
           footer={
             <Button
-              variant={ButtonVariant.solidBlue}
+              variant={'solidBlue'}
               style={{ width: '360px' }}
               onClick={() => onSelectCoupon(coupon)}
             >
