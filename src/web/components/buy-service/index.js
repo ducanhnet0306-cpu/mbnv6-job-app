@@ -27,7 +27,6 @@ import {
   userServices
 } from '@/services';
 import PopupCoupon from './common/popup-coupon';
-import Cart from './cart';
 import ConfirmExitPopup from './confirm-exit-popup';
 import ExpiredServicePopup from './expired-service-popup';
 import { userAction } from '@/context/actions/user-action';
@@ -35,9 +34,10 @@ import { LoadingWrapper } from './style';
 import dynamic from 'next/dynamic';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import { gaPurchase } from '@/utils/ga-checkout';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useAsPath } from '@/hooks/use-as-path';
 import ProgressBar from '../common/progress-bar/progress-bar';
+import useNavigationGuard from '@/hooks/use-navigation';
 
 const ConfirmEmail = dynamic(() => import('./common/confirm-email'), {
   ssr: false
@@ -90,10 +90,8 @@ const BuyService = props => {
   const [serviceSettings, setServiceSettings] = useState(null);
   // Tất cả loại dịch vụ.
   const [services, setServices] = useState([]);
-
-  const [allowChangeUrl, setAllowChangeUrl] = useState(false);
-  const [needConfirmChangeUrl, setNeedConfirmChangeUrl] = useState(false);
   const [urlToChange, setUrlToChange] = useState('');
+  const [needConfirmChangeUrl, setNeedConfirmChangeUrl] = useState(false);
   const [openWarningChangeUrl, setOpenWarningChangeUrl] = useState(false);
   const [categoryConfig, setCategoryConfig] = useState(null);
 
@@ -104,6 +102,13 @@ const BuyService = props => {
   const [openEmail, setOpenEmail] = useState(false);
   const [showProgressBar, setShowProgressBar] = useState(false);
   const serviceRefDisplay = useRef(null);
+
+  const { confirmNavigation } = useNavigationGuard({
+    needConfirmChangeUrl,
+    URL_WHITE_LIST,
+    setOpenWarningChangeUrl,
+    setUrlToChange
+  });
 
   useEffect(() => {
     getCategoryConfig();
@@ -139,29 +144,6 @@ const BuyService = props => {
     }
   }, [cart.amount]);
 
-  useEffect(() => {
-    setNeedConfirmChangeUrl(cart.items.length > 0);
-  }, [cart.items.length]);
-
-  // useEffect(() => {
-  //   if (needConfirmChangeUrl) {
-  //     router.events.on('routeChangeStart', onRouterChange);
-  //     window.addEventListener('beforeunload', preventUserCloseTab);
-
-  //     return () => {
-  //       router.events.off('routeChangeStart', onRouterChange);
-  //       window.removeEventListener('beforeunload', preventUserCloseTab);
-  //     };
-  //   }
-  // }, [needConfirmChangeUrl]);
-
-  useEffect(() => {
-    // User xác nhận thoát trang.
-    if (allowChangeUrl && urlToChange) {
-      router.push(urlToChange);
-    }
-  }, [allowChangeUrl, urlToChange]);
-
   const isAddEmail = useMemo(
     () =>
       self?.id === classified?.user_id &&
@@ -182,8 +164,13 @@ const BuyService = props => {
   }, [isAddEmail, cart]);
 
   useEffect(() => {
+    setNeedConfirmChangeUrl(cart?.items.length > 0);
+  }, [cart?.items]);
+
+  useEffect(() => {
     if (Object.keys(classified || {}).length === 0) return;
     if (!serviceSettings) return;
+    if (!classified.is_expired) return;
 
     let newItems = [];
 
@@ -207,28 +194,11 @@ const BuyService = props => {
     setCart(newCart);
   }, [classified, serviceSettings]);
 
-  // const validateUrl = url => URL_WHITE_LIST.some(u => u.indexOf(url) >= 0);
-
-  // const onRouterChange = url => {
-  //   if (!validateUrl(url)) {
-  //     router.events.on('routeChangeError');
-  //     setOpenWarningChangeUrl(true);
-  //     setUrlToChange(url);
-  //     throw 'cancelled route change';
-  //   }
-  // };
-
   const getCategoryConfig = async () => {
     const resp = await categoryServices.getConfig();
     if (resp.success) {
       setCategoryConfig(resp.data);
     }
-  };
-
-  const preventUserCloseTab = event => {
-    event.preventDefault();
-    event.returnValue = '';
-    return null;
   };
 
   const getClassified = async id => {
@@ -533,8 +503,6 @@ const BuyService = props => {
     } else {
       // Không đủ tiền thanh toán.
       const returnUrl = decodeURIComponent(`${Resources.url.rootUrl}${asPath}`);
-      setNeedConfirmChangeUrl(false);
-      setAllowChangeUrl(true);
       const url = Resources.mbnPages.deposit({
         invoice_id,
         is_manage_VLN: true,
@@ -566,9 +534,8 @@ const BuyService = props => {
   };
 
   const onConfirmExit = () => {
-    // Sau khi xác nhận thoát set 2 cờ sau để hoạt động đúng.
-    setNeedConfirmChangeUrl(false);
-    setAllowChangeUrl(true);
+    setOpenWarningChangeUrl(false);
+    confirmNavigation(urlToChange);
   };
 
   const onReSelectQuantity = () => {

@@ -1,32 +1,6 @@
 import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
-import { device } from '@/styles/break-points';
-import styled from 'styled-components';
-
-const Content = styled.div`
-  padding: 16px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-`;
-
-const WarningText = styled.p`
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 21px;
-  color: #000;
-  text-align: center;
-
-  ${device.down.md`
-    text-align: left;
-  `}
-`;
-
-const ButtonWrapper = styled.div`
-  display: flex;
-  gap: 16px;
-`;
 
 const ConfirmExitPopup = ({ onClose, onConfirmExit }) => {
   const {
@@ -36,29 +10,35 @@ const ConfirmExitPopup = ({ onClose, onConfirmExit }) => {
   } = useAppContext();
 
   const body = (
-    <Content>
-      <WarningText>
-        Giỏ hàng sẽ không được lưu lại nếu bạn thoát trang.
-      </WarningText>
-      <ButtonWrapper>
-        <Button onClick={onClose} variant={'outlineDarker'}>
+    <div className="flex flex-col gap-6 px-3 py-4">
+      <img src={'/images/buy-service/out-page.png'} alt="" />
+      <div className="flex flex-col gap-1 items-center justify-center select-none">
+        <p className="text-[14px] font-semibold leading-[21px]">
+          Bạn chắc chắn muốn thoát?
+        </p>
+        <p className="text-[14px] leading-[21px]">
+          Tin đăng sẽ không hiển thị nếu chưa mua dịch vụ
+        </p>
+      </div>
+      <div className="flex gap-4">
+        <Button onClick={onClose} variant={'outlineGreen'}>
           Ở lại
         </Button>
-        <Button onClick={onConfirmExit} variant={'solidDarker'}>
+        <Button onClick={onConfirmExit} variant={'solidGreen'}>
           Thoát
         </Button>
-      </ButtonWrapper>
-    </Content>
+      </div>
+    </div>
   );
 
   return (
     <Popup
       open
       scrollBody
-      width={isMobile ? '336px' : '480px'}
+      width={isMobile ? '336px' : '400px'}
       onClose={onClose}
       type={PopupType.center}
-      pinMarginTop="94px"
+      pinMarginTop="145px"
       closeWhenClickOutside={false}
       zIndex={1400} // Đè lên các popup khác.
       headerConfig={{ title: 'Bạn chắc chắn muốn thoát?' }}

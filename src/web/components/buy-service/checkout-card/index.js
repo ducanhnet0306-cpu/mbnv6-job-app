@@ -61,10 +61,10 @@ const CheckoutCard = ({
 
   const onSelectCoupon = item => {
     if (selectedCoupon?.id === item.id) {
-      setCoupon(null);
+      setSelectedCoupon(null);
     } else {
       if (!item.is_disabled) {
-        setCoupon(item);
+        setSelectedCoupon(item);
       }
     }
   };
@@ -201,100 +201,110 @@ const CheckoutCard = ({
           </div>
 
           {openCart && (
-            <>
-              <div className="absolute z-50 bg-white bottom-[153px] lg:bottom-[140px] left-0 p-4 rounded-ss-lg rounded-se-lg lg:rounded-2xl flex flex-col gap-4 w-full xs:h-[calc(100vh-352px)] lg:min-h-[200px] lg:w-[360px]">
-                <div className="flex gap-2 items-center justify-between">
-                  <p className="text-[15px] font-semibold">
-                    Dịch vụ đã chọn &#40;{cart.items.length}&#41;
-                  </p>
-                  <Image
-                    src={'/icons/24/x-button.svg'}
-                    alt=""
-                    width={24}
-                    height={24}
-                    className="cursor-pointer"
-                    onClick={() => setOpenCart(false)}
-                  />
-                </div>
-
-                <div className="w-full rounded-ss-lg rounded-se-lg overflow-hidden select-none">
-                  <div className="grid grid-cols-12 bg-[#F4F3F6] p-2 text-[12px] text-[#000]">
-                    <div className="col-span-4">Tên dịch vụ</div>
-                    <div className="col-span-3 text-center">Số ngày</div>
-                    <div className="col-span-4 text-right">Thành tiền</div>
-                    <div className="col-span-1" />
-                  </div>
-
-                  {cart?.items.length > 0 ? (
-                    cart?.items?.map((item, index) => {
-                      return (
-                        <div
-                          key={item.service_id}
-                          className={`grid grid-cols-12 p-2 items-center text-[12px] text-[#000] ${
-                            index !== cart.length - 1
-                              ? 'border-t border-solid border-gray-100'
-                              : ''
-                          }`}
-                        >
-                          <div className={`col-span-4`}>{item.name}</div>
-                          <div className="col-span-3 text-center">
-                            {DISPLAY_SERVICE.includes(item.service_id)
-                              ? '30 ngày'
-                              : '7 ngày'}
-                          </div>
-                          <div className="col-span-4 text-right">
-                            {toVND(item.amount_value)}
-                          </div>
-
-                          {isShowDelete(item) && (
-                            <button
-                              className="col-span-1 flex justify-end"
-                              onClick={() => onRemoveFromCart(item)}
-                            >
-                              <Image
-                                src={'/icons/10/trash.svg'}
-                                width={10}
-                                height={10}
-                                alt=""
-                              />
-                            </button>
-                          )}
-                        </div>
-                      );
-                    })
-                  ) : (
-                    <div className="flex flex-col gap-2 items-center justify-center mt-1">
-                      <Image
-                        src={'/images/empty/empty-box.png'}
-                        width={48}
-                        height={48}
-                        alt=""
-                      />
-                      <p className="text-[13px] text-[#B1B3B5] leading-[19.5px] text-center">
-                        Bạn chưa chọn dịch vụ nào.
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </>
-          )}
-
-          {openCoupons && (
-            <div className="absolute z-50 bg-white bottom-[153px] lg:bottom-[140px] right-0 rounded-ss-lg rounded-se-lg lg:rounded-2xl flex flex-col gap-2 w-full xs:h-[calc(100vh-277px)] lg:max-h-[500px] lg:w-[360px] overflow-hidden pb-4">
-              <div className="flex gap-2 items-center justify-between px-4 pt-4">
-                <p className="text-[15px] font-semibold">
-                  Mã khuyến mãi &#40;{coupons.length}&#41;
+            <div className="absolute z-50 bg-white bottom-[153px] lg:bottom-[140px] left-0 rounded-ss-lg rounded-se-lg lg:rounded-2xl flex flex-col gap-4 w-full xs:h-[calc(100vh-352px)] lg:h-auto lg:min-h-[200px] lg:w-[360px]">
+              <div className="flex gap-2 items-center justify-between border-b border-solid border-[#ECEDEF] lg:border-b-0 p-3 lg:pb-0">
+                <div className="w-7 h-7 block lg:hidden"></div>
+                <p className="text-[18px] lg:text-[14px] flex gap-1 font-semibold">
+                  Dịch vụ đã chọn
+                  <span className="hidden lg:block">
+                    &#40;{cart.items.length}&#41;
+                  </span>
                 </p>
                 <Image
                   src={'/icons/24/x-button.svg'}
                   alt=""
-                  width={24}
-                  height={24}
+                  width={28}
+                  height={28}
+                  className="cursor-pointer"
+                  onClick={() => setOpenCart(false)}
+                />
+              </div>
+
+              <div className="w-full overflow-hidden select-none px-4 lg:pb-4">
+                <div className="grid grid-cols-12 bg-[#F4F3F6] p-2 text-[12px] text-[#000] rounded-ss-lg rounded-se-lg">
+                  <div className="col-span-4">Tên dịch vụ</div>
+                  <div className="col-span-3 text-center">Số ngày</div>
+                  <div className="col-span-4 text-right">Thành tiền</div>
+                  <div className="col-span-1" />
+                </div>
+
+                {cart?.items.length > 0 ? (
+                  cart?.items?.map((item, index) => {
+                    return (
+                      <div
+                        key={item.service_id}
+                        className={`grid grid-cols-12 p-2 items-center text-[12px] text-[#000] ${
+                          index !== cart.length - 1
+                            ? 'border-t border-solid border-gray-100'
+                            : ''
+                        }`}
+                      >
+                        <div className={`col-span-4`}>{item.name}</div>
+                        <div className="col-span-3 text-center">
+                          {DISPLAY_SERVICE.includes(item.service_id)
+                            ? '30 ngày'
+                            : '7 ngày'}
+                        </div>
+                        <div className="col-span-4 text-right">
+                          {toVND(item.amount_value)}
+                        </div>
+
+                        {isShowDelete(item) && (
+                          <button
+                            className="col-span-1 flex justify-end"
+                            onClick={() => onRemoveFromCart(item)}
+                          >
+                            <Image
+                              src={'/icons/10/trash.svg'}
+                              width={10}
+                              height={10}
+                              alt=""
+                            />
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })
+                ) : (
+                  <div className="flex flex-col gap-2 items-center justify-center mt-1">
+                    <Image
+                      src={'/images/empty/empty-box.png'}
+                      width={48}
+                      height={48}
+                      alt=""
+                    />
+                    <p className="text-[13px] text-[#B1B3B5] leading-[19.5px] text-center">
+                      Bạn chưa chọn dịch vụ nào.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {openCoupons && (
+            <div className="absolute z-50 bg-white bottom-[153px] lg:bottom-[140px] right-0 rounded-ss-lg rounded-se-lg lg:rounded-2xl flex flex-col gap-2 w-full xs:h-[calc(100vh-277px)] lg:max-h-[500px] lg:w-[360px] overflow-hidden pb-4">
+              <div className="flex gap-2 items-center justify-between border-b border-solid border-[#ECEDEF] lg:border-b-0 p-3 lg:pb-0">
+                <div className="w-7 h-7 block lg:hidden"></div>
+                <p className="text-[18px] lg:text-[14px] font-semibold flex gap-1">
+                  Mã khuyến mãi
+                  <span className="hidden lg:block">
+                    &#40;{coupons.length}&#41;
+                  </span>
+                </p>
+                <Image
+                  src={'/icons/24/x-button.svg'}
+                  alt=""
+                  width={28}
+                  height={28}
                   className="cursor-pointer"
                   onClick={() => setOpenCoupons(false)}
                 />
               </div>
+
+              <p className="text-[13px] font-semibold block lg:hidden px-4 pt-2">
+                Mã khuyến mãi &#40;{coupons.length}&#41;
+              </p>
 
               <div className="mb-scroll-y h-[calc(500px-88px)]">
                 <CouponList

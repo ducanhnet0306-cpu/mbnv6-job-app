@@ -46,7 +46,6 @@ const TopbarUser = ({
   setStep,
   setReturnUrl
 }) => {
-  const router = useRouter();
   const asPath = useAsPath();
 
   const [showMenu, setShowMenu] = useState(false);
