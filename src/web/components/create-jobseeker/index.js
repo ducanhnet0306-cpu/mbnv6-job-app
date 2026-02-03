@@ -356,7 +356,7 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
               <span className="time">{counter}s</span>
             </div>
 
-            <div className="img">
+            <div className="flex items-center img">
               <img
                 alt="success"
                 src="/images/create-jobseeker-success.png"

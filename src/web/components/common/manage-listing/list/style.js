@@ -383,6 +383,7 @@ const MenuItemWrapper = styled.div`
   background: #ffffff;
   width: ${props => props.width};
   z-index: 2;
+  width: max-content;
 `;
 
 const MenuItemManageButton = styled.div`
@@ -393,7 +394,7 @@ const MenuItemManageButton = styled.div`
   transition: all 0.25s ease-in;
   white-space: nowrap;
   align-items: center;
-
+  width: 100%;
   .title {
     font-size: 14px;
     font-weight: 400;
