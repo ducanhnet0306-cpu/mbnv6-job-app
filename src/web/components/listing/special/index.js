@@ -1,19 +1,17 @@
 import { useAppContext } from '@/context';
 import { SpecialWrapper } from './style';
-import { ShrinkSpecialJobItem, SpecialJobItemPC } from './pc-item';
-import { SpecialJobItemMobile } from './mobile-item';
+
 import { ImpressionTrackingWrapper } from '../post/style';
 import SortListing from '../sort';
+
+import { Constant } from '@/resources';
+import CardItemListing from '@/components/card/card-item';
 
 const SpecialJob = ({
   specials,
   jobConfig,
-  onTrackingGA,
   onClick,
   showDetail,
-  activeItem,
-  categoryConfig,
-  isSpecial,
   trackingIds,
   isListingSpecial,
   sortValue,
@@ -23,7 +21,12 @@ const SpecialJob = ({
   setToggleEmail,
   activeToggleEmail,
   setActiveToggleEmail,
-  hasBackground
+  hasBackground,
+  gaContactCall,
+  setShowLogin,
+  pushApplyGA,
+  onApply,
+  getDetail
 }) => {
   const {
     state: {
@@ -57,29 +60,18 @@ const SpecialJob = ({
                   item={item}
                   trackingIds={trackingIds}
                 >
-                  {isMobile ? (
-                    <SpecialJobItemMobile
-                      item={{ ...item }}
-                      jobConfig={jobConfig}
-                      onTrackingGA={onTrackingGA}
-                      onClick={onClick}
-                    />
-                  ) : showDetail ? (
-                    <ShrinkSpecialJobItem
-                      item={{ ...item }}
-                      onTrackingGA={onTrackingGA}
-                      onClick={onClick}
-                      isActive={item.id === activeItem?.id && isSpecial}
-                      hasBackground={hasBackground}
-                    />
-                  ) : (
-                    <SpecialJobItemPC
-                      item={{ ...item }}
-                      jobConfig={jobConfig}
-                      onTrackingGA={onTrackingGA}
-                      onClick={onClick}
-                    />
-                  )}
+                  <CardItemListing
+                    item={item}
+                    jobConfig={jobConfig}
+                    showDetail={showDetail}
+                    onClick={onClick}
+                    post_listing={Constant.ga.post_list_name.listing}
+                    gaContactCall={gaContactCall}
+                    setShowLogin={setShowLogin}
+                    pushApplyGA={pushApplyGA}
+                    onApply={onApply}
+                    getDetail={getDetail}
+                  />
                 </ImpressionTrackingWrapper>
               ))}
             </>
