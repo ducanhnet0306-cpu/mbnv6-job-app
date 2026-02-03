@@ -30,11 +30,10 @@ import PopupCoupon from './common/popup-coupon';
 import ConfirmExitPopup from './confirm-exit-popup';
 import ExpiredServicePopup from './expired-service-popup';
 import { userAction } from '@/context/actions/user-action';
-import { LoadingWrapper } from './style';
 import dynamic from 'next/dynamic';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import { gaPurchase } from '@/utils/ga-checkout';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useAsPath } from '@/hooks/use-as-path';
 import ProgressBar from '../common/progress-bar/progress-bar';
 import useNavigationGuard from '@/hooks/use-navigation';
@@ -556,9 +555,9 @@ const BuyService = props => {
   };
 
   const renderLoadingConfig = () => (
-    <LoadingWrapper>
+    <div className="absolute top-0 z-10 flex items-center justify-center w-full h-full">
       <div className="block-spinner" />
-    </LoadingWrapper>
+    </div>
   );
 
   const renderPaymentSuccess = () => (

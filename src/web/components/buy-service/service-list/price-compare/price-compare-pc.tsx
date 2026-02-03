@@ -8,8 +8,7 @@ interface PriceCompareItem {
   is_pin: boolean;
   show_special: boolean;
   show_homepage: boolean;
-  background_display: string;
-  sub_background_display: string;
+  background_display: string[];
   gold_hour: string;
   normal_hour: string;
   views_candidate: string;

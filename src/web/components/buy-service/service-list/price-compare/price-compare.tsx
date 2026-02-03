@@ -1,5 +1,4 @@
-import { Button } from '@/components/common/form';
-import React, { Fragment, useState } from 'react';
+import React from 'react';
 import PriceComparePC from './price-compare-pc';
 import PriceCompareMobile from './price-compare-moblie';
 
@@ -10,8 +9,7 @@ interface PriceCompareItem {
   is_pin: boolean;
   show_special: boolean;
   show_homepage: boolean;
-  background_display: string;
-  sub_background_display: string;
+  background_display: string[];
   gold_hour: string;
   normal_hour: string;
   views_candidate: string;
@@ -31,7 +29,7 @@ interface Props {
   onAddToCart: (item: PriceCompareItem) => void;
   cartItems: CartItems[];
   expanded: boolean;
-  setExpanded: () => void;
+  setExpanded: (value: boolean) => void;
 }
 
 const rows = [
