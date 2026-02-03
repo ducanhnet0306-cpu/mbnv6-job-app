@@ -497,12 +497,13 @@ const BuyService = props => {
 
       // Tính lại giá tiền, xóa coupon nếu có dịch vụ hết hạn.
       const price = calculatePrice(cart.items, null, invalid_service_ids);
-      setCart({ ...cart, ...price });
+      setCart({ ...cart, ...price, items: [], coupon: null });
 
       await getClassified(classified.id);
     } else {
       // Không đủ tiền thanh toán.
       const returnUrl = decodeURIComponent(`${Resources.url.rootUrl}${asPath}`);
+      setNeedConfirmChangeUrl(false);
       const url = Resources.mbnPages.deposit({
         invoice_id,
         is_manage_VLN: true,
