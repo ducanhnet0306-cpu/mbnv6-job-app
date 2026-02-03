@@ -50,6 +50,9 @@ import {
 } from '@/components/post-detail/style';
 import { friendlyOrgUrl } from '@/utils/organization';
 import JobDescriptionClient from '@/components/post-detail/job-description-client';
+import { getServiceCardAddon } from '@/utils/service';
+import { BlockJobBenefit } from '@/components/card/common-card';
+import { IconContent } from '@/components/common/button/icon/icon-content';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -252,6 +255,8 @@ export const SidebarDetail = ({
     ? 'level3'
     : '';
 
+  const serviceAddon = getServiceCardAddon(detail.service_ids);
+
   return (
     <SidebarDetailWrapper>
       <DetailHeader ref={headerRef}>
@@ -303,14 +308,15 @@ export const SidebarDetail = ({
           <WrapperTooltipApply>
             {!isJobDelete && (
               <Button
-                variant={'solidGreen'}
+                variant={'solidBlue'}
                 onClick={() => {
                   pushApplyGA();
                   handleWithServiceEnd(onApply);
                 }}
                 disabled={loadingApply}
+                style={{ width: '110px', height: '40px' }}
               >
-                Ứng tuyển ngay
+                Ứng tuyển
               </Button>
             )}
 
@@ -323,18 +329,13 @@ export const SidebarDetail = ({
 
           <WrapperTooltipApply>
             <Button
-              variant={'outlineGreen'}
+              variant={'outline'}
               onClick={() => {
                 handleWithServiceEnd(onClickPhone);
               }}
               style={{ width: '156px', height: '40px' }}
             >
-              <img
-                alt="Call"
-                src="/icons/24/phone-green.svg"
-                width={24}
-                height={24}
-              />
+              <IconContent icon="/icons/phone.svg" size={24} />
               {!phoneDetail ? detail.phone_display : phoneDetail}
             </Button>
 
@@ -347,17 +348,11 @@ export const SidebarDetail = ({
 
           <div style={{ position: 'relative' }} ref={expandRef}>
             <Button
-              variant={'default'}
+              variant={'outline'}
               style={{ border: 'none', width: 40, height: 40 }}
               onClick={() => setExpand(!expand)}
             >
-              <img
-                alt="more"
-                src="/icons/3-dot.svg"
-                width={32}
-                height={32}
-                className="max-w-6 h-6"
-              />
+              <IconContent icon="/icons/24/dot-blue.svg" size={30} />
             </Button>
 
             {expand && (
@@ -458,7 +453,11 @@ export const SidebarDetail = ({
               </ParameterList>
             </ParameterListWrapper>
           </DetailBlock>
+          {serviceAddon.hasTreat && (
+            <BlockJobBenefit list={detail.benefits} hasTreat={true} />
+          )}
           <Divider />
+
           <DetailBlock>
             <h3>Mô tả công việc</h3>
 
@@ -473,7 +472,6 @@ export const SidebarDetail = ({
           {detail.job_skills && (
             <>
               <Divider />
-
               <DetailBlock>
                 <h3>Yêu cầu ứng viên</h3>
                 <JobDescription
@@ -492,6 +490,13 @@ export const SidebarDetail = ({
                   dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
                 />
               </DetailBlock>
+            </>
+          )}
+
+          {!serviceAddon.hasTreat && (
+            <>
+              <Divider />
+              <BlockJobBenefit list={detail.benefits} hasTreat={false} />
             </>
           )}
           {detail.images?.length > 0 && (

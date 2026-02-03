@@ -65,6 +65,10 @@ import Link from 'next/link';
 import { ViewBoxSuggest } from '@/components/post-detail';
 import JobDescriptionClient from '@/components/post-detail/job-description-client';
 
+import { getServiceCardAddon } from '@/utils/service';
+import { BlockJobBenefit } from '@/components/card/common-card';
+import { IconContent } from '@/components/common/button/icon/icon-content';
+
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
 // TODO: Remove skills, benefits. Khi nào api fix thì sẽ xóa đoạn remove này.
@@ -277,6 +281,8 @@ export const ModalDetail = ({
     ? 'level3'
     : '';
 
+  const serviceAddon = getServiceCardAddon(detail.service_ids);
+
   const renderDetail = () => (
     <BodyWrapper isButtonFixed={scrollOver}>
       <CloseButton type="button" onClick={onClose}>
@@ -330,7 +336,7 @@ export const ModalDetail = ({
           {!isJobDelete && (
             <WrapperTooltipApply style={{ width: '100%' }}>
               <Button
-                variant={'solidGreen'}
+                variant={'solidBlue'}
                 onClick={() => {
                   pushApplyGA();
                   handleWithServiceEnd(onApply);
@@ -353,18 +359,13 @@ export const ModalDetail = ({
 
           <WrapperTooltipApply style={{ width: '100%' }}>
             <Button
-              variant={'outlineGreen'}
+              variant={'outline'}
               onClick={() => {
                 handleWithServiceEnd(onClickPhone);
               }}
               style={{ width: '100%', height: '40px' }}
             >
-              <img
-                alt="Call"
-                src="/icons/24/phone-green.svg"
-                width={24}
-                height={24}
-              />
+              <IconContent icon="/icons/phone.svg" size={24} />
               {!phoneDetail ? detail.phone_display : phoneDetail}
             </Button>
 
@@ -377,11 +378,11 @@ export const ModalDetail = ({
 
           <div style={{ position: 'relative' }} ref={expandRef}>
             <Button
-              variant={'default'}
+              variant={'outline'}
               style={{ border: 'none', width: 40, height: 40 }}
               onClick={() => setExpand(!expand)}
             >
-              <img alt="more" src="/icons/3-dot.svg" className="max-w-6 h-6" />
+              <IconContent icon="/icons/24/dot-blue.svg" size={30} />
             </Button>
 
             {expand && (
@@ -477,7 +478,9 @@ export const ModalDetail = ({
           </DetailBlock>
 
           <Divider />
-
+          {serviceAddon.hasTreat && (
+            <BlockJobBenefit list={detail.benefits} hasTreat={true} />
+          )}
           <DetailBlock>
             <h3>Mô tả công việc</h3>
             <JobDescriptionClient
@@ -512,6 +515,13 @@ export const ModalDetail = ({
                   dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
                 />
               </DetailBlock>
+            </>
+          )}
+
+          {!serviceAddon.hasTreat && (
+            <>
+              <Divider />
+              <BlockJobBenefit list={detail.benefits} hasTreat={false} />
             </>
           )}
 
