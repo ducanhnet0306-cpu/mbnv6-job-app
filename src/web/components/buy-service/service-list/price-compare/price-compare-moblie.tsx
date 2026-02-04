@@ -1,4 +1,5 @@
 import { Button } from '@/components/common/form';
+import { SERVICE_ID } from '@/resources';
 import React from 'react';
 import Slider, { Settings } from 'react-slick';
 
@@ -36,6 +37,7 @@ interface Props {
   rowBg: {
     [key: string]: string;
   };
+  getDisabledFree: (service_id: number) => void;
 }
 
 const PriceCompareMobile = ({
@@ -43,7 +45,8 @@ const PriceCompareMobile = ({
   onAddToCart,
   cartItems,
   rows,
-  rowBg
+  rowBg,
+  getDisabledFree
 }: Props) => {
   const sliderSettings: Settings = {
     dots: true,
@@ -113,7 +116,7 @@ const PriceCompareMobile = ({
         {data.map((pkg, i) => (
           <div key={pkg.service_id}>
             {/* HEADER */}
-            <div className={`pb-4 flex flex-col gap-1 items-center bg-white `}>
+            <div className={`pb-4 flex flex-col gap-1 items-center bg-white`}>
               <p className="text-[18px] leading-[27px] font-semibold whitespace-nowrap">
                 {pkg.name}
               </p>
@@ -131,7 +134,7 @@ const PriceCompareMobile = ({
                     </p>
                   </div>
                 ) : (
-                  <div className="hidden"></div>
+                  <div className="w-[22px] h-[22px]"></div>
                 )}
               </div>
             </div>
@@ -162,6 +165,7 @@ const PriceCompareMobile = ({
               <Button
                 variant={getActiveService(pkg) ? 'solidBlue' : 'outline'}
                 onClick={() => onAddToCart(pkg)}
+                disabled={getDisabledFree(pkg.service_id) ?? false}
               >
                 {getActiveService(pkg) ? 'Đã chọn' : 'Chọn mua'}
               </Button>

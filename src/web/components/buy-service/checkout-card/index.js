@@ -4,8 +4,9 @@ import { useAppContext } from '@/context';
 import { bodyOverflow, numberWithDots, toVND } from '@/utils/common';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ADDON_SERVICE, DISPLAY_SERVICE } from '@/resources';
+import { ADDON_SERVICE, DISPLAY_SERVICE, SERVICE_ID } from '@/resources';
 import CouponList from '@/components/common/coupon-list';
+import PopupCoupon from '../common/popup-coupon';
 
 const CheckoutCard = ({
   onOpenPayment,
@@ -25,6 +26,7 @@ const CheckoutCard = ({
 
   const [openCart, setOpenCart] = useState(false);
   const [openCoupons, setOpenCoupons] = useState(false);
+  const [openCouponsMobile, setOpenCouponsMobile] = useState(false);
   const [selectedCoupon, setSelectedCoupon] = useState(cart?.coupon);
 
   const OPEN_BACKDROP = openCart || openCoupons;
@@ -69,6 +71,11 @@ const CheckoutCard = ({
     }
   };
 
+  const onChangeCouponMobile = coupon => {
+    onChangeCoupon(coupon);
+    setOpenCouponsMobile(false);
+  };
+
   return (
     <>
       {OPEN_BACKDROP && (
@@ -105,7 +112,11 @@ const CheckoutCard = ({
             <div
               className="flex gap-3 items-center cursor-pointer select-none"
               onClick={() => {
-                setOpenCoupons(true);
+                if (isMobile) {
+                  setOpenCouponsMobile(true);
+                } else {
+                  setOpenCoupons(true);
+                }
                 setOpenCart(false);
               }}
             >
@@ -241,7 +252,9 @@ const CheckoutCard = ({
                       >
                         <div className={`col-span-4`}>{item.name}</div>
                         <div className="col-span-3 text-center">
-                          {DISPLAY_SERVICE.includes(item.service_id)
+                          {item.service_id === SERVICE_ID.FREE
+                            ? '10 ngày'
+                            : DISPLAY_SERVICE.includes(item.service_id)
                             ? '30 ngày'
                             : '7 ngày'}
                         </div>
@@ -306,7 +319,7 @@ const CheckoutCard = ({
                 Mã khuyến mãi &#40;{coupons.length}&#41;
               </p>
 
-              <div className="mb-scroll-y h-[calc(500px-88px)]">
+              <div className="mb-scroll-y h-[calc(500px-88px)] pt-[2px]">
                 <CouponList
                   coupons={coupons}
                   onSelect={onSelectCoupon}
@@ -330,6 +343,15 @@ const CheckoutCard = ({
             </div>
           )}
         </div>
+
+        {openCouponsMobile && (
+          <PopupCoupon
+            coupons={coupons}
+            onChange={onChangeCouponMobile}
+            onClose={() => setOpenCouponsMobile(false)}
+            selectedCoupon={selectedCoupon}
+          />
+        )}
       </div>
     </>
   );

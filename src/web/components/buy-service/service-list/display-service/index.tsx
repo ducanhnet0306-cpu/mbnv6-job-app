@@ -99,8 +99,8 @@ const ServiceItems: React.FC<ServiceItemsProps> = ({
               <div className="flex justify-between items-center">
                 <div className="flex gap-2 items-center">
                   <span
-                    className={`text-black text-[15px] lg:text-lg font-semibold ${
-                      isDisabled && 'text-[rgba(0,0,0,0.12)]'
+                    className={` text-[15px] lg:text-lg font-semibold ${
+                      isDisabled ? 'text-[rgba(0,0,0,0.12)]' : 'text-black'
                     }`}
                   >
                     {item.name}
@@ -138,8 +138,8 @@ const ServiceItems: React.FC<ServiceItemsProps> = ({
               ></p>
               <div className="flex gap-1 items-center">
                 <p
-                  className={`text-[#084AB9] text-[15px] lg:text-lg leading-[22.5px] font-semibold lg:leading-[30px] ${
-                    isDisabled && 'text-[rgba(0,0,0,0.12)]'
+                  className={`text-[15px] lg:text-lg leading-[22.5px] font-semibold lg:leading-[30px] ${
+                    isDisabled ? 'text-[rgba(0,0,0,0.12)]' : 'text-[#084AB9]'
                   }`}
                 >
                   {item.amount}

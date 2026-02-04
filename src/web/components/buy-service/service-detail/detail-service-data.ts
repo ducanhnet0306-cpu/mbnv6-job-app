@@ -4,7 +4,7 @@ export const detailServiceData = {
     addon_time: 'Thời gian hiệu lực của dịch vụ: 1 tuần',
     benefit: [
       '14 lần đẩy tin khung giờ vàng (3 khung giờ có lượt truy cập cao nhất) trong 7 ngày',
-      '21 lần đẩy tin khung giờ thường (các khung giờ con lại)  trong 7 ngày',
+      '21 lần đẩy tin khung giờ thường (các khung giờ còn lại)  trong 7 ngày',
       '30 lần mở khóa xem hồ sơ '
     ],
     images: [
@@ -19,7 +19,7 @@ export const detailServiceData = {
     addon_time: 'Thời gian hiệu lực của dịch vụ: 1 tuần',
     benefit: [
       '7 lần đẩy tin khung giờ vàng (3 khung giờ có lượt truy cập cao nhất) trong 7 ngày',
-      '14 lần đẩy tin khung giờ thường (các khung giờ con lại)  trong 7 ngày',
+      '14 lần đẩy tin khung giờ thường (các khung giờ còn lại)  trong 7 ngày',
       '10 lần mở khóa xem hồ sơ '
     ],
     images: [
@@ -34,7 +34,7 @@ export const detailServiceData = {
     addon_time: 'Thời gian hiệu lực của dịch vụ: 1 tuần',
     benefit: [
       '2 lần đẩy tin khung giờ vàng (3 khung giờ có lượt truy cập cao nhất) trong 7 ngày',
-      '5 lần đẩy tin khung giờ thường (các khung giờ con lại)  trong 7 ngày',
+      '5 lần đẩy tin khung giờ thường (các khung giờ còn lại)  trong 7 ngày',
       '7 lần mở khóa xem hồ sơ '
     ],
     images: [
@@ -47,7 +47,7 @@ export const detailServiceData = {
     display_time: 'Thời gian hiển thị tin đăng: 30 ngày',
     addon_time: 'Thời gian hiệu lực của dịch vụ: 1 tuần',
     benefit: [
-      '7 lần đẩy tin khung giờ thường (các khung giờ con lại)  trong 7 ngày'
+      '7 lần đẩy tin khung giờ thường (các khung giờ còn lại)  trong 7 ngày'
     ],
     images: [
       '/images/buy-service/standard/standard-1.webp',
@@ -59,7 +59,7 @@ export const detailServiceData = {
     display_time: 'Thời gian hiển thị tin đăng: 30 ngày',
     addon_time: 'Thời gian hiệu lực của dịch vụ: 1 tuần',
     benefit: [
-      '2 lần đẩy tin khung giờ thường (các khung giờ con lại)  trong 7 ngày'
+      '2 lần đẩy tin khung giờ thường (các khung giờ còn lại)  trong 7 ngày'
     ],
     images: [
       '/images/buy-service/save/save-1.webp',

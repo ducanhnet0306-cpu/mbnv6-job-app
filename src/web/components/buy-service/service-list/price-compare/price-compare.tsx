@@ -30,6 +30,7 @@ interface Props {
   cartItems: CartItems[];
   expanded: boolean;
   setExpanded: (value: boolean) => void;
+  getDisabledFree: (service_id: number) => void;
 }
 
 const rows = [
@@ -116,7 +117,8 @@ const PriceCompare = ({
   onAddToCart,
   cartItems,
   expanded,
-  setExpanded
+  setExpanded,
+  getDisabledFree
 }: Props) => {
   return (
     <div
@@ -144,6 +146,7 @@ const PriceCompare = ({
         borderRight={borderRight}
         expanded={expanded}
         setExpanded={setExpanded}
+        getDisabledFree={getDisabledFree}
       />
 
       <PriceCompareMobile
@@ -152,6 +155,7 @@ const PriceCompare = ({
         cartItems={cartItems}
         rows={rows}
         rowBg={rowBg}
+        getDisabledFree={getDisabledFree}
       />
     </div>
   );

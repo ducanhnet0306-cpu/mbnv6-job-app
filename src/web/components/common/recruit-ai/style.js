@@ -157,7 +157,7 @@ export const Input = styled.input`
     background-color: #f4f3f6;
   }
   ${device.down.lg`
-    font-size: 14px;
+    font-size: 16px;
   `}
   ${props =>
     props?.capitalize &&

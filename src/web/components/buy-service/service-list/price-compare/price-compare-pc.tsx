@@ -39,6 +39,7 @@ interface Props {
   borderRight: string;
   expanded: boolean;
   setExpanded: (expanded: boolean) => void;
+  getDisabledFree: (service_id: number) => void;
 }
 
 const PriceComparePC = ({
@@ -50,7 +51,8 @@ const PriceComparePC = ({
   cellBase,
   borderRight,
   expanded,
-  setExpanded
+  setExpanded,
+  getDisabledFree
 }: Props) => {
   const renderValue = (value: string | boolean) => {
     if (typeof value === 'boolean') {
@@ -105,7 +107,7 @@ const PriceComparePC = ({
       >
         <div
           className="grid min-w-[900px]"
-          style={{ gridTemplateColumns: `192px repeat(${data.length}, 1fr)` }}
+          style={{ gridTemplateColumns: `192px repeat(${data.length}, 140px)` }}
         >
           {/* Header trống góc trái */}
           <div className={`${cellBase} ${borderRight} bg-white`} />
@@ -178,6 +180,8 @@ const PriceComparePC = ({
                 <Button
                   variant={getActiveService(pkg) ? 'solidBlue' : 'outline'}
                   onClick={() => onAddToCart(pkg)}
+                  disabled={getDisabledFree(pkg.service_id) ?? false}
+                  className="w-fit"
                 >
                   {getActiveService(pkg) ? 'Đã chọn' : 'Chọn mua'}
                 </Button>

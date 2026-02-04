@@ -9,6 +9,7 @@ interface CartItem {
   service_id: number;
   amount_value: number;
   is_free?: boolean;
+  display_amount: string;
 }
 
 interface Cart {
@@ -65,7 +66,7 @@ const Payment = ({
     services.find(s => s.service_id === service_id);
 
   const discountWithoutCoupon = cart.discount_amount - cart.coupon_amount;
-  
+
   const body = (
     <div className="flex flex-col py-6">
       <div className="flex flex-col gap-3 px-4 mb-6 cursor-default">
@@ -85,7 +86,7 @@ const Payment = ({
                 {getService(item.service_id)?.name}
               </span>
               <span className="text-[14px] leading-[21px]">
-                {item.is_free ? 'Miễn phí' : toVND(item.amount_value)}
+                {item.is_free ? 'Miễn phí' : `${item.display_amount}đ`}
               </span>
             </div>
           </Fragment>

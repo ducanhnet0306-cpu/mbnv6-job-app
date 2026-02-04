@@ -15,9 +15,7 @@ import { useAppContext } from '@/context';
 import { AccountNavigator } from '../account/style';
 import ServiceList from './service-list';
 import CheckoutCard from './checkout-card';
-import ServiceDetail from './service-detail';
 import PaymentSuccess from './payment-success';
-import Payment from './payment';
 import {
   categoryServices,
   classifiedServices,
@@ -26,9 +24,6 @@ import {
   serviceServices,
   userServices
 } from '@/services';
-import PopupCoupon from './common/popup-coupon';
-import ConfirmExitPopup from './confirm-exit-popup';
-import ExpiredServicePopup from './expired-service-popup';
 import { userAction } from '@/context/actions/user-action';
 import dynamic from 'next/dynamic';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
@@ -39,6 +34,21 @@ import ProgressBar from '../common/progress-bar/progress-bar';
 import useNavigationGuard from '@/hooks/use-navigation';
 
 const ConfirmEmail = dynamic(() => import('./common/confirm-email'), {
+  ssr: false
+});
+const PopupCoupon = dynamic(() => import('./common/popup-coupon'), {
+  ssr: false
+});
+const ConfirmExitPopup = dynamic(() => import('./confirm-exit-popup'), {
+  ssr: false
+});
+const ExpiredServicePopup = dynamic(() => import('./expired-service-popup'), {
+  ssr: false
+});
+const ServiceDetail = dynamic(() => import('./service-detail'), {
+  ssr: false
+});
+const Payment = dynamic(() => import('./payment'), {
   ssr: false
 });
 
@@ -64,7 +74,6 @@ const BuyService = props => {
   const asPath = useAsPath();
   const {
     state: {
-      common: { isMobile },
       user: { self }
     },
     dispatch
@@ -326,7 +335,7 @@ const BuyService = props => {
     items.forEach(item => {
       // Không tính tiền dịch vụ miễn phí và dịch vụ không hợp lệ.
       if (!item.is_free && !excludeServices.includes(item.service_id)) {
-        amount += item.amount_value;
+        amount += item.unit_amount;
         total += item.amount_value;
         discount_amount += item.discount_amount;
       }
@@ -545,12 +554,8 @@ const BuyService = props => {
 
   const HAS_COUPON = coupons?.some(c => !c.is_disabled);
 
-  const onCancelModalEmail = (isSuccess = false) => {
-    if (!isSuccess) {
-      if (serviceRefDisplay?.current) {
-        serviceRefDisplay.current.updateOption();
-      }
-    }
+  const onCancelModalEmail = () => {
+    setCart({ ...cart, items: [] });
     setOpenEmail(false);
   };
 
