@@ -109,6 +109,7 @@ const BuyService = props => {
   const [loadingPayment, setLoadingPayment] = useState(false);
   const [openEmail, setOpenEmail] = useState(false);
   const [showProgressBar, setShowProgressBar] = useState(false);
+  const [currentDisplayService, setCurrentDisplayService] = useState({});
   const serviceRefDisplay = useRef(null);
 
   const { confirmNavigation } = useNavigationGuard({
@@ -147,10 +148,10 @@ const BuyService = props => {
   }, [location?.hash]);
 
   useEffect(() => {
-    if (cart.amount > 0) {
+    if (currentDisplayService.service_code) {
       getCoupons();
     }
-  }, [cart.amount]);
+  }, [currentDisplayService?.service_code]);
 
   const isAddEmail = useMemo(
     () =>
@@ -241,7 +242,9 @@ const BuyService = props => {
       category_id: Constant.posting_categories.category_id,
       subcategory_id: Constant.posting_categories.subcategory_id,
       service_code: 'SERVICE_CART',
-      amount: cart.amount
+      amount: cart.amount,
+      service_codes: [currentDisplayService.service_code],
+      invoice_type_id: 5
     });
     if (resp.success) {
       setCoupons(resp.data || []);
@@ -308,6 +311,7 @@ const BuyService = props => {
 
     onCartChanged(newItems, service);
     setOpenDetailService(false);
+    setCurrentDisplayService(service);
   };
 
   const onCartChanged = (newItems, service) => {
