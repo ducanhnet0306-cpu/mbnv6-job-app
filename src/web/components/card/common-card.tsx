@@ -22,7 +22,7 @@ type BadgeServiceProps = {
 export const BadgeService = ({ badges }: BadgeServiceProps) => {
   if (badges?.length <= 0) return;
   return (
-    <div className="flex items-start gap-2 flex-wrap ">
+    <div className="relative flex items-start gap-2 flex-wrap max-md:top-[-2px]">
       {badges.map(badge => (
         <div
           key={badge.id}
@@ -31,7 +31,7 @@ export const BadgeService = ({ badges }: BadgeServiceProps) => {
             h-5
             px-[10px]
             rounded-lg
-            text-white text-xs font-bold
+            text-white text-xs font-bold 
           "
           style={{ backgroundColor: badge.bg }}
         >

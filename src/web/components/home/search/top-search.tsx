@@ -128,7 +128,7 @@ const SearchHome = ({
           </div>
         </div>
         <button
-          className="flex-shrink-0 w-[130px] max-lg:w-full rounded-lg  h-10 gap-2 px-4 
+          className="flex-shrink-0 w-[130px] lg:max-w-[130px] max-lg:w-full rounded-lg  h-10 gap-2 px-4 
            text-[15px] bg-[--default]  flex items-center max-lg:justify-center
            disabled:cursor-not-allowed disabled:opacity-[0.6] transition-all 
            "
