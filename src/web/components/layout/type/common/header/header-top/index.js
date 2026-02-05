@@ -20,10 +20,6 @@ import { Drawer } from '@/components/common';
 import { usePathname, useRouter } from 'next/navigation';
 import { Button } from '@/components/common/form';
 import { Resources } from '@/resources';
-import dynamic from 'next/dynamic';
-const LoginPopup = dynamic(() => import('@/components/common/login-popup'), {
-  ssr: false
-});
 
 const HeaderTop = ({ config, filterValues, menuConfig }) => {
   const router = useRouter();
@@ -40,10 +36,6 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
   const [citiesConfig, setCitiesConfig] = useState({});
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
-
-  const [openLogin, setOpenLogin] = useState(false);
-  const [step, setStep] = useState('');
-  const [returnUrl, setReturnUrl] = useState('');
 
   useEffect(() => {
     const controlHeader = () => {
@@ -109,17 +101,12 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
 
   const onRedirectManage = () => {
     if (authorized) {
-      router.push(Resources.pages.manageListing);
+      router.push(Resources.pages.employer);
     } else {
-      onLogin();
+      router.push(Resources.pages.promo);
     }
   };
 
-  const onLogin = () => {
-    setOpenLogin(true);
-    setStep('login');
-    setReturnUrl(Resources.pages.manageListing);
-  };
   return (
     <>
       <HeaderTopWrapper config={config} $isVisible={isVisible}>
@@ -171,15 +158,6 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
           authType={authType}
         />
       </Drawer>
-
-      {openLogin && (
-        <LoginPopup
-          open={openLogin}
-          setOpen={setOpenLogin}
-          returnUrl={returnUrl}
-          currentStep={step}
-        />
-      )}
     </>
   );
 };

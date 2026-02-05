@@ -10,8 +10,7 @@ import { gaPostItemEvent } from '@/utils/ga';
 import { gaPageView } from '@/utils/ga-pageview';
 import { trackingContact, trackingImpression } from '@/utils/listing';
 import Image from 'next/image';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import queryString from 'query-string';
+import { usePathname, useSearchParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 import Filters from './filters';
 import {
@@ -22,6 +21,7 @@ import { classifiedServices } from '@/services';
 import { toast } from 'react-toastify';
 import ListingPosting from './listing';
 import LoginPopup from '@/components/common/login-popup';
+import { QuickLink } from '@/types/seo.types';
 
 const trackingIds: number[] = [];
 
@@ -43,6 +43,7 @@ interface BestJobClientProps {
   jobConfig?: JobConfigType;
   categoryConfig?: CategoryConfig;
   citiesConfig?: CitiesConfig;
+  quicklink?: QuickLink[];
 }
 
 const BestJobClient: React.FC<BestJobClientProps> = props => {
@@ -51,17 +52,16 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
     filterConfig = {},
     categoryConfig = {},
     citiesConfig = {},
-    jobConfig
+    jobConfig,
+    quicklink
   } = props;
 
   const {
     state: {
-      user: { authorized, self, jobseeker },
-      common: { isMobile }
+      user: { self, jobseeker }
     }
   } = useAppContext();
 
-  const router = useRouter();
   const pathname = usePathname();
   const asPath = useAsPath();
   const searchParams = useSearchParams();
@@ -80,6 +80,7 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
   const [step, setStep] = useState('');
   const [returnUrl, setReturnUrl] = useState('');
   const [isTracking, setIsTracking] = useState(false);
+  const [quickLinks, setQuickLinks] = useState(quicklink);
 
   /**------------------------Effects------------------------- */
 
@@ -97,6 +98,7 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
   useEffect(() => {
     classified && setClassifiedList(classified);
     setDetail(null);
+    setQuickLinks(quicklink);
   }, [classified]);
 
   useEffect(() => {
@@ -125,7 +127,7 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
     if (newPage > 0 && newPage !== currentPage) {
       const resp = await classifiedServices.getClassifieds({
         ...recordFilter,
-        offset: newPage * Constant.pagination.limit,
+        offset: (newPage - 1) * Constant.pagination.limit,
         limit: Constant.pagination.limit,
         is_best: true
       });
@@ -267,6 +269,7 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
           setStep={setStep}
           setReturnUrl={setReturnUrl}
           setIsTracking={setIsTracking}
+          quickLinks={quickLinks}
         />
       </div>
 

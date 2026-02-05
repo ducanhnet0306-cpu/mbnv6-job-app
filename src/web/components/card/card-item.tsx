@@ -182,7 +182,7 @@ const CardItemListing: FC<ItemProps> = ({
                     unoptimized={!!item.company_image}
                   />
                 ) : (
-                  <div className="w-full h-full bg-[#E3E3E5] rounded flex justify-center items-center">
+                  <div className="w-full h-full bg-[#ECEDEF] rounded flex justify-center items-center">
                     <div
                       className="w-[60px] h-[60px] rounded border border-[#E3E3E5] bg-no-repeat "
                       style={{

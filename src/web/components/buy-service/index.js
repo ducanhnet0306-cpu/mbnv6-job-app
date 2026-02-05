@@ -74,7 +74,7 @@ const BuyService = props => {
   const asPath = useAsPath();
   const {
     state: {
-      user: { self }
+      user: { self, loginInfo }
     },
     dispatch
   } = useAppContext();
@@ -147,16 +147,11 @@ const BuyService = props => {
     }
   }, [location?.hash]);
 
-  useEffect(() => {
-    if (currentDisplayService.service_code) {
-      getCoupons();
-    }
-  }, [currentDisplayService?.service_code]);
-
   const isAddEmail = useMemo(
     () =>
       self?.id === classified?.user_id &&
       !self?.email &&
+      !loginInfo?.email_verified &&
       classified?.is_second_free,
     [self, classified]
   );
@@ -193,8 +188,10 @@ const BuyService = props => {
     );
 
     if (recentService) {
+      setCurrentDisplayService(recentService);
       newItems.push(recentService);
     } else {
+      setCurrentDisplayService(allServiceDisplay[0]);
       newItems = [allServiceDisplay[0]];
     }
 
@@ -202,6 +199,14 @@ const BuyService = props => {
     const newCart = { ...cart, items: newItems, ...price, coupon: null };
     setCart(newCart);
   }, [classified, serviceSettings]);
+
+  useEffect(() => {
+    if (currentDisplayService.service_code) {
+      getCoupons();
+    } else {
+      setCoupons([]);
+    }
+  }, [currentDisplayService.service_code]);
 
   const getCategoryConfig = async () => {
     const resp = await categoryServices.getConfig();
@@ -256,7 +261,6 @@ const BuyService = props => {
   };
 
   const onAddToCart = service => {
-    console.log('service: ', service);
     // Update cart items.
     const serviceId = service.service_id;
 
@@ -559,9 +563,25 @@ const BuyService = props => {
 
   const HAS_COUPON = coupons?.some(c => !c.is_disabled);
 
-  const onCancelModalEmail = () => {
-    setCart({ ...cart, items: [] });
+  const onCancelModalEmail = isSetItems => {
     setOpenEmail(false);
+    if (isSetItems) return;
+    let newItems = [];
+    const allServiceDisplay = [
+      ...serviceSettings.premiums,
+      ...serviceSettings.standards
+    ];
+    const recentService = allServiceDisplay.find(
+      i => i.service_id === classified.recent_service
+    );
+
+    if (recentService) {
+      newItems.push(recentService);
+    } else {
+      newItems = [allServiceDisplay[0]];
+    }
+
+    setCart({ ...cart, items: newItems });
   };
 
   const renderLoadingConfig = () => (

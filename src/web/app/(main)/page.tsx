@@ -12,6 +12,8 @@ import HomeClient from '@/components/client/home/client';
 import { Metadata } from 'next';
 import { getMetadataSeo } from '@/components/common/seo/meta-data';
 
+export const revalidate = 60;
+
 async function getPageData() {
   try {
     const filterValuesTask = getApiResp(filterServices.getFilterValues, {
@@ -38,10 +40,16 @@ async function getPageData() {
       }
     );
 
-    const getLatestJobs = getApiResp(classifiedServices.getClassifieds, {
+    const bestJobsTask = getApiResp(classifiedServices.getClassifieds, {
       offset: 0,
       sort: 0,
       job_sort: Constant.sort_type_latest,
+      limit: 18,
+      is_best: true
+    });
+
+    const latestJobTask = getApiResp(classifiedServices.getLatestJobs, {
+      offset: 0,
       limit: 18
     });
 
@@ -51,6 +59,7 @@ async function getPageData() {
       seo,
       organizations,
       latestEnterprises,
+      bestJobs,
       latestJobs
     ] = await Promise.all([
       filterValuesTask,
@@ -58,7 +67,8 @@ async function getPageData() {
       seoTask,
       organizationsTask,
       latestEnterpriseTask,
-      getLatestJobs
+      bestJobsTask,
+      latestJobTask
     ]);
 
     const quickJobs = filterValues?.links || [];
@@ -70,6 +80,7 @@ async function getPageData() {
       organizations,
       popularSearches,
       latestEnterprises,
+      bestJobs,
       latestJobs
     };
   } catch (error) {
