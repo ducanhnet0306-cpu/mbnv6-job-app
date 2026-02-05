@@ -147,7 +147,7 @@ const LocationSearchV2: FC<LocationSearchV2Props> = ({
   };
 
   const onMoveLeaveBlockDropdown = (e: MouseEvent<HTMLDivElement>) => {
-    if (!!value?.district_id) {
+    if (!!value?.district_id || !!value?.city_id) {
       return;
     }
     setDistricts([]);

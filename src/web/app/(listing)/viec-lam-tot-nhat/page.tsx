@@ -8,7 +8,8 @@ import {
   getCommonConfig
 } from '@/services';
 import { CommonConfigData } from '@/types/config.types';
-import { ClassifiedList, Config, SearchParams } from '@/types/listing.types';
+import { ClassifiedList, SearchParams } from '@/types/listing.types';
+import { QuickLink } from '@/types/seo.types';
 import { Metadata } from 'next';
 import React from 'react';
 
@@ -41,6 +42,7 @@ interface ListingConfigProps {
   classified?: ClassifiedList;
   filterConfig: FilterConfigItem;
   jobConfig?: JobConfigType;
+  quicklink?: QuickLink[];
 }
 
 interface PageProps {
@@ -50,7 +52,7 @@ interface PageProps {
 async function getPageData(searchParams: SearchParams) {
   const commonConfig: CommonConfigData = await getCommonConfig();
 
-  const { page, job_sort, ...queryParams } = searchParams;
+  const { page, job_sort } = searchParams;
   let listingConfig: ListingConfigProps;
   const pageNo = Math.max(1, parseInt(page || '1'));
   const offset = Constant.pagination.limit * (pageNo - 1);
@@ -64,16 +66,23 @@ async function getPageData(searchParams: SearchParams) {
   const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
   const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
 
-  const [classified, filterConfig, jobConfig] = await Promise.all([
+  const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {
+    category_id: 2,
+    subcategory_id: 3
+  });
+
+  const [classified, filterConfig, jobConfig, quicklink] = await Promise.all([
     classifiedTask,
     filterConfigTask,
-    jobConfigTask
+    jobConfigTask,
+    quicklinkTask
   ]);
 
   listingConfig = {
     classified,
     filterConfig,
-    jobConfig
+    jobConfig,
+    quicklink
   };
   return {
     categoryConfig: commonConfig.categories,

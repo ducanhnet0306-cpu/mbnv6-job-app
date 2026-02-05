@@ -6,6 +6,7 @@ import { Jobseeker } from '@/components/listing/jobseeker';
 import { ModalDetail } from '@/components/listing/modal-detail';
 import ListingPagination from '@/components/listing/pagination';
 import { ImpressionTrackingWrapper } from '@/components/listing/post/style';
+import ListingQuickLink from '@/components/listing/quicklink';
 import { SidebarDetail } from '@/components/listing/sidebar-detail';
 import LoginModal from '@/components/login-modal';
 import ModalReportViolation from '@/components/post-detail/report-violation/modal';
@@ -15,6 +16,7 @@ import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { Constant, Resources } from '@/resources';
 import { classifiedServices, jobServices } from '@/services';
 import { ClassifiedItem } from '@/types/listing.types';
+import { QuickLink } from '@/types/seo.types';
 import { isShowTooltipApply } from '@/utils/common';
 import { gaPostItemEvent, getDetailListingGA } from '@/utils/ga';
 import { trackingContact, trackingView } from '@/utils/listing';
@@ -42,6 +44,7 @@ interface ListingPostingProps {
   setStep: (step: string) => void;
   setReturnUrl: (returnUrl: string) => void;
   setIsTracking: (tracking: boolean) => void;
+  quickLinks?: QuickLink[];
 }
 
 const ListingPosting: React.FC<ListingPostingProps> = ({
@@ -59,7 +62,8 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
   setOpenLogin,
   setStep,
   setReturnUrl,
-  setIsTracking
+  setIsTracking,
+  quickLinks
 }) => {
   const {
     state: {
@@ -308,6 +312,7 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
             setReturnUrl={setReturnUrl}
             setIsTracking={setIsTracking}
           />
+          <ListingQuickLink quicklink={quickLinks} />
         </div>
       )}
 

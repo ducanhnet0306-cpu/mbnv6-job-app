@@ -74,7 +74,7 @@ const SuggestItem: FC<ItemProps> = ({ item, jobConfig, post_listing }) => {
                     unoptimized={!!item.company_image}
                   />
                 ) : (
-                  <div className="w-full h-full bg-[#E3E3E5] rounded flex justify-center items-center">
+                  <div className="w-full h-full bg-[#ECEDEF] rounded flex justify-center items-center">
                     <div
                       className="w-[60px] h-[60px] rounded border border-[#E3E3E5] bg-no-repeat "
                       style={{
@@ -114,14 +114,16 @@ const SuggestItem: FC<ItemProps> = ({ item, jobConfig, post_listing }) => {
 
         <div className="w-full flex flex-col gap-3 pt-[12px] max-lg:pt-1">
           <PriceDisplay price={item.price_display} />
-          {getJobsName && (
-            <div className={`flex items-center gap-1 min-w-0 w-full`}>
-              <IconContent icon="/icons/16/job-types.svg" size={16} />
-              <span className="truncate text-xs font-normal text-[--gray70]">
-                {getJobsName}
-              </span>
-            </div>
-          )}
+          <div className={`flex items-center gap-1 min-w-0 w-full`}>
+            {getJobsName && (
+              <>
+                <IconContent icon="/icons/16/job-types.svg" size={16} />
+                <span className="truncate text-xs font-normal text-[--gray70]">
+                  {getJobsName}
+                </span>
+              </>
+            )}
+          </div>
 
           <div className="w-full flex items-start gap-3">
             <div className="flex-none flex text-xs text-[--gray70] whitespace-nowrap">

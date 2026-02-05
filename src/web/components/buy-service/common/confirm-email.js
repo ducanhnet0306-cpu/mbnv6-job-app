@@ -10,6 +10,7 @@ import { userServices } from '@/services';
 import { device } from '@/styles/break-points';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { toast } from 'react-toastify';
 import styled from 'styled-components';
 
 const Content = styled.div`
@@ -179,7 +180,7 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
     <>
       <Popup
         open={open}
-        onClose={() => onClose()}
+        onClose={() => onClose(false)}
         scrollBody={false}
         type={isMobile ? PopupType.pinBottom : PopupType.center}
         width={isMobile ? '100%' : '400px'}
@@ -261,7 +262,7 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
             <Button
               className="left"
               variant={'outlineGreen'}
-              onClick={() => onClose()}
+              onClick={() => onClose(false)}
             >
               Thoát
             </Button>

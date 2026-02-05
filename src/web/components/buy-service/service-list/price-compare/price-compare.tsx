@@ -24,6 +24,17 @@ interface CartItems {
   [key: string]: any;
 }
 
+export interface AddonServiceItem {
+  service_id: number;
+  name?: string;
+  [key: string]: any;
+}
+
+interface ServiceSettings {
+  addons?: AddonServiceItem[];
+  [key: string]: any;
+}
+
 interface Props {
   data: PriceCompareItem[];
   onAddToCart: (item: PriceCompareItem) => void;
@@ -31,6 +42,7 @@ interface Props {
   expanded: boolean;
   setExpanded: (value: boolean) => void;
   getDisabledFree: (service_id: number) => void;
+  serviceSettings?: ServiceSettings;
 }
 
 const rows = [
@@ -118,8 +130,20 @@ const PriceCompare = ({
   cartItems,
   expanded,
   setExpanded,
-  getDisabledFree
+  getDisabledFree,
+  serviceSettings
 }: Props) => {
+  const onHandleAddToCart = (service: CartItems) => {
+    const allServiceDisplay = [
+      ...serviceSettings?.premiums,
+      ...serviceSettings?.standards
+    ];
+    const getService = allServiceDisplay.find(
+      a => a.service_id === service.service_id
+    );
+    const newService = { ...service, ...getService };
+    onAddToCart(newService);
+  };
   return (
     <div
       className={`flex flex-col p-4 pb-8 lg:p-6 gap-4 lg:rounded-2xl bg-white ${
@@ -138,7 +162,7 @@ const PriceCompare = ({
 
       <PriceComparePC
         data={data}
-        onAddToCart={onAddToCart}
+        onAddToCart={onHandleAddToCart}
         cartItems={cartItems}
         rows={rows}
         rowBg={rowBg}
@@ -151,7 +175,7 @@ const PriceCompare = ({
 
       <PriceCompareMobile
         data={data}
-        onAddToCart={onAddToCart}
+        onAddToCart={onHandleAddToCart}
         cartItems={cartItems}
         rows={rows}
         rowBg={rowBg}
