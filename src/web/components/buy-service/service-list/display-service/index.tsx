@@ -147,13 +147,13 @@ const ServiceItems: React.FC<ServiceItemsProps> = ({
                 <p className="text-[13px] lg:text-[15px] leading-[19.5px] lg:leading-[22.5px] text-[#767676] line-through">
                   {item.display_amount}
                 </p>
-                {item.discount && item.discount > 0 && (
+                {item.discount && item.discount > 0 ? (
                   <div className="flex items-center justify-center gap-[10px] px-1 rounded bg-[#D93843]">
                     <p className="text-white text-[10px] font-semibold leading-[15px]">
                       -{item.discount}%
                     </p>
                   </div>
-                )}
+                ) : null}
               </div>
             </div>
           );
