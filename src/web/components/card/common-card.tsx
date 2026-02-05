@@ -22,7 +22,7 @@ type BadgeServiceProps = {
 export const BadgeService = ({ badges }: BadgeServiceProps) => {
   if (badges?.length <= 0) return;
   return (
-    <div className="flex items-start gap-2 flex-wrap">
+    <div className="flex items-start gap-2 flex-wrap ">
       {badges.map(badge => (
         <div
           key={badge.id}

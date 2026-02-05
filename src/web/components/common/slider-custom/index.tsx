@@ -62,7 +62,7 @@ const SliderCustom = <T,>({
     rows: 2,
     slidesPerRow: 1,
     lazyLoad: 'ondemand',
-    autoplay: false,
+    autoplay: true,
     autoplaySpeed: 10000,
     swipe: false,
     waitForAnimate: true,
@@ -85,6 +85,16 @@ const SliderCustom = <T,>({
         breakpoint: 1226,
         settings: {
           swipe: false,
+          slidesToShow: slidesToShowMobile,
+          slidesToScroll: slidesToShowMobile,
+          rows: 3,
+          slidesPerRow: 1
+        }
+      },
+      {
+        breakpoint: 990,
+        settings: {
+          swipe: true,
           slidesToShow: slidesToShowMobile,
           slidesToScroll: slidesToShowMobile,
           rows: 3,
