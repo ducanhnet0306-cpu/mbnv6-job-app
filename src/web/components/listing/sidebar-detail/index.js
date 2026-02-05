@@ -349,7 +349,7 @@ export const SidebarDetail = ({
           <div style={{ position: 'relative' }} ref={expandRef}>
             <Button
               variant={'outline'}
-              style={{ border: 'none', width: 40, height: 40 }}
+              style={{ width: 40, height: 40 }}
               onClick={() => setExpand(!expand)}
             >
               <IconContent icon="/icons/24/dot-blue.svg" size={30} />

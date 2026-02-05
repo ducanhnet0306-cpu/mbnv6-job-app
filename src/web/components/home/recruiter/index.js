@@ -1,15 +1,15 @@
-import { ContainerV2, SplitLine } from '@/components/common';
+import { SplitLine } from '@/components/common';
 import {
   ButtonWrapper,
   Divider,
   RecruiterItem,
   RecruiterTitle,
-  RecrutierListWrapper,
-  ViewAll
+  RecrutierListWrapper
 } from './style';
 import { useRef, useState } from 'react';
 import SliderCustom from '@/components/common/slider-custom';
 import { useAppContext } from '@/context';
+import ContainerWrapperV3 from '@/components/container-block';
 
 // limit này dùng để hiển thị trong slider
 const limitMobile = 3;
@@ -53,7 +53,7 @@ const Recruiter = ({ title, items, total = 0 }) => {
       {organizations.length > 0 && (
         <>
           <SplitLine heightMobile={16} heightDesktop={24} />
-          <ContainerV2>
+          <ContainerWrapperV3>
             <RecrutierListWrapper>
               <RecruiterTitle>
                 <h2 className="title">{title}</h2>
@@ -95,7 +95,7 @@ const Recruiter = ({ title, items, total = 0 }) => {
                 </ButtonWrapper>
               </RecruiterTitle>
 
-              {!isMobile && <Divider />}
+              <Divider className="pc-only" />
 
               <SliderCustom
                 slidesToShow={slidesToShowPc}
@@ -110,17 +110,14 @@ const Recruiter = ({ title, items, total = 0 }) => {
                 currentPage={currentPage}
                 setCurrentPage={setCurrentPage}
               >
-                {organizations?.map(item => (
-                  <RecruiterItem key={item.id} {...item} />
+                {organizations?.map((item, index) => (
+                  <div key={`${item.id}-${index}`}>
+                    <RecruiterItem key={item.id} {...item} />
+                  </div>
                 ))}
               </SliderCustom>
-
-              <ViewAll href="/doanh-nghiep">
-                <span>Xem tất cả doanh nghiệp</span>
-                <img src="/icons/24/arrow-right-blue.svg" alt="" />
-              </ViewAll>
             </RecrutierListWrapper>
-          </ContainerV2>
+          </ContainerWrapperV3>
         </>
       )}
     </>

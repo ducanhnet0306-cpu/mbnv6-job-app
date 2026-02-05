@@ -53,11 +53,15 @@ const SearchDetail = props => {
               </>
             ) : (
               <>
-                {keyListSearch.map((key, index) => (
-                  <ItemSearch key={index} onClick={() => handleClick(key)}>
-                    {key.name}
-                  </ItemSearch>
-                ))}
+                {keyListSearch?.length > 0 ? (
+                  <div className={`w-full ${isListing ? '' : 'px-4'} py-4`}>
+                    {keyListSearch.map((key, index) => (
+                      <ItemSearch key={index} onClick={() => handleClick(key)}>
+                        {key.name}
+                      </ItemSearch>
+                    ))}
+                  </div>
+                ) : null}
               </>
             )}
           </ItemSearchContainer>
@@ -82,12 +86,21 @@ const SearchDetail = props => {
           {popularSearch.length > 0 && (
             <ItemSearchContainer>
               <h3>Nhiều người cũng tìm</h3>
+
               <>
-                {popularSearch.map((key, index) => (
-                  <ItemSearch key={index} onClick={() => handleClick(key)}>
-                    {key.name}
-                  </ItemSearch>
-                ))}
+                {popularSearch?.length > 0 ? (
+                  <div className={`w-full ${isListing ? '' : 'px-4'} pb-4`}>
+                    {popularSearch.map((key, index) => (
+                      <ItemSearch
+                        isListing={isListing}
+                        key={index}
+                        onClick={() => handleClick(key)}
+                      >
+                        {key.name}
+                      </ItemSearch>
+                    ))}
+                  </div>
+                ) : null}
               </>
             </ItemSearchContainer>
           )}

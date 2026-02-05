@@ -1,4 +1,4 @@
-import { CommonConfig } from './config.types';
+import { CommonConfig, JobConfig } from './config.types';
 import { Breadcrumb, QuickLink, SEOData } from './seo.types';
 
 export interface Filters {
@@ -32,7 +32,13 @@ export interface ClassifiedItem {
   [key: string]: any;
   price_display?: string;
 }
-
+interface Organization {
+  id: string | number;
+  name: string;
+  logo?: string;
+  slug?: string;
+  [key: string]: any;
+}
 export interface ClassifiedList {
   total: number;
   items?: ClassifiedItem[];
@@ -45,6 +51,7 @@ export interface SpecialList {
 }
 
 export interface Config {
+  job_types: JobConfig;
   [key: number | string]: {
     name: string;
     [key: string]: any;

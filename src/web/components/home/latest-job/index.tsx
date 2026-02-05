@@ -1,4 +1,3 @@
-import { ContainerV2 } from '@/components/common';
 import {
   LatestJobListWrapper,
   LatestJobList,
@@ -14,45 +13,61 @@ import {
 import { Constant, Resources } from '@/resources';
 import { gaPostItemEvent } from '@/utils/ga';
 import CommonJobItemHome from '@/components/common/common-job-item-home';
-import { useState } from 'react';
+import { FC, useState } from 'react';
 
 import Link from 'next/link';
 import { numberWithDots } from '@/utils/common';
 import { useAppContext } from '@/context';
+import ContainerWrapperV3 from '@/components/container-block';
 
 const limitMobile = 6;
 
-const TypeLatestItem = {
+type LatestItemType = 'job' | 'business';
+
+interface JobItem {
+  id: string | number;
+  [key: string]: any;
+}
+
+interface LatestJobProps {
+  title: string;
+  items: JobItem[];
+  total?: number;
+  categoryConfig?: Record<string, any>;
+  trackingIds?: Record<string, any>;
+  typeItem?: LatestItemType;
+}
+
+const TypeLatestItem: Record<LatestItemType, LatestItemType> = {
   job: 'job',
-  // Tin đăng từ doanh nghiệp
   business: 'business'
 };
 
-const LatestJob = ({
+const LatestJob: FC<LatestJobProps> = ({
   title,
   items,
   total = 0,
   categoryConfig = {},
   trackingIds,
-  typeItem = ''
+  typeItem = 'job'
 }) => {
   const {
     state: {
       user: { self, jobseeker }
     }
   } = useAppContext();
-  const [latestJobItems, setLatestJobItems] = useState(() => {
+
+  const [latestJobItems] = useState<JobItem[]>(() => {
     if (items?.length > 0) {
       return items.map((item, index) => ({
         ...item,
         pcOnly: index >= limitMobile
       }));
     }
-
     return [];
   });
 
-  const onClickItem = (item, post_listing) => {
+  const onClickItem = (item: JobItem, post_listing: string): void => {
     gaPostItemEvent(
       'select_job',
       categoryConfig,
@@ -63,7 +78,7 @@ const LatestJob = ({
     );
   };
 
-  const IconSrc = type => {
+  const IconSrc = (type: LatestItemType): string => {
     switch (type) {
       case TypeLatestItem.business:
         return '/icons/48/business-latest-icon-home.svg';
@@ -74,31 +89,31 @@ const LatestJob = ({
 
   const renderViewMore = () => {
     let href = Resources.pages.listing;
-    let title = `Xem thêm ${numberWithDots(total)} tin tuyển dụng`;
-    // Sort listing by id: 3001
+    let viewTitle = `Xem thêm ${numberWithDots(total)} tin tuyển dụng`;
+
     if (typeItem === TypeLatestItem.business) {
       href = `${href}?job_sort=${Constant.sort_type_business}`;
-      title = `Xem thêm ${numberWithDots(total)} tin doanh nghiệp`;
+      viewTitle = `Xem thêm ${numberWithDots(total)} tin doanh nghiệp`;
     }
 
     return (
       <ViewAllWrapper>
         <ViewMore>
-          <Link href={href}>{title}</Link>
+          <Link href={href}>{viewTitle}</Link>
         </ViewMore>
         <IconViewAll alt="" src="/icons/24/arrow-right-blue.svg" />
       </ViewAllWrapper>
     );
   };
+
   return (
-    <ContainerV2>
+    <ContainerWrapperV3>
       <LatestJobWrapper>
         <LatestJobListWrapper>
           <LatestJobTitleWrapper>
             <div className="title-content">
               <LatestJobTitle>
                 <IconJobTitle src={IconSrc(typeItem)} alt="" />
-
                 <h2 className="title">{title}</h2>
               </LatestJobTitle>
             </div>
@@ -107,9 +122,9 @@ const LatestJob = ({
           <LineTop />
 
           <LatestJobList>
-            {latestJobItems.map(item => (
+            {latestJobItems.map((item, index) => (
               <CommonJobItemHome
-                key={item.id}
+                key={`${item.id}-${index}}`}
                 item={item}
                 onTrackingGA={onClickItem}
                 post_listing={Constant.ga.post_list_name.latest}
@@ -121,7 +136,7 @@ const LatestJob = ({
 
         {renderViewMore()}
       </LatestJobWrapper>
-    </ContainerV2>
+    </ContainerWrapperV3>
   );
 };
 
