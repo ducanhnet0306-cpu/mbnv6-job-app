@@ -257,6 +257,7 @@ const BuyService = props => {
   };
 
   const onAddToCart = service => {
+    console.log('service: ', service);
     // Update cart items.
     const serviceId = service.service_id;
 

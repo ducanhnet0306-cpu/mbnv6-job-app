@@ -69,7 +69,7 @@ const RenderContent = ({
         <p className="text-[14px] leading-[20px] text-[#646464] hidden lg:block ml-[2px]">
           Địa điểm:
         </p>
-        <p className="text-[14px] leading-[20px]">
+        <p className="text-[14px] leading-[20px] overflow-hidden text-ellipsis whitespace-nowrap">
           {label ? label : 'Toàn quốc'}
         </p>
       </>
@@ -94,7 +94,7 @@ const RenderContent = ({
         <p className="text-[14px] leading-[20px] text-[#646464] hidden lg:block ml-[2px]">
           Ngành nghề:
         </p>
-        <p className="text-[14px] leading-[20px] overflow-hidden text-ellipsis">
+        <p className="text-[14px] leading-[20px] overflow-hidden text-ellipsis whitespace-nowrap">
           {label ? label : 'Tất cả'}
         </p>
       </>

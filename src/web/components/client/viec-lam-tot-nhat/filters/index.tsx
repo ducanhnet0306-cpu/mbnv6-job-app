@@ -163,7 +163,7 @@ const Filters: React.FC<FiltersProps> = ({
   }, [filterConfig, recordFilter]);
 
   return (
-    <div className="flex flex-col lg:flex-row lg:justify-between items-center p-4">
+    <div className="flex flex-col gap-8 lg:flex-row lg:justify-between lg:items-center items-end p-4">
       <div className="flex gap-2 lg:gap-4">{filterItems}</div>
       <SortListing
         recordFilter={recordFilter}

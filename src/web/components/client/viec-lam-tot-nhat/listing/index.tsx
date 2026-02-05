@@ -18,6 +18,7 @@ import { ClassifiedItem } from '@/types/listing.types';
 import { isShowTooltipApply } from '@/utils/common';
 import { gaPostItemEvent, getDetailListingGA } from '@/utils/ga';
 import { trackingContact, trackingView } from '@/utils/listing';
+import Image from 'next/image';
 import React, { useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 
@@ -238,33 +239,50 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
 
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
 
+  const isEmpty = classifieds?.length === 0;
+
   return (
-    <div className="flex gap-6 px-4 pb-6">
+    <div className="flex gap-6 px-4 pb-6 lg:pt-6">
       <div
         className={`flex flex-col gap-4 w-full lg:w-[calc(100%-298px)] ${
           detail ? 'max-w-[459px]' : 'max-w-[100%]'
         }`}
       >
-        {classifieds?.map(item => (
-          <ImpressionTrackingWrapper
-            key={item.id}
-            item={item}
-            trackingIds={trackingIds}
-          >
-            <CardItemListing
+        {!isEmpty ? (
+          classifieds?.map(item => (
+            <ImpressionTrackingWrapper
+              key={item.id}
               item={item}
-              jobConfig={jobConfig}
-              showDetail={!!detail}
-              onClick={onClickJob}
-              post_listing={Constant.ga.post_list_name.listing}
-              gaContactCall={gaContactCall}
-              setShowLogin={setShowLogin}
-              pushApplyGA={pushApplyGA}
-              onApply={onApply}
-              getDetail={getDetail}
+              trackingIds={trackingIds}
+            >
+              <CardItemListing
+                item={item}
+                jobConfig={jobConfig}
+                showDetail={!!detail}
+                onClick={onClickJob}
+                post_listing={Constant.ga.post_list_name.listing}
+                gaContactCall={gaContactCall}
+                setShowLogin={setShowLogin}
+                pushApplyGA={pushApplyGA}
+                onApply={onApply}
+                getDetail={getDetail}
+              />
+            </ImpressionTrackingWrapper>
+          ))
+        ) : (
+          <div className="flex flex-col gap-6 items-center justify-center">
+            <Image
+              src={'/images/empty/empty-listing.png'}
+              width={320}
+              height={295}
+              alt=""
             />
-          </ImpressionTrackingWrapper>
-        ))}
+            <p className="text-[15px] leading-[22.5px] text-center text-[#B1B3B5]">
+              Rất tiếc, không có công việc nào <br /> Bạn có thể điều chỉnh lại
+              bộ lọc để tìm thêm các công việc khác
+            </p>
+          </div>
+        )}
 
         <div className="mx-auto pt-2">
           <ListingPagination

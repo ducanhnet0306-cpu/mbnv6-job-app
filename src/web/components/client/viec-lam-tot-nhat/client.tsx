@@ -8,7 +8,7 @@ import { ClassifiedItem, ClassifiedList } from '@/types/listing.types';
 import { scrollToTopSmoothly } from '@/utils/common';
 import { gaPostItemEvent } from '@/utils/ga';
 import { gaPageView } from '@/utils/ga-pageview';
-import { trackingImpression } from '@/utils/listing';
+import { trackingContact, trackingImpression } from '@/utils/listing';
 import Image from 'next/image';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import queryString from 'query-string';
@@ -21,6 +21,7 @@ import {
 import { classifiedServices } from '@/services';
 import { toast } from 'react-toastify';
 import ListingPosting from './listing';
+import LoginPopup from '@/components/common/login-popup';
 
 const trackingIds: number[] = [];
 
@@ -168,8 +169,6 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
     }
   };
 
-  const isEmpty = classifiedList?.items?.length === 0;
-
   return (
     <div className="w-full mx-auto relative lg:max-w-[1140px] mb-10">
       <Breadcrumb
@@ -180,7 +179,7 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
       />
       <div className="flex flex-col bg-white rounded-2xl">
         <div
-          className="w-full h-[200px] relative px-6 py-8 rounded-ss-2xl rounded-se-2xl"
+          className="w-full lg:h-[200px] relative p-4 lg:px-6 lg:py-8 rounded-ss-2xl rounded-se-2xl"
           style={{
             background:
               'linear-gradient(339deg, rgba(255,255,255,0) -7.63%, rgba(255,243,198,0.31) 53.86%, #FFEDAB 143.19%), #ECFAFF'
@@ -196,11 +195,11 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
             className="object-cover absolute top-0 right-[48px] hidden lg:block"
           />
 
-          <div className="flex flex-col gap-2 my-[14px]">
-            <p className="text-[28px] font-semibold leading-[42px]">
+          <div className="flex flex-col gap-2 lg:my-[14px]">
+            <p className="text-[18px] lg:text-[28px] font-semibold leading-[27px] lg:leading-[42px]">
               Việc làm tốt nhất
             </p>
-            <p className="text-[15px] leading-[22.5px] mb-2">
+            <p className="text-[12px] leading-[18px] lg:text-[15px] lg:leading-[22.5px] mb-2">
               Tìm kiếm công việc tốt nhất từ những cơ hội việc làm nổi bật trên
               Vieclam.net
             </p>
@@ -212,7 +211,9 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
                   height={16}
                   alt=""
                 />
-                <p className="text-[12px] leading-[18px]">Phúc lợi tốt</p>
+                <p className="text-[10px] lg:text-[12px] leading-[18px]">
+                  Phúc lợi tốt
+                </p>
               </div>
               <div className="flex gap-1 items-center">
                 <Image
@@ -221,7 +222,7 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
                   height={16}
                   alt=""
                 />
-                <p className="text-[12px] leading-[18px]">
+                <p className="text-[10px] lg:text-[12px] leading-[18px]">
                   Môi trường chuyên nghiệp
                 </p>
               </div>
@@ -232,7 +233,9 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
                   height={16}
                   alt=""
                 />
-                <p className="text-[12px] leading-[18px]">Cơ hội ổn định</p>
+                <p className="text-[10px] lg:text-[12px] leading-[18px]">
+                  Cơ hội ổn định
+                </p>
               </div>
             </div>
           </div>
@@ -266,6 +269,23 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
           setIsTracking={setIsTracking}
         />
       </div>
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+          currentStep={step}
+          isTracking={isTracking}
+          tracking={() =>
+            trackingContact(
+              detail?.id,
+              detail?.user_id,
+              Constant.tracking_contact_type.chat
+            )
+          }
+        />
+      )}
     </div>
   );
 };
