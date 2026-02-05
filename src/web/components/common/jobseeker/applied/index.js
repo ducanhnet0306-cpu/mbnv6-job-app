@@ -3,11 +3,10 @@ import {
   AppliedHeader,
   AppliedList,
   AppliedWrapper,
-  ViewMoreWrapper
+  ViewMoreWrapper,
+  ViewMoreButton
 } from './style';
 import CommonJobItem from '../../common-job-item';
-
-import { ViewMoreButton } from '../../form';
 import { useState } from 'react';
 import { classifiedServices } from '@/services';
 import { useAppContext } from '@/context';

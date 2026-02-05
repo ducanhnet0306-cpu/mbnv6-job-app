@@ -44,3 +44,20 @@ export const ViewMoreWrapper = styled.div`
   align-self: center;
   margin-bottom: 16px;
 `;
+
+export const ViewMoreButton = styled.button`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 250px;
+  height: 40px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: var(--blue-lightest);
+  color: var(--default);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 23px;
+`;

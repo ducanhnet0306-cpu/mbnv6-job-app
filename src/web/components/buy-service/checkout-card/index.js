@@ -4,8 +4,9 @@ import { useAppContext } from '@/context';
 import { bodyOverflow, numberWithDots, toVND } from '@/utils/common';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ADDON_SERVICE, DISPLAY_SERVICE } from '@/resources';
+import { ADDON_SERVICE, DISPLAY_SERVICE, SERVICE_ID } from '@/resources';
 import CouponList from '@/components/common/coupon-list';
+import PopupCoupon from '../common/popup-coupon';
 
 const CheckoutCard = ({
   onOpenPayment,
@@ -25,6 +26,7 @@ const CheckoutCard = ({
 
   const [openCart, setOpenCart] = useState(false);
   const [openCoupons, setOpenCoupons] = useState(false);
+  const [openCouponsMobile, setOpenCouponsMobile] = useState(false);
   const [selectedCoupon, setSelectedCoupon] = useState(cart?.coupon);
 
   const OPEN_BACKDROP = openCart || openCoupons;
@@ -69,6 +71,13 @@ const CheckoutCard = ({
     }
   };
 
+  const onChangeCouponMobile = coupon => {
+    onChangeCoupon(coupon);
+    setOpenCouponsMobile(false);
+  };
+
+  const showButtonBack = localStorage.getItem('show-progress-bar');
+
   return (
     <>
       {OPEN_BACKDROP && (
@@ -105,7 +114,11 @@ const CheckoutCard = ({
             <div
               className="flex gap-3 items-center cursor-pointer select-none"
               onClick={() => {
-                setOpenCoupons(true);
+                if (isMobile) {
+                  setOpenCouponsMobile(true);
+                } else {
+                  setOpenCoupons(true);
+                }
                 setOpenCart(false);
               }}
             >
@@ -146,6 +159,7 @@ const CheckoutCard = ({
                   width={16}
                   height={16}
                   alt=""
+                  className="-rotate-90"
                 />
               </div>
             </div>
@@ -163,13 +177,18 @@ const CheckoutCard = ({
           </div>
 
           <div className="flex gap-2 lg:gap-4 items-center lg:justify-between">
-            <Button
-              variant="outlineGreen"
-              style={{ width: isMobile ? '100%' : '160px' }}
-              onClick={() => router.back()}
-            >
-              Quay lại
-            </Button>
+            {showButtonBack ? (
+              <Button
+                variant="outlineGreen"
+                style={{ width: isMobile ? '100%' : '160px' }}
+                onClick={() => router.back()}
+              >
+                Quay lại
+              </Button>
+            ) : (
+              <div className="w-full lg:w-[160px]"></div>
+            )}
+
             <div className="flex gap-4 items-center">
               <div className="lg:flex gap-2 items-center hidden">
                 <p className="text-[20px] leading-[30px] text-[rgba(0,0,0,0.80)]">
@@ -241,7 +260,9 @@ const CheckoutCard = ({
                       >
                         <div className={`col-span-4`}>{item.name}</div>
                         <div className="col-span-3 text-center">
-                          {DISPLAY_SERVICE.includes(item.service_id)
+                          {item.service_id === SERVICE_ID.FREE
+                            ? '10 ngày'
+                            : DISPLAY_SERVICE.includes(item.service_id)
                             ? '30 ngày'
                             : '7 ngày'}
                         </div>
@@ -306,7 +327,7 @@ const CheckoutCard = ({
                 Mã khuyến mãi &#40;{coupons.length}&#41;
               </p>
 
-              <div className="mb-scroll-y h-[calc(500px-88px)]">
+              <div className="mb-scroll-y h-[calc(500px-88px)] pt-[2px]">
                 <CouponList
                   coupons={coupons}
                   onSelect={onSelectCoupon}
@@ -330,6 +351,15 @@ const CheckoutCard = ({
             </div>
           )}
         </div>
+
+        {openCouponsMobile && (
+          <PopupCoupon
+            coupons={coupons}
+            onChange={onChangeCouponMobile}
+            onClose={() => setOpenCouponsMobile(false)}
+            selectedCoupon={selectedCoupon}
+          />
+        )}
       </div>
     </>
   );

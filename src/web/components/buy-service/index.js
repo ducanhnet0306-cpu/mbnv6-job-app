@@ -15,9 +15,7 @@ import { useAppContext } from '@/context';
 import { AccountNavigator } from '../account/style';
 import ServiceList from './service-list';
 import CheckoutCard from './checkout-card';
-import ServiceDetail from './service-detail';
 import PaymentSuccess from './payment-success';
-import Payment from './payment';
 import {
   categoryServices,
   classifiedServices,
@@ -26,20 +24,31 @@ import {
   serviceServices,
   userServices
 } from '@/services';
-import PopupCoupon from './common/popup-coupon';
-import ConfirmExitPopup from './confirm-exit-popup';
-import ExpiredServicePopup from './expired-service-popup';
 import { userAction } from '@/context/actions/user-action';
-import { LoadingWrapper } from './style';
 import dynamic from 'next/dynamic';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import { gaPurchase } from '@/utils/ga-checkout';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useAsPath } from '@/hooks/use-as-path';
 import ProgressBar from '../common/progress-bar/progress-bar';
 import useNavigationGuard from '@/hooks/use-navigation';
 
 const ConfirmEmail = dynamic(() => import('./common/confirm-email'), {
+  ssr: false
+});
+const PopupCoupon = dynamic(() => import('./common/popup-coupon'), {
+  ssr: false
+});
+const ConfirmExitPopup = dynamic(() => import('./confirm-exit-popup'), {
+  ssr: false
+});
+const ExpiredServicePopup = dynamic(() => import('./expired-service-popup'), {
+  ssr: false
+});
+const ServiceDetail = dynamic(() => import('./service-detail'), {
+  ssr: false
+});
+const Payment = dynamic(() => import('./payment'), {
   ssr: false
 });
 
@@ -65,7 +74,6 @@ const BuyService = props => {
   const asPath = useAsPath();
   const {
     state: {
-      common: { isMobile },
       user: { self }
     },
     dispatch
@@ -101,7 +109,7 @@ const BuyService = props => {
   const [loadingPayment, setLoadingPayment] = useState(false);
   const [openEmail, setOpenEmail] = useState(false);
   const [showProgressBar, setShowProgressBar] = useState(false);
-  const serviceRefDisplay = useRef(null);
+  const [currentDisplayService, setCurrentDisplayService] = useState({});
 
   const { confirmNavigation } = useNavigationGuard({
     needConfirmChangeUrl,
@@ -134,15 +142,16 @@ const BuyService = props => {
 
       if (hash.show_progress_bar) {
         setShowProgressBar(hash.show_progress_bar);
+        localStorage.setItem('show-progress-bar', hash.show_progress_bar);
       }
     }
   }, [location?.hash]);
 
   useEffect(() => {
-    if (cart.amount > 0) {
+    if (currentDisplayService.service_code) {
       getCoupons();
     }
-  }, [cart.amount]);
+  }, [currentDisplayService?.service_code]);
 
   const isAddEmail = useMemo(
     () =>
@@ -233,7 +242,9 @@ const BuyService = props => {
       category_id: Constant.posting_categories.category_id,
       subcategory_id: Constant.posting_categories.subcategory_id,
       service_code: 'SERVICE_CART',
-      amount: cart.amount
+      amount: cart.amount,
+      service_codes: [currentDisplayService.service_code],
+      invoice_type_id: 5
     });
     if (resp.success) {
       setCoupons(resp.data || []);
@@ -245,6 +256,7 @@ const BuyService = props => {
   };
 
   const onAddToCart = service => {
+    console.log('service: ', service);
     // Update cart items.
     const serviceId = service.service_id;
 
@@ -300,6 +312,7 @@ const BuyService = props => {
 
     onCartChanged(newItems, service);
     setOpenDetailService(false);
+    setCurrentDisplayService(service);
   };
 
   const onCartChanged = (newItems, service) => {
@@ -327,7 +340,7 @@ const BuyService = props => {
     items.forEach(item => {
       // Không tính tiền dịch vụ miễn phí và dịch vụ không hợp lệ.
       if (!item.is_free && !excludeServices.includes(item.service_id)) {
-        amount += item.amount_value;
+        amount += item.unit_amount;
         total += item.amount_value;
         discount_amount += item.discount_amount;
       }
@@ -546,19 +559,15 @@ const BuyService = props => {
 
   const HAS_COUPON = coupons?.some(c => !c.is_disabled);
 
-  const onCancelModalEmail = (isSuccess = false) => {
-    if (!isSuccess) {
-      if (serviceRefDisplay?.current) {
-        serviceRefDisplay.current.updateOption();
-      }
-    }
+  const onCancelModalEmail = () => {
+    setCart({ ...cart, items: [] });
     setOpenEmail(false);
   };
 
   const renderLoadingConfig = () => (
-    <LoadingWrapper>
+    <div className="absolute top-0 z-10 flex items-center justify-center w-full h-full">
       <div className="block-spinner" />
-    </LoadingWrapper>
+    </div>
   );
 
   const renderPaymentSuccess = () => (

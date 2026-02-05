@@ -12,14 +12,13 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import styled from 'styled-components';
 
-const Content = styled.form`
+const Content = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16.25px;
   width: 100%;
   padding: 16px;
   min-height: 236px;
-  ${props => props.isOtp && `padding: 31.5px 24px;`}
   ${device.down.lg`
      padding: 16.25px 20px;
   `}
@@ -183,7 +182,7 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
         onClose={() => onClose()}
         scrollBody={false}
         type={isMobile ? PopupType.pinBottom : PopupType.center}
-        width="400px"
+        width={isMobile ? '100%' : '400px'}
         height={isMobile ? '561px' : 'auto'}
         closeWhenClickOutside={false}
         headerConfig={{

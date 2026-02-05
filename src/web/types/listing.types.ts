@@ -45,7 +45,7 @@ export interface SpecialList {
 }
 
 export interface Config {
-  [key: number]: {
+  [key: number | string]: {
     name: string;
     [key: string]: any;
   };
