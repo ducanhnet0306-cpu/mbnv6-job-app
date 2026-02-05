@@ -110,7 +110,6 @@ const BuyService = props => {
   const [openEmail, setOpenEmail] = useState(false);
   const [showProgressBar, setShowProgressBar] = useState(false);
   const [currentDisplayService, setCurrentDisplayService] = useState({});
-  const serviceRefDisplay = useRef(null);
 
   const { confirmNavigation } = useNavigationGuard({
     needConfirmChangeUrl,
