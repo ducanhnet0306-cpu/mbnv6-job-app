@@ -49,7 +49,7 @@ const CheckoutCard = ({
   };
 
   const getActiveCheckbox = c => {
-    if (c?.id == cart?.coupon?.id) {
+    if (c?.id == selectedCoupon?.id) {
       return '/icons/form/tick-green.svg';
     } else {
       return '/icons/form/radio-uncheck.svg';
@@ -241,9 +241,8 @@ const CheckoutCard = ({
 
               <div className="w-full overflow-hidden select-none px-4 lg:pb-4">
                 <div className="grid grid-cols-12 bg-[#F4F3F6] p-2 text-[12px] text-[#000] rounded-ss-lg rounded-se-lg">
-                  <div className="col-span-4">Tên dịch vụ</div>
-                  <div className="col-span-3 text-center">Số ngày</div>
-                  <div className="col-span-4 text-right">Thành tiền</div>
+                  <div className="col-span-6">Tên dịch vụ</div>
+                  <div className="col-span-5 text-right">Thành tiền</div>
                   <div className="col-span-1" />
                 </div>
 
@@ -258,15 +257,8 @@ const CheckoutCard = ({
                             : ''
                         }`}
                       >
-                        <div className={`col-span-4`}>{item.name}</div>
-                        <div className="col-span-3 text-center">
-                          {item.service_id === SERVICE_ID.FREE
-                            ? '10 ngày'
-                            : DISPLAY_SERVICE.includes(item.service_id)
-                            ? '30 ngày'
-                            : '7 ngày'}
-                        </div>
-                        <div className="col-span-4 text-right">
+                        <div className={`col-span-6`}>{item.name}</div>
+                        <div className="col-span-5 text-right">
                           {toVND(item.amount_value)}
                         </div>
 

@@ -25,7 +25,7 @@ export interface AddonServiceItem {
 
 interface ServiceSettings {
   addons?: AddonServiceItem[];
-  [key: string]: unknown;
+  [key: string]: any;
 }
 
 interface Classified {
@@ -50,9 +50,9 @@ const ServiceList = ({
 }: ServiceListProps) => {
   const [expanded, setExpanded] = useState(false);
   const getDisabledFree = (service_id: number): boolean => {
-    if (!serviceSettings?.addons) return false;
-    const free = serviceSettings?.addons.find(
-      s => s.service_id === SERVICE_ID.FREE
+    if (!serviceSettings?.standards) return false;
+    const free = serviceSettings?.standards.find(
+      (s: AddonServiceItem) => s.service_id === SERVICE_ID.FREE
     );
 
     return !free?.has_free && service_id === SERVICE_ID.FREE;
@@ -84,6 +84,7 @@ const ServiceList = ({
         expanded={expanded}
         setExpanded={setExpanded}
         getDisabledFree={getDisabledFree}
+        serviceSettings={serviceSettings}
       />
     </>
   );
