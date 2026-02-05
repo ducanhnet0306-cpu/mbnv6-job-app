@@ -29,8 +29,6 @@ const Banner = ({ items }) => {
   return (
     <ContainerV2>
       <BannerWrapper>
-        <SplitLine heightMobile={16} heightDesktop={24} />
-
         <SlideWrapper>
           <Slider {...slideSettings}>
             {items.map(item => (

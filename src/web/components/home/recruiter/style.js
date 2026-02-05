@@ -51,10 +51,10 @@ const RecruiterItemWrapper = styled.div`
   border-radius: 8px;
   position: relative;
   padding: 12px 12px 8px 12px;
-  min-width: 362px;
+  min-width: 382px;
   height: 122px;
   transition: all 0.2s ease-in-out;
-
+  width: 382px;
   ${device.down.md`
     width: 100%;
     min-width: 328px;

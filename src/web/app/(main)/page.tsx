@@ -21,22 +21,11 @@ async function getPageData() {
     const bannerTask = getApiResp(bannerServices.getBanners, {
       code: 'job-home'
     });
-    const specialJobTask = getApiResp(classifiedServices.getSpecials, {
-      offset: 0,
-      limit: 6,
-      category_id: Constant.catId,
-      page_type: 'home'
-    });
-    const latestJobTask = getApiResp(classifiedServices.getLatestJobs, {
-      offset: 0,
-      limit: 9
-    });
 
     const organizationsTask = getApiResp(orgServices.getOrganizations, {
       offset: 0,
       limit: 18
     });
-
     const seoTask = getApiResp(seoServices.getHomeSeo, null);
 
     const popularSearches = getPopularSearches();
@@ -45,26 +34,31 @@ async function getPageData() {
       classifiedServices.getLatestEnterprise,
       {
         offset: 0,
-        limit: 9
+        limit: 18
       }
     );
+
+    const getLatestJobs = getApiResp(classifiedServices.getClassifieds, {
+      offset: 0,
+      sort: 0,
+      job_sort: Constant.sort_type_latest,
+      limit: 18
+    });
 
     const [
       filterValues,
       banners,
-      specialJobs,
-      latestJobs,
       seo,
       organizations,
-      latestEnterprises
+      latestEnterprises,
+      latestJobs
     ] = await Promise.all([
       filterValuesTask,
       bannerTask,
-      specialJobTask,
-      latestJobTask,
       seoTask,
       organizationsTask,
-      latestEnterpriseTask
+      latestEnterpriseTask,
+      getLatestJobs
     ]);
 
     const quickJobs = filterValues?.links || [];
@@ -72,12 +66,11 @@ async function getPageData() {
     return {
       quickJobs,
       banners,
-      specialJobs,
-      latestJobs,
       seo,
       organizations,
       popularSearches,
-      latestEnterprises
+      latestEnterprises,
+      latestJobs
     };
   } catch (error) {
     console.error(error);

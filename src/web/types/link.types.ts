@@ -6,4 +6,10 @@ export interface LinkItem {
     x: string;
     y: string;
   };
+  [key: string]: any;
+}
+
+export interface PopularSearch {
+  url: string;
+  name: string;
 }

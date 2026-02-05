@@ -178,12 +178,18 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
   useEffect(() => {
     // Link từ Quản lý ứng viên với - is_listing_candidate: true
     if (jobseekerDataStore?.record && router.isReady) {
-      const { full_name, phone, email } = jobseekerDataStore?.record;
-      setValue('full_name', full_name);
-      setValue('phone', phone);
-      setValue('email', email);
+      const { full_name, phone, email, job_types, is_home } =
+        jobseekerDataStore?.record;
+      if (is_home) {
+        setValue('job_types', job_types);
+        setValue('full_name', full_name);
+      } else {
+        setValue('full_name', full_name);
+        setValue('phone', phone);
+        setValue('email', email);
+      }
     }
-  }, [jobseekerDataStore?.record, router]);
+  }, []);
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {

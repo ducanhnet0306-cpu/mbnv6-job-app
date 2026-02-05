@@ -1,8 +1,24 @@
 import { ArrowLeft, ArrowRight, SliderContainer } from './style';
-import Slider from 'react-slick';
+import Slider, { Settings } from 'react-slick';
 import { useAppContext } from '@/context';
+import React from 'react';
 
-const SliderCustom = ({
+interface SliderCustomProps<T> {
+  children: React.ReactNode;
+  slidesToShow: number;
+  slidesToShowMobile: number;
+  sliderRef: React.RefObject<Slider>;
+  data: T[];
+  total?: number;
+  limit?: number;
+  rows: number;
+  index: number;
+  setIndex: (index: number) => void;
+  currentPage: number;
+  setCurrentPage: (page: number) => void;
+}
+
+const SliderCustom = <T,>({
   children,
   slidesToShow,
   slidesToShowMobile,
@@ -15,49 +31,51 @@ const SliderCustom = ({
   setIndex,
   currentPage,
   setCurrentPage
-}) => {
+}: SliderCustomProps<T>) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
+
   const slideCount = data.length;
 
   const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
 
   const isLastPage = currentPage + 1 === totalPages;
 
-  const next = async () => {
-    sliderRef.current.slickNext();
+  const next = () => {
+    sliderRef.current?.slickNext();
   };
 
   const previous = () => {
-    sliderRef.current.slickPrev();
+    sliderRef.current?.slickPrev();
   };
 
-  const slideSettings = {
-    dots: false,
+  const slideSettings: Settings = {
+    dots: true,
     infinite: true,
     speed: 500,
     initialSlide: 0,
-    slidesToShow: slidesToShow,
+    slidesToShow,
     slidesToScroll: slidesToShow,
     rows: 2,
     slidesPerRow: 1,
-    lazyLoad: false,
-    autoplay: true,
+    lazyLoad: 'ondemand',
+    autoplay: false,
     autoplaySpeed: 10000,
     swipe: false,
     waitForAnimate: true,
     arrows: false,
-    beforeChange: (current, next) => {
-      setIndex(next);
-      // Lấy trang hiện tại
+
+    beforeChange: (_current: number, nextIndex: number) => {
+      setIndex(nextIndex);
+
       let newPage = 0;
       if (isMobile) {
-        newPage = Math.ceil(next / slidesToShowMobile);
+        newPage = Math.ceil(nextIndex / slidesToShowMobile);
       } else {
-        newPage = Math.ceil(next / slidesToShow);
+        newPage = Math.ceil(nextIndex / slidesToShow);
       }
 
       setCurrentPage(newPage);

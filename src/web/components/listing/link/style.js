@@ -97,18 +97,25 @@ const ListingLinkItemWrapper = styled(Link)`
   }
 
   ${device.down.lg`
-    padding: 8px 0;
+    padding: 0 0;
     width: 80px;
     margin: 0;
     justify-self: center;
+
   `}
+
+  &.pc {
+    ${device.down.lg`
+     display: none;
+  `}
+  }
 `;
 
 const ListingViewAllItemWrapper = styled.div`
   display: inline-flex;
   flex-direction: column;
   gap: 8px;
-  width: 132px;
+  width: 101px;
   align-items: center;
   font-size: 15px;
   line-height: 24px;
@@ -134,7 +141,7 @@ const ListingViewAllItemWrapper = styled.div`
 const BackgroundImage = styled.div`
   position: relative;
   background-color: #fbfbfd;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid var(--cement-lighter);
   background-origin: content-box;
   background-position: ${props => props.position || '0px 0px'};
@@ -155,19 +162,19 @@ const BackgroundImage = styled.div`
 
   ${props => {
     return device.up.lg(`
-    width: 72px !important;
-    height: 72px !important;
-    padding: 5px;
-    background-image: url('${Resources.images.staticUrl}/images/category-desktop.png');
+    width: 60px !important;
+    height: 60px !important;
+    padding: 4px;
+    background-image: url('${Resources.images.staticUrl}/images/job-types/jobs-listing.png');
   `);
   }}
 
   ${props => {
     return device.down.lg(`
-    width: 48px !important;
-    height: 48px !important;
+    width: 60px !important;
+    height: 60px !important; 
     padding: 2px;
-    background-image: url('${Resources.images.staticUrl}/images/category-mobile.png');
+    background-image: url('${Resources.images.staticUrl}/images/job-types/jobs-listing.png');
     border: none;
     background-color: transparent;
   `);
@@ -186,7 +193,10 @@ const ListingLinkItem = ({ item, setOpenPopup, sortValue }) => {
   return (
     <Fragment key={item.id}>
       {item.id !== 0 ? (
-        <ListingLinkItemWrapper href={getUrlWithQuery(item, sortValue)}>
+        <ListingLinkItemWrapper
+          href={getUrlWithQuery(item, sortValue)}
+          className={item?.className || ''}
+        >
           <BackgroundImage position={position}>
             {item.hot && <span className="hot">HOT</span>}
           </BackgroundImage>
