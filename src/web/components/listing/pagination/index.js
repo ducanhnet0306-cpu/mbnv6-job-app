@@ -138,7 +138,7 @@ const generatePagination = (totalPage, activePage) => {
 
 const ListingPagination = ({
   activePage = 1,
-  onPageChange = () => void 0,
+  onPageChange,
   totalPage = 0,
   loading,
   wrapperClassName

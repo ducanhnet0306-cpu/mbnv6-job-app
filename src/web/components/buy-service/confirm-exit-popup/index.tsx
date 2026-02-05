@@ -1,6 +1,7 @@
 import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
+import Image from 'next/image';
 
 interface ConfirmExitPopupProps {
   onClose: () => void;
@@ -19,7 +20,13 @@ const ConfirmExitPopup = ({
 
   const body = (
     <div className="flex flex-col gap-6 px-3 py-4">
-      <img src={'/images/buy-service/out-page.png'} alt="" />
+      <Image
+        src={'/images/buy-service/out-page.png'}
+        alt=""
+        width={367}
+        height={177}
+        priority
+      />
       <div className="flex flex-col gap-1 items-center justify-center select-none">
         <p className="text-[14px] font-semibold leading-[21px]">
           Bạn chắc chắn muốn thoát?

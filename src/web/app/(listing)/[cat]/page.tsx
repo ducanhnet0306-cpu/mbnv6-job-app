@@ -91,7 +91,7 @@ async function getPageData(
         ...objFilter
       });
 
-      const pageNo = Math.max(1, parseInt(searchParams.page || '1'));
+      const pageNo = Math.max(1, parseInt(page || '1'));
       const offset = Constant.pagination.limit * (pageNo - 1);
 
       const classifiedTask = getApiResp(classifiedServices.getClassifieds, {
