@@ -3,7 +3,7 @@ type JobType = {
   name: string;
 };
 export const getJobTypes = (
-  jobTypesConfig: JobType[],
+  jobTypesConfig?: JobType[],
   job_types: Array<number | string> = []
 ): string => {
   if (!job_types.length || !jobTypesConfig?.length) {

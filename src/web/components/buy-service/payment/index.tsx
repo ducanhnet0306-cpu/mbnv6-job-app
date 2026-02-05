@@ -8,7 +8,7 @@ import Image from 'next/image';
 interface CartItem {
   service_id: number;
   amount_value: number;
-  is_free?: boolean;
+  has_free?: boolean;
   display_amount: string;
 }
 
@@ -86,7 +86,7 @@ const Payment = ({
                 {getService(item.service_id)?.name}
               </span>
               <span className="text-[14px] leading-[21px]">
-                {item.is_free ? 'Miễn phí' : `${item.display_amount}đ`}
+                {item.has_free ? '0đ' : `${item.display_amount}đ`}
               </span>
             </div>
           </Fragment>

@@ -143,6 +143,7 @@ const BuyService = props => {
 
       if (hash.show_progress_bar) {
         setShowProgressBar(hash.show_progress_bar);
+        localStorage.setItem('show-progress-bar', hash.show_progress_bar);
       }
     }
   }, [location?.hash]);

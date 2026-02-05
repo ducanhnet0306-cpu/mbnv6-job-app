@@ -18,14 +18,11 @@ import {
   TooltipCopy
 } from './common-card';
 import Image from 'next/image';
-
-type JobTypesConfig = {
-  job_types: [];
-};
+import { JobConfigType } from '@/app/(listing)/viec-lam-tot-nhat/page';
 
 type ItemProps = {
   item: ClassifiedItem;
-  jobConfig: JobTypesConfig;
+  jobConfig?: JobConfigType;
   showDetail: boolean;
   onClick: Function;
   post_listing: string;

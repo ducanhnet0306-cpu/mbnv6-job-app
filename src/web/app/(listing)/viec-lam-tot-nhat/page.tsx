@@ -26,10 +26,21 @@ export interface FilterConfigItem {
   [key: string]: any;
 }
 
+interface JobConfigItem {
+  id: number;
+  name: string;
+  [key: string]: any;
+}
+
+export interface JobConfigType {
+  job_sort: JobConfigItem[];
+  [key: string]: JobConfigItem[];
+}
+
 interface ListingConfigProps {
   classified?: ClassifiedList;
   filterConfig: FilterConfigItem;
-  jobConfig?: Config;
+  jobConfig?: JobConfigType;
 }
 
 interface PageProps {

@@ -74,7 +74,7 @@ const ServiceItems: React.FC<ServiceItemsProps> = ({
         return '/icons/form/tick-green.svg';
       }
     } else {
-      return '/icons/form/radio-uncheck.svg';
+      return '/icons/form/radio-uncheck-2.svg';
     }
   };
 
@@ -208,7 +208,7 @@ const DisplayService: React.FC<DisplayServiceProps> = ({
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
           <img src="/icons/buy-service/service-display.svg" alt="" />
-          <span className="text-black text-[18px] lg:text-2xl font-semibold leading-9">
+          <span className="text-black text-2xl font-semibold leading-9">
             Dịch vụ tuyển dụng
           </span>
         </div>

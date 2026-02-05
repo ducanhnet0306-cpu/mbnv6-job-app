@@ -76,6 +76,8 @@ const CheckoutCard = ({
     setOpenCouponsMobile(false);
   };
 
+  const showButtonBack = localStorage.getItem('show-progress-bar');
+
   return (
     <>
       {OPEN_BACKDROP && (
@@ -157,6 +159,7 @@ const CheckoutCard = ({
                   width={16}
                   height={16}
                   alt=""
+                  className="-rotate-90"
                 />
               </div>
             </div>
@@ -174,13 +177,18 @@ const CheckoutCard = ({
           </div>
 
           <div className="flex gap-2 lg:gap-4 items-center lg:justify-between">
-            <Button
-              variant="outlineGreen"
-              style={{ width: isMobile ? '100%' : '160px' }}
-              onClick={() => router.back()}
-            >
-              Quay lại
-            </Button>
+            {showButtonBack ? (
+              <Button
+                variant="outlineGreen"
+                style={{ width: isMobile ? '100%' : '160px' }}
+                onClick={() => router.back()}
+              >
+                Quay lại
+              </Button>
+            ) : (
+              <div className="w-full lg:w-[160px]"></div>
+            )}
+
             <div className="flex gap-4 items-center">
               <div className="lg:flex gap-2 items-center hidden">
                 <p className="text-[20px] leading-[30px] text-[rgba(0,0,0,0.80)]">

@@ -1,14 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Constant } from '@/resources';
 import { categoryServices } from '@/services';
 import { RecordFilterItem } from '../client';
 import FilterItem from './filter-item';
 import {
   FilterConfigItem,
-  FiltersData
+  FiltersData,
+  JobConfigType
 } from '@/app/(listing)/viec-lam-tot-nhat/page';
 import FilterPopupLocation from './filter-popup-location';
-import { Config } from '@/types/listing.types';
+import FilterPopupJobType from './filter-popup-jobtype';
+import SortListing from './sort-listing';
 
 /* ================== TYPES ================== */
 
@@ -43,7 +45,7 @@ interface FiltersProps {
   setRecordFilter: (record: RecordFilterItem) => void;
   sortValue: number;
   setSortValue: React.Dispatch<React.SetStateAction<number>>;
-  jobConfig?: Config;
+  jobConfig?: JobConfigType;
 }
 
 /* ================== COMPONENT ================== */
@@ -60,45 +62,21 @@ const Filters: React.FC<FiltersProps> = ({
   jobConfig
 }) => {
   const [options, setOptions] = useState<ConfigNode[]>([]);
-  const [openFilterPopup, setOpenFilterPopup] = useState(false);
-  const [inputFilter, setInputFilter] = useState('');
+  const [openPopupLocation, setOpenPopupLocation] = useState(false);
+  const [openPopupJobType, setOpenPopupJobType] = useState(false);
   const [currentFilter, setCurrentFilter] = useState({} as FiltersData);
-  const [locationLabel, setLocationLabel] = useState('');
-  const [jobTypeLabel, setJobTypeLabel] = useState('');
 
-  useEffect(() => {
-    if (!recordFilter || Object.keys(recordFilter || {}).length === 0) return;
-    if (Object.keys(currentFilter || {}).length === 0) return;
-
-    if (currentFilter.field === 'city_id') {
-      const { city_id = 0, district_id = 0 } = recordFilter;
-      if (district_id > 0) {
-        setLocationLabel(citiesConfig[district_id]?.name);
-        return;
-      }
-
-      if (city_id > 0) {
-        setLocationLabel(citiesConfig[city_id]?.name);
-        return;
-      }
-    }
-
-    if (currentFilter.field === 'job_type') {
-      const { job_type = 0 } = recordFilter;
-      if (job_type > 0 && jobConfig) {
-        const label = jobConfig['job_types'].find(
-          (e: { [key: string]: unknown }) => e.id == job_type
-        )?.name;
-        setJobTypeLabel(label);
-        return;
-      }
-    }
-  }, [currentFilter, recordFilter]);
-
-  const onOpenFilter = (item: FiltersData, input: string) => {
-    setInputFilter(input);
+  const onOpenFilter = (item: FiltersData) => {
     setCurrentFilter(item);
-    setOpenFilterPopup(true);
+    switch (item.field) {
+      case 'city_id':
+        setOpenPopupLocation(true);
+        break;
+      case 'job_type':
+        setOpenPopupJobType(true);
+      default:
+        break;
+    }
   };
 
   const apiCodeGetData: {
@@ -171,12 +149,11 @@ const Filters: React.FC<FiltersProps> = ({
         renderFilterItems.push(
           <FilterItem
             key={id}
-            handleClick={() => onOpenFilter(item, item.input)}
+            handleClick={() => onOpenFilter(item)}
             item={item}
-            filterConfig={filterConfig}
             recordFilter={recordFilter}
-            locationLabel={locationLabel}
-            jobTypeLabel={jobTypeLabel}
+            citiesConfig={citiesConfig}
+            jobConfig={jobConfig}
           />
         );
       }
@@ -188,13 +165,17 @@ const Filters: React.FC<FiltersProps> = ({
   return (
     <div className="flex flex-col lg:flex-row lg:justify-between items-center p-4">
       <div className="flex gap-2 lg:gap-4">{filterItems}</div>
-      <div>{/* Sort UI here */}</div>
+      <SortListing
+        recordFilter={recordFilter}
+        setRecordFilter={setRecordFilter}
+        sortList={jobConfig?.job_sort}
+        sortValue={sortValue}
+        setSortValue={setSortValue}
+      />
 
-      {openFilterPopup && (
+      {openPopupLocation && (
         <FilterPopupLocation
-          setActive={setOpenFilterPopup}
-          input={inputFilter}
-          setInput={setInputFilter}
+          setActive={setOpenPopupLocation}
           filterConfig={filterConfig}
           recordFilter={recordFilter}
           setRecordFilter={setRecordFilter}
@@ -202,6 +183,17 @@ const Filters: React.FC<FiltersProps> = ({
           apiCodeGetData={apiCodeGetData}
           options={options}
           getLocationName={getLocationName}
+        />
+      )}
+
+      {openPopupJobType && (
+        <FilterPopupJobType
+          setActive={setOpenPopupJobType}
+          apiCodeGetData={apiCodeGetData}
+          options={options}
+          recordFilter={recordFilter}
+          setRecordFilter={setRecordFilter}
+          item={currentFilter}
         />
       )}
     </div>

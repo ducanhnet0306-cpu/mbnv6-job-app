@@ -12,10 +12,8 @@ import GroupItem from './group-item';
 import Image from 'next/image';
 import { removeAccents } from '@/utils/common';
 
-interface FilterPopupProps {
+interface FilterPopupLocationProps {
   setActive: (active: boolean) => void;
-  input: string;
-  setInput: (input: string) => void;
   filterConfig: FilterConfigItem;
   recordFilter: RecordFilterItem;
   setRecordFilter: (record: RecordFilterItem) => void;
@@ -38,10 +36,8 @@ const getListRender = (item: FiltersData, filters: FilterConfigItem) => {
   return list;
 };
 
-const FilterPopupLocation: React.FC<FilterPopupProps> = ({
+const FilterPopupLocation: React.FC<FilterPopupLocationProps> = ({
   setActive,
-  input,
-  setInput,
   filterConfig,
   recordFilter,
   setRecordFilter,
@@ -61,6 +57,7 @@ const FilterPopupLocation: React.FC<FilterPopupProps> = ({
   const [listOptions, setListOption] = useState(options);
   const [valueCity, setValueCity] = useState(recordFilter.city_id);
   const [valueDistrict, setValueDistrict] = useState(recordFilter.district_id);
+  const [inputValue, setInputValue] = useState('');
 
   useEffect(() => {
     apiCodeGetData[item.ds.code]({ city_id: valueCity }, currentSubFilter);
@@ -86,12 +83,20 @@ const FilterPopupLocation: React.FC<FilterPopupProps> = ({
       return name.includes(keyword);
     });
 
+    setInputValue(e.target.value);
     setListOption(listing);
   };
 
   const onClickOption = (field: string, id: number) => {
     if (field === 'city_id') setValueCity(id);
     if (field === 'district_id') setValueDistrict(id);
+
+    setOpenSubLocation(false);
+  };
+
+  const onClickAll = (field: string) => {
+    if (field === 'city_id') onReset();
+    if (field === 'district_id') setValueDistrict(0);
 
     setOpenSubLocation(false);
   };
@@ -196,25 +201,27 @@ const FilterPopupLocation: React.FC<FilterPopupProps> = ({
               </div>
 
               <div className="flex flex-col mb-scroll-y">
-                <div
-                  className="flex justify-between items-center gap-1 border-b border-solid border-[#ECEDEF] py-2 px-4"
-                  onClick={() => {}}
-                >
-                  <p>Tất cả {currentSubFilter.label.toLowerCase()}</p>
-                  {isActiveOptionAll() && (
-                    <Image
-                      src={'/icons/tick-blue.svg'}
-                      alt=""
-                      height={16}
-                      width={16}
-                    />
-                  )}
-                </div>
+                {!inputValue && (
+                  <div
+                    className="flex justify-between items-center gap-1 border-b border-solid border-[#ECEDEF] py-2 px-4 cursor-pointer select-none"
+                    onClick={() => onClickAll(currentSubFilter.field)}
+                  >
+                    <p>Tất cả {currentSubFilter.label.toLowerCase()}</p>
+                    {isActiveOptionAll() && (
+                      <Image
+                        src={'/icons/tick-blue.svg'}
+                        alt=""
+                        height={16}
+                        width={16}
+                      />
+                    )}
+                  </div>
+                )}
 
                 {listOptions.map(l => (
                   <div
                     key={l.id}
-                    className="flex justify-between items-center gap-1 border-b border-solid border-[#ECEDEF] py-2 px-4"
+                    className="flex justify-between items-center gap-1 border-b border-solid border-[#ECEDEF] py-2 px-4 cursor-pointer select-none"
                     onClick={() => onClickOption(currentSubFilter.field, l.id)}
                   >
                     <p>{l.name}</p>

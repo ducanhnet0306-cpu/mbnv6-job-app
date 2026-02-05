@@ -4,7 +4,7 @@ import { Breadcrumb } from '@/components/common';
 import { useAppContext } from '@/context';
 import { useAsPath } from '@/hooks/use-as-path';
 import { Constant, Resources } from '@/resources';
-import { ClassifiedItem, ClassifiedList, Config } from '@/types/listing.types';
+import { ClassifiedItem, ClassifiedList } from '@/types/listing.types';
 import { scrollToTopSmoothly } from '@/utils/common';
 import { gaPostItemEvent } from '@/utils/ga';
 import { gaPageView } from '@/utils/ga-pageview';
@@ -16,8 +16,11 @@ import React, { useEffect, useState } from 'react';
 import Filters from './filters';
 import {
   FilterConfigItem,
-  FiltersData
+  JobConfigType
 } from '@/app/(listing)/viec-lam-tot-nhat/page';
+import { classifiedServices } from '@/services';
+import { toast } from 'react-toastify';
+import ListingPosting from './listing';
 
 const trackingIds: number[] = [];
 
@@ -36,7 +39,7 @@ export interface RecordFilterItem {
 interface BestJobClientProps {
   classified?: ClassifiedList;
   filterConfig: FilterConfigItem;
-  jobConfig?: Config;
+  jobConfig?: JobConfigType;
   categoryConfig?: CategoryConfig;
   citiesConfig?: CitiesConfig;
 }
@@ -47,15 +50,14 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
     filterConfig = {},
     categoryConfig = {},
     citiesConfig = {},
-    jobConfig = {}
+    jobConfig
   } = props;
 
   const {
     state: {
       user: { authorized, self, jobseeker },
       common: { isMobile }
-    },
-    dispatch
+    }
   } = useAppContext();
 
   const router = useRouter();
@@ -63,17 +65,16 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
   const asPath = useAsPath();
   const searchParams = useSearchParams();
   const page = searchParams?.get('page') ?? '1';
-  const jobSort = searchParams?.get('job_sort') || '0';
 
   const [classifiedList, setClassifiedList] = useState<ClassifiedList>(
     classified || { total: 0, items: [] }
   );
   const [detail, setDetail] = useState<ClassifiedItem | null>(null);
   const [currentPage, setCurrentPage] = useState(+page || 1);
-  const [sortValue, setSortValue] = useState(
-    parseInt(jobSort) || Constant.sort_type_latest
-  );
-  const [recordFilter, setRecordFilter] = useState<RecordFilterItem>({});
+  const [sortValue, setSortValue] = useState(Constant.sort_type_latest);
+  const [recordFilter, setRecordFilter] = useState<RecordFilterItem>({
+    job_sort: Constant.sort_type_latest
+  });
   const [openLogin, setOpenLogin] = useState(false);
   const [step, setStep] = useState('');
   const [returnUrl, setReturnUrl] = useState('');
@@ -121,19 +122,24 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
 
   const onPageChange = async (newPage: number) => {
     if (newPage > 0 && newPage !== currentPage) {
-      let newUrl = asPath;
-      const asPathObject = queryString.parse(asPath?.split('?')[1]);
-      if (Object.keys(asPathObject).length > 0) {
-        newUrl = newUrl + `&page=${newPage}` + `&job_sort=${sortValue}`;
+      const resp = await classifiedServices.getClassifieds({
+        ...recordFilter,
+        offset: newPage * Constant.pagination.limit,
+        limit: Constant.pagination.limit,
+        is_best: true
+      });
+
+      if (resp.success) {
+        setClassifiedList(resp.data);
       } else {
-        newUrl = newUrl + `?page=${newPage}` + `&job_sort=${sortValue}`;
+        toast.error(resp.error.message);
       }
-      router.push(newUrl, { scroll: false });
+      setCurrentPage(newPage);
       scrollToTopSmoothly(500);
     }
   };
 
-  const onTrackingGA = (item: any, post_listing: any) => {
+  const onTrackingGA = (item: any, post_listing: string) => {
     gaPostItemEvent(
       'select_job',
       categoryConfig,
@@ -144,23 +150,37 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
     );
   };
 
-  const onFilterChanged = (value: RecordFilterItem) => {
+  const onFilterChanged = async (value: RecordFilterItem) => {
     setRecordFilter(value);
+    setDetail(null);
+
+    const resp = await classifiedServices.getClassifieds({
+      ...value,
+      offset: 0,
+      limit: Constant.pagination.limit,
+      is_best: true
+    });
+
+    if (resp.success) {
+      setClassifiedList(resp.data);
+    } else {
+      toast.error(resp.error.message);
+    }
   };
 
   const isEmpty = classifiedList?.items?.length === 0;
 
   return (
-    <div className="w-full mx-auto relative lg:max-w-[1136px]">
+    <div className="w-full mx-auto relative lg:max-w-[1140px] mb-10">
       <Breadcrumb
         data={[
           { url: '/', name: 'Trang chủ' },
           { url: Resources.pages.bestJobs, name: 'Việc làm tốt nhất' }
         ]}
       />
-      <div className="flex flex-col bg-white rounded-2xl overflow-hidden">
+      <div className="flex flex-col bg-white rounded-2xl">
         <div
-          className="w-full h-[200px] relative px-6 py-8"
+          className="w-full h-[200px] relative px-6 py-8 rounded-ss-2xl rounded-se-2xl"
           style={{
             background:
               'linear-gradient(339deg, rgba(255,255,255,0) -7.63%, rgba(255,243,198,0.31) 53.86%, #FFEDAB 143.19%), #ECFAFF'
@@ -226,6 +246,24 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
           setSortValue={setSortValue}
           citiesConfig={citiesConfig}
           jobConfig={jobConfig}
+        />
+
+        <ListingPosting
+          trackingIds={trackingIds}
+          onTrackingGA={onTrackingGA}
+          classifieds={classifiedList.items || []}
+          total={classifiedList.total}
+          jobConfig={jobConfig}
+          detail={detail}
+          setDetail={setDetail}
+          categoryConfig={categoryConfig}
+          activePage={currentPage}
+          onPageChange={onPageChange}
+          citiesConfig={citiesConfig}
+          setOpenLogin={setOpenLogin}
+          setStep={setStep}
+          setReturnUrl={setReturnUrl}
+          setIsTracking={setIsTracking}
         />
       </div>
     </div>
