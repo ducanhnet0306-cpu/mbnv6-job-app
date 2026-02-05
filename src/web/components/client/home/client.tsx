@@ -377,7 +377,7 @@ export default function HomeClient(props: HomeClientProps) {
             items={latestJobs.items}
             total={latestJobs.total}
             jobConfig={jobConfig}
-            urlNextPage="/viec-lam-tot-nhat"
+            urlNextPage="/tuyen-dung "
           />
         </>
       )}
