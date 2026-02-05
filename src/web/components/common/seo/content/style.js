@@ -16,6 +16,13 @@ const ContentWrapper = styled(Container)`
 
   padding: 16px;
   overflow: hidden;
+  ${props =>
+    props.isHome &&
+    css`
+      ${device.up.lg`
+    max-width: 1240px;
+  `};
+    `}
   > div {
     * {
       font-family: Arial !important;
@@ -82,6 +89,13 @@ const ButtonContentWrapper = styled(Container)`
   top: -40px;
   background-color: var(--state-white);
   margin-top: 10px;
+  ${props =>
+    props.isHome &&
+    css`
+      ${device.up.lg`
+    max-width: 1240px;
+  `};
+    `}
   ${device.up.lg`
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
@@ -92,12 +106,12 @@ const ButtonBlock = styled.div`
   display: flex;
   align-items: center;
   padding: 0 16px;
-  gap: 8px;
+  z-index: 1;
   span {
     color: var(--rug-default);
-    font-size: 15px;
+    font-size: 14px;
     padding: 0 8px;
-    font-weight: 700;
+    font-weight: 400;
   }
   img.icon-close {
     transform: rotate(180deg);
@@ -105,11 +119,15 @@ const ButtonBlock = styled.div`
 `;
 
 /* Content Container */
-export const ButtonMoreWrapper = ({ more, setMore }) => {
+export const ButtonMoreWrapper = ({ more, setMore, isHome }) => {
   return (
-    <ButtonContentWrapper more={more}>
+    <ButtonContentWrapper more={more} isHome={isHome}>
+      {more && (
+        <div className="top-[-69px] rounded-xl w-full h-[109px] absolute bg-[linear-gradient(183deg,rgba(251,251,253,0)_2.35%,rgba(251,251,253,0.8)_38.39%,#FBFBFD_71.84%)]"></div>
+      )}
       <ButtonBlock onClick={() => setMore(!more)}>
-        <span>{more ? 'Xem thêm' : 'Thu nhỏ'}</span>
+        <span>{more ? 'Mở rộng' : 'Thu gọn'}</span>
+
         <img
           className={more ? '' : 'icon-close'}
           src={'/icons/24/chevron-down-blue.svg'}
@@ -117,13 +135,14 @@ export const ButtonMoreWrapper = ({ more, setMore }) => {
           width={24}
           height={24}
         />
+        <div className="bg-[linear-gradient(183deg,rgba(251,251,253,0)_2.35%,rgba(251,251,253,0.8)_38.39%,#FBFBFD_71.84%)]"></div>
       </ButtonBlock>
     </ButtonContentWrapper>
   );
 };
-export const Content = ({ data, more }) => {
+export const Content = ({ data, more, isHome }) => {
   return (
-    <ContentWrapper more={more}>
+    <ContentWrapper more={more} isHome={isHome}>
       <div dangerouslySetInnerHTML={{ __html: data.footer }} />
     </ContentWrapper>
   );

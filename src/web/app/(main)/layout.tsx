@@ -12,6 +12,7 @@ interface HeaderConfig {
   showBack?: boolean;
   showHamburgerMenu?: boolean;
   showOtherBtn?: boolean;
+  isShowManage?: boolean;
 }
 
 interface DeviceConfig {
@@ -65,7 +66,8 @@ const config: LayoutConfig = {
       mobile: false,
       showSearch: false,
       showHamburgerMenu: true,
-      showOtherBtn: true
+      showOtherBtn: false,
+      isShowManage: true
     },
     footer: true,
     onTop: false

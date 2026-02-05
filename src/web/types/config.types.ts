@@ -10,7 +10,7 @@ interface CategoryConfig {
   [key: string]: any;
 }
 
-interface CitiesConfig {
+export interface CitiesConfig {
   [key: string]: any;
 }
 
@@ -31,4 +31,10 @@ export interface BackgroundConfig {
   hasBackground: boolean;
   bgDesktop: string | null;
   bgMobile: string | null;
+}
+
+export interface JobConfig {
+  code: string;
+  id: number;
+  name: string;
 }

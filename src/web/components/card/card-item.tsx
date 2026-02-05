@@ -33,8 +33,6 @@ type ItemProps = {
   getDetail: Function;
 };
 
-let logoDefault = '/images/post/default-logo-business.png';
-
 const CardItemListing: FC<ItemProps> = ({
   item,
   jobConfig,
@@ -174,14 +172,26 @@ const CardItemListing: FC<ItemProps> = ({
           <div className="flex items-start gap-3 lg:w-auto">
             <div className="flex-shrink-0">
               <div className="relative w-20 h-20 rounded  border-[1px] border-solid border-[#E3E3E5]  flex items-center justify-center p-1">
-                <Image
-                  alt="logo"
-                  width={72}
-                  height={72}
-                  src={item.company_image || logoDefault}
-                  className="rounded "
-                  unoptimized={!!item.company_image}
-                />
+                {item.company_image ? (
+                  <Image
+                    alt="logo"
+                    width={72}
+                    height={72}
+                    src={item.company_image}
+                    className="rounded "
+                    unoptimized={!!item.company_image}
+                  />
+                ) : (
+                  <div className="w-full h-full bg-[#E3E3E5] rounded flex justify-center items-center">
+                    <div
+                      className="w-[60px] h-[60px] rounded border border-[#E3E3E5] bg-no-repeat "
+                      style={{
+                        backgroundImage: `url('/images/job-types/jobs-default.png')`,
+                        backgroundPosition: `-${item?.icon_pos?.x}px -${item?.icon_pos?.y}px`
+                      }}
+                    />
+                  </div>
+                )}
 
                 {item.is_expired && <BluerServiceIsExpired />}
               </div>
@@ -245,14 +255,24 @@ const CardItemListing: FC<ItemProps> = ({
               showDetail ? 'flex-col gap-2' : ''
             }`}
           >
-            <div className="flex items-center gap-1 min-w-0 max-w-[30%] max-lg:max-w-full">
-              <IconContent icon="/icons/16/job-types.svg" size={16} />
-              <span className="truncate text-xs font-normal text-[--gray70]">
-                {getJobsName}
-              </span>
-            </div>
+            {getJobsName && (
+              <div
+                className={`flex items-center gap-1 min-w-0 max-w-[30%] max-lg:max-w-full
+              ${showDetail ? 'lg:max-w-full' : ''}
+              `}
+              >
+                <IconContent icon="/icons/16/job-types.svg" size={16} />
+                <span className="truncate text-xs font-normal text-[--gray70]">
+                  {getJobsName}
+                </span>
+              </div>
+            )}
 
-            <div className="flex items-center gap-1 min-w-0 max-w-[30%] max-lg:max-w-full">
+            <div
+              className={`flex items-center gap-1 min-w-0 max-w-[30%] max-lg:max-w-full 
+             ${showDetail ? 'lg:max-w-full' : ''}
+              `}
+            >
               <IconContent icon="/icons/16/location-gray.svg" size={16} />
               <span className="truncate text-xs font-normal text-[--gray70]">
                 {item.location}
