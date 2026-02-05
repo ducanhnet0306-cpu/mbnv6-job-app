@@ -50,12 +50,12 @@ const ListingLinkV2: React.FC<ListingLinkV2Props> = ({
     const results: LinkItem[] = [];
 
     if (items.length > 0) {
-      results.push(...items.slice(0, 5));
+      results.push(...items.slice(0, 6));
       if (items.length > results.length) {
         results.push({
           id: 0,
           name: 'Tất cả ngành nghề',
-          icon_pos: { x: '74', y: '2986' },
+          icon_pos: { x: '105', y: '1298' },
           url: ''
         });
       }
@@ -63,6 +63,14 @@ const ListingLinkV2: React.FC<ListingLinkV2Props> = ({
 
     return results;
   }, [items]);
+
+  const itemSlice = topItems.slice(5, 6);
+  if (itemSlice?.length > 0 && itemSlice[0].id !== 0) {
+    topItems[5] = {
+      ...topItems[5],
+      className: 'pc'
+    };
+  }
 
   return (
     <Container>

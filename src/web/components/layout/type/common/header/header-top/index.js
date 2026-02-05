@@ -18,6 +18,12 @@ import { commonServices, locationServices } from '@/services';
 import PersonalMobile from '../../personal-mobile';
 import { Drawer } from '@/components/common';
 import { usePathname, useRouter } from 'next/navigation';
+import { Button } from '@/components/common/form';
+import { Resources } from '@/resources';
+import dynamic from 'next/dynamic';
+const LoginPopup = dynamic(() => import('@/components/common/login-popup'), {
+  ssr: false
+});
 
 const HeaderTop = ({ config, filterValues, menuConfig }) => {
   const router = useRouter();
@@ -34,6 +40,10 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
   const [citiesConfig, setCitiesConfig] = useState({});
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+
+  const [openLogin, setOpenLogin] = useState(false);
+  const [step, setStep] = useState('');
+  const [returnUrl, setReturnUrl] = useState('');
 
   useEffect(() => {
     const controlHeader = () => {
@@ -97,6 +107,19 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
     }
   };
 
+  const onRedirectManage = () => {
+    if (authorized) {
+      router.push(Resources.pages.manageListing);
+    } else {
+      onLogin();
+    }
+  };
+
+  const onLogin = () => {
+    setOpenLogin(true);
+    setStep('login');
+    setReturnUrl(Resources.pages.manageListing);
+  };
   return (
     <>
       <HeaderTopWrapper config={config} $isVisible={isVisible}>
@@ -113,7 +136,15 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
           <HeaderSearch config={config} filterValues={filterValues} />
           <MenuWrapper config={config}>
             <OtherBtn config={config} />
-
+            {config.mobile.header?.isShowManage && (
+              <Button
+                variant={'outline'}
+                onClick={onRedirectManage}
+                style={{ width: '174px', height: '32px' }}
+              >
+                Đến tuyển dụng
+              </Button>
+            )}
             <HamburgerMenu
               config={config}
               menuConfig={menuConfig}
@@ -140,6 +171,15 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
           authType={authType}
         />
       </Drawer>
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+          currentStep={step}
+        />
+      )}
     </>
   );
 };
