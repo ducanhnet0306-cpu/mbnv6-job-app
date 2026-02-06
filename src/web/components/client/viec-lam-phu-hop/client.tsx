@@ -11,7 +11,7 @@ import ListingPosting from '../viec-lam-tot-nhat/listing';
 import { gaPageView } from '@/utils/ga-pageview';
 import { trackingImpression } from '@/utils/listing';
 import { gaPostItemEvent } from '@/utils/ga';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { scrollToTopSmoothly } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { useCommon, UseCommonType } from '@/hooks/use-common';
@@ -19,6 +19,7 @@ import BoxJobseekerJobSuitable from './box-jobseeker';
 const trackingIds: number[] = [];
 
 const SuitableJobClient = () => {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const page = searchParams?.get('page') ?? '1';
 
@@ -27,7 +28,7 @@ const SuitableJobClient = () => {
       common: {
         commonData: { cities, categories, jobConfig }
       },
-      user: { self, authorized, jobseeker }
+      user: { self, authorized, jobseeker, loadingJobseeker }
     }
   } = useAppContext();
   const [classifiedList, setClassifiedList] = useState<ClassifiedList>({
@@ -42,10 +43,14 @@ const SuitableJobClient = () => {
   useCommon(UseCommonType.JobConfig);
 
   useEffect(() => {
-    if (authorized) {
-      getSuggestCV(0, false);
+    if (authorized && !loadingJobseeker) {
+      if (jobseeker) {
+        getSuggestCV(0, false);
+      } else {
+        router.push(Resources.pages.createJobseeker);
+      }
     }
-  }, [authorized]);
+  }, [authorized, loadingJobseeker, jobseeker]);
 
   useEffect(() => {
     gaPageView('Listing-Viec-Lam-Phu-Hop', null, self);
@@ -73,7 +78,9 @@ const SuitableJobClient = () => {
     const resp = await jobServices.getListSuggestCV({
       offset,
       limit: Constant.pagination.limit,
-      is_listing: true
+      is_listing: true,
+      category_id: 2,
+      subcategory_id: 3
     });
 
     if (resp.success) {

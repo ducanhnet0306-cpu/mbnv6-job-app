@@ -362,7 +362,7 @@ export default function HomeClient(props: HomeClientProps) {
                 items={suggestCV.items}
                 total={suggestCV.total}
                 jobConfig={jobConfig}
-                urlNextPage="/viec-lam-tot-nhat"
+                urlNextPage="/viec-lam-phu-hop"
               />
             </>
           )}

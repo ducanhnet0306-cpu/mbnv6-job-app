@@ -153,8 +153,8 @@ const ProposedJob: FC<ProposedJobProps> = ({
             autoComplete="off"
           >
             <input
-              className={`h-[40px] flex-1 border rounded border-[#DDDDE3] border-solid text-[#27272A]  placeholder:text-[#27272A]  
-              px-4 py-3 text-base font-normal outline-none truncate whitespace-nowrap overflow-hidden ${
+              className={`h-[40px]  flex-1 border rounded border-[#DDDDE3] border-solid text-[#27272A]  placeholder:text-[#27272A]  
+              px-4 py-[10px] text-base font-normal outline-none truncate whitespace-nowrap overflow-hidden ${
                 errors.full_name ? 'border-[--state-negative]' : ''
               }`}
               placeholder="Họ tên"

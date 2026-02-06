@@ -48,7 +48,6 @@ const BoxJobseekerJobSuitable = () => {
     },
     dispatch
   } = useAppContext();
-  const router = useRouter();
 
   const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
   const [isOpenEmailPopup, setIsOpenEmailPopup] = useState(false);
@@ -171,6 +170,7 @@ const BoxJobseekerJobSuitable = () => {
 
   const onCloseAndReload = () => {
     setOpenEdit(false);
+    reloadJobseeker();
   };
 
   return (
