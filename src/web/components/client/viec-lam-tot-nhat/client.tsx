@@ -22,6 +22,7 @@ import { toast } from 'react-toastify';
 import ListingPosting from './listing';
 import LoginPopup from '@/components/common/login-popup';
 import { QuickLink } from '@/types/seo.types';
+import BannerListing from '@/components/banner-listing';
 
 const trackingIds: number[] = [];
 
@@ -180,68 +181,7 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
         ]}
       />
       <div className="flex flex-col bg-white rounded-2xl">
-        <div
-          className="w-full lg:h-[200px] relative p-4 lg:px-6 lg:py-8 rounded-ss-2xl rounded-se-2xl"
-          style={{
-            background:
-              'linear-gradient(339deg, rgba(255,255,255,0) -7.63%, rgba(255,243,198,0.31) 53.86%, #FFEDAB 143.19%), #ECFAFF'
-          }}
-        >
-          <Image
-            src={'/images/banner/banner-best-job.png'}
-            width={344}
-            height={200}
-            alt=""
-            quality={100}
-            priority
-            className="object-cover absolute top-0 right-[48px] hidden lg:block"
-          />
-
-          <div className="flex flex-col gap-2 lg:my-[14px]">
-            <p className="text-[18px] lg:text-[28px] font-semibold leading-[27px] lg:leading-[42px]">
-              Việc làm tốt nhất
-            </p>
-            <p className="text-[12px] leading-[18px] lg:text-[15px] lg:leading-[22.5px] mb-2">
-              Tìm kiếm công việc tốt nhất từ những cơ hội việc làm nổi bật trên
-              Vieclam.net
-            </p>
-            <div className="flex gap-4 items-center">
-              <div className="flex gap-1 items-center">
-                <Image
-                  src={'/icons/16/verify.svg'}
-                  width={16}
-                  height={16}
-                  alt=""
-                />
-                <p className="text-[10px] lg:text-[12px] leading-[18px]">
-                  Phúc lợi tốt
-                </p>
-              </div>
-              <div className="flex gap-1 items-center">
-                <Image
-                  src={'/icons/16/verify.svg'}
-                  width={16}
-                  height={16}
-                  alt=""
-                />
-                <p className="text-[10px] lg:text-[12px] leading-[18px]">
-                  Môi trường chuyên nghiệp
-                </p>
-              </div>
-              <div className="flex gap-1 items-center">
-                <Image
-                  src={'/icons/16/verify.svg'}
-                  width={16}
-                  height={16}
-                  alt=""
-                />
-                <p className="text-[10px] lg:text-[12px] leading-[18px]">
-                  Cơ hội ổn định
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <BannerListing />
 
         <Filters
           filterConfig={filterConfig}

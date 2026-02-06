@@ -21,13 +21,19 @@ type ItemProps = {
   item: ClassifiedItem;
   jobConfig?: JobTypesConfig;
   post_listing: string;
+  isHiddenPin?: boolean;
 };
 
-const SuggestItem: FC<ItemProps> = ({ item, jobConfig, post_listing }) => {
+const SuggestItem: FC<ItemProps> = ({
+  item,
+  jobConfig,
+  post_listing,
+  isHiddenPin = true
+}) => {
   const serviceDisplay = getServiceCardDisplay(item.service_ids);
   const serviceAddon = getServiceCardAddon(item.service_ids);
 
-  const isPinCard = serviceDisplay?.isPin || false;
+  const isPinCard = (serviceDisplay?.isPin && !isHiddenPin) || false;
   const getJobsName = getJobTypes(jobConfig?.job_types || [], item.job_types);
 
   const orgType = item?.is_partner

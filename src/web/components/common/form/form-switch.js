@@ -22,6 +22,9 @@ const InputCheck = styled.input`
             background: var(--default);
           `};
   }
+  &:checked {
+    ${props => props?.bgColor && `background: ${props.bgColor};`};
+  }
 
   &:before {
     position: absolute;
@@ -56,6 +59,7 @@ const Switch = props => {
       $isAutoApply={props.$isAutoApply || false}
       {...props}
       aria-disabled={props?.isDisable || false}
+      bgColor={props?.bgColor || ''}
     />
   );
 };
