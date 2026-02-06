@@ -228,9 +228,9 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
 
   useEffect(() => {
     if (currentDisplayService.service_code) {
-      getCoupons(currentDisplayService);
+      getCoupons();
     }
-  }, [currentDisplayService]);
+  }, [currentDisplayService, serviceCodes]);
 
   const getCategoryConfig = async () => {
     const resp = await categoryServices.getConfig();
@@ -265,14 +265,14 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     setLoadingSettings(false);
   };
 
-  const getCoupons = async (service: ServiceItem) => {
+  const getCoupons = async () => {
     const resp = await couponServices.getMyCoupons({
       site_id: Constant.siteId,
       category_id: Constant.posting_categories.category_id,
       subcategory_id: Constant.posting_categories.subcategory_id,
       service_code: 'SERVICE_CART',
       amount: cart.amount,
-      service_codes: [service.service_code],
+      service_codes: serviceCodes,
       invoice_type_id: 5
     });
     if (resp.success) {
@@ -282,6 +282,25 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
 
   const onBack = () => {
     router.push(Resources.pages.manageListing);
+  };
+
+  const buildServiceCodes = (items: ServiceItem[]): string[] => {
+    let displayCode: string | null = null;
+    const addonCodes: string[] = [];
+
+    items.forEach(item => {
+      if (!item.service_code) return;
+
+      if (DISPLAY_SERVICE.includes(item.service_id)) {
+        displayCode = item.service_code; // luôn chỉ giữ 1
+      }
+
+      if (ADDON_SERVICE.includes(item.service_id)) {
+        addonCodes.push(item.service_code);
+      }
+    });
+
+    return [...(displayCode ? [displayCode] : []), ...addonCodes];
   };
 
   const onAddToCart = (service: ServiceItem) => {
@@ -296,15 +315,12 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     }
 
     let newItems = [...cart.items];
-    let newServiceCodes: string[] = [];
 
     const existingIndex = newItems.findIndex(
       item => item.service_id === serviceId
     );
 
     if (isDisplayService) {
-      if (service.service_code) newServiceCodes.push(service.service_code);
-
       const currentDisplayItem = newItems.find(item =>
         DISPLAY_SERVICE.includes(item.service_id)
       );
@@ -332,7 +348,6 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
         }
       }
     } else if (isAddonService) {
-      if (service.service_code) newServiceCodes.push(service.service_code);
       // Nếu là ADDON_SERVICE: được chọn nhiều
       if (existingIndex !== -1) {
         // Nếu đã tồn tại thì remove (toggle behavior)
@@ -342,6 +357,8 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
         newItems.push(service);
       }
     }
+
+    const newServiceCodes = buildServiceCodes(newItems);
 
     onCartChanged(newItems, service);
     setOpenDetailService(false);

@@ -113,13 +113,13 @@ const PriceComparePC = ({
                 <p className="line-through text-[15px] text-[#767676]">
                   {item.display_amount}
                 </p>
-                {item.discount && item.discount > 0 && (
+                {item.discount && item.discount > 0 ? (
                   <div className="flex items-center bg-[#D93843] rounded-[4px] px-1 h-[15px]">
                     <p className="text-[10px] font-semibold text-[#fff]">
                       -{item.discount}%
                     </p>
                   </div>
-                )}
+                ) : null}
               </div>
             </div>
           ))}

@@ -55,6 +55,10 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
     return () => bodyOverflow(false);
   }, [OPEN_BACKDROP]);
 
+  useEffect(() => {
+    setSelectedCoupon(cart?.coupon ?? null);
+  }, [cart.coupon]);
+
   const isShowDelete = (service: ServiceItem): boolean => {
     if (DISPLAY_SERVICE.includes(service.service_id) && !classified.is_expired)
       return true;

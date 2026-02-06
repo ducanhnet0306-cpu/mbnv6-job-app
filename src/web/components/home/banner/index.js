@@ -27,31 +27,27 @@ const slideSettings = {
 
 const Banner = ({ items }) => {
   return (
-    <ContainerV2>
-      <BannerWrapper>
-        <SlideWrapper>
-          <Slider {...slideSettings}>
-            {items.map(item => (
-              <BannerItem key={item.id}>
-                <Link
-                  href={item.url}
-                  target={item.target_blank ? '_blank' : '_self'}
-                >
-                  <picture>
-                    <source media="(min-width:992px)" srcSet={item.media_url} />
-                    <source
-                      media="(min-width:768px)"
-                      srcSet={item.media_tablet_url}
-                    />
-                    <img src={item.media_mobile_url} alt={item.title} />
-                  </picture>
-                </Link>
-              </BannerItem>
-            ))}
-          </Slider>
-        </SlideWrapper>
-      </BannerWrapper>
-    </ContainerV2>
+    <SlideWrapper>
+      <Slider {...slideSettings}>
+        {items.map(item => (
+          <BannerItem key={item.id}>
+            <Link
+              href={item.url}
+              target={item.target_blank ? '_blank' : '_self'}
+            >
+              <picture>
+                <source media="(min-width:992px)" srcSet={item.media_url} />
+                <source
+                  media="(min-width:768px)"
+                  srcSet={item.media_tablet_url}
+                />
+                <img src={item.media_mobile_url} alt={item.title} />
+              </picture>
+            </Link>
+          </BannerItem>
+        ))}
+      </Slider>
+    </SlideWrapper>
   );
 };
 

@@ -69,6 +69,7 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
       if (resp.success) {
         toast.success('Bổ sung thông tin email thành công');
         getSelf();
+        getLoginInfo();
         onClose(true);
       } else {
         setError('otp', { type: 'custom', message: resp.error.message });
@@ -113,6 +114,16 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
       dispatch({
         type: userAction.LOGIN,
         payload: { self: { ...resp.data } }
+      });
+    }
+  };
+
+  const getLoginInfo = async () => {
+    const resp = await userServices.getLoginInfo();
+    if (resp.success) {
+      dispatch({
+        type: userAction.SET_LOGIN_INFO,
+        payload: { loginInfo: { ...resp.data } }
       });
     }
   };
