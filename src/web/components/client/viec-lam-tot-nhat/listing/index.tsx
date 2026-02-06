@@ -17,7 +17,7 @@ import { Constant, Resources } from '@/resources';
 import { classifiedServices, jobServices } from '@/services';
 import { ClassifiedItem } from '@/types/listing.types';
 import { QuickLink } from '@/types/seo.types';
-import { isShowTooltipApply } from '@/utils/common';
+import { isShowTooltipApply, numberWithDots } from '@/utils/common';
 import { gaPostItemEvent, getDetailListingGA } from '@/utils/ga';
 import { trackingContact, trackingView } from '@/utils/listing';
 import Image from 'next/image';
@@ -29,7 +29,7 @@ interface CategoryConfig {
 }
 
 interface ListingPostingProps {
-  trackingIds: number[];
+  trackingIds?: number[];
   jobConfig?: JobConfigType;
   classifieds: ClassifiedItem[];
   onTrackingGA: (item: any, post: string) => void;
@@ -40,11 +40,12 @@ interface ListingPostingProps {
   activePage: number;
   onPageChange: (page: number) => void;
   citiesConfig: { [key: string]: any };
-  setOpenLogin: (value: boolean) => void;
-  setStep: (step: string) => void;
-  setReturnUrl: (returnUrl: string) => void;
-  setIsTracking: (tracking: boolean) => void;
+  setOpenLogin?: (value: boolean) => void;
+  setStep?: (step: string) => void;
+  setReturnUrl?: (returnUrl: string) => void;
+  setIsTracking?: (tracking: boolean) => void;
   quickLinks?: QuickLink[];
+  isHiddenJobseeker?: boolean;
 }
 
 const ListingPosting: React.FC<ListingPostingProps> = ({
@@ -63,7 +64,8 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
   setStep,
   setReturnUrl,
   setIsTracking,
-  quickLinks
+  quickLinks,
+  isHiddenJobseeker = false
 }) => {
   const {
     state: {
@@ -246,12 +248,24 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
   const isEmpty = classifieds?.length === 0;
 
   return (
-    <div className="flex gap-6 px-4 pb-6 lg:pt-6">
+    <div
+      className={`flex gap-6 px-4 pb-6 lg:pt-6 ${
+        isHiddenJobseeker ? 'w-full bg-[#FFF]' : ''
+      }`}
+    >
       <div
-        className={`flex flex-col gap-4 w-full lg:w-[calc(100%-298px)] ${
+        className={`flex flex-col gap-4 w-full  ${
           detail ? 'max-w-[459px]' : 'max-w-[100%]'
-        }`}
+        }
+        ${isHiddenJobseeker ? 'w-full bg-[#FFF]' : 'lg:w-[calc(100%-298px)]'}
+        `}
       >
+        {isHiddenJobseeker && (
+          <div className="text-base text-[#212325] max-lg:pt-3 max-lg:text-xs">
+            Đang có <b>{numberWithDots(total)} việc làm</b> phù hợp dành cho
+            bạn.
+          </div>
+        )}
         {!isEmpty ? (
           classifieds?.map(item => (
             <ImpressionTrackingWrapper
@@ -270,6 +284,7 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
                 pushApplyGA={pushApplyGA}
                 onApply={onApply}
                 getDetail={getDetail}
+                isHiddenQuickView={isHiddenJobseeker}
               />
             </ImpressionTrackingWrapper>
           ))
@@ -279,9 +294,10 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
               src={'/images/empty/empty-listing.png'}
               width={320}
               height={295}
+              className="max-lg:w-[173px] max-lg:h-[160px]"
               alt=""
             />
-            <p className="text-[15px] leading-[22.5px] text-center text-[#B1B3B5]">
+            <p className="text-[15px] leading-[22.5px] text-center text-[#B1B3B5] max-lg:text-xs max-lg:w-[80%]">
               Rất tiếc, không có công việc nào <br /> Bạn có thể điều chỉnh lại
               bộ lọc để tìm thêm các công việc khác
             </p>
@@ -299,7 +315,7 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
         </div>
       </div>
 
-      {!detail && (
+      {!detail && !isHiddenJobseeker && (
         <div className="hidden lg:flex flex-col gap-2 w-[266px]">
           <Jobseeker
             jobseeker={jobseeker}

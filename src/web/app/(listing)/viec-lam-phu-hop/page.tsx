@@ -17,8 +17,6 @@ export default async function Page({ searchParams }: PageProps) {
   return <SuitableJobClient {...pageData} />;
 }
 
-// ============= Metadata Generation =============
-
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: 'Việc làm phù hợp',

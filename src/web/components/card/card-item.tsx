@@ -31,6 +31,7 @@ type ItemProps = {
   pushApplyGA: Function;
   onApply: Function;
   getDetail: Function;
+  isHiddenQuickView?: boolean;
 };
 
 const CardItemListing: FC<ItemProps> = ({
@@ -43,7 +44,8 @@ const CardItemListing: FC<ItemProps> = ({
   setShowLogin,
   pushApplyGA,
   onApply,
-  getDetail
+  getDetail,
+  isHiddenQuickView = false
 }) => {
   const {
     state: {
@@ -58,7 +60,7 @@ const CardItemListing: FC<ItemProps> = ({
   const serviceDisplay = getServiceCardDisplay(item.service_ids);
   const serviceAddon = getServiceCardAddon(item.service_ids);
 
-  const isPinCard = serviceDisplay?.isPin || false;
+  const isPinCard = serviceDisplay?.isPin || serviceAddon?.isPin || false;
   const getJobsName = getJobTypes(jobConfig?.job_types, item.job_types);
 
   const orgType = item?.is_partner
@@ -225,7 +227,7 @@ const CardItemListing: FC<ItemProps> = ({
               price={item.price_display}
             />
           </div>
-          {!showDetail && (
+          {!showDetail && !isHiddenQuickView && (
             <div
               onClick={() => onClick(item, post_listing)}
               className="hidden absolute right-0 bottom-0 mb-1 h-10 w-[89px] z-[2] cursor-pointer gap-1  lg:group-hover/card:flex items-center "

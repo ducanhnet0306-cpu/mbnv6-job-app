@@ -32,13 +32,7 @@ export interface ClassifiedItem {
   [key: string]: any;
   price_display?: string;
 }
-interface Organization {
-  id: string | number;
-  name: string;
-  logo?: string;
-  slug?: string;
-  [key: string]: any;
-}
+
 export interface ClassifiedList {
   total: number;
   items?: ClassifiedItem[];
