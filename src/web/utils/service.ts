@@ -36,6 +36,7 @@ export type ServiceBadgeAddon = {
 export const getServiceCardAddon = (types: ServiceTypeAddon[]) => {
   const hasTreat = types?.includes(SERVICE_ADDON.TREAT);
   const isOutstanding = types?.includes(SERVICE_ADDON.OUTSTANDING);
+  const isPin = types?.includes(SERVICE_ADDON.PIN);
   const badges =
     types?.length > 0
       ? listBadgeAddon
@@ -46,7 +47,8 @@ export const getServiceCardAddon = (types: ServiceTypeAddon[]) => {
   return {
     hasTreat,
     badges,
-    isOutstanding
+    isOutstanding,
+    isPin
   };
 };
 
