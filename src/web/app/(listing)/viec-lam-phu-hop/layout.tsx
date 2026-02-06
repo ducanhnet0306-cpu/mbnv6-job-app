@@ -46,7 +46,7 @@ interface PageProps {
 }
 
 const config: LayoutConfig = {
-  auth: false,
+  auth: true,
   layout: Constant.layout.style.common,
   footer: true,
   desktop: {

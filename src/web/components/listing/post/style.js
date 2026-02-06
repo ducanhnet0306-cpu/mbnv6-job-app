@@ -49,6 +49,7 @@ export const JobListWrapper = styled.div`
 
   ${device.down.lg`
     border: none;
+    border-radius: 0;
   `}
 `;
 

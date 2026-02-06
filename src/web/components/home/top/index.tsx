@@ -120,7 +120,7 @@ const MainSection = ({
       <div className="flex-1 min-w-0">
         <JobCategory items={quickJobs} itemsPerPage={5} />
       </div>
-      <div className="flex-shrink-0 w-[720px]  h-[324px] max-[752px]:h-[148px] max-lg:w-full">
+      <div className="flex-shrink-0 w-[720px] h-[324px] max-[752px]:h-[148px] max-lg:w-full">
         <Banner items={banners} />
       </div>
       <div className="hidden min-[1200px]:flex flex-shrink-0 w-[176px] flex-col gap-4  ">

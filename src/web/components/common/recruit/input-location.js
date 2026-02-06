@@ -20,7 +20,6 @@ import {
 } from '@/components/job-apply/sub-modal/option-recruit';
 import Popup, { PopupType } from '../popup';
 import { useAppContext } from '@/context';
-import { useRouter } from 'next/router';
 import { LineHR } from '../split-line';
 
 const OptionsContent = styled.div`
@@ -223,7 +222,6 @@ export const LocationModal = ({
   const fieldValueDepend =
     formValueDependOn?.[0] && Array.isArray(formValueDependOn[0]);
 
-  const router = useRouter();
   const {
     state: {
       common: { isMobile }
