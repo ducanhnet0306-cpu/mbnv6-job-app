@@ -1,8 +1,6 @@
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
-export const BannerWrapper = styled.div``;
-
 export const SlideWrapper = styled.div`
   max-height: 324px;
   ${device.down.md`
@@ -35,7 +33,7 @@ export const BannerItem = styled.div`
   height: 324px;
 
   ${device.down.md`
-   width: 100vw !important;
+    width: 100vw !important;
     height: 148px;
   `}
 
@@ -47,7 +45,6 @@ export const BannerItem = styled.div`
     aspect-ratio: 20/9;
     ${device.down.md`
       object-fit: fill;
-      border-radius: 0px;
     `};
   }
 `;
