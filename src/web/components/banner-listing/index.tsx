@@ -45,8 +45,6 @@ const defaultData: BannerData = {
 };
 
 const BannerListing: FC<BestJobBannerProps> = ({ data = defaultData }) => {
-  console.log('data >>', data);
-
   return (
     <div
       className="w-full lg:h-[200px] relative p-4 lg:px-6 lg:py-8 rounded-ss-2xl rounded-se-2xl"
