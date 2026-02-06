@@ -245,7 +245,7 @@ const NotifyItem = ({
 
   const iconSrc = useMemo(() => {
     if (isIconUrl) {
-      return item.contact_content || '';
+      return item.contact_content || '/images/inbox/ho-so-duoc-duyet.png';
     } else {
       const iconName = item.is_read ? `${item.code}-da-xem` : item.code;
       return `/images/inbox/${iconName}.png`;

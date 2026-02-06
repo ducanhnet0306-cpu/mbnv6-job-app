@@ -1,4 +1,11 @@
-export const detailServiceData = {
+export interface DetailService {
+  display_time?: string;
+  addon_time?: string;
+  images?: string[];
+  benefit?: string[];
+}
+
+export const detailServiceData: Record<number, DetailService> = {
   9032: {
     display_time: 'Thời gian hiển thị tin đăng: 30 ngày',
     addon_time: 'Thời gian hiệu lực của dịch vụ: 1 tuần',
@@ -70,7 +77,7 @@ export const detailServiceData = {
   9001: {
     display_time: 'Thời gian hiển thị tin đăng: 10 ngày',
     addon_time: '',
-    benefit: null,
+    benefit: [],
     images: [
       '/images/buy-service/free/free-1.webp',
       '/images/buy-service/free/free-2.webp',

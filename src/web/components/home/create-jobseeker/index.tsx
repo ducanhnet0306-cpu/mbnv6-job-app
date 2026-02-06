@@ -4,6 +4,7 @@ import { listContentHome } from './data';
 import { useRouter } from 'next/navigation';
 import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
+import Link from 'next/link';
 
 type CreateJobseekerHomeProps = {
   setOpenLogin: Function;
@@ -63,8 +64,9 @@ const CreateJobseekerHome: FC<CreateJobseekerHomeProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-md:gap-6">
           {listContentHome?.length > 0 &&
             listContentHome.map(data => (
-              <div
+              <Link
                 key={data.id}
+                href={data.url}
                 className="p-4 flex gap-2 cursor-pointer group max-md:px-0 max-md:py-2"
                 onClick={() => onClickCard(data.url, data.isAuth)}
               >
@@ -82,7 +84,7 @@ const CreateJobseekerHome: FC<CreateJobseekerHomeProps> = ({
                     </p>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
         </div>
       </div>

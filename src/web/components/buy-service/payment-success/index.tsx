@@ -11,7 +11,8 @@ import { useRouter } from 'next/navigation';
 /* ---------------- Types ---------------- */
 
 type Classified = {
-  id: number;
+  id?: number;
+  [key: string]: any;
 };
 
 type CategoryConfig = Record<string, unknown>;
@@ -23,7 +24,7 @@ type EventPurchase = {
 };
 
 type PaymentSuccessProps = {
-  classified?: Classified | null;
+  classified: Classified | null;
   categoryConfig?: CategoryConfig | null;
 };
 

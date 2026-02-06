@@ -75,16 +75,16 @@ const SliderImageDetail: React.FC<SliderImageDetailProps> = ({
         {images.map((image, index) => (
           <div
             key={index}
-            className="lg:w-[602px] w-[328px] lg:h-[265px] h-[143px] rounded-lg"
+            className="rounded-lg xs:aspect-auto lg:w-[618px] lg:h-[265px] relative"
           >
             <Image
               src={image}
               alt={`Slide ${index + 1}`}
-              width={602}
+              width={618}
               height={265}
               priority
               quality={100}
-              className="object-cover rounded-lg w-full h-full"
+              className="object-cover rounded-lg  lg:w-full lg:h-full"
             />
           </div>
         ))}

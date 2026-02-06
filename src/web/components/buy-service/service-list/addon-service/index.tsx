@@ -1,18 +1,10 @@
-import { AddonServiceItem } from '..';
+import { Cart, ServiceItem } from '@/components/client/buy-service/type';
 
 /* ---------------- Interfaces ---------------- */
 
-interface CartItem {
-  service_id: number;
-}
-
-interface Cart {
-  items?: CartItem[];
-}
-
 interface AddonServiceProps {
-  items?: AddonServiceItem[];
-  onAddToCart?: (item: AddonServiceItem) => void;
+  items?: ServiceItem[];
+  onAddToCart?: (item: ServiceItem) => void;
   cart?: Cart;
 }
 
@@ -23,7 +15,7 @@ const AddonService: React.FC<AddonServiceProps> = ({
   onAddToCart,
   cart
 }) => {
-  const getActiveService = (item: AddonServiceItem): boolean => {
+  const getActiveService = (item: ServiceItem): boolean => {
     return !!cart?.items?.some(i => i.service_id === item.service_id);
   };
 
@@ -46,7 +38,7 @@ const AddonService: React.FC<AddonServiceProps> = ({
       <div className="w-full h-[1px] bg-[#DADCDF]" />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {items?.map(item => (
+        {items?.map((item: ServiceItem) => (
           <div
             key={item.service_id}
             className="flex flex-col border border-solid border-[#DADCDF] rounded-lg cursor-pointer select-none overflow-hidden relative"
