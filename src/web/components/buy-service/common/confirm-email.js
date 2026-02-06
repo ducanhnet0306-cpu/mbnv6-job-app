@@ -7,69 +7,9 @@ import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';
 import { useCountdown } from '@/hooks/use-countdown';
 import { userServices } from '@/services';
-import { device } from '@/styles/break-points';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
-import styled from 'styled-components';
-
-const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 16.25px;
-  width: 100%;
-  padding: 16px;
-  min-height: 236px;
-  ${device.down.lg`
-     padding: 16.25px 20px;
-  `}
-`;
-
-const Description = styled.div`
-  p,
-  span {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 21px;
-  }
-  .email {
-    color: #084ab9;
-  }
-  &.verify {
-    margin-bottom: 15px;
-  }
-`;
-const OTPContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-`;
-
-const CountDownContent = styled.div`
-  width: 100%;
-  margin-top: 8px;
-`;
-
-const WrapperButton = styled.div`
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  gap: 16px;
-  .cancel {
-    background-color: var(--state-white);
-    color: #027722;
-  }
-  .left {
-    background-color: var(--state-white);
-  }
-  .right {
-    background-color: #078959;
-    &:hover {
-      background-color: #078959;
-      opacity: 0.9;
-    }
-  }
-`;
 
 const INPUT_STEP = {
   email: 'email',
@@ -195,15 +135,13 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
             autoComplete="off"
             id={FormId}
           >
-            <Content>
+            <div className="flex flex-col w-full min-h-[236px] p-4 gap-[16.25px] lg:px-5 lg:py-[16.25px]">
               {step === INPUT_STEP.email ? (
                 <>
-                  <Description>
-                    <span>
-                      Bạn cần bổ sung thông tin email để có thể tiếp tục đăng
-                      tin miễn phí.
-                    </span>
-                  </Description>
+                  <p className="text-sm">
+                    Bạn cần bổ sung thông tin email để có thể tiếp tục đăng tin
+                    miễn phí.
+                  </p>
                   <InputEmail
                     item={ItemEmail}
                     errors={errors}
@@ -220,14 +158,18 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
                 </>
               ) : (
                 <>
-                  <OTPContent>
-                    <Description className="verify">
-                      <p>Mã xác thực sẽ được gửi tới địa chỉ email</p>
-                      <p>
-                        <span className="email">{getValue('email')}</span> của
-                        bạn vui lòng truy cập email để lấy mã xác thực.
+                  <div className="flex flex-col w-full">
+                    <div className="mb-[15px]">
+                      <p className="text-sm">
+                        Mã xác thực sẽ được gửi tới địa chỉ email
                       </p>
-                    </Description>
+                      <p className="text-sm">
+                        <span className="text-[#084ab9]">
+                          {getValue('email')}
+                        </span>
+                        của bạn vui lòng truy cập email để lấy mã xác thực.
+                      </p>
+                    </div>
                     <OTPInput
                       length={6}
                       onChange={v => setValue('otp', v)}
@@ -239,7 +181,7 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
                           'Mã xác thực OTP phải đủ 6 chữ số.'
                       })}
                     />
-                    <CountDownContent>
+                    <div className="w-full mt-2">
                       <OTPCountdown>
                         <p>Không nhận được mã?&nbsp;</p>
                         {counter > 0 ? (
@@ -250,32 +192,27 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
                           </button>
                         )}
                       </OTPCountdown>
-                    </CountDownContent>
-                  </OTPContent>
+                    </div>
+                  </div>
                 </>
               )}
-            </Content>
+            </div>
           </form>
         }
         footer={
-          <WrapperButton>
-            <Button
-              className="left"
-              variant={'outlineGreen'}
-              onClick={() => onClose(false)}
-            >
+          <div className="flex gap-4 w-full">
+            <Button variant={'outlineGreen'} onClick={() => onClose(false)}>
               Thoát
             </Button>
             <Button
               form={FormId}
-              className="right"
               type="submit"
-              variant={'solidBlue'}
+              variant={'solidGreen'}
               disabled={isDisable}
             >
               Tiếp tục
             </Button>
-          </WrapperButton>
+          </div>
         }
         footerStyle={{ border: 'none', padding: '16px' }}
       />

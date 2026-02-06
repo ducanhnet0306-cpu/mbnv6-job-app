@@ -10,12 +10,10 @@ import {
   UpdateField
 } from './style';
 import { Resources } from '@/resources';
-
 import { Switch } from '../common/form';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { toast } from 'react-toastify';
-import { useAppContext } from '@/context';
 import { jobseekerServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import { useRouter } from 'next/navigation';
@@ -39,11 +37,9 @@ export const JobseekerBox = ({
   authorized,
   jobseeker = {},
   jobConfig = {},
-  citiesConfig = {},
   unauthorizedContent,
   noneJobseekerContent,
   contentStyle,
-  isListing = false,
   isMenuMobile = false,
   sourceCode
 }) => {
@@ -55,23 +51,6 @@ export const JobseekerBox = ({
 
   const defaultAvatar = '/images/default-avatar.png';
   const avatar = jobseeker?.avatar || defaultAvatar;
-
-  const {
-    state: {
-      common: { isMobile }
-    },
-    dispatch
-  } = useAppContext();
-
-  const scrollToId = () => {
-    const targetElement = document.getElementById('jobseeker-box');
-    if (targetElement) {
-      window.scrollTo({
-        top: 480,
-        behavior: 'smooth'
-      });
-    }
-  };
 
   const onClickCard = () => {
     const redirect =
@@ -156,7 +135,7 @@ export const JobseekerBox = ({
                       </span>
                     )}
                     {isJobTypeDelete && isUpdateLocation && (
-                      <span className="error">
+                      <span className="flex gap-2">
                         <img alt="" src="/icons/16/lineal-error.svg" />
                         Cần cập nhật thông tin ngành nghề, quận/huyện
                       </span>

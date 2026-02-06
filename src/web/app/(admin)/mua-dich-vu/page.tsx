@@ -1,7 +1,7 @@
-import BuyService from '@/components/buy-service';
+import BuyServiceClient from '@/components/client/buy-service/client';
 
 export default async function BuyServicePage() {
-  return <BuyService />;
+  return <BuyServiceClient />;
 }
 
 // ============= Metadata Generation =============

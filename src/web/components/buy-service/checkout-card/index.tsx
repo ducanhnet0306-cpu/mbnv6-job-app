@@ -4,11 +4,27 @@ import { useAppContext } from '@/context';
 import { bodyOverflow, numberWithDots, toVND } from '@/utils/common';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ADDON_SERVICE, DISPLAY_SERVICE, SERVICE_ID } from '@/resources';
+import { ADDON_SERVICE, DISPLAY_SERVICE } from '@/resources';
 import CouponList from '@/components/common/coupon-list';
 import PopupCoupon from '../common/popup-coupon';
+import {
+  Cart,
+  Classified,
+  Coupon,
+  ServiceItem
+} from '@/components/client/buy-service/type';
 
-const CheckoutCard = ({
+interface CheckoutCardProps {
+  onOpenPayment: () => void;
+  onChangeCoupon: (coupon: Coupon | null) => void;
+  onRemoveFromCart: (item: ServiceItem) => void;
+  cart: Cart;
+  loading?: boolean;
+  classified: Classified;
+  coupons: Coupon[];
+}
+
+const CheckoutCard: React.FC<CheckoutCardProps> = ({
   onOpenPayment,
   onChangeCoupon,
   cart,
@@ -22,61 +38,55 @@ const CheckoutCard = ({
       common: { isMobile }
     }
   } = useAppContext();
+
   const router = useRouter();
 
-  const [openCart, setOpenCart] = useState(false);
-  const [openCoupons, setOpenCoupons] = useState(false);
-  const [openCouponsMobile, setOpenCouponsMobile] = useState(false);
-  const [selectedCoupon, setSelectedCoupon] = useState(cart?.coupon);
+  const [openCart, setOpenCart] = useState<boolean>(false);
+  const [openCoupons, setOpenCoupons] = useState<boolean>(false);
+  const [openCouponsMobile, setOpenCouponsMobile] = useState<boolean>(false);
+  const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(
+    cart?.coupon ?? null
+  );
 
   const OPEN_BACKDROP = openCart || openCoupons;
 
   useEffect(() => {
-    if (OPEN_BACKDROP) {
-      bodyOverflow(OPEN_BACKDROP);
-    }
-
+    bodyOverflow(OPEN_BACKDROP);
     return () => bodyOverflow(false);
   }, [OPEN_BACKDROP]);
 
-  const isShowDelete = service => {
+  const isShowDelete = (service: ServiceItem): boolean => {
     if (DISPLAY_SERVICE.includes(service.service_id) && !classified.is_expired)
       return true;
-
     if (ADDON_SERVICE.includes(service.service_id)) return true;
-
     return false;
   };
 
-  const getActiveCheckbox = c => {
-    if (c?.id == selectedCoupon?.id) {
-      return '/icons/form/tick-green.svg';
-    } else {
-      return '/icons/form/radio-uncheck.svg';
-    }
-  };
+  const getActiveCheckbox = (c: Coupon): string =>
+    c?.id === selectedCoupon?.id
+      ? '/icons/form/tick-green.svg'
+      : '/icons/form/radio-uncheck.svg';
 
   const onApplyCoupon = () => {
     onChangeCoupon(selectedCoupon);
     setOpenCoupons(false);
   };
 
-  const onSelectCoupon = item => {
+  const onSelectCoupon = (item: Coupon) => {
     if (selectedCoupon?.id === item.id) {
       setSelectedCoupon(null);
-    } else {
-      if (!item.is_disabled) {
-        setSelectedCoupon(item);
-      }
+    } else if (!item.is_disabled) {
+      setSelectedCoupon(item);
     }
   };
 
-  const onChangeCouponMobile = coupon => {
+  const onChangeCouponMobile = (coupon: Coupon) => {
     onChangeCoupon(coupon);
     setOpenCouponsMobile(false);
   };
 
-  const showButtonBack = localStorage.getItem('show-progress-bar');
+  const showButtonBack =
+    typeof window !== 'undefined' && localStorage.getItem('show-progress-bar');
 
   return (
     <>
@@ -252,7 +262,7 @@ const CheckoutCard = ({
                       <div
                         key={item.service_id}
                         className={`grid grid-cols-12 p-2 items-center text-[12px] text-[#000] ${
-                          index !== cart.length - 1
+                          index !== cart?.items.length - 1
                             ? 'border-t border-solid border-gray-100'
                             : ''
                         }`}
@@ -325,6 +335,7 @@ const CheckoutCard = ({
                   onSelect={onSelectCoupon}
                   getActive={getActiveCheckbox}
                   style={{ padding: '16px', paddingTop: 0 }}
+                  loading={false}
                 />
               </div>
 
@@ -355,12 +366,6 @@ const CheckoutCard = ({
       </div>
     </>
   );
-};
-
-CheckoutCard.defaultProps = {
-  cart: { items: [] },
-  onClickCart: () => void 0,
-  onOpenPayment: () => void 0
 };
 
 export default CheckoutCard;

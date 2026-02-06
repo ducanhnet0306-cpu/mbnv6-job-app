@@ -1,41 +1,21 @@
-import DisplayService, { ServiceItem } from './display-service';
+import DisplayService from './display-service';
 import { PRICE_COMPARE_DATA } from './price-compare/price-compare-data';
 import PriceCompare from './price-compare/price-compare';
 import { useState } from 'react';
 import AddonService from './addon-service';
 import { SERVICE_ID } from '@/resources';
+import {
+  Cart,
+  Classified,
+  ServiceItem,
+  ServiceSettings
+} from '@/components/client/buy-service/type';
 
 /* ---------------- Interfaces ---------------- */
 
-interface CartItem {
-  service_id: number;
-  amount_value?: number;
-}
-
-interface Cart {
-  items: CartItem[];
-  [key: string]: unknown;
-}
-
-export interface AddonServiceItem {
-  service_id: number;
-  name?: string;
-  [key: string]: any;
-}
-
-interface ServiceSettings {
-  addons?: AddonServiceItem[];
-  [key: string]: any;
-}
-
-interface Classified {
-  id: number;
-  [key: string]: unknown;
-}
-
 interface ServiceListProps {
   onShowDetail: (item: ServiceItem) => void;
-  onAddToCart: (service: unknown) => void;
+  onAddToCart: (service: ServiceItem) => void;
   serviceSettings?: ServiceSettings;
   cart: Cart;
   classified?: Classified;
@@ -52,7 +32,7 @@ const ServiceList = ({
   const getDisabledFree = (service_id: number): boolean => {
     if (!serviceSettings?.standards) return false;
     const free = serviceSettings?.standards.find(
-      (s: AddonServiceItem) => s.service_id === SERVICE_ID.FREE
+      (s: ServiceItem) => s.service_id === SERVICE_ID.FREE
     );
 
     return !free?.has_free && service_id === SERVICE_ID.FREE;

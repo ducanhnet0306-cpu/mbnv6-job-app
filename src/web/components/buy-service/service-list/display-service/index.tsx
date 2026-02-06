@@ -1,37 +1,13 @@
+import {
+  Cart,
+  Classified,
+  ServiceItem,
+  ServiceSettings
+} from '@/components/client/buy-service/type';
 import { SERVICE_ID } from '@/resources';
 import { memo } from 'react';
 
 /* ---------------- Interfaces ---------------- */
-
-export interface ServiceItem {
-  service_id: number;
-  name: string;
-  description: string;
-  amount: string;
-  display_amount?: string;
-  discount?: number;
-  has_free?: boolean;
-  [key: string]: unknown;
-}
-
-interface CartItem {
-  service_id: number;
-}
-
-interface Cart {
-  items?: CartItem[];
-}
-
-interface Classified {
-  is_expired?: boolean;
-  [key: string]: unknown;
-}
-
-interface ServiceSettings {
-  premiums?: ServiceItem[];
-  standards?: ServiceItem[];
-  [key: string]: any;
-}
 
 interface ServiceItemsProps {
   items: ServiceItem[];
@@ -130,12 +106,14 @@ const ServiceItems: React.FC<ServiceItemsProps> = ({
                   }}
                 />
               </div>
-              <p
-                className={`text-[12px] lg:text-[14px] lg:leading-[18px] text-[#425466] ${
-                  isDisabled && 'text-[#b1b3b5]'
-                }`}
-                dangerouslySetInnerHTML={{ __html: item.description }}
-              ></p>
+              {item.description && (
+                <p
+                  className={`text-[12px] lg:text-[14px] lg:leading-[18px] text-[#425466] ${
+                    isDisabled && 'text-[#b1b3b5]'
+                  }`}
+                  dangerouslySetInnerHTML={{ __html: item.description }}
+                ></p>
+              )}
               <div className="flex gap-1 items-center">
                 <p
                   className={`text-[15px] lg:text-lg leading-[22.5px] font-semibold lg:leading-[30px] ${

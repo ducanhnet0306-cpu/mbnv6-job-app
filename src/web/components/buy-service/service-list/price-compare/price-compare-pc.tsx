@@ -1,23 +1,6 @@
+import { ServiceItem } from '@/components/client/buy-service/type';
 import { Button } from '@/components/common/form';
 import React, { Fragment } from 'react';
-
-interface PriceCompareItem {
-  service_id: number;
-  display_time: string;
-  addon_time: string;
-  is_pin: boolean;
-  show_special: boolean;
-  show_homepage: boolean;
-  background_display: string[];
-  gold_hour: string;
-  normal_hour: string;
-  views_candidate: string;
-  name: string;
-  amount: string;
-  display_amount: string;
-  amount_value: number;
-  discount: number;
-}
 
 interface CartItems {
   [key: string]: any;
@@ -28,8 +11,8 @@ interface RowsProps {
 }
 
 interface Props {
-  data: PriceCompareItem[];
-  onAddToCart: (item: PriceCompareItem) => void;
+  data: ServiceItem[];
+  onAddToCart: (item: ServiceItem) => void;
   cartItems: CartItems[];
   rows: RowsProps[];
   rowBg: {
@@ -87,7 +70,7 @@ const PriceComparePC = ({
     return <p className="text-[14px]">{value}</p>;
   };
 
-  const getActiveService = (item: PriceCompareItem) => {
+  const getActiveService = (item: ServiceItem) => {
     let ids: number[] = [];
     cartItems?.forEach(i => ids.push(i.service_id));
 
@@ -130,7 +113,7 @@ const PriceComparePC = ({
                 <p className="line-through text-[15px] text-[#767676]">
                   {item.display_amount}
                 </p>
-                {item.discount > 0 && (
+                {item.discount && item.discount > 0 && (
                   <div className="flex items-center bg-[#D93843] rounded-[4px] px-1 h-[15px]">
                     <p className="text-[10px] font-semibold text-[#fff]">
                       -{item.discount}%
@@ -161,7 +144,7 @@ const PriceComparePC = ({
                     index !== data.length - 1 && borderRight
                   } ${rowBg[row.group]}`}
                 >
-                  {renderValue(item[row.key as keyof PriceCompareItem] as any)}
+                  {renderValue(item[row.key as keyof ServiceItem] as any)}
                 </div>
               ))}
             </Fragment>

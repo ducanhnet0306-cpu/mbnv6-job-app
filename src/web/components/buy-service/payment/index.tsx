@@ -4,34 +4,14 @@ import { useAppContext } from '@/context';
 import { Fragment } from 'react';
 import { numberWithDots, toVND } from '@/utils/common';
 import Image from 'next/image';
-
-interface CartItem {
-  service_id: number;
-  amount_value: number;
-  has_free?: boolean;
-  display_amount: string;
-}
-
-interface Cart {
-  items: CartItem[];
-  amount: number;
-  discount_amount: number;
-  coupon_amount: number;
-  total: number;
-  coupon?: string | null;
-}
-
-interface Service {
-  service_id: number;
-  name: string;
-}
+import { Cart, ServiceItem } from '@/components/client/buy-service/type';
 
 interface PaymentProps {
   onPayment?: () => void;
   onClose?: () => void;
   onOpenPopupCoupon?: () => void;
   cart?: Cart;
-  services: Service[];
+  services: ServiceItem[];
   loading?: boolean;
 }
 

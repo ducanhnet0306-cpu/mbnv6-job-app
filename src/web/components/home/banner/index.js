@@ -1,4 +1,4 @@
-import { ContainerV2, SplitLine } from '@/components/common';
+import { ContainerV2 } from '@/components/common';
 import Slider from 'react-slick';
 import { BannerItem, BannerWrapper, SlideWrapper } from './style';
 import Link from 'next/link';
@@ -11,7 +11,7 @@ const slideSettings = {
   slidesToScroll: 1,
   lazyLoad: false,
   autoplay: true,
-  autoplaySpeed: 6000,
+  autoplaySpeed: 10000,
   variableWidth: true,
   swipe: false,
   responsive: [
