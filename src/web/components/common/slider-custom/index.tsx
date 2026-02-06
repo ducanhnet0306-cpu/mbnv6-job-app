@@ -61,7 +61,6 @@ const SliderCustom = <T,>({
     slidesToScroll: slidesToShow,
     rows: 2,
     slidesPerRow: 1,
-    lazyLoad: 'ondemand',
     autoplay: true,
     autoplaySpeed: 10000,
     swipe: false,
@@ -81,16 +80,6 @@ const SliderCustom = <T,>({
       setCurrentPage(newPage);
     },
     responsive: [
-      {
-        breakpoint: 1226,
-        settings: {
-          swipe: false,
-          slidesToShow: slidesToShowMobile,
-          slidesToScroll: slidesToShowMobile,
-          rows: 3,
-          slidesPerRow: 1
-        }
-      },
       {
         breakpoint: 990,
         settings: {

@@ -1,25 +1,7 @@
+import { ServiceItem } from '@/components/client/buy-service/type';
 import { Button } from '@/components/common/form';
-import { SERVICE_ID } from '@/resources';
 import React from 'react';
 import Slider, { Settings } from 'react-slick';
-
-interface PriceCompareItem {
-  service_id: number;
-  display_time: string;
-  addon_time: string;
-  is_pin: boolean;
-  show_special: boolean;
-  show_homepage: boolean;
-  background_display: string[];
-  gold_hour: string;
-  normal_hour: string;
-  views_candidate: string;
-  name: string;
-  amount: string;
-  display_amount: string;
-  amount_value: number;
-  discount: number;
-}
 
 interface CartItems {
   [key: string]: any;
@@ -30,8 +12,8 @@ interface RowsProps {
 }
 
 interface Props {
-  data: PriceCompareItem[];
-  onAddToCart: (item: PriceCompareItem) => void;
+  data: ServiceItem[];
+  onAddToCart: (item: ServiceItem) => void;
   cartItems: CartItems[];
   rows: RowsProps[];
   rowBg: {
@@ -99,7 +81,7 @@ const PriceCompareMobile = ({
     return <p className="text-[14px]">{value}</p>;
   };
 
-  const getActiveService = (item: PriceCompareItem) => {
+  const getActiveService = (item: ServiceItem) => {
     let ids: number[] = [];
     cartItems?.forEach(i => ids.push(i.service_id));
 
@@ -127,7 +109,7 @@ const PriceCompareMobile = ({
                 <p className="line-through text-[15px] text-[#767676]">
                   {pkg.display_amount}
                 </p>
-                {pkg.discount > 0 ? (
+                {pkg.discount && pkg.discount > 0 ? (
                   <div className="flex items-center bg-[#D93843] rounded-[4px] px-1 h-[15px]">
                     <p className="text-[10px] font-semibold text-[#fff]">
                       -{pkg.discount}%
@@ -155,7 +137,7 @@ const PriceCompareMobile = ({
                   {f.label}
                 </span>
                 <span className="flex items-center justify-center">
-                  {renderValue(pkg[f.key as keyof PriceCompareItem] as any)}
+                  {renderValue(pkg[f.key as keyof ServiceItem] as any)}
                 </span>
               </div>
             ))}

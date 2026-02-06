@@ -134,15 +134,7 @@ const ProposedJob: FC<ProposedJobProps> = ({
 
   return (
     <ContainerWrapperV3>
-      <div
-        className="
-    w-full
-    h-[253px]
-    bg-no-repeat bg-center bg-cover
-    bg-[url('/images/home-search/banner-create.svg')]
-    max-[990px]:bg-[url('/images/home-search/banner-create-mobile.svg')]
-  "
-      >
+      <div className="w-full h-[253px] bg-no-repeat bg-center bg-cover bg-[url('/images/home-search/banner-create.svg')] max-[990px]:bg-[url('/images/home-search/banner-create-mobile.svg')]">
         <div className="flex flex-col p-6 gap-4 items-start max-lg:p-4">
           <div className="flex flex-col gap-2">
             <div className="text-lg max-md:text-sm font-bold text-[#222]  transition-colors leading-[normal]">
@@ -162,9 +154,9 @@ const ProposedJob: FC<ProposedJobProps> = ({
           >
             <input
               className={`h-[40px] flex-1 border rounded border-[#DDDDE3] border-solid text-[#27272A]  placeholder:text-[#27272A]  
-              px-4 py-3 text-base font-normal outline-none truncate whitespace-nowrap overflow-hidden
-              ${errors.full_name ? 'border-[--state-negative]' : ''}
-              `}
+              px-4 py-3 text-base font-normal outline-none truncate whitespace-nowrap overflow-hidden ${
+                errors.full_name ? 'border-[--state-negative]' : ''
+              }`}
               placeholder="Họ tên"
               {...register('full_name', {
                 required: 'Vui lòng nhập họ tên'
@@ -181,7 +173,7 @@ const ProposedJob: FC<ProposedJobProps> = ({
                 onClick={() => setOpenDropdown(!openDropdown)}
               >
                 <div className="flex flex-1 justify-between items-center">
-                  <span className="flex-1 line-clamp-1 text-base text-[#27272A] max-lg:text-xs font-normal text-start   ">
+                  <span className="flex-1 line-clamp-1 text-base text-[#27272A]  font-normal text-start   ">
                     {getNameJobType ? getNameJobType : 'Ngành nghề'}
                   </span>
 
@@ -190,35 +182,22 @@ const ProposedJob: FC<ProposedJobProps> = ({
               </div>
 
               {openDropdown && jobTypes.length > 0 && (
-                <div className="w-full mt-1 z-[1] h-[250px] absolute z-1 bg-white rounded shadow-lg flex flex-1 p-4">
+                <div className="w-full mt-1 z-[1] h-[250px] absolute z-1 bg-white rounded shadow-lg flex flex-1 pr-1">
                   <div className="flex-1 min-h-0 mb-scroll-y">
                     {jobTypes.map((job: JobConfig) => {
                       const isActive = jobType.id === job.id;
                       return (
                         <div
                           key={job.id}
-                          className={`w-full h-12 flex flex-row  items-center justify-between g-[2px] px-4 
-                                                  group/item-location hover:bg-[#F5FCFF] 
-                                                  cursor-pointer
-                                                  transition-all duration-200 ease-linear 
-                                                  border-b border-solid border-[#ECEDEF]
-                                                  ${
-                                                    isActive
-                                                      ? 'bg-[#F5FCFF] '
-                                                      : ''
-                                                  }
-                                                }`}
+                          className={`w-full h-12 flex flex-row  items-center justify-between g-[2px] px-4 group/item-location hover:bg-[#F5FCFF] cursor-pointer transition-all duration-200 ease-linear border-b border-solid border-[#ECEDEF] ${
+                            isActive && 'bg-[#F5FCFF]'
+                          }}`}
                           onClick={e => onSelectJobType(job)}
                         >
                           <div
-                            className={`text-sm font-normal group-hover/item-location:text-[#003A9B]
-                                                hover:underline hover:decoration-skip-ink-none
-                                               ${
-                                                 isActive
-                                                   ? 'text-[#003A9B]'
-                                                   : 'text-black'
-                                               }
-                                              `}
+                            className={`text-sm font-normal group-hover/item-location:text-[#003A9B] hover:underline hover:decoration-skip-ink-none ${
+                              isActive ? 'text-[#003A9B]' : 'text-black'
+                            }`}
                           >
                             {job.name}
                           </div>

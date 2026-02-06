@@ -9,6 +9,7 @@ import { JobConfig } from '@/types/config.types';
 import { IconContent } from '@/components/common/button/icon/icon-content';
 import { RecruiterItem } from '../recruiter/style';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 const limitMobile = 3;
 const limitPC = 6;
@@ -93,12 +94,16 @@ const JobBoxSuggest: FC<RecruiterProps> = ({
             </h2>
 
             <div className="flex items-center cursor-pointer">
-              <div
+              <Link
+                href={getUrl()}
                 className="text-[#003A9B] text-base font-normal max-lg:text-xs"
-                onClick={() => router.push(getUrl())}
+                onClick={e => {
+                  e.preventDefault();
+                  router.push(getUrl());
+                }}
               >
                 Xem tất cả
-              </div>
+              </Link>
               <IconContent icon="/icons/24/arrow-right-blue.svg" size={24} />
             </div>
           </div>

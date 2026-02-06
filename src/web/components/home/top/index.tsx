@@ -88,7 +88,8 @@ const MainSection = ({
       user_id: self?.id ?? null
     });
   };
-  const onCreate = () => {
+  const onCreate = (e: React.MouseEvent) => {
+    e.preventDefault();
     if (!authorized) {
       setOpenLogin(true);
       setStep('login');
@@ -103,7 +104,8 @@ const MainSection = ({
     pushClickCreateProfileGA();
   };
 
-  const onPosting = () => {
+  const onPosting = (e: React.MouseEvent) => {
+    e.preventDefault();
     if (!authorized) {
       setOpenLogin(true);
       setStep('login');
@@ -126,11 +128,15 @@ const MainSection = ({
           title="Tạo hồ sơ tìm việc"
           desc="Chuyên nghiệp, dễ dàng"
           onClick={onCreate}
+          imgSrc="/images/home-search/card-create.png"
+          href={`${Resources.pages.createJobseeker}?code=jobseeker&is_reader=true`}
         />
         <ActionCard
           title="Đăng tin tuyển dụng"
           desc="Hoàn toàn miễn phí"
           onClick={onPosting}
+          imgSrc="/images/home-search/card-posting.png"
+          href={Resources.pages.postingFlow}
         />
       </div>
     </div>
@@ -250,14 +256,19 @@ const JobCategory = ({ items, itemsPerPage = 5 }: JobCategoryProps) => {
 const ActionCard = ({
   title,
   desc,
-  onClick
+  onClick,
+  imgSrc,
+  href
 }: {
   title: string;
   desc: string;
-  onClick: MouseEventHandler<HTMLDivElement>;
+  onClick: MouseEventHandler;
+  imgSrc: string;
+  href: string;
 }) => {
   return (
-    <div
+    <Link
+      href={href}
       className="w-full h-[154px] flex flex-col items-start rounded-xl gap-1 p-4 bg-no-repeat cursor-pointer"
       style={{
         backgroundImage: `
@@ -272,8 +283,8 @@ const ActionCard = ({
       </div>
 
       <div className="h-[84px] w-[84px]">
-        <img src="/images/home-search/card-create.png" alt="" />
+        <img src={imgSrc} alt="" />
       </div>
-    </div>
+    </Link>
   );
 };

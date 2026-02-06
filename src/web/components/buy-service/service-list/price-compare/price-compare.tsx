@@ -1,24 +1,7 @@
 import React from 'react';
 import PriceComparePC from './price-compare-pc';
 import PriceCompareMobile from './price-compare-moblie';
-
-interface PriceCompareItem {
-  service_id: number;
-  display_time: string;
-  addon_time: string;
-  is_pin: boolean;
-  show_special: boolean;
-  show_homepage: boolean;
-  background_display: string[];
-  gold_hour: string;
-  normal_hour: string;
-  views_candidate: string;
-  name: string;
-  amount: string;
-  display_amount: string;
-  amount_value: number;
-  discount: number;
-}
+import { ServiceItem } from '@/components/client/buy-service/type';
 
 interface CartItems {
   [key: string]: any;
@@ -36,8 +19,8 @@ interface ServiceSettings {
 }
 
 interface Props {
-  data: PriceCompareItem[];
-  onAddToCart: (item: PriceCompareItem) => void;
+  data: ServiceItem[];
+  onAddToCart: (item: ServiceItem) => void;
   cartItems: CartItems[];
   expanded: boolean;
   setExpanded: (value: boolean) => void;

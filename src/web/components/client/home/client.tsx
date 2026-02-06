@@ -114,7 +114,7 @@ export default function HomeClient(props: HomeClientProps) {
   const {
     state: {
       common: {
-        commonData: { cities, categories, jobConfig }
+        commonData: { cities, jobConfig }
       },
       user: { self, authorized, jobseeker }
     }
