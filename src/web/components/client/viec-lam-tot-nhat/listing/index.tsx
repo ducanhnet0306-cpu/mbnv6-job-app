@@ -410,7 +410,7 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
       {showLogin && (
         <LoginModal
           onClose={() => setShowLogin(false)}
-          detail={detail}
+          detail={itemDetail || detail}
           open={showLogin}
         />
       )}
