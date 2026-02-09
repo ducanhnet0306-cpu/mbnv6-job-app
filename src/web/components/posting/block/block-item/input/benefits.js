@@ -4,7 +4,6 @@ import { useFieldArray } from 'react-hook-form';
 import { BENEFIT_DATA } from '@/resources/benefit';
 import { IconContent } from '@/components/common/button/icon/icon-content';
 import { InputText } from '@/components/common/recruit-ai';
-import { is } from 'date-fns/locale';
 
 const OptionBenefits = props => {
   const {
@@ -48,7 +47,7 @@ const OptionBenefits = props => {
       (!record?.benefits || record.benefits.length === 0)
     ) {
       Array.from({ length: 3 }).forEach((_, index) => {
-        append({ id: index, name: '' });
+        append({ id: 1000 + index, name: '' });
       });
     }
   }, [fields.length, append, record]);
@@ -94,8 +93,6 @@ const OptionBenefits = props => {
     const recordTemp = { ...record };
     recordTemp[`benefits.${indexFound}.name`] = '';
     setRecord(recordTemp);
-
-    trigger(`benefits.${indexFound}.name`);
   };
 
   return (
@@ -129,24 +126,27 @@ const OptionBenefits = props => {
 
         <div className="flex flex-col gap-4 mt-4">
           <div className="text-sm text-[#181414]">Gợi ý dành cho bạn:</div>
-
           <div className="flex flex-row gap-2 flex-wrap">
             {optionsData.map((option, inx) => {
-              const isFull = selectedBenefits.length >= 3;
-              const isItemSelected = selectedBenefits.includes(option.name);
+              const isFull = benefitValues.length >= 3;
+
+              const isItemSelected = benefitValues.some(
+                b => option.name === b.name
+              );
 
               return (
                 <div
-                  key={option.id ?? inx}
+                  key={option.id + inx}
                   className={`flex flex-row gap-1 rounded-lg pl-4 pr-2 py-2 text-sm 
                     ${
                       isItemSelected
-                        ? ''
-                        : 'bg-[#ECF6FE] text-[#084AB9] cursor-pointer'
+                        ? 'text-[#084AB9] bg-[#ECF6FE] '
+                        : ' bg-[#F4F3F6] cursor-pointer '
                     }
+                     ${isFull ? 'cursor-not-allowed' : ' '}
                   `}
                   onClick={() => {
-                    if (!isFull) handleSelectBenefit(option);
+                    if (!isItemSelected || isFull) handleSelectBenefit(option);
                   }}
                 >
                   <div>{option.name}</div>
