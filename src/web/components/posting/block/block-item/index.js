@@ -19,6 +19,7 @@ import {
   InputTextArea,
   ListInput
 } from './input';
+import OptionBenefits from './input/benefits';
 
 const BlockItem = props => {
   const {
@@ -43,7 +44,9 @@ const BlockItem = props => {
     dataListAPI,
     setDataListAPI,
     actionSaveLocalStore,
-    errorBusinessRef
+    errorBusinessRef,
+    watch,
+    control
   } = props;
 
   const [blockData, setBlockData] = useState({ fields: [] });
@@ -201,15 +204,36 @@ const BlockItem = props => {
                         />
                       ),
                       textarea: (
-                        <InputTextArea
-                          isEdit={isEdit}
-                          item={config.items[id]}
-                          register={register}
-                          setValue={setValue}
-                          errors={errors}
-                          record={record}
-                          setRecord={setRecord}
-                        />
+                        <>
+                          {config.items[id]?.name === 'benefits' ||
+                          config.items[id]?.name === 'skills' ? (
+                            <>
+                              {blockData.code == 'benefits' ? (
+                                <OptionBenefits
+                                  isEdit={isEdit}
+                                  item={config.items[id]}
+                                  register={register}
+                                  setValue={setValue}
+                                  errors={errors}
+                                  record={record}
+                                  setRecord={setRecord}
+                                  watch={watch}
+                                  control={control}
+                                />
+                              ) : null}
+                            </>
+                          ) : (
+                            <InputTextArea
+                              isEdit={isEdit}
+                              item={config.items[id]}
+                              register={register}
+                              setValue={setValue}
+                              errors={errors}
+                              record={record}
+                              setRecord={setRecord}
+                            />
+                          )}
+                        </>
                       ),
                       text_readonly: (
                         <InputReadOnly
