@@ -51,7 +51,7 @@ export const SliderContainer = styled.div`
     gap: 24px;
     row-gap: 24px;
     box-sizing: border-box;
-    padding: 0 12px;
+    padding: 0 12px 6px;
 
     ${device.down.md`
       padding: 0 4px;

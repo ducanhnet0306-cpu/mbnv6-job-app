@@ -42,6 +42,7 @@ const ManageListingList = ({
   const [warningJobType, setWarningJobType] = useState(false);
   const [showBoxPromotion, setShowBoxPromotion] = useState(false);
   const [openPushService, setOpenPushService] = useState(false);
+  const [openBenefit, setOpenBenefit] = useState(false);
 
   useEffect(() => {
     if (authorized && location.hash) {
@@ -142,6 +143,8 @@ const ManageListingList = ({
           setShowBoxPromotion={setShowBoxPromotion}
           openPushService={openPushService}
           setOpenPushService={setOpenPushService}
+          openBenefit={openBenefit}
+          setOpenBenefit={setOpenBenefit}
         />
       )}
     </>
