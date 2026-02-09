@@ -137,15 +137,9 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
   };
 
   const gaPostDetail = (event: string, others?: { post_action: string }) => {
-    gaPostItemEvent(
-      event,
-      categoryConfig,
-      detail,
-      null,
-      self,
-      jobseeker,
-      others
-    );
+    const item = itemDetail || detail;
+
+    gaPostItemEvent(event, categoryConfig, item, null, self, jobseeker, others);
   };
 
   const gaContactCall = (success: boolean) => {

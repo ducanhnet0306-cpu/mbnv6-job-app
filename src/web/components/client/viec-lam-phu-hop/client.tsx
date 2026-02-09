@@ -39,7 +39,7 @@ const SuitableJobClient = () => {
   const [currentPage, setCurrentPage] = useState(+page || 1);
 
   useCommon(UseCommonType.Cities);
-  useCommon(UseCommonType.Cities);
+  useCommon(UseCommonType.Categories);
   useCommon(UseCommonType.JobConfig);
 
   useEffect(() => {
