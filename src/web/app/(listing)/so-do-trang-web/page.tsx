@@ -1,8 +1,9 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { commonServices, getApiResp, orgServices } from '@/services';
-import SitemapContent from './sitemap-content';
+
 import { getMetadataSeo } from '@/components/common/seo/meta-data';
+import SitemapContent from '@/components/client/sitemap-content';
 
 export default async function SitemapPage() {
   const [sitemapTask, orgTask] = await Promise.all([
