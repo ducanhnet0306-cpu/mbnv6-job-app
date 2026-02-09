@@ -46,7 +46,8 @@ const BlockItem = props => {
     actionSaveLocalStore,
     errorBusinessRef,
     watch,
-    control
+    control,
+    trigger
   } = props;
 
   const [blockData, setBlockData] = useState({ fields: [] });
@@ -219,6 +220,8 @@ const BlockItem = props => {
                                   setRecord={setRecord}
                                   watch={watch}
                                   control={control}
+                                  clearErrors={clearErrors}
+                                  trigger={trigger}
                                 />
                               ) : null}
                             </>

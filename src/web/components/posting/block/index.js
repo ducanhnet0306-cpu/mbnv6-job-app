@@ -65,6 +65,7 @@ const BlockPosting = props => {
     reset,
     watch,
     control,
+    trigger,
     formState: { errors, isDirty }
   } = useForm({ mode: 'onBlur', defaultValues: {} });
 
@@ -265,6 +266,7 @@ const BlockPosting = props => {
                       errorBusinessRef={errorBusinessRef}
                       watch={watch}
                       control={control}
+                      trigger={trigger}
                     />
                   </Fragment>
                 );

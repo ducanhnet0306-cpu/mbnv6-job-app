@@ -1,7 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { InputText } from './text';
+import React, { useEffect, useMemo, useState } from 'react';
+
 import { useFieldArray } from 'react-hook-form';
 import { BENEFIT_DATA } from '@/resources/benefit';
+import { IconContent } from '@/components/common/button/icon/icon-content';
+import { InputText } from '@/components/common/recruit-ai';
+import { is } from 'date-fns/locale';
 
 const OptionBenefits = props => {
   const {
@@ -13,43 +16,86 @@ const OptionBenefits = props => {
     record,
     setRecord,
     control,
-    watch
+    watch,
+    clearErrors,
+    trigger
   } = props;
-  console.log('item >>', item);
-  const [options, setOptions] = useState([' ', ' ', ' ']);
+
   const [optionsData, setOptionsData] = useState([]);
+
+  const { fields, append } = useFieldArray({
+    control,
+    name: 'benefits'
+  });
+
+  const benefitValues = watch('benefits') || [];
+
+  const selectedBenefits = useMemo(() => {
+    return benefitValues.map(b => b?.name?.trim()).filter(Boolean);
+  }, [benefitValues]);
+
   useEffect(() => {
     const getRandomBenefit = [...BENEFIT_DATA]
       .sort(() => Math.random() - 0.5)
       .slice(0, 5);
+
     setOptionsData(getRandomBenefit);
   }, []);
-
-  useEffect(() => {
-    console.log('watch >>', watch('benefits'));
-  }, [watch]);
-  const { fields, append, remove } = useFieldArray({
-    control,
-    name: 'benefits',
-    rules: { minLength: 3, maxLength: 3 }
-  });
 
   useEffect(() => {
     if (
       fields.length === 0 &&
       (!record?.benefits || record.benefits.length === 0)
     ) {
-      options.map(i => append(i));
+      Array.from({ length: 3 }).forEach((_, index) => {
+        append({ id: index, name: '' });
+      });
     }
-  }, [, append, record, setOptions]);
+  }, [fields.length, append, record]);
 
   const getInputItem = index => {
     return {
       ...item,
-      name: `benefits.${index}`,
+      name: `benefits.${index}.name`,
       placeholder: `Đãi ngộ ${index + 1}`,
-      label: `Đãi ngộ (${index + 1})`
+      label: `Đãi ngộ (${index + 1})`,
+      max_length: 100
     };
+  };
+
+  const handleSelectBenefit = option => {
+    const isAlreadySelected = selectedBenefits.includes(option.name);
+    if (isAlreadySelected) return;
+
+    const indexEmpty = benefitValues.findIndex(b => !b?.name?.trim());
+    if (indexEmpty === -1) return;
+
+    setValue(`benefits.${indexEmpty}.name`, option.name, {
+      shouldValidate: true,
+      shouldDirty: true
+    });
+
+    const recordTemp = { ...record };
+    recordTemp[`benefits.${indexEmpty}.name`] = option.name;
+    setRecord(recordTemp);
+
+    trigger(`benefits.${indexEmpty}.name`);
+  };
+
+  const handleRemove = option => {
+    const indexFound = benefitValues.findIndex(b => b?.name === option.name);
+    if (indexFound === -1) return;
+
+    setValue(`benefits.${indexFound}.name`, '', {
+      shouldValidate: true,
+      shouldDirty: true
+    });
+
+    const recordTemp = { ...record };
+    recordTemp[`benefits.${indexFound}.name`] = '';
+    setRecord(recordTemp);
+
+    trigger(`benefits.${indexFound}.name`);
   };
 
   return (
@@ -58,22 +104,69 @@ const OptionBenefits = props => {
         Tin đăng của bạn được hiển thị thêm những Đãi ngộ hấp dẫn của công việc.
         Cung cấp thêm thông tin để chúng tôi giúp bạn nổi bật hơn nhé!
       </div>
+
       <div className="flex flex-col">
         {fields.map((field, index) => (
-          <div key={`${field.id}+${index}`} className="flex items-center gap-2">
+          <div key={`${field.id}-${index}`} className="flex items-center gap-2">
             <div className="flex-1">
               <InputText
                 item={getInputItem(index)}
-                register={register}
+                register={register(`benefits.${index}.name`)}
                 setValue={setValue}
                 errors={errors}
                 record={record}
                 isEdit={isEdit}
                 setRecord={setRecord}
+                control={control}
+                watch={watch}
+                clearErrors={clearErrors}
+                trigger={trigger}
+                isGroup={true}
               />
             </div>
           </div>
         ))}
+
+        <div className="flex flex-col gap-4 mt-4">
+          <div className="text-sm text-[#181414]">Gợi ý dành cho bạn:</div>
+
+          <div className="flex flex-row gap-2 flex-wrap">
+            {optionsData.map((option, inx) => {
+              const isFull = selectedBenefits.length >= 3;
+              const isItemSelected = selectedBenefits.includes(option.name);
+
+              return (
+                <div
+                  key={option.id ?? inx}
+                  className={`flex flex-row gap-1 rounded-lg pl-4 pr-2 py-2 text-sm 
+                    ${
+                      isItemSelected
+                        ? ''
+                        : 'bg-[#ECF6FE] text-[#084AB9] cursor-pointer'
+                    }
+                  `}
+                  onClick={() => {
+                    if (!isFull) handleSelectBenefit(option);
+                  }}
+                >
+                  <div>{option.name}</div>
+
+                  {isItemSelected && (
+                    <IconContent
+                      icon="/icons/16/close-blue.svg"
+                      size={20}
+                      className="cursor-pointer"
+                      onClick={e => {
+                        e.stopPropagation();
+                        handleRemove(option);
+                      }}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -12,7 +12,16 @@ import {
 } from './style';
 
 export const InputText = props => {
-  const { item, register, errors, record, setRecord, setValue, isEdit } = props;
+  const {
+    item,
+    register,
+    errors,
+    record,
+    setRecord,
+    setValue,
+    isEdit,
+    isGroup
+  } = props;
 
   const [focused, setFocused] = useState(false);
   const [inputValue, setInputValue] = useState(record[item.name] ?? '');
