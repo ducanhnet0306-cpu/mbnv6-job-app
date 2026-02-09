@@ -61,7 +61,7 @@ const SliderCustom = <T,>({
     slidesToScroll: slidesToShow,
     rows: 2,
     slidesPerRow: 1,
-    autoplay: true,
+    autoplay: false,
     autoplaySpeed: 10000,
     swipe: false,
     waitForAnimate: true,
@@ -99,13 +99,8 @@ const SliderCustom = <T,>({
         {children}
       </Slider>
 
-      {index !== 0 && !isMobile && (
-        <ArrowLeft onClick={previous} disabled={index === 0} />
-      )}
-
-      {!isLastPage && !isMobile && (
-        <ArrowRight onClick={next} disabled={isLastPage} />
-      )}
+      <ArrowLeft onClick={previous} />
+      <ArrowRight onClick={next} />
     </SliderContainer>
   );
 };

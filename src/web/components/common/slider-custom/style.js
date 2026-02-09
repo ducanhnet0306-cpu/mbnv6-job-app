@@ -145,6 +145,10 @@ const ArrowButton = styled.button.attrs({ type: 'button' })`
   width: 36px;
   height: 36px;
   border-radius: 50%;
+  ${device.down.md`
+    width: 24px;
+     height: 24px;
+  `}
 `;
 
 export const ArrowLeft = styled(ArrowButton)`
