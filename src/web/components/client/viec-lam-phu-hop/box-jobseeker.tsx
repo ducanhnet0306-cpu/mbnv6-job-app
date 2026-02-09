@@ -12,7 +12,6 @@ import { pushDataLayer } from '@/utils/data-layer';
 import { getJobTypes } from '@/utils/job-types';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 
