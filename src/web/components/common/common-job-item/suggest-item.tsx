@@ -101,12 +101,14 @@ const SuggestItem: FC<ItemProps> = ({
                   isPinCard ? 'pr-6' : ''
                 } 
               ${serviceAddon.isOutstanding ? 'text-[#BF1D28]' : ''}
-              ${!hasBadgesService && isPinCard ? 'max-lg:pr-4' : ''}
-        `}
+                ${!hasBadgesService && isPinCard ? 'max-lg:pr-4' : ''}
+          `}
               >
-                <span className="relative inline-flex items-center gap-2 mr-2 align-middle">
-                  <BadgeService badges={serviceAddon.badges} />
-                </span>
+                {hasBadgesService && (
+                  <span className="relative inline-flex items-center gap-2 mr-2 align-middle">
+                    <BadgeService badges={serviceAddon.badges} />
+                  </span>
+                )}
 
                 {item.title}
               </h3>
