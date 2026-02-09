@@ -51,7 +51,7 @@ const SortListing: React.FC<SortListingProps> = ({
     <div className="flex items-center gap-2 text-sm relative">
       <span className="text-sm">Sắp xếp theo:</span>
       <div
-        className="flex gap-1 text-sm text-[#003A9B] font-semibold"
+        className="flex gap-1 text-sm text-[#003A9B] font-semibold cursor-pointer"
         onClick={() => setOpenList(!openList)}
       >
         {sortList.find(item => item.id == sortValue)?.name || sortList[0].name}

@@ -137,15 +137,9 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
   };
 
   const gaPostDetail = (event: string, others?: { post_action: string }) => {
-    gaPostItemEvent(
-      event,
-      categoryConfig,
-      detail,
-      null,
-      self,
-      jobseeker,
-      others
-    );
+    const item = itemDetail || detail;
+
+    gaPostItemEvent(event, categoryConfig, item, null, self, jobseeker, others);
   };
 
   const gaContactCall = (success: boolean) => {
@@ -249,7 +243,7 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
 
   return (
     <div
-      className={`flex gap-6 px-6 pb-6 lg:pt-6 ${
+      className={`flex gap-6 px-6 pb-6 lg:pt-6 max-lg:px-4 max-lg:pb-4  ${
         isHiddenJobseeker ? 'w-full bg-[#FFF]' : ''
       }`}
     >

@@ -180,7 +180,7 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
           { url: Resources.pages.bestJobs, name: 'Việc làm tốt nhất' }
         ]}
       />
-      <div className="flex flex-col bg-white rounded-2xl">
+      <div className="flex flex-col bg-white rounded-2xl max-lg:rounded-b-none">
         <BannerListing />
 
         <Filters
