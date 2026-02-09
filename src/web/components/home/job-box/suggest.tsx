@@ -41,7 +41,6 @@ const JobBoxSuggest: FC<RecruiterProps> = ({
       common: { isMobile }
     }
   } = useAppContext();
-  items.slice(0, 17);
   const sliderRef = useRef<any>(null);
   const router = useRouter();
 

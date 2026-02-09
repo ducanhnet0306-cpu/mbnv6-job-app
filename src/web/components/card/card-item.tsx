@@ -32,6 +32,7 @@ type ItemProps = {
   onApply: Function;
   getDetail: Function;
   isHiddenQuickView?: boolean;
+  isActive?: boolean;
 };
 
 const CardItemListing: FC<ItemProps> = ({
@@ -45,7 +46,8 @@ const CardItemListing: FC<ItemProps> = ({
   pushApplyGA,
   onApply,
   getDetail,
-  isHiddenQuickView = false
+  isHiddenQuickView = false,
+  isActive = false
 }) => {
   const {
     state: {
@@ -90,29 +92,32 @@ const CardItemListing: FC<ItemProps> = ({
   };
 
   const onClickPhone = async () => {
-    gaContactCall(false);
-    if (!authorized) {
-      setShowLogin(true);
-      return;
-    }
+    const { success, data } = await getDetail(item.id, true);
+    if (success) {
+      gaContactCall(false, data);
+      if (!authorized) {
+        setShowLogin(true);
+        return;
+      }
 
-    if (!phoneDetail) {
-      trackingContact(
-        item.id,
-        item.user_id,
-        Constant.tracking_contact_type.call
-      );
-    }
+      if (!phoneDetail) {
+        trackingContact(
+          item.id,
+          item.user_id,
+          Constant.tracking_contact_type.call
+        );
+      }
 
-    let phone = phoneDetail;
-    if (!phone) {
-      phone = await getPhoneDetail();
-    }
-    gaContactCall(true);
-    copyToClipboard(phone);
-    setShowTooltipCopy(true);
-    if (isMobile) {
-      window.location.href = `tel:${phone}`;
+      let phone = phoneDetail;
+      if (!phone) {
+        phone = await getPhoneDetail();
+      }
+      gaContactCall(true, data);
+      copyToClipboard(phone);
+      setShowTooltipCopy(true);
+      if (isMobile) {
+        window.location.href = `tel:${phone}`;
+      }
     }
   };
 
@@ -139,13 +144,15 @@ const CardItemListing: FC<ItemProps> = ({
   };
 
   return (
-    <div className="w-full mx-auto">
+    <div className="relative w-full mx-auto overflow-visible">
       <div
-        className={`relative cursor-pointer rounded-lg border-[1px] border-solid p-4 hover:shadow-md transition-shadow  group/card`}
         style={{
-          borderColor: `${borderColor}`,
+          borderColor: isActive ? '#084AB9' : `${borderColor}`,
           backgroundColor: `${serviceDisplay.background}`
         }}
+        className={`relative  overflow-visible  cursor-pointer rounded-lg border-[1px] border-solid p-4 hover:shadow-md transition-shadow  group/card 
+          ${isActive ? 'border-2 ' : ''}
+          `}
         onClick={() => {
           if (!showDetail && !isMobile) {
             return;
@@ -153,6 +160,15 @@ const CardItemListing: FC<ItemProps> = ({
           onClick(item, post_listing);
         }}
       >
+        {isActive && (
+          <div
+            className="absolute right-[-16px] top-1/2 -translate-y-1/2 bg-[#084AB9] w-4 h-6"
+            style={{
+              clipPath:
+                'polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%)'
+            }}
+          />
+        )}
         {!showDetail && !isMobile && (
           <Link
             href={item.url}

@@ -60,10 +60,13 @@ const ServiceItems: React.FC<ServiceItemsProps> = ({
         items.map(item => {
           const isDisabled =
             item.service_id === SERVICE_ID.FREE && !item.has_free;
+          const isShowRecentBadge =
+            item.service_id === classified?.recent_service &&
+            getActiveService(item);
           return (
             <div
               key={item.service_id}
-              className={`flex flex-col border  border-solid rounded-lg gap-1 p-4 cursor-pointer select-none ${
+              className={`flex flex-col border  border-solid rounded-lg gap-1 p-4 cursor-pointer overflow-hidden select-none relative ${
                 getActiveService(item)
                   ? `border-[#078959] bg-[#F7FFF7]`
                   : 'border-[#DADCDF]'
@@ -72,6 +75,11 @@ const ServiceItems: React.FC<ServiceItemsProps> = ({
                 if (!isDisabled) onShowDetail(item);
               }}
             >
+              {isShowRecentBadge && (
+                <div className="absolute bottom-0 right-0 px-2 bg-[#078959] text-[12px] rounded-ss-lg text-[white] h-[26px] flex justify-center items-center">
+                  Chọn gần nhất
+                </div>
+              )}
               <div className="flex justify-between items-center">
                 <div className="flex gap-2 items-center">
                   <span

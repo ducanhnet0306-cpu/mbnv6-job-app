@@ -460,8 +460,7 @@ export const SidebarDetail = ({
           <Divider />
 
           <DetailBlock>
-            <h3>Mô tả công việc</h3>
-
+            <h3 className="mb-3">Mô tả công việc</h3>
             <JobDescriptionClient
               body={detail.body}
               detail={detail}
@@ -469,30 +468,30 @@ export const SidebarDetail = ({
               authorized={authorized}
               setShowLogin={setShowLogin}
             />
-          </DetailBlock>
-          {detail.job_skills && (
-            <>
-              <Divider />
-              <DetailBlock>
-                <h3>Yêu cầu ứng viên</h3>
-                <JobDescription
-                  dangerouslySetInnerHTML={{ __html: detail.job_skills }}
-                />
-              </DetailBlock>
-            </>
-          )}
-          {detail.job_benefits && (
-            <>
-              <Divider />
 
-              <DetailBlock>
-                <h3>Quyền lợi</h3>
-                <JobDescription
-                  dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
-                />
-              </DetailBlock>
-            </>
-          )}
+            <div>
+              {detail.job_skills && (
+                <>
+                  <div className="flex flex-col">
+                    <h3 className="text-base font-bold">Yêu cầu ứng viên:</h3>
+                    <JobDescription
+                      dangerouslySetInnerHTML={{ __html: detail.job_skills }}
+                    />
+                  </div>
+                </>
+              )}
+              {detail.job_benefits && (
+                <>
+                  <div className="flex flex-col">
+                    <h3 className="text-base font-bold">Quyền lợi:</h3>
+                    <JobDescription
+                      dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
+                    />
+                  </div>
+                </>
+              )}
+            </div>
+          </DetailBlock>
 
           {!serviceAddon.hasTreat && (
             <>

@@ -78,7 +78,7 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
 
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [openTooltip, setOpenTooltip] = useState(true);
-  const [itemDetail, setItemDetail] = useState(null);
+  const [itemDetail, setItemDetail] = useState<ClassifiedItem | null>(null);
   const [showLogin, setShowLogin] = useState(false);
   const [openWarnInvalidProfile, setOpenWarnInvalidProfile] = useState(false);
   const [loadingApply, setLoadingApply] = useState(false);
@@ -92,7 +92,9 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
 
   const getDetail = async (id: number, quickClick: boolean) => {
     setLoadingDetail(true);
-
+    if (quickClick && itemDetail && itemDetail?.id === id) {
+      return { success: true, data: itemDetail };
+    }
     const resp = await classifiedServices.getDetail({ id });
     if (resp.success) {
       quickClick ? setItemDetail(resp.data) : setDetail(resp.data);
@@ -119,7 +121,7 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
     }
 
     setLoadingDetail(false);
-    return { success: resp.success };
+    return { success: resp.success, data: resp?.data };
   };
 
   const onClickJob = (item: ClassifiedItem, post_listing: string) => {
@@ -136,18 +138,22 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
     }
   };
 
-  const gaPostDetail = (event: string, others?: { post_action: string }) => {
-    const item = itemDetail || detail;
-
+  const gaPostDetail = (
+    event: string,
+    i?: ClassifiedItem,
+    others?: { post_action: string }
+  ) => {
+    const item = i || detail;
     gaPostItemEvent(event, categoryConfig, item, null, self, jobseeker, others);
   };
 
-  const gaContactCall = (success: boolean) => {
+  const gaContactCall = (success: boolean, i: ClassifiedItem) => {
+    const item = i || detail;
     if (success) {
-      gaPostDetail('contact_call');
-      gaPostDetail('apply_success', { post_action: 'call' });
+      gaPostDetail('contact_call', item);
+      gaPostDetail('apply_success', item, { post_action: 'call' });
     } else {
-      gaPostDetail('contact_call_start');
+      gaPostDetail('contact_call_start', item);
     }
   };
 
@@ -172,7 +178,7 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
     if (i) {
       gaPostItem(itemApply, 'apply_start');
     } else {
-      gaPostDetail('apply_start');
+      gaPostDetail('apply_start', itemApply);
     }
     if (!authorized) {
       setShowLogin(true);
@@ -213,15 +219,16 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
       setShowLogin(true);
       return;
     }
-
-    gaPostDetail('contact_message');
-    gaPostDetail('apply_success', { post_action: 'message' });
-    openChat();
-    trackingContact(
-      detail?.id,
-      detail?.user_id,
-      Constant.tracking_contact_type.chat
-    );
+    if (detail) {
+      gaPostDetail('contact_message');
+      gaPostDetail('apply_success', detail, { post_action: 'message' });
+      openChat();
+      trackingContact(
+        detail?.id,
+        detail?.user_id,
+        Constant.tracking_contact_type.chat
+      );
+    }
   };
 
   const openChat = () => {
@@ -279,6 +286,7 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
                 onApply={onApply}
                 getDetail={getDetail}
                 isHiddenQuickView={isHiddenJobseeker}
+                isActive={detail?.id === item.id}
               />
             </ImpressionTrackingWrapper>
           ))
@@ -402,7 +410,7 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
       {showLogin && (
         <LoginModal
           onClose={() => setShowLogin(false)}
-          detail={detail}
+          detail={itemDetail || detail}
           open={showLogin}
         />
       )}

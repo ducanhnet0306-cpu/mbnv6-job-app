@@ -18,6 +18,9 @@ interface SliderCustomProps<T> {
   setCurrentPage: (page: number) => void;
 }
 
+const DESKTOP_COLS = 3;
+const DESKTOP_ROWS = 2;
+
 const SliderCustom = <T,>({
   children,
   slidesToShow,
@@ -42,6 +45,8 @@ const SliderCustom = <T,>({
 
   const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
 
+  const actualDesktopRows = data.length > DESKTOP_COLS ? DESKTOP_ROWS : 1;
+
   const isLastPage = currentPage + 1 === totalPages;
 
   const next = () => {
@@ -59,7 +64,7 @@ const SliderCustom = <T,>({
     initialSlide: 0,
     slidesToShow,
     slidesToScroll: slidesToShow,
-    rows: 2,
+    rows: actualDesktopRows,
     slidesPerRow: 1,
     autoplay: false,
     autoplaySpeed: 10000,
