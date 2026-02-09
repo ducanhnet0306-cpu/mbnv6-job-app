@@ -249,7 +249,7 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
 
   return (
     <div
-      className={`flex gap-6 px-6 pb-6 lg:pt-6 ${
+      className={`flex gap-6 px-6 pb-6 lg:pt-6 max-lg:px-4 max-lg:pb-4  ${
         isHiddenJobseeker ? 'w-full bg-[#FFF]' : ''
       }`}
     >

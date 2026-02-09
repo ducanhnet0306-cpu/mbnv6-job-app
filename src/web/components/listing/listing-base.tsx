@@ -473,7 +473,7 @@ const ListingBase: FC<ListingBaseProps> = props => {
                 activeToggleEmail={isActiveToggleEmail}
                 setActiveToggleEmail={setIsActiveToggleEmail}
                 hasBackground={bgConfig.hasBackground}
-                isHideTopAds={isHideTopAds}
+                isHideTopAds={true}
               />
             </div>
 
