@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { toast } from 'react-toastify';
 import { Constant, Resources } from '@/resources';
@@ -75,7 +75,6 @@ const LayoutApp = (props: LayoutAppProps) => {
   } = useAppContext();
 
   const { config } = props;
-  const searchParams = useSearchParams();
   const router = useRouter();
   const { socket } = useSocketContext();
 
@@ -98,7 +97,8 @@ const LayoutApp = (props: LayoutAppProps) => {
   }, []);
 
   useEffect(() => {
-    const key = searchParams?.get('key');
+    const url = new URL(window.location.href);
+    const key = url.searchParams.get('key');
 
     dispatch({ type: userAction.SET_LOADING_AUTHORIZED, payload: {} });
 
