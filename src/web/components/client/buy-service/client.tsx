@@ -213,13 +213,16 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
       i => i.service_id === classified.recent_service
     );
 
-    if (recentService) {
-      setCurrentDisplayService(recentService);
-      newItems.push(recentService);
-    } else {
-      setCurrentDisplayService(allServiceDisplay[0]);
-      newItems = [allServiceDisplay[0]];
-    }
+    const defaultService = allServiceDisplay[0];
+
+    const shouldUseRecent =
+      recentService &&
+      (recentService.service_id !== SERVICE_ID.FREE || recentService.has_free);
+
+    const serviceToUse = shouldUseRecent ? recentService : defaultService;
+
+    setCurrentDisplayService(serviceToUse);
+    newItems = [serviceToUse];
 
     const price = calculatePrice(newItems, null, invalidServiceIds);
     const newCart = { ...cart, items: newItems, ...price, coupon: null };
