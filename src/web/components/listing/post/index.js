@@ -556,7 +556,7 @@ const ListingPosting = ({
       {showLogin && (
         <LoginModal
           onClose={() => setShowLogin(false)}
-          detail={detail}
+          detail={itemDetail || detail}
           open={showLogin}
         />
       )}
