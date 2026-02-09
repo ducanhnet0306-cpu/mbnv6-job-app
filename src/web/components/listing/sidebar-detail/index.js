@@ -230,6 +230,7 @@ export const SidebarDetail = ({
   }, [detail]);
 
   const LIST_TIME = [
+    { label: 'Tên dịch vụ', field: 'service_display' },
     { label: 'Ngày bắt đầu', field: 'service_start_display' },
     { label: 'Ngày hết hạn', field: 'service_end_display' },
     { label: 'Mã tin', field: 'id' }
@@ -454,7 +455,7 @@ export const SidebarDetail = ({
             </ParameterListWrapper>
           </DetailBlock>
           {serviceAddon.hasTreat && (
-            <BlockJobBenefit list={detail.benefits} hasTreat={true} />
+            <BlockJobBenefit list={detail.benefits_display} hasTreat={true} />
           )}
           <Divider />
 
@@ -496,7 +497,10 @@ export const SidebarDetail = ({
           {!serviceAddon.hasTreat && (
             <>
               <Divider />
-              <BlockJobBenefit list={detail.benefits} hasTreat={false} />
+              <BlockJobBenefit
+                list={detail.benefits_display}
+                hasTreat={false}
+              />
             </>
           )}
           {detail.images?.length > 0 && (

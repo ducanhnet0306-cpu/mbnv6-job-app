@@ -618,8 +618,6 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     setOpenPayment(false);
   };
 
-  const HAS_COUPON = coupons?.some(c => !c.is_disabled);
-
   const onCancelModalEmail = (isSetItems: boolean) => {
     setOpenEmail(false);
     if (isSetItems) return;

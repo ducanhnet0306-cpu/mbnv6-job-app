@@ -399,6 +399,7 @@ const JobApplyInfoAI = props => {
                               }}
                               citiesConfig={citiesConfig}
                               onOpenLocation={onOpenLocation}
+                              showRequired={item?.is_required || false}
                             />
                           ))}
                         </Stack>

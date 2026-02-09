@@ -11,10 +11,29 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 
+interface ConfirmEmailProps {
+  open: boolean;
+  onClose: (success: boolean) => void;
+  email?: string;
+}
+
+interface FormValues {
+  email: string;
+  otp: string;
+}
+
+interface ApiResponse<T = any> {
+  success: boolean;
+  data?: T;
+  error?: {
+    message: string;
+  };
+}
+
 const INPUT_STEP = {
   email: 'email',
   verify: 'verify'
-};
+} as const;
 
 const ItemEmail = {
   id: 1,
@@ -28,18 +47,24 @@ const ItemEmail = {
 
 const FormId = 'verify-email';
 
-const ConfirmEmail = ({ open, onClose, email = '' }) => {
+const ConfirmEmail: React.FC<ConfirmEmailProps> = ({
+  open,
+  onClose,
+  email = ''
+}) => {
   const {
     state: {
       common: { isMobile }
     },
     dispatch
   } = useAppContext();
-  const [step, setStep] = useState(INPUT_STEP.email);
+  const [step, setStep] = useState<
+    (typeof INPUT_STEP)[keyof typeof INPUT_STEP]
+  >(INPUT_STEP.email);
   const { counter, resetCounter } = useCountdown(0);
   const [isDisable, setIsDisable] = useState(false);
 
-  const getValue = field => getValues(field);
+  const getValue = <K extends keyof FormValues>(field: K) => getValues(field);
 
   const {
     register,
@@ -53,14 +78,15 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
     watch,
     setError,
     reset
-  } = useForm({
+  } = useForm<FormValues>({
     mode: 'onBlur',
-    defaultValues: { email: email, otp: '' }
+    defaultValues: { email, otp: '' }
   });
 
-  const onSubmit = async values => {
+  const onSubmit = async () => {
     setIsDisable(true);
-    if (step == INPUT_STEP.email) {
+
+    if (step === INPUT_STEP.email) {
       await sendOtp();
       setStep(INPUT_STEP.verify);
       resetCounter(60);
@@ -68,17 +94,18 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
       const resp = await verifyOtp();
       if (resp.success) {
         toast.success('Bổ sung thông tin email thành công');
-        getSelf();
-        getLoginInfo();
+        await getSelf();
+        await getLoginInfo();
         onClose(true);
       } else {
-        setError('otp', { type: 'custom', message: resp.error.message });
+        setError('otp', { type: 'custom', message: resp.error?.message });
       }
     }
+
     setIsDisable(false);
   };
 
-  const sendOtp = async () => {
+  const sendOtp = async (): Promise<ApiResponse> => {
     return userServices.emailSend({
       email: getValue('email'),
       is_service_free: true,
@@ -91,17 +118,15 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
     if (resp.success) {
       resetCounter(60);
       toast.success(
-        <div dangerouslySetInnerHTML={{ __html: resp.data.message }}></div>,
-        {
-          autoClose: 20000
-        }
+        <div dangerouslySetInnerHTML={{ __html: resp.data.message }} />,
+        { autoClose: 20000 }
       );
     } else {
       reset({ otp: getValue('otp') });
     }
   };
 
-  const verifyOtp = async () => {
+  const verifyOtp = async (): Promise<ApiResponse> => {
     return userServices.emailVerifySelf({
       email: getValue('email'),
       otp: getValue('otp')
@@ -109,7 +134,7 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
   };
 
   const getSelf = async () => {
-    const resp = await userServices.getSelf();
+    const resp: ApiResponse = await userServices.getSelf();
     if (resp.success) {
       dispatch({
         type: userAction.LOGIN,
@@ -119,7 +144,7 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
   };
 
   const getLoginInfo = async () => {
-    const resp = await userServices.getLoginInfo();
+    const resp: ApiResponse = await userServices.getLoginInfo();
     if (resp.success) {
       dispatch({
         type: userAction.SET_LOGIN_INFO,
@@ -182,8 +207,7 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
                       </p>
                     </div>
                     <OTPInput
-                      length={6}
-                      onChange={v => setValue('otp', v)}
+                      onChange={(v: string) => setValue('otp', v)}
                       error={errors?.otp?.message}
                       register={register('otp', {
                         required: 'Bạn chưa nhập mã xác thực OTP.',
@@ -191,6 +215,8 @@ const ConfirmEmail = ({ open, onClose, email = '' }) => {
                           value.length == 6 ||
                           'Mã xác thực OTP phải đủ 6 chữ số.'
                       })}
+                      className=""
+                      value=""
                     />
                     <div className="w-full mt-2">
                       <OTPCountdown>

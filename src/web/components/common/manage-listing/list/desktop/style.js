@@ -159,13 +159,6 @@ export const ManageListingListPCItem = ({
 
   const serviceIds = getClassifiedServiceIds(item);
 
-  //Kiểm tra xác thực Doanh nghiệp của user
-  const isVerifiedBusiness =
-    self?.[Constant.status_business.field] ==
-      Constant.status_business.status_value.approved ||
-    self?.[Constant.status_business.field] ==
-      Constant.status_business.status_value.is_business;
-
   const isCateDelete = item?.is_cate_delete || false;
 
   return (
@@ -215,7 +208,7 @@ export const ManageListingListPCItem = ({
                 )}
               </ClassifiedFromMBNWrapper>
             ) : (
-              <div>{!isVerifiedBusiness && <ViewBoxVerifyBusiness />}</div>
+              <div></div>
             )}
 
             <div className="button-wrapper">
