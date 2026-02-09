@@ -286,6 +286,7 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
                 onApply={onApply}
                 getDetail={getDetail}
                 isHiddenQuickView={isHiddenJobseeker}
+                isActive={detail?.id === item.id}
               />
             </ImpressionTrackingWrapper>
           ))

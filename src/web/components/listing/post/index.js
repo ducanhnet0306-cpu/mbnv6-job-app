@@ -80,6 +80,7 @@ const Similar = ({
               pushApplyGA={pushApplyGA}
               onApply={onApply}
               getDetail={getDetail}
+              isActive={detail?.id === item.id}
             />
           </ImpressionTrackingWrapper>
         ))}
@@ -448,6 +449,7 @@ const ListingPosting = ({
                   pushApplyGA={pushApplyGA}
                   onApply={onApply}
                   getDetail={getDetail}
+                  isActive={detail?.id === item.id}
                 />
               </ImpressionTrackingWrapper>
             ))}
