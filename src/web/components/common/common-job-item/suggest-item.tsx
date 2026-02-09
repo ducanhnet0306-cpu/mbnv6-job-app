@@ -97,7 +97,7 @@ const SuggestItem: FC<ItemProps> = ({
           <div className="flex flex-col gap-2 flex-1 min-w-0 w-full">
             <div className="flex items-center gap-2 flex-wrap flex-row max-lg:flex-col max-lg:items-start">
               <h3
-                className={`text-[#000] font-bold max-lg:leading-[30px] text-base line-clamp-2 ${
+                className={`text-[#000] min-h-[28px] font-bold max-lg:leading-[28px] text-base line-clamp-2 wrap-anywhere ${
                   isPinCard ? 'pr-6' : ''
                 } 
               ${serviceAddon.isOutstanding ? 'text-[#BF1D28]' : ''}
