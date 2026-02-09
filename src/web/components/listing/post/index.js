@@ -291,15 +291,8 @@ const ListingPosting = ({
   };
 
   const gaPostDetail = (event, others) => {
-    gaPostItemEvent(
-      event,
-      categoryConfig,
-      detail,
-      null,
-      self,
-      jobseeker,
-      others
-    );
+    const item = itemDetail || detail;
+    gaPostItemEvent(event, categoryConfig, item, null, self, jobseeker, others);
   };
 
   const gaPostItem = (i, event, others) => {
