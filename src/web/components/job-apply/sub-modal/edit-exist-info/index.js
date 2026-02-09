@@ -193,6 +193,7 @@ export const EditExistInfoModal = ({
                           watch={watch}
                           citiesConfig={citiesConfig}
                           onOpenLocation={onOpenLocation}
+                          showRequired={item?.is_required || false}
                         />
                       ))}
                     </Stack>

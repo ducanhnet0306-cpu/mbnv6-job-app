@@ -86,7 +86,7 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
     }
   };
 
-  const onChangeCouponMobile = (coupon: Coupon) => {
+  const onChangeCouponMobile = (coupon: Coupon | null) => {
     onChangeCoupon(coupon);
     setOpenCouponsMobile(false);
   };

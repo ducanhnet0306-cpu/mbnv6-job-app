@@ -21,6 +21,7 @@ const Popup = dynamic(() => import('../popup'), {
 });
 
 import styled from 'styled-components';
+import { useAppContext } from '@/context';
 
 const WrapCropImage = styled.div`
   display: flex;
@@ -113,6 +114,12 @@ export const UploadBase = forwardRef((props, ref) => {
       handleEditImage,
       dropzoneRef
     } = props;
+
+    const {
+      state: {
+        common: { isMobile }
+      }
+    } = useAppContext();
 
     const cropperRef = useRef(null);
     const [imageUpload, setImageUpload] = useState(null);
@@ -351,7 +358,7 @@ export const UploadBase = forwardRef((props, ref) => {
               }}
               isSubModal
               onClose={closeModal}
-              type={PopupType.center}
+              type={isMobile ? PopupType.mobileFull : PopupType.center}
               open
               width={'450px'}
               scrollBody={true}
