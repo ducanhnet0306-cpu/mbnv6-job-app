@@ -93,7 +93,7 @@ const ListingBase: FC<ListingBaseProps> = props => {
     filterValues,
     classified,
     quicklink,
-    specials,
+    // specials,
     seo,
     filterConfig = {},
     categoryConfig = {},
@@ -106,9 +106,9 @@ const ListingBase: FC<ListingBaseProps> = props => {
   const [classifiedList, setClassifiedList] = useState<ClassifiedList>(
     props.classified || { total: 0, items: [] }
   );
-  const [specialList, setSpecialList] = useState<SpecialList>(
-    specials || { total: 0, items: [] }
-  );
+  // const [specialList, setSpecialList] = useState<SpecialList>(
+  //   specials || { total: 0, items: [] }
+  // );
   const [seoData, setSeoData] = useState(seo);
   const [quickLinks, setQuickLinks] = useState(quicklink);
   const [currentPage, setCurrentPage] = useState(+page || 1);
@@ -185,7 +185,7 @@ const ListingBase: FC<ListingBaseProps> = props => {
       const filters = convertObjectToObjectByID(filterValues?.filters);
       setCurrentId(props.id);
       classified && setClassifiedList(classified);
-      specials && setSpecialList(specials);
+      // specials && setSpecialList(specials);
       setSeoData(seo);
       setQuickLinks(quicklink);
       trackingSearch(filters);
@@ -198,7 +198,7 @@ const ListingBase: FC<ListingBaseProps> = props => {
 
   useEffect(() => {
     props.classified && setClassifiedList(props.classified);
-    props.specials && setSpecialList(props.specials);
+    // props.specials && setSpecialList(props.specials);
     updateFilterValue(filterValues);
     const pageUpdate = Math.max(1, +page);
     if (pageUpdate !== currentPage) {
@@ -456,7 +456,7 @@ const ListingBase: FC<ListingBaseProps> = props => {
                 classifieds={classifiedList?.items}
                 similars={classifiedList?.similars}
                 total={classifiedList?.total}
-                specials={specialList?.items}
+                // specials={specialList?.items}
                 activePage={currentPage}
                 onPageChange={onPageChange}
                 jobConfig={jobConfig}

@@ -835,7 +835,10 @@ const PostDetail = ({
                 </ParameterListWrapper>
               </ParameterWrapper>
               {serviceAddon.hasTreat && (
-                <BlockJobBenefit list={detail.benefits} hasTreat={true} />
+                <BlockJobBenefit
+                  list={detail.benefits_display}
+                  hasTreat={true}
+                />
               )}
               <Divider />
 
@@ -881,7 +884,10 @@ const PostDetail = ({
               {!serviceAddon.hasTreat && (
                 <>
                   <Divider />
-                  <BlockJobBenefit list={detail.benefits} hasTreat={false} />
+                  <BlockJobBenefit
+                    list={detail.benefits_display}
+                    hasTreat={false}
+                  />
                 </>
               )}
 

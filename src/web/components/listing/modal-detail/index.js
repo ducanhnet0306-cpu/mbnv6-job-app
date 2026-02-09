@@ -479,7 +479,7 @@ export const ModalDetail = ({
 
           <Divider />
           {serviceAddon.hasTreat && (
-            <BlockJobBenefit list={detail.benefits} hasTreat={true} />
+            <BlockJobBenefit list={detail.benefits_display} hasTreat={true} />
           )}
           <DetailBlock>
             <h3>Mô tả công việc</h3>
@@ -521,7 +521,10 @@ export const ModalDetail = ({
           {!serviceAddon.hasTreat && (
             <>
               <Divider />
-              <BlockJobBenefit list={detail.benefits} hasTreat={false} />
+              <BlockJobBenefit
+                list={detail.benefits_display}
+                hasTreat={false}
+              />
             </>
           )}
 
