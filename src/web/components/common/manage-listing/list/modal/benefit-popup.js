@@ -6,7 +6,6 @@ import React from 'react';
 import { toast } from 'react-toastify';
 
 const BenefitPopup = ({ onClose, classified }) => {
-  console.log('classified: ', classified);
   const {
     state: {
       common: { isMobile }
