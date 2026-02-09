@@ -170,7 +170,7 @@ export const ManageListingListPCItem = ({
         <InfoClassifiedDetailWrapper>
           <InfoClassified item={item} />
 
-          <div className="flex gap-1 items-center rounded-lg border border-solid border-[#FFDD6A] bg-[#FFF7E2] p-2">
+          {/* <div className="flex gap-1 items-center rounded-lg border border-solid border-[#FFDD6A] bg-[#FFF7E2] p-2">
             <img src={'/icons/24/loa.svg'} alt="" width={24} height={24} />
             <p className="text-[13px] text-[#222]">
               Tin đăng của bạn được hiển thị thêm 3 lý do nên ứng tuyển. Bổ sung
@@ -185,7 +185,7 @@ export const ManageListingListPCItem = ({
                 Tại đây
               </span>
             </p>
-          </div>
+          </div> */}
 
           <InfoClassifiedButtonsWrapper
             flexEnd={item.source_id === Constant.sourceId.mbn}
