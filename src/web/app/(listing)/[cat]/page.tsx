@@ -102,23 +102,15 @@ async function getPageData(
         limit: Constant.pagination.limit
       });
 
-      const specialTask = getApiResp(classifiedServices.getSpecials, {
-        ...specialFilter,
-        offset: 0,
-        limit: 3,
-        job_sort: job_sort || Constant.sort_type_latest
-      });
-
       const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));
 
       const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
       const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
 
-      const [classified, quicklink, specials, seo, filterConfig, jobConfig] =
+      const [classified, quicklink, seo, filterConfig, jobConfig] =
         await Promise.all([
           classifiedTask,
           quicklinkTask,
-          specialTask,
           seoTask,
           filterConfigTask,
           jobConfigTask
@@ -130,7 +122,6 @@ async function getPageData(
         id,
         classified,
         quicklink,
-        specials,
         seo,
         filterValues,
         filterConfig,

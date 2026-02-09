@@ -3,31 +3,44 @@ import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { useState } from 'react';
 import CouponList from '../../common/coupon-list';
+import { Coupon } from '@/components/client/buy-service/type';
 
-const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
+interface PopupCouponProps {
+  coupons: Coupon[];
+  selectedCoupon?: Coupon | null;
+  onChange: (coupon: Coupon | null) => void;
+  onClose: () => void;
+}
+
+const PopupCoupon: React.FC<PopupCouponProps> = ({
+  onChange,
+  coupons,
+  onClose,
+  selectedCoupon
+}) => {
   const {
     state: {
       common: { isMobile }
     }
   } = useAppContext();
-  const [coupon, setCoupon] = useState(selectedCoupon);
+  const [coupon, setCoupon] = useState<Coupon | null>(selectedCoupon ?? null);
 
   const onApplyCoupon = () => {
     onChange(coupon);
     onClose();
   };
 
-  const onSelectCoupon = item => {
-    if (coupon?.id === item.id) {
+  const onSelectCoupon = (item: Coupon | null) => {
+    if (coupon?.id === item?.id) {
       setCoupon(null);
     } else {
-      if (!item.is_disabled) {
+      if (!item?.is_disabled) {
         setCoupon(item);
       }
     }
   };
 
-  const getActiveCheckbox = c => {
+  const getActiveCheckbox = (c: Coupon) => {
     if (c?.id == coupon?.id) {
       return '/icons/form/tick-green.svg';
     } else {
@@ -51,6 +64,8 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
       coupons={coupons}
       onSelect={onSelectCoupon}
       getActive={getActiveCheckbox}
+      loading={false}
+      style={{}}
     />
   );
 
@@ -61,7 +76,7 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
       onClose={onClose}
       isSubModal={true}
       width="560px"
-      height={isMobile ? null : '640px'}
+      height={isMobile ? undefined : '640px'}
       type={isMobile ? PopupType.pinBottom : PopupType.center}
       closeWhenClickOutside
       pinMarginTop="248px"
@@ -71,13 +86,6 @@ const PopupCoupon = ({ onChange, coupons, onClose, selectedCoupon }) => {
       body={body}
     />
   );
-};
-
-PopupCoupon.defaultProps = {
-  coupons: [],
-  selectedCoupon: {},
-  onChange: () => void 0,
-  onClose: () => void 0
 };
 
 export default PopupCoupon;

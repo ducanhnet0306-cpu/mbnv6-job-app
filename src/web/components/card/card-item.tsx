@@ -111,6 +111,9 @@ const CardItemListing: FC<ItemProps> = ({
     gaContactCall(true);
     copyToClipboard(phone);
     setShowTooltipCopy(true);
+    if (isMobile) {
+      window.location.href = `tel:${phone}`;
+    }
   };
 
   useEffect(() => {
