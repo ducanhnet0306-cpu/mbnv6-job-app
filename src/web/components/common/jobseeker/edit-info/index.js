@@ -330,9 +330,9 @@ export const EditInfoModal = ({
                   {ele.tip && <p className="tip">{ele.tip}</p>}
 
                   <Stack>
-                    {ele.items.map(item => (
+                    {ele.items.map((item, index) => (
                       <InputWithError
-                        key={item.id}
+                        key={`${item.id}-${index}`}
                         inputErrors={getReviewErrors(item.name)}
                         inputProps={{
                           item,

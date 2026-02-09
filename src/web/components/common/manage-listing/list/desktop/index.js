@@ -17,6 +17,7 @@ import ClassifiedCardSkeleton from '../../skeleton';
 import dynamic from 'next/dynamic';
 import { ListingNotFound } from '../not-found';
 import BoxDeposit from '../box-deposit';
+import BenefitPopup from '../modal/benefit-popup';
 
 const ModalWarningJob = dynamic(() => import('../modal/modal-warning-job'), {
   ssr: false
@@ -50,7 +51,9 @@ const ManageListingListPC = ({
   showBoxPromotion,
   setShowBoxPromotion,
   openPushService,
-  setOpenPushService
+  setOpenPushService,
+  openBenefit,
+  setOpenBenefit
 }) => {
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [dataTracking, setDataTracking] = useState({});
@@ -176,6 +179,7 @@ const ManageListingListPC = ({
             setOpenPushService={setOpenPushService}
             dataHistoryPush={dataHistoryPush}
             setDataHistoryPush={setDataHistoryPush}
+            setOpenBenefit={setOpenBenefit}
           />
         ))}
 
@@ -201,6 +205,13 @@ const ManageListingListPC = ({
           setIsBuySucceed={setIsBuySucceed}
           setWarningJobType={setWarningJobType}
           fetchAfterAction={fetchAfterAction}
+        />
+      )}
+
+      {openBenefit && (
+        <BenefitPopup
+          onClose={() => setOpenBenefit(false)}
+          classified={selectedClassified}
         />
       )}
 
