@@ -13,7 +13,8 @@ export type ButtonVariant =
   | 'blueRounded'
   | 'solidDarker'
   | 'outlineDarker'
-  | 'outlineGreen';
+  | 'outlineGreen'
+  | 'outlineWhiteGreen';
 
 const sizeClasses: Record<ButtonSize, string> = {
   large: 'h-10 px-4 text-[15px] leading-[22.5px] gap-2 [&>img]:w-6 [&>img]:h-6',
@@ -56,7 +57,10 @@ const variantClasses: Record<ButtonVariant, string> = {
     'bg-white text-[#02296a] border border-solid border-[#02296a] hover:bg-[var(--cement-lightest)] disabled:bg-[var(--cement-lighter)] disabled:border-0 disabled:cursor-not-allowed disabled:[&>img]:opacity-50',
 
   outlineGreen:
-    'bg-[#effff4] text-[#078959] border border-solid border-[#078959] hover:bg-[#d7fae0] disabled:bg-[var(--cement-lighter)] disabled:border-0 disabled:cursor-not-allowed disabled:[&>img]:opacity-50'
+    'bg-[#effff4] text-[#078959] border border-solid border-[#078959] hover:bg-[#d7fae0] disabled:bg-[var(--cement-lighter)] disabled:border-0 disabled:cursor-not-allowed disabled:[&>img]:opacity-50',
+
+  outlineWhiteGreen:
+    'bg-white text-[#078959] border border-solid border-[#078959] hover:bg-[#d7fae0] disabled:bg-[var(--cement-lighter)] disabled:border-0 disabled:cursor-not-allowed disabled:[&>img]:opacity-50'
 };
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

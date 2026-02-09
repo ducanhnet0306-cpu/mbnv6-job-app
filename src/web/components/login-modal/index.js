@@ -58,7 +58,7 @@ const Step = {
 };
 
 const titles = {
-  phone: 'Đăng nhập tài khoản',
+  phone: 'Đăng nhập / Đăng ký',
   otp: 'Xác thực số điện thoại',
   otp_forgot_password: 'Xác thực số điện thoại',
   password: 'Nhập mật khẩu',
@@ -580,7 +580,7 @@ const LoginModal = ({ detail, onClose, open }) => {
   );
 
   const descriptions = {
-    phone: 'Đăng nhập ngay để liên hệ với người đăng tin',
+    phone: 'Đăng nhập hoặc tạo tài khoản ngay để liên hệ với người đăng tin ',
     opt: '',
     password: `Nhập mật khẩu để đăng nhập tài khoản <b>${getValues(
       'phone'

@@ -4,7 +4,7 @@ import { useAppContext } from '@/context';
 import { bodyOverflow, numberWithDots, toVND } from '@/utils/common';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ADDON_SERVICE, DISPLAY_SERVICE } from '@/resources';
+import { ADDON_SERVICE, DISPLAY_SERVICE, Resources } from '@/resources';
 import CouponList from '@/components/common/coupon-list';
 import PopupCoupon from '../common/popup-coupon';
 import {
@@ -13,6 +13,7 @@ import {
   Coupon,
   ServiceItem
 } from '@/components/client/buy-service/type';
+import queryString from 'query-string';
 
 interface CheckoutCardProps {
   onOpenPayment: () => void;
@@ -47,6 +48,7 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
   const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(
     cart?.coupon ?? null
   );
+  const hash = queryString.parse(location.hash, { parseNumbers: true });
 
   const OPEN_BACKDROP = openCart || openCoupons;
 
@@ -195,7 +197,11 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
               <Button
                 variant="outlineGreen"
                 style={{ width: isMobile ? '100%' : '160px' }}
-                onClick={() => router.back()}
+                onClick={() =>
+                  router.replace(
+                    `${Resources.pages.postingFlow}#id=${hash.id}&is_flow_create=true`
+                  )
+                }
               >
                 Quay lại
               </Button>
