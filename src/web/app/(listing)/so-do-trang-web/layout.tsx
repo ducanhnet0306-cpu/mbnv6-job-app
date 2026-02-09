@@ -31,7 +31,7 @@ interface PageProps {
   config: LayoutConfig;
 }
 
-const config : LayoutConfig = {
+const config: LayoutConfig = {
   auth: false,
   layout: Constant.layout.style.common,
   footer: true,
@@ -56,8 +56,6 @@ const config : LayoutConfig = {
 };
 
 export default async function SitemapLayout({ children }: PropsWithChildren) {
-//   const commonConfig = await getCommonConfig();
-
   const pageProps: PageProps = {
     config
   };
