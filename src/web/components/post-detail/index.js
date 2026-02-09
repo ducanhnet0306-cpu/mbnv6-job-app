@@ -552,6 +552,7 @@ const PostDetail = ({
   };
 
   const LIST_TIME = [
+    { label: 'Tên dịch vụ', field: 'service_display' },
     { label: 'Ngày bắt đầu', field: 'service_start_display' },
     { label: 'Ngày hết hạn', field: 'service_end_display' },
     { label: 'Mã tin', field: 'id' }
