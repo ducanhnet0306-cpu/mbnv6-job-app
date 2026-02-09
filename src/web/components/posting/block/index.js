@@ -24,7 +24,7 @@ const ModalPreview = dynamic(() => import('./modal-preview'));
 
 const itemGroupBenefits = {
   id: 22,
-  code: 'benefits',
+  code: 'job_benefits',
   name: 'Đãi ngộ',
   step: 2,
   auto_next: false,

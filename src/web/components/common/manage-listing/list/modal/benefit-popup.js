@@ -147,6 +147,7 @@ const BenefitPopup = ({ onClose, classified }) => {
                         : 'bg-[#F4F3F6]'
                     }`}
                     onClick={() => onClickSuggest(b)}
+                    key={b.id}
                   >
                     <div
                       className={`text-sm ${
@@ -156,7 +157,6 @@ const BenefitPopup = ({ onClose, classified }) => {
                           ? 'text-[#ADADAD]'
                           : 'text-[#474747]'
                       }`}
-                      key={b.id}
                     >
                       {b.name}
                     </div>

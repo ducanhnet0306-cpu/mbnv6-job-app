@@ -170,22 +170,24 @@ export const ManageListingListPCItem = ({
         <InfoClassifiedDetailWrapper>
           <InfoClassified item={item} />
 
-          <div className="flex gap-1 items-center rounded-lg border border-solid border-[#FFDD6A] bg-[#FFF7E2] p-2">
-            <img src={'/icons/24/loa.svg'} alt="" width={24} height={24} />
-            <p className="text-[13px] text-[#222]">
-              Tin đăng của bạn được hiển thị thêm 3 lý do nên ứng tuyển. Bổ sung
-              nội dung{' '}
-              <span
-                className="underline text-[13px] text-[#003A9B] cursor-pointer"
-                onClick={() => {
-                  setOpenBenefit(true);
-                  setSelectedClassified(item);
-                }}
-              >
-                Tại đây
-              </span>
-            </p>
-          </div>
+          {item.has_benefits && (
+            <div className="flex gap-1 items-center rounded-lg border border-solid border-[#FFDD6A] bg-[#FFF7E2] p-2">
+              <img src={'/icons/24/loa.svg'} alt="" width={24} height={24} />
+              <p className="text-[13px] text-[#222]">
+                Tin đăng của bạn được hiển thị thêm 3 lý do nên ứng tuyển. Bổ
+                sung nội dung{' '}
+                <span
+                  className="underline text-[13px] text-[#003A9B] cursor-pointer"
+                  onClick={() => {
+                    setOpenBenefit(true);
+                    setSelectedClassified(item);
+                  }}
+                >
+                  Tại đây
+                </span>
+              </p>
+            </div>
+          )}
 
           <InfoClassifiedButtonsWrapper
             flexEnd={item.source_id === Constant.sourceId.mbn}

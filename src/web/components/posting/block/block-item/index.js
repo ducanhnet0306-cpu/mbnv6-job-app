@@ -209,7 +209,7 @@ const BlockItem = props => {
                           {config.items[id]?.name === 'benefits' ||
                           config.items[id]?.name === 'skills' ? (
                             <>
-                              {blockData.code == 'benefits' ? (
+                              {blockData.code == 'job_benefits' ? (
                                 <OptionBenefits
                                   isEdit={isEdit}
                                   item={config.items[id]}
