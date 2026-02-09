@@ -15,5 +15,9 @@ export const commonServices = {
   getJobConfig: () => {
     const url = `/job/v1/common/config?v=${version}`;
     return getCache(url, () => publicApi(url));
+  },
+  getSitemap: () => {
+    const url = `/listing/v1/common/sitemap?v=${version}&site_id=3`;
+    return getCache(url, () => publicApi(url));
   }
 };
