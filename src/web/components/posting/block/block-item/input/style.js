@@ -157,9 +157,6 @@ export const Input = styled.input`
   &.disable {
     color: rgba(0, 0, 0, 0.15) #212325;
   }
-  ${device.down.lg`
-    font-size: 14px;
-  `}
 
   &.hidden-input {
     position: absolute;
