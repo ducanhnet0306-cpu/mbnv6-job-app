@@ -1,8 +1,8 @@
-import { PopupType } from 'components/common';
+import { PopupType } from '@/components/common';
 import { ModalContent } from './style';
 import { useAppContext } from '@/context';
 import Popup from '@/components/common/popup';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 
 const ModalMultiCheckBox = props => {
   const {
@@ -54,10 +54,7 @@ const ModalMultiCheckBox = props => {
         />
       }
       footer={
-        <Button
-          variant={ButtonVariant.solidBlue}
-          onClick={() => setActive(false)}
-        >
+        <Button variant={'solidBlue'} onClick={() => setActive(false)}>
           Áp dụng
         </Button>
       }

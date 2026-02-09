@@ -1,4 +1,4 @@
-import { Constant, Resources } from 'resources';
+import { Constant, Resources } from '@/resources';
 import { useEffect } from 'react';
 import { storage } from '@/browser/storage';
 import { useRouter } from 'next/router';

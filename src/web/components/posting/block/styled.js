@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 
 export const BlockWrapper = styled.div`
   margin: 0 auto;

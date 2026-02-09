@@ -18,7 +18,7 @@ import { storage } from '@/browser/storage';
 import { Constant } from '@/resources';
 import { BuyViewModal } from '@/components/view-candidate-payment/buy-view';
 import { ConfirmViewModal } from '@/components/view-candidate-payment/confirm-view';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import {
   copyToClipboard,
   getCandidateCoverLetter,
@@ -153,7 +153,7 @@ const SidebarDetail = ({
   const renderButton = () => (
     <>
       <Button
-        variant={ButtonVariant.solidBlue}
+        variant={'solidBlue'}
         onClick={onUnlockCandidate}
         disabled={loading || unlocking}
       >

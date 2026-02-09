@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
-import { Container } from 'components/common';
+import { Container } from '@/components/common';
 import {
   KeywordTopWrapper,
   KeywordTopContentBlock,

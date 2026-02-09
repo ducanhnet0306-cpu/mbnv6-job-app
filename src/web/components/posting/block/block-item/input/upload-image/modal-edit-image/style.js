@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import styled from 'styled-components';
 import Cropper from 'react-cropper';
-import { Resources } from 'resources';
-import { Button, ButtonVariant } from 'components/common/form';
+import { Resources } from '@/resources';
+import { Button } from '@/components/common/form';
 import { toast } from 'react-toastify';
 import 'cropperjs/dist/cropper.css';
 import { mediaServices } from '@/services';
@@ -135,11 +135,7 @@ export const ModalContent = props => {
           dragMode="none"
         />
         <GroupBtnAction>
-          <Button
-            type="button"
-            variant={ButtonVariant.outline}
-            onClick={rotateClick}
-          >
+          <Button type="button" variant={'outline'} onClick={rotateClick}>
             <img
               src={`${Resources.icon.staticUrl}/icons/lineal-primary.svg`}
               alt=""
@@ -148,7 +144,7 @@ export const ModalContent = props => {
           </Button>
           <Button
             type="button"
-            variant={ButtonVariant.solidBlue}
+            variant={'solidBlue'}
             onClick={handleSave}
             spinner={spinner}
           >

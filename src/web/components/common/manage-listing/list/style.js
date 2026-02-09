@@ -14,7 +14,7 @@ import { manageServices } from '@/services/manage-services';
 import { toast } from 'react-toastify';
 import { device } from '@/styles/break-points';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import { Button, ButtonVariant } from '../../form';
+import { Button } from '../../form';
 import Table from '../../table';
 import queryString from 'query-string';
 import Image from 'next/image';
@@ -197,8 +197,7 @@ const ButtonsClassified = ({
 }) => {
   const {
     state: {
-      common: { isMobile },
-      user: { self, loyalty }
+      common: { isMobile }
     }
   } = useAppContext();
 
@@ -220,7 +219,7 @@ const ButtonsClassified = ({
 
           if (resp.success) {
             toast.success(`${item.label} thành công`);
-            fetchAfterAction();
+            fetchAfterAction(0);
           } else {
             toast.error(resp.error.message);
           }
@@ -277,7 +276,7 @@ const ButtonsClassified = ({
     const resp = await manageServices.showClassified(classified.id);
 
     if (resp.success) {
-      await fetchAfterAction(true);
+      await fetchAfterAction(8000);
       await updateDataTracking(classified.id);
       toast.success(`${item.label} thành công`);
     } else {
@@ -384,6 +383,7 @@ const MenuItemWrapper = styled.div`
   background: #ffffff;
   width: ${props => props.width};
   z-index: 2;
+  width: max-content;
 `;
 
 const MenuItemManageButton = styled.div`
@@ -394,7 +394,7 @@ const MenuItemManageButton = styled.div`
   transition: all 0.25s ease-in;
   white-space: nowrap;
   align-items: center;
-
+  width: 100%;
   .title {
     font-size: 14px;
     font-weight: 400;
@@ -559,6 +559,7 @@ const RenderExpand = ({
                     width={80}
                     height={11}
                     alt={b.code}
+                    className="max-w-20 h-[11px]"
                   />
                 )}
               {b.code == Constant.manage_listing.keyCode.upHistory &&
@@ -766,6 +767,7 @@ const RenderExpandMobile = ({
                     width={80}
                     height={11}
                     alt={item.code}
+                    className="max-w-20 h-[11px]"
                   />
                 )}
 
@@ -832,7 +834,7 @@ const ButtonClassifiedExpand = ({
   return (
     <>
       <ButtonExpand onClick={handleExpand}>
-        <img src="/icons/3-dot.svg" alt="" />
+        <img src="/icons/3-dot.svg" alt="" className="max-w-6 h-6" />
 
         {!isMobile && (
           <RenderExpand
@@ -1110,7 +1112,7 @@ export const PopupSucceed = ({ open, setOpen, setActiveHistory }) => {
                 <span className="title">Mua đẩy tin thành công</span>
               </BodySucceedContent>
 
-              <Button variant={ButtonVariant.solidBlue} onClick={handleClick}>
+              <Button variant={'solidBlue'} onClick={handleClick}>
                 <span>Xem lịch đẩy tin</span>
               </Button>
             </BodySucceedContentWrapper>
@@ -2316,14 +2318,14 @@ export const BoxError = ({ message, item }) => {
           footer={
             <ButtonFooterWrapper>
               <Button
-                variant={ButtonVariant.outlineDarker}
+                variant={'outlineDarker'}
                 style={{ width: isMobile && '100%' }}
                 onClick={() => handleClickButton(item, 'new')}
               >
                 Đăng tin mới
               </Button>
               <Button
-                variant={ButtonVariant.solidDarker}
+                variant={'solidDarker'}
                 style={{ width: '100%' }}
                 onClick={() => handleClickButton(item, 'edit')}
               >

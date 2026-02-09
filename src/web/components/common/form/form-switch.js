@@ -14,13 +14,16 @@ const InputCheck = styled.input`
 
   &:checked {
     ${props =>
-      props.isAutoApply
+      props.$isAutoApply
         ? css`
             background: #078959;
           `
         : css`
             background: var(--default);
           `};
+  }
+  &:checked {
+    ${props => props?.bgColor && `background: ${props.bgColor};`};
   }
 
   &:before {
@@ -51,11 +54,12 @@ const InputCheck = styled.input`
 const Switch = props => {
   return (
     <InputCheck
-      isSmall={props.isSmall}
+      $isSmall={props.$isSmall}
       type="checkbox"
-      isAutoApply={props.isAutoApply || false}
+      $isAutoApply={props.$isAutoApply || false}
       {...props}
       aria-disabled={props?.isDisable || false}
+      bgColor={props?.bgColor || ''}
     />
   );
 };

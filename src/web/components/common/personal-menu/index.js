@@ -9,10 +9,11 @@ import {
 } from './style';
 import { JobseekerBox } from '@/components/jobseeker-box';
 import { useAppContext } from '@/context';
-import { Button, ButtonVariant } from '../form';
-import { useRouter } from 'next/router';
+import { Button } from '../form';
+
 import GroupMenu from '../group-menu';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export const JobseekerCard = ({
   authorized,
@@ -68,17 +69,14 @@ export const JobseekerCard = ({
   };
 
   return (
-    <JobseekerWrapper auth={authorized}>
+    <JobseekerWrapper className={authorized ? 'auth' : ''}>
       {!authorized && (
         <>
-          <Button variant={ButtonVariant.solidBlue} onClick={onLogin}>
+          <Button variant={'solidBlue'} onClick={onLogin}>
             <span>Đăng nhập</span>
           </Button>
 
-          <Button
-            variant={ButtonVariant.outlineGray}
-            onClick={onCreateJobseeker}
-          >
+          <Button variant={'outlineGray'} onClick={onCreateJobseeker}>
             <span>Tạo hồ sơ</span>
           </Button>
         </>
@@ -128,7 +126,7 @@ export const JobseekerCard = ({
         </>
       )}
 
-      {/* <Button variant={ButtonVariant.solidGreen} onClick={onClickSwitch}>
+      {/* <Button variant={'solidGreen'} onClick={onClickSwitch}>
         <span>Đăng tin / Tìm ứng viên</span>
         <img alt="switch" src="/icons/menus/switch.svg" />
       </Button> */}
@@ -149,7 +147,7 @@ const PersonalMenu = ({
   return (
     <div>
       <GroupMenu
-        data={menuConfig.utilities_jobseeker}
+        data={menuConfig?.utilities_jobseeker || []}
         title="Tiện ích"
         suffixIcon="/icons/arrow-right.svg"
         authorized={authorized}
@@ -159,7 +157,7 @@ const PersonalMenu = ({
       />
 
       <GroupMenu
-        data={menuConfig.personal_jobseeker}
+        data={menuConfig?.personal_jobseeker || []}
         title="Cá nhân"
         suffixIcon="/icons/arrow-right.svg"
         authorized={authorized}

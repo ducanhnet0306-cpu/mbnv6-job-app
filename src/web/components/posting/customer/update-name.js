@@ -1,7 +1,7 @@
-import { Button, ButtonVariant } from 'components/common/form';
+import { Button } from '@/components/common/form';
 import { CustomerWrapper } from './style';
 import { useForm } from 'react-hook-form';
-import { Constant, Resources } from 'resources';
+import { Constant, Resources } from '@/resources';
 import { toast } from 'react-toastify';
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
@@ -98,7 +98,7 @@ const UpdateName = ({ user }) => {
           errors={errors}
         />
         <div className="wrapper-button">
-          <Button variant={ButtonVariant.solidBlue} type="submit">
+          <Button variant={'solidBlue'} type="submit">
             <span>Tiếp tục</span>
             <img alt="arrow" src="/icons/arrow-right-white.svg" />
           </Button>

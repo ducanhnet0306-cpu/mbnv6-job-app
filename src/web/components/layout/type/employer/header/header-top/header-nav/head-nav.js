@@ -1,7 +1,7 @@
 import { MenuWrapper, TopbarIcon } from './style';
-import { useAppContext } from 'context';
+import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
-import { useRouter } from 'next/router';
+
 import ChatNotification from '@/components/common/notification/chat';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
 import { DropdownWrapper } from '@/components/common/notify-dropdown/style';
@@ -13,7 +13,7 @@ import {
   UserMenuItem,
   UserMenuWrapper
 } from '@/components/layout/type/common/header/header-top/header-nav/style';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import GroupMenu from '@/components/common/group-menu';
 import { useEffect, useRef, useState } from 'react';
@@ -25,6 +25,8 @@ import {
 } from '@/services';
 import { toast } from 'react-toastify';
 import LoginPopup from '@/components/common/login-popup';
+import { useRouter } from 'next/navigation';
+import { useAsPath } from '@/hooks/use-as-path';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -41,7 +43,7 @@ const TopbarUser = ({
   setStep,
   setReturnUrl
 }) => {
-  const router = useRouter();
+  const asPath = useAsPath();
   const [showMenu, setShowMenu] = useState(false);
   const [tab, setTab] = useState('tab1');
 
@@ -49,7 +51,7 @@ const TopbarUser = ({
 
   useEffect(() => {
     setShowMenu(false);
-  }, [router.asPath]);
+  }, [asPath]);
 
   useOnClickOutside(ref, () => {
     if (showMenu) {
@@ -267,7 +269,7 @@ const HeadNav = ({ menuConfig, config }) => {
       ) : (
         <Button
           className="btn-switch"
-          variant={ButtonVariant.solidBlue}
+          variant={'solidBlue'}
           onClick={redirectToPosting}
         >
           <span>Đăng tin miễn phí!</span>

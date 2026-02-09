@@ -1,12 +1,10 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { device } from '@/styles/break-points';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-
-import React from 'react';
-import { Resources } from 'resources';
+import { Resources } from '@/resources';
 import styled from 'styled-components';
 
 const Content = styled.div`
@@ -81,7 +79,7 @@ const ModalWarningJob = props => {
       body={body}
       footer={
         <WrapperButton onClick={() => router.push(Resources.pages.postingFlow)}>
-          <Button variant={ButtonVariant.solidDarker}>Đăng tin mới</Button>
+          <Button variant={'solidDarker'}>Đăng tin mới</Button>
         </WrapperButton>
       }
       footerStyle={{ 'border-top': 'none' }}

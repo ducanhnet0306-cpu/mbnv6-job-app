@@ -1,9 +1,9 @@
-import { Resources } from 'resources';
+import { Resources } from '@/resources';
 import { ContentClassifiedEmpty, EmptyText, ExpireText } from './style';
 
 const ClassifiedNote = ({ status }) => {
   return (
-    <ContentClassifiedEmpty isNotFound={status == '404'}>
+    <ContentClassifiedEmpty $isNotFound={status == '404'}>
       <img src={`${Resources.icon.staticUrl}/images/error.png`} alt="error" />
       {status == '404' ? (
         <EmptyText>

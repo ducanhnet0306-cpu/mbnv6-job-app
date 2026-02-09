@@ -1,5 +1,5 @@
 import styled, { css } from 'styled-components';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 import { useRouter } from 'next/router';
 import { Resources } from '@/resources';
 import { useInView } from 'react-intersection-observer';
@@ -49,6 +49,7 @@ export const JobListWrapper = styled.div`
 
   ${device.down.lg`
     border: none;
+    border-radius: 0;
   `}
 `;
 
@@ -157,6 +158,7 @@ export const MoreOptions = styled.div`
   overflow: hidden;
   cursor: pointer;
   width: max-content;
+  z-index: 1;
 `;
 
 export const Option = styled.div`

@@ -2,17 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
-import { validationsPassword } from 'utils/validation';
-import {
-  Button,
-  ButtonVariant,
-  Input,
-  InputWithIcon
-} from 'components/common/form';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
+import { validationsPassword } from '@/utils/validation';
+import { Button, Input, InputWithIcon } from '@/components/common/form';
 import { useCountdown } from '@/hooks/use-countdown';
-import { Resources } from 'resources';
-import { PageLoader } from 'components/common';
+import { Resources } from '@/resources';
+import { PageLoader } from '@/components/common';
 import { classifiedServices, otpServices, userServices } from '@/services';
 import {
   BackIcon,
@@ -298,7 +293,7 @@ export const ModalPassword = ({ onClose }) => {
 
           <ButtonWapper>
             <Button
-              variant={ButtonVariant.solidBlue}
+              variant={'solidBlue'}
               type="submit"
               disabled={disableButton}
             >
@@ -306,13 +301,13 @@ export const ModalPassword = ({ onClose }) => {
             </Button>
 
             {step.name === STEPS.success.name && (
-              <Button variant={ButtonVariant.ghost} onClick={handlePosting}>
+              <Button variant={'ghost'} onClick={handlePosting}>
                 Đăng tin ngay với mã thưởng
               </Button>
             )}
             {step.name === STEPS.password.name && (
               <Button
-                variant={ButtonVariant.ghost}
+                variant={'ghost'}
                 onClick={onClose}
                 disabled={disableButton}
               >

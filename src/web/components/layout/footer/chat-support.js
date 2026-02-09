@@ -1,12 +1,12 @@
 import dynamic from 'next/dynamic';
-import { useAppContext } from 'context';
+import { useAppContext } from '@/context';
 
 const ChatWidgetScroll = dynamic(
-  () => import('components/common/chat/chat-scroll'),
+  () => import('@/components/common/chat/chat-scroll'),
   { ssr: false }
 );
 
-function ChatSupport() {
+const ChatSupport = () => {
   const {
     state: {
       user: { authorized }
@@ -14,6 +14,6 @@ function ChatSupport() {
   } = useAppContext();
 
   return <>{authorized && <ChatWidgetScroll />}</>;
-}
+};
 
 export default ChatSupport;

@@ -1,5 +1,5 @@
+'use client';
 import { createGlobalStyle } from 'styled-components';
-
 const ToastifyStyle = createGlobalStyle`
 :root {
     --toastify-color-light: #fff;
@@ -110,12 +110,14 @@ const ToastifyStyle = createGlobalStyle`
     display: -ms-flexbox;
     display: flex;
     -ms-flex-pack: justify;
-        justify-content: space-between;
+        justify-content: flex-start;
     max-height: var(--toastify-toast-max-height);
     overflow: hidden;
     font-family: var(--toastify-font-family);
     cursor: pointer;
     direction: ltr;
+    width: 100%;
+    padding-right: 12px;
   }
   .Toastify__toast--rtl {
     direction: rtl;
@@ -221,7 +223,7 @@ const ToastifyStyle = createGlobalStyle`
     opacity: 0.7;
     transition: 0.3s ease;
     -ms-flex-item-align: start;
-        align-self: flex-start;
+    align-self: flex-start;
   }
   .Toastify__close-button--light {
     color: #000;

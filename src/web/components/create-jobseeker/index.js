@@ -17,7 +17,7 @@ import {
 import { LocationModal } from '../common/recruit';
 import { Constant, Resources } from '@/resources';
 import { ModalOptionRecruit } from '../job-apply/sub-modal/option-recruit';
-import { Button, ButtonVariant } from '../common/form';
+import { Button } from '../common/form';
 import {
   AddEmailModal,
   AddPhoneModal
@@ -85,16 +85,16 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
 
       <StepUploadButtonWrapper>
         {avatar ? (
-          <Button onClick={onNext} variant={ButtonVariant.solidBlue}>
+          <Button onClick={onNext} variant={'solidBlue'}>
             Tiếp tục
           </Button>
         ) : (
-          <Button onClick={handleOpenParent} variant={ButtonVariant.solidBlue}>
+          <Button onClick={handleOpenParent} variant={'solidBlue'}>
             Thêm ảnh đại diện
           </Button>
         )}
 
-        <Button onClick={onIgnore} variant={ButtonVariant.ghost}>
+        <Button onClick={onIgnore} variant={'ghost'}>
           Bỏ qua, tôi sẽ làm sau
         </Button>
       </StepUploadButtonWrapper>
@@ -178,12 +178,18 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
   useEffect(() => {
     // Link từ Quản lý ứng viên với - is_listing_candidate: true
     if (jobseekerDataStore?.record && router.isReady) {
-      const { full_name, phone, email } = jobseekerDataStore?.record;
-      setValue('full_name', full_name);
-      setValue('phone', phone);
-      setValue('email', email);
+      const { full_name, phone, email, job_types, is_home } =
+        jobseekerDataStore?.record;
+      if (is_home) {
+        setValue('job_types', job_types);
+        setValue('full_name', full_name);
+      } else {
+        setValue('full_name', full_name);
+        setValue('phone', phone);
+        setValue('email', email);
+      }
     }
-  }, [jobseekerDataStore?.record, router]);
+  }, []);
 
   useEffect(() => {
     if (has_experience?.toString() === 'true') {
@@ -356,7 +362,7 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
               <span className="time">{counter}s</span>
             </div>
 
-            <div className="img">
+            <div className="flex items-center img">
               <img
                 alt="success"
                 src="/images/create-jobseeker-success.png"
@@ -476,20 +482,13 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
           {!isUpload && (
             <StepButtonWrapper>
               {showNext && (
-                <Button
-                  onClick={onValidateAndNext}
-                  variant={ButtonVariant.solidBlue}
-                >
+                <Button onClick={onValidateAndNext} variant={'solidBlue'}>
                   Tiếp tục
                 </Button>
               )}
 
               {showSubmit && (
-                <Button
-                  type="submit"
-                  variant={ButtonVariant.solidBlue}
-                  form={formId}
-                >
+                <Button type="submit" variant={'solidBlue'} form={formId}>
                   Tạo hồ sơ
                 </Button>
               )}

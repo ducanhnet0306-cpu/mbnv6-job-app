@@ -93,6 +93,7 @@ function commonReducer(state = commonInitialState, action) {
         }
       };
     }
+
     default:
       return state;
   }

@@ -1,13 +1,8 @@
 import { useRef, useState } from 'react';
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
-import {
-  Button,
-  ButtonVariant,
-  Input,
-  InputError
-} from 'components/common/form';
+import { device } from '@/styles/break-points';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
+import { Button, Input, InputError } from '@/components/common/form';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { useCountdown } from '@/hooks/use-countdown';
@@ -345,7 +340,7 @@ const RenderPhone = ({ item, moveBack, self, dispatch, successToast }) => {
               <Button
                 type="submit"
                 disabled={disableButton}
-                variant={ButtonVariant.solidDarker}
+                variant={'solidDarker'}
                 form="add-phone"
               >
                 {step.buttonText}
@@ -387,7 +382,7 @@ const RenderPhone = ({ item, moveBack, self, dispatch, successToast }) => {
                 type="submit"
                 form={'verify-otp'}
                 disabled={disableButton}
-                variant={ButtonVariant.solidDarker}
+                variant={'solidDarker'}
               >
                 {step.buttonText}
               </Button>

@@ -1,12 +1,12 @@
-import { Constant } from 'resources';
+import { Constant } from '@/resources';
 import { getCommonConfig } from '@/services';
 import Notification from '@/components/common/notification';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 import Meta from '@/components/common/seo/meta';
 import { LineHR } from '@/components/common';
-import { useRouter } from 'next/router';
 import { useAppContext } from '@/context';
+import { useRouter } from 'next/navigation';
 
 const PageContainter = styled.div`
   width: 100%;

@@ -1,7 +1,7 @@
 import { useAppContext } from '@/context';
 import { userAction } from '@/context/actions/user-action';
 import { otpServices, userServices } from '@/services';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
@@ -17,7 +17,7 @@ import {
   ModalHeader,
   StepWrapper
 } from './style';
-import { Button, ButtonVariant } from '../form';
+import { Button } from '../form';
 import { AccountOtp } from './common/otp';
 import { storage } from '@/browser/storage';
 import { device } from '@/styles/break-points';
@@ -308,7 +308,7 @@ const StepForgotPassword = ({ onClose, onSetNewStep, parentStep }) => {
               <InputGroupItem>
                 <Button
                   type="submit"
-                  variant={ButtonVariant.solidBlue}
+                  variant={'solidBlue'}
                   spinner={isSubmitting}
                 >
                   <span>Tiếp tục</span>
@@ -348,7 +348,7 @@ const StepForgotPassword = ({ onClose, onSetNewStep, parentStep }) => {
               <InputGroupItem>
                 <Button
                   type="submit"
-                  variant={ButtonVariant.solidBlue}
+                  variant={'solidBlue'}
                   spinner={isSubmitting}
                 >
                   <span>Cập nhật</span>

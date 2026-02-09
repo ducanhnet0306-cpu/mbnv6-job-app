@@ -1,4 +1,4 @@
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 import { useEffect, useState } from 'react';
 import { removeAccents } from '@/utils/common';
@@ -10,7 +10,7 @@ import {
   StyledInput,
   Tooltip
 } from './style';
-import { Button, ButtonVariant, InputSelect } from '../form';
+import { Button, InputSelect } from '../form';
 import { useWatch } from 'react-hook-form';
 import {
   IconActive,
@@ -19,7 +19,6 @@ import {
 } from '@/components/job-apply/sub-modal/option-recruit';
 import Popup, { PopupType } from '../popup';
 import { useAppContext } from '@/context';
-import { useRouter } from 'next/router';
 import { LineHR } from '../split-line';
 
 const OptionsContent = styled.div`
@@ -221,7 +220,6 @@ export const LocationModal = ({
   const fieldValueDepend =
     formValueDependOn?.[0] && Array.isArray(formValueDependOn[0]);
 
-  const router = useRouter();
   const {
     state: {
       common: { isMobile }
@@ -522,11 +520,7 @@ export const LocationModal = ({
         headerConfig={{ title: item.label }}
         footer={
           openDistrict && (
-            <Button
-              type="button"
-              variant={ButtonVariant.solidBlue}
-              onClick={onCloseModal}
-            >
+            <Button type="button" variant={'solidBlue'} onClick={onCloseModal}>
               Xác nhận
             </Button>
           )

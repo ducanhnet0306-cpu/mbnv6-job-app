@@ -1,22 +1,18 @@
 import { Resources } from '@/resources';
+import styled from 'styled-components';
+import { Button } from '../form';
 import { useRouter } from 'next/router';
-import styled, { css } from 'styled-components';
-import { Button, ButtonVariant } from '../form';
 
 export const JobseekerWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding: 16px;
-
-  ${props =>
-    props.auth
-      ? css`
-          padding: 8px 16px;
-        `
-      : css`
-          box-shadow: 0px 4px 4px 0px #00000014;
-        `}
+  box-shadow: 0px 4px 4px 0px #00000014;
+  &.auth {
+    padding: 8px 16px;
+    box-shadow: none;
+  }
 `;
 
 export const JobseekerUserInfo = styled.div`
@@ -121,7 +117,7 @@ export const PersonalButtons = () => {
   return (
     <ButtonWrapper>
       <Button
-        variant={ButtonVariant.solidBlue}
+        variant={'solidBlue'}
         mobileSize="medium"
         onClick={() => {
           router.push(Resources.mbnPages.login(Resources.pages.personal));
@@ -130,7 +126,7 @@ export const PersonalButtons = () => {
         <span>Đăng nhập</span>
       </Button>
       <Button
-        variant={ButtonVariant.outline}
+        variant={'outline'}
         mobileSize="medium"
         onClick={() => {
           router.push(Resources.mbnPages.register);

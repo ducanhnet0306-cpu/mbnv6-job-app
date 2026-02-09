@@ -1,4 +1,4 @@
-import { Resources } from 'resources';
+import { Resources } from '@/resources';
 import styled from 'styled-components';
 
 export const UploadImageWrapper = styled.div`

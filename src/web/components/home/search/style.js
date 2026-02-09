@@ -1,4 +1,4 @@
-import { device, size } from 'styles/break-points';
+import { device, size } from '@/styles/break-points';
 import styled from 'styled-components';
 
 export const HomeSearchWrapper = styled.div`
@@ -88,6 +88,10 @@ export const InputWrapper = styled.div`
   ${device.down.lg`
     height: 40px;
     width: 100%;
+
+    > input {
+      font-size: 16px !important;
+    }
   `}
 `;
 
@@ -124,6 +128,10 @@ export const Input = styled.input.attrs(props => ({
   font-size: 14px;
   line-height: 21px;
   ${props => props.pointer && 'cursor: pointer'}
+
+  ${device.down.lg`
+    font-size: 16px;
+  `}
 `;
 
 export const TitleHome = styled.div`

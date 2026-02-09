@@ -89,6 +89,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
 
   const [detail, setDetail] = useState({});
   const [loadingDetail, setLoadingDetail] = useState(true);
+  const [loadingButtons, setLoadingButtons] = useState(false);
   const [classifiedTracking, setClassifiedTracking] = useState([]);
   const [loadingClassifiedTracking, setLoadingClassifiedTracking] =
     useState(true);
@@ -232,8 +233,25 @@ const ManageListingDetail = ({ citiesConfig }) => {
     }
   };
 
-  const fetchAfterAction = () => {
-    getDetailClassified(id || classified_id);
+  const fetchAfterAction = (isDelay = false) => {
+    if (isDelay) {
+      setLoadingButtons(true);
+      setTimeout(async () => {
+        const resp = await manageServices.getClassifieds({
+          classified_id: id || classified_id,
+          site_id: Constant.siteId
+        });
+
+        if (resp.success && resp.data?.length > 0) {
+          setDetail(resp.data[0]);
+        } else {
+          toast.error('Không tìm thấy tin đăng');
+        }
+        setLoadingButtons(false);
+      }, 7000);
+    } else {
+      getDetailClassified(id || classified_id);
+    }
   };
 
   const onBack = () => {
@@ -334,6 +352,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
         setInfoConfirmBox={setInfoConfirmBox}
         categoryConfig={categoryConfig}
         setWarningJobType={setWarningJobType}
+        setLoading={() => {}}
         setOpenPushService={setOpenPushService}
       />
 
@@ -387,7 +406,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
             <FlexRow>
               <InfoClassifiedDetailListing item={detail} isShowExpired={true} />
 
-              {!isMobile && (
+              {!isMobile && !loadingButtons && (
                 <ButtonsAction>{renderButtonActions()}</ButtonsAction>
               )}
             </FlexRow>
@@ -466,7 +485,7 @@ const ManageListingDetail = ({ citiesConfig }) => {
         </ManageListingDetailCandidates>
       </ManageListingDetailContainer>
 
-      {isMobile && (
+      {isMobile && !loadingButtons && (
         <ButtonsActionMobile>{renderButtonActions()}</ButtonsActionMobile>
       )}
 

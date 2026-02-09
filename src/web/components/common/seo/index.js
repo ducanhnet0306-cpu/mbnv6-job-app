@@ -1,6 +1,6 @@
 import SEOContent from './content';
 import SEOKeyword from './keyword';
-import { SplitLine } from 'components/common';
+import { SplitLine } from '@/components/common';
 import SEOFAQ from './faq';
 
 const SEO = props => {

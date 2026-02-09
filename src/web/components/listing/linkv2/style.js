@@ -1,6 +1,7 @@
 import { LineHR } from '@/components/common';
 import { device } from '@/styles/break-points';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
+
 import { Fragment } from 'react';
 import styled from 'styled-components';
 
@@ -10,11 +11,14 @@ export const ListingLinkWrapper = styled.div`
   justify-content: space-around;
   border-radius: 16px;
   background-color: #fff;
-  padding: 24px 16px;
+  padding: 16px 12px;
 
   ${device.down.md`
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
+    border-radius: 0px;
+    padding: 13px 8px;
+    row-gap: 0px;
   `}
 `;
 

@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
-import { device } from 'styles/break-points';
-import { Resources } from 'resources';
-import { displayMobile, displayPC } from 'components/common/display';
+import { device } from '@/styles/break-points';
+import { Resources } from '@/resources';
+import { displayMobile, displayPC } from '@/components/common/display';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { useAppContext } from '@/context';
 
 /* Footer styled */
 export const FooterWrapper = styled.div`
@@ -62,18 +63,32 @@ const Title = styled.span`
 const EXCEPT_ID = [29, 35, 36];
 
 const FooterMenuItem = (item, setReturnUrl, setOpenLogin) => {
+  const {
+    state: {
+      user: { authorized }
+    }
+  } = useAppContext();
+
   const att = {};
   if (item.target_blank) att.target = '_blank';
   if (item.no_follow) att.rel = 'noreferrer';
 
   const onClickItem = e => {
     e.preventDefault();
-    if (EXCEPT_ID.includes(item.id)) {
-      if (setOpenLogin) setOpenLogin(true);
-      if (setReturnUrl) setReturnUrl(item.url);
-    } else {
+    const isExcept = EXCEPT_ID.includes(item.id);
+    // Không thuộc danh sách đặc biệt → mở luôn
+    if (!isExcept) {
       window.open(item.url);
+      return;
     }
+    // Thuộc danh sách nhưng chưa login
+    if (!authorized) {
+      setOpenLogin?.(true);
+      setReturnUrl?.(item.url);
+      return;
+    }
+    // Thuộc danh sách và đã login
+    window.open(item.url);
   };
 
   return (

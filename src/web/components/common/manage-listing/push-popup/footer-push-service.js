@@ -4,7 +4,7 @@ import { manageServices, userServices } from '@/services';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import styled from 'styled-components';
-import { Button, ButtonVariant } from '../../form';
+import { Button } from '../../form';
 import { numberWithDots } from '@/utils/common';
 import { userAction } from '@/context/actions/user-action';
 import Image from 'next/image';
@@ -474,7 +474,7 @@ const FooterPushService = ({
           </PriceWrapper>
 
           <Button
-            variant={ButtonVariant.solidBlue}
+            variant={'solidBlue'}
             disabled={data.message || loading}
             style={{ width: isMobile ? '115px' : '220px' }}
             onClick={onCheckBuyService}

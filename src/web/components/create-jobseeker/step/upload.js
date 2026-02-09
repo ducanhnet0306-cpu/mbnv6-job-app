@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Content, DividerUpload, StepUploadButtonWrapper } from '../style';
 import { UploadAvatar } from '../upload-avatar';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 
 const UploadStep = ({ watch, setValue, input, onNext, control }) => {
   const uploadInput = input.items[0];
@@ -40,16 +40,16 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
 
       <StepUploadButtonWrapper>
         {avatar ? (
-          <Button onClick={onNext} variant={ButtonVariant.solidBlue}>
+          <Button onClick={onNext} variant={'solidBlue'}>
             Tiếp tục
           </Button>
         ) : (
-          <Button onClick={handleModalUpload} variant={ButtonVariant.solidBlue}>
+          <Button onClick={handleModalUpload} variant={'solidBlue'}>
             Thêm ảnh đại diện
           </Button>
         )}
 
-        <Button onClick={onIgnore} variant={ButtonVariant.ghost}>
+        <Button onClick={onIgnore} variant={'ghost'}>
           Bỏ qua, tôi sẽ làm sau
         </Button>
       </StepUploadButtonWrapper>

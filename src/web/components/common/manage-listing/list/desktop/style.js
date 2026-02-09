@@ -115,7 +115,8 @@ export const ManageListingListPCItem = ({
   setLoading,
   setOpenPushService,
   dataHistoryPush,
-  setDataHistoryPush
+  setDataHistoryPush,
+  setOpenBenefit
 }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState({});
@@ -159,13 +160,6 @@ export const ManageListingListPCItem = ({
 
   const serviceIds = getClassifiedServiceIds(item);
 
-  //Kiểm tra xác thực Doanh nghiệp của user
-  const isVerifiedBusiness =
-    self?.[Constant.status_business.field] ==
-      Constant.status_business.status_value.approved ||
-    self?.[Constant.status_business.field] ==
-      Constant.status_business.status_value.is_business;
-
   const isCateDelete = item?.is_cate_delete || false;
 
   return (
@@ -176,6 +170,23 @@ export const ManageListingListPCItem = ({
         <InfoClassifiedDetailWrapper>
           <InfoClassified item={item} />
 
+          {/* <div className="flex gap-1 items-center rounded-lg border border-solid border-[#FFDD6A] bg-[#FFF7E2] p-2">
+            <img src={'/icons/24/loa.svg'} alt="" width={24} height={24} />
+            <p className="text-[13px] text-[#222]">
+              Tin đăng của bạn được hiển thị thêm 3 lý do nên ứng tuyển. Bổ sung
+              nội dung{' '}
+              <span
+                className="underline text-[13px] text-[#003A9B] cursor-pointer"
+                onClick={() => {
+                  setOpenBenefit(true);
+                  setSelectedClassified(item);
+                }}
+              >
+                Tại đây
+              </span>
+            </p>
+          </div> */}
+
           <InfoClassifiedButtonsWrapper
             flexEnd={item.source_id === Constant.sourceId.mbn}
           >
@@ -183,12 +194,14 @@ export const ManageListingListPCItem = ({
               <ClassifiedFromMBNWrapper>
                 <span>
                   Tin từ{' '}
-                  <img
-                    src="/images/logo-mbn.png"
-                    width={80}
-                    height={12}
-                    alt="logo MBN"
-                  />
+                  <div className="inline-block">
+                    <img
+                      src="/images/logo-mbn.png"
+                      width={80}
+                      height={12}
+                      alt="logo MBN"
+                    />
+                  </div>
                 </span>
 
                 {isCateDelete ? (
@@ -213,7 +226,7 @@ export const ManageListingListPCItem = ({
                 )}
               </ClassifiedFromMBNWrapper>
             ) : (
-              <div>{!isVerifiedBusiness && <ViewBoxVerifyBusiness />}</div>
+              <div></div>
             )}
 
             <div className="button-wrapper">

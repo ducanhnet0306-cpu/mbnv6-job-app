@@ -1,15 +1,15 @@
 import { useState, useRef, useEffect } from 'react';
-import { Resources } from 'resources';
+import { Resources } from '@/resources';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
-import { PageLoader } from 'components/common';
+import { PageLoader } from '@/components/common';
 import styled from 'styled-components';
 import { otpServices, userServices } from '@/services';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import OTPInput from '@/components/common/otp-input';
 import { useForm } from 'react-hook-form';
 import { useCountdown } from '@/hooks/use-countdown';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 
 const PageLoadingWrapper = styled.ul``;
 
@@ -211,11 +211,7 @@ export const AddPhoneWithAutoSendOTP = ({
               )}
             </OTPCountdown>
 
-            <Button
-              variant={ButtonVariant.solidBlue}
-              type="submit"
-              disabled={submitting}
-            >
+            <Button variant={'solidBlue'} type="submit" disabled={submitting}>
               Xác thực OTP
             </Button>
           </Form>

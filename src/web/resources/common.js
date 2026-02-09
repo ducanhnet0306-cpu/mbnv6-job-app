@@ -53,7 +53,8 @@ export const Resources = {
     manageBusiness: '/dashboard/thong-tin-doanh-nghiep',
     candidatesDetail: id => `/chi-tiet-ung-vien/${id}`,
     suggestJDs: '/cong-viec-phu-hop',
-    cvDetail: id => `/dashboard/candidates/${id}`
+    cvDetail: id => `/dashboard/candidates/${id}`,
+    bestJobs: '/viec-lam-tot-nhat'
   },
   mbnPages: {
     deposit: p =>

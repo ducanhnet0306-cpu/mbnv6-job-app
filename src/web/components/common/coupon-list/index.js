@@ -149,11 +149,11 @@ const EmptyCoupon = styled.div`
   }
 `;
 
-const CouponList = ({ coupons, onSelect, getActive, loading }) => {
+const CouponList = ({ coupons, onSelect, getActive, loading, style }) => {
   return (
     <>
       {coupons?.length > 0 && !loading ? (
-        <BodyCouponWrapper>
+        <BodyCouponWrapper style={style}>
           {coupons?.map(coupon => (
             <CouponWrapper
               onClick={() => onSelect(coupon)}

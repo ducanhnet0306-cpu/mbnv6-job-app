@@ -8,11 +8,11 @@ import { storage } from '@/browser/storage';
 import PropTypes from 'prop-types';
 import { toast } from 'react-toastify';
 import Popup, { PopupType } from '../common/popup';
-import { Button, ButtonVariant } from '../common/form';
+import { Button } from '../common/form';
 import { InputRender } from '../common/recruit-ai/input-render';
 import ModalDetailAI from './info-apply/modal-detail';
 import { VerifiedOTPModal } from './sub-modal/verified-otp';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import { useCountdown } from '@/hooks/use-countdown';
 import { useAppContext } from '@/context';
 import {
@@ -399,6 +399,7 @@ const JobApplyInfoAI = props => {
                               }}
                               citiesConfig={citiesConfig}
                               onOpenLocation={onOpenLocation}
+                              showRequired={item?.is_required || false}
                             />
                           ))}
                         </Stack>
@@ -425,11 +426,7 @@ const JobApplyInfoAI = props => {
               type="submit"
               form={ApplyFormId}
               style={{ width: '480px' }}
-              variant={
-                step === STEP.AUTH
-                  ? ButtonVariant.solidBlue
-                  : ButtonVariant.solidGreen
-              }
+              variant={step === STEP.AUTH ? 'solidBlue' : 'solidGreen'}
               disabled={loading}
             >
               <span>

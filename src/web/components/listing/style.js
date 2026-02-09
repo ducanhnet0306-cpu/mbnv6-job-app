@@ -1,6 +1,6 @@
 import styled, { css, keyframes } from 'styled-components';
 import { filterServices } from '@/services';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 
 export const ListingContent = styled.div`
   display: flex;
@@ -154,12 +154,12 @@ export const TooltipApply = styled.div`
     border: solid transparent;
     position: absolute;
     clip-path: polygon(50% 85%, 100% 0, 0 0);
-    bottom: -12px;
+    bottom: -9px;
     left: 18px;
     ${props =>
       props.positionBottom &&
       css`
-        top: -11px;
+        top: -9px;
         bottom: 0px;
         clip-path: polygon(50% 0, 100% 100%, 0 100%);
       `}
@@ -195,7 +195,7 @@ export const TooltipCopy = styled.div`
     border: solid transparent;
     position: absolute;
     clip-path: polygon(50% 85%, 100% 0, 0 0);
-    bottom: -12px;
+    bottom: -9px;
     left: 50%;
     transform: translateX(-50%);
   }

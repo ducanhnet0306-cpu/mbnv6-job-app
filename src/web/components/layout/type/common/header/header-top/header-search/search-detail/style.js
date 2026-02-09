@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 
 export const ItemSearchContainer = styled.div`
   display: flex;
@@ -20,7 +20,7 @@ export const ItemSearch = styled.span`
   line-height: 22.5px;
   cursor: pointer;
   &:hover {
-    background-color: #dbeeff;
+    background-color: ${props => (props.isListing ? '#dbeeff' : '#F4F7F9')};
     border-radius: 8px;
   }
 
@@ -37,16 +37,24 @@ export const LineHR = styled.div`
 export const SearchContainer = styled.div`
   width: 100%;
   position: absolute;
-  top: ${props => (props.isListing ? '50px' : '56px')};
+  top: ${props => (props.isListing ? '50px' : '20px')};
   left: 0;
   background-color: white;
   border-top: none;
   border-radius: 8px;
   box-shadow: 0px 1px 4px 0px #00000033;
   z-index: 50;
-
+  text-align: start;
   ${device.down.lg`
     top: 45px;
+  `}
+
+  ${props =>
+    !props.isListing &&
+    `
+    ${device.down.lg`
+    top: 7px;
+  `}
   `}
 `;
 

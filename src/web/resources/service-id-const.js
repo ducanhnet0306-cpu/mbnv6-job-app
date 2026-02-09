@@ -1,0 +1,9 @@
+export const SERVICE_ID = {
+  TOP_ADS: 9032,
+  PRO: 9008,
+  FREE: 9001
+};
+
+export const DISPLAY_SERVICE = [9032, 9016, 9008, 9004, 9002, 9001];
+
+export const ADDON_SERVICE = [10016, 10008, 10004, 10002, 10001];

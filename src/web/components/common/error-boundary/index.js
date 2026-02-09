@@ -1,41 +1,27 @@
+'use client';
+
 import { Component } from 'react';
 import ErrorComponent from './error';
-import { withRouter } from 'next/router';
 
-class ErrorBoundary extends Component {
+export default class ErrorBoundary extends Component {
   constructor(props) {
     super(props);
     this.state = { hasError: false };
   }
 
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError() {
     return { hasError: true };
   }
 
-  // componentDidCatch(error, errorInfo) {
-  //   // Log error to service.
-  //   console.log(error, errorInfo);
-  // }
-
-  componentDidMount() {
-    this.props.router.events.on('routeChangeComplete', this.onRouteChanged);
-  }
-
-  componentWillUnmount() {
-    this.props.router.events.off('routeChangeComplete', this.onRouteChanged);
-  }
-
-  onRouteChanged = url => {
+  resetError = () => {
     this.setState({ hasError: false });
   };
 
   render() {
     if (this.state.hasError) {
-      return <ErrorComponent />;
+      return <ErrorComponent onRetry={this.resetError} />;
     }
 
     return this.props.children;
   }
 }
-
-export default withRouter(ErrorBoundary);

@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { Resources } from 'resources';
+import { Resources } from '@/resources';
 // import { jobApi } from "apis/job-api";
 
 export const HeaderWrapper = styled.div`

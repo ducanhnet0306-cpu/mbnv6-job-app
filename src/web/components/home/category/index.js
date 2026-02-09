@@ -1,4 +1,4 @@
-import { Container } from 'components/common';
+import { Container } from '@/components/common';
 import {
   CardCategory,
   CardCategoryContent,
@@ -32,16 +32,13 @@ const Category = ({ setOpenLogin, setStep, setReturnUrl }) => {
   };
 
   const redirectMobile = (url, isNeedLogin) => {
+    const returnUrl = `${Resources.pages.employer}?redirectUrl=${url}`;
     if (isNeedLogin && !authorized) {
-      const returnUrl = `${Resources.pages.employer}?redirectUrl=${url}`;
       setOpenLogin(true);
       setStep('login');
       setReturnUrl(returnUrl);
     } else {
-      router.push({
-        pathname: Resources.pages.employer,
-        query: { redirectUrl: url }
-      });
+      router.push(returnUrl);
     }
   };
 

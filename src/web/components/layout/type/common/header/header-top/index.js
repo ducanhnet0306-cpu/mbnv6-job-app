@@ -9,7 +9,7 @@ import {
 } from './style';
 import HeadNavBlock from './header-nav';
 import HeaderSearch from './header-search';
-import { useRouter } from 'next/router';
+
 import HamburgerMenu from './hamburger-menu';
 import OtherBtn from './other-btn';
 import { useEffect, useState } from 'react';
@@ -17,9 +17,13 @@ import { useAppContext } from '@/context';
 import { commonServices, locationServices } from '@/services';
 import PersonalMobile from '../../personal-mobile';
 import { Drawer } from '@/components/common';
+import { usePathname, useRouter } from 'next/navigation';
+import { Button } from '@/components/common/form';
+import { Resources } from '@/resources';
 
 const HeaderTop = ({ config, filterValues, menuConfig }) => {
   const router = useRouter();
+  const pathname = usePathname();
 
   const {
     state: {
@@ -71,7 +75,7 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
 
   useEffect(() => {
     setShowMenu(false);
-  }, [router.pathname]);
+  }, [pathname]);
 
   const onBack = () => {
     if (history.length === 1) {
@@ -95,14 +99,22 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
     }
   };
 
+  const onRedirectManage = () => {
+    if (authorized) {
+      router.push(Resources.pages.employer);
+    } else {
+      router.push(Resources.pages.promo);
+    }
+  };
+
   return (
     <>
-      <HeaderTopWrapper config={config} isVisible={isVisible}>
-        <LeftContent hiddenRightIcon={config.desktop.header.hiddenRightIcon}>
+      <HeaderTopWrapper config={config} $isVisible={isVisible}>
+        <LeftContent $hiddenRightIcon={config.desktop.header.hiddenRightIcon}>
           <BackIcon
             src="/icons/chevron-left.svg"
             alt="back"
-            showBack={config.mobile.header.showBack}
+            $showBack={config.mobile.header.showBack}
             onClick={onBack}
           />
 
@@ -111,7 +123,15 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
           <HeaderSearch config={config} filterValues={filterValues} />
           <MenuWrapper config={config}>
             <OtherBtn config={config} />
-
+            {config.mobile.header?.isShowManage && (
+              <Button
+                variant={'outline'}
+                onClick={onRedirectManage}
+                style={{ width: '174px', height: '32px' }}
+              >
+                Đến tuyển dụng
+              </Button>
+            )}
             <HamburgerMenu
               config={config}
               menuConfig={menuConfig}

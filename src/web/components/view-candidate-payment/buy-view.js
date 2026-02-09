@@ -1,4 +1,4 @@
-import { Button, ButtonVariant, InputError } from '@/components/common/form';
+import { Button, InputError } from '@/components/common/form';
 import { Constant, Resources } from '@/resources';
 import { categoryServices, jobServices } from '@/services';
 import { numberOnly, numberWithDots } from '@/utils/common';
@@ -561,14 +561,16 @@ export const BuyViewModal = ({
         <CloseIcon onClick={onClose} />
       </div>
       <h3>Mua lượt xem thành công</h3>
-      <img alt="payment success" src="/images/payment-success.png" />
+      <div className="flex w-full items-center justify-center">
+        <img alt="payment success" src="/images/payment-success.png" />
+      </div>
 
       <div className="title_decs">
         Bạn có <span>{totalView} lượt xem</span> có thể sử dụng
         <br />
         để mở khóa thông tin liên hệ
       </div>
-      {/* <Button variant={ButtonVariant.solidBlue} onClick={onClose}>
+      {/* <Button variant={'solidBlue'} onClick={onClose}>
         {backButtonTitle}
       </Button> */}
     </PaymentSuccess>
@@ -702,7 +704,7 @@ export const BuyViewModal = ({
         </PriceWrapper>
 
         <Button
-          variant={ButtonVariant.solidBlue}
+          variant={'solidBlue'}
           disabled={loading}
           style={{ width: isMobile ? '115px' : '220px' }}
           onClick={onClickPayment}
@@ -818,7 +820,7 @@ export const BuyViewModal = ({
           footerStyle={{ borderTop: 'none', justifyContent: 'center' }}
           footer={
             <Button
-              variant={ButtonVariant.solidBlue}
+              variant={'solidBlue'}
               style={{ width: '360px' }}
               onClick={() => onSelectCoupon(coupon)}
             >
@@ -886,7 +888,7 @@ const OtherPaymentModal = ({ onClose, onClickOtherPayment }) => {
         để tải lại trang)
       </p>
 
-      <Button variant={ButtonVariant.solidBlue} onClick={onClickOtherPayment}>
+      <Button variant={'solidBlue'} onClick={onClickOtherPayment}>
         Thanh toán phương thức khác
       </Button>
     </OtherPaymentContent>

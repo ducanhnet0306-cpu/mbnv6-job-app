@@ -14,7 +14,7 @@ import {
   StepWrapper
 } from './style';
 import { ModalLoader } from '../loader';
-import { Button, ButtonVariant } from '../form';
+import { Button } from '../form';
 import { userAction } from '@/context/actions/user-action';
 import { STEP } from '.';
 import { device } from '@/styles/break-points';
@@ -174,7 +174,7 @@ const StepChangePassword = ({ onClose, onSetStep }) => {
             <InputGroupItem>
               <Button
                 type="submit"
-                variant={ButtonVariant.solidBlue}
+                variant={'solidBlue'}
                 spinner={isSubmitting}
               >
                 <span>Đổi mật khẩu</span>

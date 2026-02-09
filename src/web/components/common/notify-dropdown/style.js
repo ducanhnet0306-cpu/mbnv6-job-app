@@ -6,8 +6,8 @@ import { TabContent, TabItem, TabWrapper } from '../notification/style';
 import ModalRemoveNotify from '../notification/modal-remove';
 import styled from 'styled-components';
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/router';
 import { userAction } from '@/context/actions/user-action';
+import { useRouter } from 'next/navigation';
 
 export const DropdownWrapper = styled.div`
   position: relative;
@@ -170,10 +170,8 @@ export const Notification = ({ showMenu, setShowMenu }) => {
   };
 
   const onViewMoreCandidateInboxes = () => {
-    router.push({
-      pathname: Resources.pages.notify,
-      query: { active: TabIds.candidate }
-    });
+    const url = `${Resources.pages.notify}?active=${TabIds.candidate}`;
+    router.push(url);
     setShowMenu(false);
   };
 

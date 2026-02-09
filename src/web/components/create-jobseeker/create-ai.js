@@ -17,7 +17,7 @@ import {
 
 import { Constant, Resources } from '@/resources';
 import { ModalOptionRecruit } from '../job-apply/sub-modal/option-recruit';
-import { Button, ButtonVariant } from '../common/form';
+import { Button } from '../common/form';
 
 import { useAppContext } from '@/context';
 import { useForm } from 'react-hook-form';
@@ -43,7 +43,7 @@ import LoadingApplyAI from '../job-apply/loading';
 
 import ExperienceAI from './step-ai';
 import { VerifiedOTPModal } from '../job-apply/sub-modal/verified-otp';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import { ModalConfirmInfo } from '../job-apply/sub-modal/modal-confirm-info';
 import UploadStep from './step/upload';
 import { LocationModal } from '../common/recruit-ai';
@@ -578,7 +578,7 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
                         <Button
                           type="submit"
                           onClick={onApplyJobAI}
-                          variant={ButtonVariant.solidGreen}
+                          variant={'solidGreen'}
                         >
                           <img
                             alt=""
@@ -591,7 +591,7 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
                       ) : (
                         <Button
                           onClick={onValidateAndNext}
-                          variant={ButtonVariant.solidBlue}
+                          variant={'solidBlue'}
                         >
                           Tiếp tục
                         </Button>
@@ -599,11 +599,7 @@ const CreateJobseekerStepAI = ({ jobConfig, citiesConfig, seo }) => {
                     </>
                   )}
                   {showSubmit && (
-                    <Button
-                      type="submit"
-                      variant={ButtonVariant.solidBlue}
-                      form={formId}
-                    >
+                    <Button type="submit" variant={'solidBlue'} form={formId}>
                       Tạo hồ sơ
                     </Button>
                   )}

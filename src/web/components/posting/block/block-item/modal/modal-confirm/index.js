@@ -1,5 +1,5 @@
 import { Modal } from 'components/common';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 import { ModalContent, Title } from './style';
 
 const ModalConfirm = ({ isActive, setIsActive, handleNextStep }) => {

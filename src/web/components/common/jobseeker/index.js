@@ -14,7 +14,7 @@ import Applied from './applied';
 import { EditInfoModal } from './edit-info';
 import { ResetPasswordModal } from './reset-password';
 import { Constant, Resources } from '@/resources';
-import { useRouter } from 'next/router';
+
 import {
   AccountContainer,
   AccountContentWrapper,
@@ -30,6 +30,7 @@ import PerformanceAndAutoApply from './performance-and-auto-apply';
 import dynamic from 'next/dynamic';
 import LoginPopup from '../login-popup';
 import { gaPageView } from '@/utils/ga-pageview';
+import { usePathname, useRouter } from 'next/navigation';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../auto-apply/info-auto-apply'),
@@ -61,13 +62,14 @@ const Jobseeker = props => {
   const { citiesConfig = {}, menuConfig = {}, config } = props;
   const {
     state: {
-      user: { authorized, self, jobseeker, authType, loadJobseekerError },
+      user: { authorized, self, jobseeker, authType, loadingJobseeker },
       common: { isMobile }
     },
     dispatch
   } = useAppContext();
 
   const router = useRouter();
+  const pathname = usePathname();
 
   const [openAddPassword, setOpenAddPassword] = useState(false);
   const [dataResetPassword, setDataResetPassword] = useState(null);
@@ -94,10 +96,10 @@ const Jobseeker = props => {
   }, [jobseeker]);
 
   useEffect(() => {
-    if (!jobseeker) {
+    if (!jobseeker && !loadingJobseeker) {
       router.replace(`${Resources.pages.createJobseeker}?is_reader=true`);
     }
-  }, [jobseeker]);
+  }, [jobseeker, loadingJobseeker]);
 
   useEffect(() => {
     if (authorized) {
@@ -144,7 +146,7 @@ const Jobseeker = props => {
       if (hash.open_edit && !hash.return_url) {
         delete hash.open_edit;
         const hashString = queryString.stringify(hash);
-        router.replace({ pathname: router.pathname, hash: hashString });
+        router.replace({ pathname: pathname, hash: hashString });
       }
     }
   };

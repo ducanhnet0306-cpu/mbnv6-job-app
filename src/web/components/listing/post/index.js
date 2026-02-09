@@ -27,10 +27,9 @@ import ListingPagination from '../pagination';
 import LoginModal from '@/components/login-modal';
 import SortListing from '../sort';
 import { getUrlWithQuery } from '../listing-base';
-import { useRouter } from 'next/router';
-import { CardItem } from '@/components/card/item';
-import { CardItemMobile } from '@/components/card/item-mobile';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/navigation';
+import CardItemListing from '@/components/card/card-item';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('@/components/common/auto-apply/info-auto-apply'),
@@ -43,7 +42,12 @@ const Similar = ({
   onClickJob,
   detail,
   trackingIds,
-  hidePartnerBadge = false
+  jobConfig,
+  gaContactCall,
+  setShowLogin,
+  pushApplyGA,
+  onApply,
+  getDetail
 }) => {
   const {
     state: {
@@ -65,23 +69,19 @@ const Similar = ({
             item={item}
             trackingIds={trackingIds}
           >
-            {isMobile ? (
-              <CardItemMobile
-                item={item}
-                onClick={onClickJob}
-                post_listing={Constant.ga.post_list_name.similar}
-                hidePartnerBadge={hidePartnerBadge}
-              />
-            ) : (
-              <CardItem
-                item={item}
-                onClick={onClickJob}
-                post_listing={Constant.ga.post_list_name.similar}
-                isActive={item.id === detail?.id}
-                showDetail={!!detail}
-                hidePartnerBadge={hidePartnerBadge}
-              />
-            )}
+            <CardItemListing
+              item={item}
+              jobConfig={jobConfig}
+              showDetail={!!detail}
+              onClick={onClickJob}
+              post_listing={Constant.ga.post_list_name.listing}
+              gaContactCall={gaContactCall}
+              setShowLogin={setShowLogin}
+              pushApplyGA={pushApplyGA}
+              onApply={onApply}
+              getDetail={getDetail}
+              isActive={detail?.id === item.id}
+            />
           </ImpressionTrackingWrapper>
         ))}
       </SilimarList>
@@ -90,9 +90,9 @@ const Similar = ({
 };
 
 const ListingPosting = ({
-  classifieds = [],
-  similars = [],
-  specials = [],
+  classifieds,
+  similars,
+  specials,
   total = 0,
   activePage,
   onPageChange,
@@ -134,6 +134,7 @@ const ListingPosting = ({
   const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
   const [openFormReport, setOpenFormReport] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
+  const [itemDetail, setItemDetail] = useState(null);
 
   // useEffect(() => {
   //   if (filterConfig?.filters) {
@@ -170,7 +171,7 @@ const ListingPosting = ({
   const onClickSpecial = item => {
     if (item.id !== detail?.id || !isDetailSpecial) {
       onTrackingGA(item, Constant.ga.post_list_name.special);
-      showDetail(item.id);
+      getDetail(item.id);
       setIsDetailSpecial(true);
       setIsShowPhoneTooltip(true);
 
@@ -190,7 +191,7 @@ const ListingPosting = ({
   const onClickJob = (item, post_listing) => {
     if (item.id !== detail?.id || isDetailSpecial) {
       onTrackingGA(item, post_listing);
-      showDetail(item.id);
+      getDetail(item.id);
       setIsDetailSpecial(false);
       setIsShowPhoneTooltip(true);
     } else {
@@ -204,13 +205,20 @@ const ListingPosting = ({
     }
   };
 
-  const showDetail = async id => {
+  const getDetail = async (id, quickClick) => {
     setLoadingDetail(true);
+
+    if (quickClick && itemDetail && itemDetail?.id === id) {
+      return { success: true, data: itemDetail };
+    }
 
     const resp = await classifiedServices.getDetail({ id });
     if (resp.success) {
-      setDetail(resp.data);
-      trackingView(id, resp.data?.user_id);
+      quickClick ? setItemDetail(resp.data) : setDetail(resp.data);
+      if (!quickClick) {
+        trackingView(id, resp.data?.user_id);
+      }
+
       gaPostItemEvent(
         'view_job',
         categoryConfig,
@@ -229,27 +237,35 @@ const ListingPosting = ({
       } else {
         toast.error(resp.error.message);
       }
-      setDetail(null);
+      quickClick ? setItemDetail(null) : setDetail(null);
     }
 
     setLoadingDetail(false);
+    return { success: resp.success, data: resp?.data };
   };
 
   const onCloseDetail = () => {
     setDetail(null);
   };
 
-  const pushApplyGA = () => {
+  const pushApplyGA = i => {
+    const itemGA = i || detail;
+    const itemPush = getDetailListingGA(itemGA, categoryConfig);
     const data = {
       event: 'click_apply_job',
       user_id: self?.id ?? null,
-      ...getDetailListingGA(detail, categoryConfig)
+      ...itemPush
     };
     dataLayer.push(data);
   };
 
-  const onApply = async () => {
-    gaPostDetail('apply_start');
+  const onApply = async i => {
+    const itemApply = i || detail;
+    if (i) {
+      gaPostItem(itemApply, 'apply_start');
+    } else {
+      gaPostDetail('apply_start');
+    }
     if (!authorized) {
       setShowLogin(true);
       return;
@@ -263,31 +279,29 @@ const ListingPosting = ({
     setLoadingApply(true);
 
     const checkApplyResp = await jobServices.checkRead({
-      recruiter_id: detail.user_id,
-      classified_id: detail.id
+      recruiter_id: itemApply.user_id,
+      classified_id: itemApply.id
     });
+
     if (checkApplyResp.success && !checkApplyResp.data.is_read) {
       setOpenApply(true);
     } else {
       const msg =
         checkApplyResp?.error?.message ||
         'Bạn đã ứng tuyển tin đăng này trước đó';
-      toast.info(msg);
+      toast.error(msg);
     }
 
     setLoadingApply(false);
   };
 
-  const gaPostDetail = (event, others) => {
-    gaPostItemEvent(
-      event,
-      categoryConfig,
-      detail,
-      null,
-      self,
-      jobseeker,
-      others
-    );
+  const gaPostDetail = (event, i, others) => {
+    const item = i || detail;
+    gaPostItemEvent(event, categoryConfig, item, null, self, jobseeker, others);
+  };
+
+  const gaPostItem = (i, event, others) => {
+    gaPostItemEvent(event, categoryConfig, i, null, self, jobseeker, others);
   };
 
   const onClickChat = () => {
@@ -316,7 +330,7 @@ const ListingPosting = ({
     );
   };
 
-  const nextTotal = total - classifieds.length;
+  const nextTotal = classifieds?.length && total - classifieds.length;
 
   useOnClickOutside(refTooltip, () => {
     setOpenTooltip(false);
@@ -330,25 +344,31 @@ const ListingPosting = ({
   const onCloseFormReport = () => setOpenFormReport(false);
   const onOpenFormReport = () => setOpenFormReport(true);
 
-  const emptySpecialList = specials.length === 0;
+  const emptySpecialList = specials?.length === 0;
 
   const isListingSpecial = useMemo(() => specials?.length > 0, [specials]);
 
   const getListingBySort = async sortId => {
     const newUrl = getUrlWithQuery(currentFilterValues, sortId);
 
-    router.push(newUrl, undefined, { shallow: false, scroll: true });
+    router.push(newUrl, { scroll: true });
   };
 
-  const onShowContact = () => {
-    const v = allowShowContact(detail.id);
-    setShowLogin(!v);
-    return v;
-  };
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
+
+  const gaContactCall = (success, i) => {
+    const item = i || detail;
+    if (success) {
+      gaPostDetail('contact_call', item);
+      gaPostDetail('apply_success', item, { post_action: 'call' });
+    } else {
+      gaPostDetail('contact_call_start', item);
+    }
+  };
+
   return (
     <JobListingContainer
-      empty={classifieds.length === 0 && similars.length === 0}
+      empty={classifieds?.length === 0 && similars?.length === 0}
     >
       <JobListing showDetail={!!detail}>
         {/* <SortByWrapper>
@@ -366,7 +386,7 @@ const ListingPosting = ({
           ))}
         </SortByRadioWrapper>
       </SortByWrapper> */}
-        {classifieds.length > 0 && !isHideTopAds && (
+        {/* {classifieds?.length > 0 && !isHideTopAds && (
           <SpecialJob
             specials={specials}
             jobConfig={jobConfig}
@@ -386,16 +406,21 @@ const ListingPosting = ({
             activeToggleEmail={activeToggleEmail}
             setActiveToggleEmail={setActiveToggleEmail}
             hasBackground={hasBackground}
+            gaContactCall={gaContactCall}
+            setShowLogin={setShowLogin}
+            pushApplyGA={pushApplyGA}
+            onApply={onApply}
+            getDetail={getDetail}
           />
-        )}
+        )} */}
 
-        {classifieds.length > 0 && (
+        {classifieds?.length > 0 && (
           <JobListWrapper
             emptySpecialList={emptySpecialList || isHideTopAds}
             hasMore={nextTotal > 0}
             hasBackground={hasBackground}
           >
-            {!isListingSpecial && (
+            <div style={{ display: isListingSpecial ? 'none' : 'block' }}>
               <SortListing
                 sortList={jobConfig?.job_sort || []}
                 sortValue={sortValue}
@@ -405,28 +430,27 @@ const ListingPosting = ({
                 activeToggleEmail={activeToggleEmail}
                 setActiveToggleEmail={setActiveToggleEmail}
               />
-            )}
+            </div>
+
             {classifieds?.map(item => (
               <ImpressionTrackingWrapper
                 key={item.id}
                 item={item}
                 trackingIds={trackingIds}
               >
-                {isMobile ? (
-                  <CardItemMobile
-                    item={item}
-                    onClick={onClickJob}
-                    post_listing={Constant.ga.post_list_name.listing}
-                  />
-                ) : (
-                  <CardItem
-                    item={item}
-                    onClick={onClickJob}
-                    post_listing={Constant.ga.post_list_name.listing}
-                    isActive={item.id === detail?.id && !isDetailSpecial}
-                    showDetail={!!detail}
-                  />
-                )}
+                <CardItemListing
+                  item={item}
+                  jobConfig={jobConfig}
+                  showDetail={!!detail}
+                  onClick={onClickJob}
+                  post_listing={Constant.ga.post_list_name.listing}
+                  gaContactCall={gaContactCall}
+                  setShowLogin={setShowLogin}
+                  pushApplyGA={pushApplyGA}
+                  onApply={onApply}
+                  getDetail={getDetail}
+                  isActive={detail?.id === item.id}
+                />
               </ImpressionTrackingWrapper>
             ))}
 
@@ -439,16 +463,21 @@ const ListingPosting = ({
           </JobListWrapper>
         )}
 
-        {classifieds.length > 0 && similars.length > 0 && (
+        {classifieds.length > 0 && similars?.length > 0 && (
           <SplitLine heightDesktop={32} heightMobile={24} />
         )}
-
         <Similar
           similars={similars}
           onClickJob={onClickJob}
           detail={detail}
           trackingIds={trackingIds}
           hidePartnerBadge={true}
+          jobConfig={jobConfig}
+          gaContactCall={gaContactCall}
+          setShowLogin={setShowLogin}
+          pushApplyGA={pushApplyGA}
+          onApply={onApply}
+          getDetail={getDetail}
         />
       </JobListing>
 
@@ -494,7 +523,7 @@ const ListingPosting = ({
       {openApply && (
         <JobApply
           setActive={setOpenApply}
-          detail={detail}
+          detail={detail || itemDetail}
           categoryConfig={categoryConfig}
           citiesConfig={citiesConfig}
           onOpenAutoApply={() => setIsOpenInfoAutoApply(true)}
@@ -527,7 +556,7 @@ const ListingPosting = ({
       {showLogin && (
         <LoginModal
           onClose={() => setShowLogin(false)}
-          detail={detail}
+          detail={itemDetail || detail}
           open={showLogin}
         />
       )}

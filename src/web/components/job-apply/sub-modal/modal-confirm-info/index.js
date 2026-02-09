@@ -1,11 +1,11 @@
 import styled from 'styled-components';
-import { Resources } from 'resources';
+import { Resources } from '@/resources';
 import {
   getCandidateStatus,
   getCandidatesLocation,
   numberWithDots
 } from '@/utils/common';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { ProfileStatus } from '@/components/jobseeker-box/style';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
@@ -220,17 +220,11 @@ export const ModalConfirmInfo = ({
 
             <DescriptionTitle>{description}</DescriptionTitle>
             <ModalFooter>
-              <Button
-                variant={ButtonVariant.solidBlue}
-                onClick={onContinuousCreate}
-              >
+              <Button variant={'solidBlue'} onClick={onContinuousCreate}>
                 Tiếp tục tạo hồ sơ mới
               </Button>
 
-              <Button
-                variant={ButtonVariant.outline}
-                onClick={onRedirectToJobseeker}
-              >
+              <Button variant={'outline'} onClick={onRedirectToJobseeker}>
                 Đến quản lý hồ sơ
               </Button>
             </ModalFooter>

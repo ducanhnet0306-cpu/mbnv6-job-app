@@ -1,6 +1,5 @@
-import React from 'react';
 import Popup, { PopupType } from '../../popup';
-import { Button, ButtonVariant } from '../../form';
+import { Button } from '../../form';
 import { WarningWrapper } from '../style';
 
 const PopupWarningStatus = ({ setOpenWarning, onEdit }) => {
@@ -19,7 +18,7 @@ const PopupWarningStatus = ({ setOpenWarning, onEdit }) => {
             sửa hồ sơ
           </p>
           <Button
-            variant={ButtonVariant.solidBlue}
+            variant={'solidBlue'}
             onClick={() => {
               setOpenWarning(false);
               onEdit();

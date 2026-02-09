@@ -1,5 +1,5 @@
 import { storage } from '@/browser/storage';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { CheckBoxBig, Label } from '@/components/common/form';
 import { ModalHeader } from '@/components/listing/filter/modals/style';
 import { Constant } from '@/resources';
@@ -101,16 +101,12 @@ export const ModalContent = props => {
         </p>
 
         <ButtonWrapper>
-          <Button
-            type="button"
-            variant={ButtonVariant.outline}
-            onClick={handleClickBack}
-          >
+          <Button type="button" variant={'outline'} onClick={handleClickBack}>
             Trở về
           </Button>
           <Button
             type="button"
-            variant={ButtonVariant.solidBlue}
+            variant={'solidBlue'}
             onClick={() => removeInboxes(itemRemove)}
           >
             Xóa

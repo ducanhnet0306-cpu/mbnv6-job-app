@@ -1,6 +1,6 @@
 import { BackIcon, HeaderTopWrapper } from './style';
 import HeadNavBlock from './header-nav';
-import { useRouter } from 'next/router';
+
 import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
 import HamburgerMenu from '../../../common/header/header-top/hamburger-menu';
@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { Drawer } from '@/components/common';
 import PersonalMobile from '../../../common/personal-mobile';
 import { EmployerLogo } from '@/components/common/logo';
+import { usePathname, useRouter } from 'next/navigation';
 
 const HeaderTop = ({ config, menuConfig, jobConfig, citiesConfig }) => {
   const {
@@ -16,6 +17,7 @@ const HeaderTop = ({ config, menuConfig, jobConfig, citiesConfig }) => {
     }
   } = useAppContext();
   const router = useRouter();
+  const pathname = usePathname();
 
   const [showMenu, setShowMenu] = useState(false);
 
@@ -51,7 +53,7 @@ const HeaderTop = ({ config, menuConfig, jobConfig, citiesConfig }) => {
 
   useEffect(() => {
     setShowMenu(false);
-  }, [router.pathname]);
+  }, [pathname]);
 
   const onBack = () => {
     if (history.length === 1) {

@@ -1,5 +1,5 @@
 import { LineHR } from '@/components/common';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { Tooltip } from '@/components/common/recruit/style';
 import { useAppContext } from '@/context';
@@ -270,11 +270,7 @@ export const ModalOptionRecruit = props => {
         headerConfig={{ title: itemActive.label }}
         footer={
           itemActive.multiple && (
-            <Button
-              type="button"
-              variant={ButtonVariant.solidBlue}
-              onClick={onCloseModal}
-            >
+            <Button type="button" variant={'solidBlue'} onClick={onCloseModal}>
               Xác nhận
             </Button>
           )

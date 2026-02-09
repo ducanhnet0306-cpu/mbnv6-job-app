@@ -1,7 +1,6 @@
 import styled from 'styled-components';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import { useEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/router';
 import { useForm } from 'react-hook-form';
 import { otpServices, userServices } from '@/services';
 import { toast } from 'react-toastify';
@@ -17,7 +16,7 @@ import {
   StepWrapper
 } from './style';
 import Link from 'next/link';
-import { Button, ButtonVariant } from '../form';
+import { Button } from '../form';
 import { STEP } from '.';
 import {
   SocialLoginGoogle,
@@ -28,6 +27,7 @@ import { AccountOtp } from './common/otp';
 import { device } from '@/styles/break-points';
 import { MBNUrl, Resources } from '@/resources';
 import { useAppContext } from '@/context';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 const AccountRegisterLegal = styled.div`
   display: flex;
@@ -207,14 +207,15 @@ const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
 
   const refReCaptcha = useRef();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const phone = searchParams.get('phone');
+  const verifyHash = searchParams.get('verifyHash');
   const {
     state: {
       user: { authorized },
       common: { isMobile }
     }
   } = useAppContext();
-
-  const phone = router.query.phone;
 
   const {
     register,
@@ -357,7 +358,7 @@ const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
       password: getValues(fields.password),
       otp: dataOtp.otp,
       otp_verify: dataOtp.otp_verify,
-      verify_hash: router.query.verifyHash,
+      verify_hash: verifyHash,
       role_id: getValues(fields.role)
     };
 
@@ -468,7 +469,7 @@ const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
               <InputGroupItem>
                 <Button
                   type="submit"
-                  variant={ButtonVariant.solidBlue}
+                  variant={'solidBlue'}
                   spinner={isSubmitting}
                 >
                   <span>Đăng ký</span>

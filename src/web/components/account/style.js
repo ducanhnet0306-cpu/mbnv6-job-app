@@ -1,6 +1,6 @@
 import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 import styled from 'styled-components';
 
 const SocialLogin = styled.div`
@@ -149,7 +149,11 @@ export const AccountNavigator = props => {
 
   return (
     <AccountNavigatorWrapper>
-      {btnLeft ? <BackButton onClick={onPrev} /> : <div></div>}
+      {btnLeft ? (
+        <BackButton onClick={onPrev} />
+      ) : (
+        <div style={{ width: '24px', height: '24px' }}></div>
+      )}
       <h6>{title}</h6>
       {btnRight ? <RenderBtnRight /> : <CloseButton onClick={onBack} />}
     </AccountNavigatorWrapper>

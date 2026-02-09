@@ -1,18 +1,14 @@
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
 
-export const BannerWrapper = styled.div``;
-
 export const SlideWrapper = styled.div`
-  max-height: 296px;
+  max-height: 324px;
   ${device.down.md`
-    max-height: 184px;
+    max-height: 148px;
   `}
 
   .slick-list {
-    ${device.up.md`
     border-radius: 16px;
-  `}
     overflow: hidden;
   }
 
@@ -30,21 +26,15 @@ export const SlideWrapper = styled.div`
       display: block !important;
     }
   }
-
-  ${device.down.lg`
-    .slick-list {
-      border-radius: 0;
-    }
-  `}
 `;
 
 export const BannerItem = styled.div`
-  width: 1184px !important;
-  height: 296px;
+  width: 720px !important;
+  height: 324px;
 
   ${device.down.md`
-   width: 100vw !important;
-    height: 184px;
+    width: 100vw !important;
+    height: 148px;
   `}
 
   img {
@@ -52,10 +42,9 @@ export const BannerItem = styled.div`
     height: 100%;
     object-fit: cover;
     border-radius: 16px;
-
+    aspect-ratio: 20/9;
     ${device.down.md`
       object-fit: fill;
-      border-radius: 0px;
     `};
   }
 `;

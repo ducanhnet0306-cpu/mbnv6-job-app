@@ -34,7 +34,7 @@ import { Constant } from '@/resources';
 import { useAppContext } from '@/context';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import ActionPopup from './action-popup';
 import Link from 'next/link';
 import AlertPopup from './alert-popup';
@@ -446,7 +446,7 @@ const VerifyOrg = ({
                   gap: '8px',
                   alignItems: 'center'
                 }}
-                variant={ButtonVariant.outlineDarker}
+                variant={'outlineDarker'}
                 onClick={() => setOpenUnlinkPopup(true)}
               >
                 <Image

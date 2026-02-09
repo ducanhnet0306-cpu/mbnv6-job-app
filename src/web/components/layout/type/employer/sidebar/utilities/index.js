@@ -1,13 +1,13 @@
+import { usePathname, useRouter } from 'next/navigation';
 import {
   SidebarItemWrapper,
   SidebarItemsContent,
   SidebarItemsTitle,
   SidebarItemsWrapper
 } from '../style';
-import { useRouter } from 'next/router';
 
 const Utilities = ({ data, onClickMenuItem }) => {
-  const router = useRouter();
+  const pathname = usePathname();
 
   return (
     <SidebarItemsWrapper>
@@ -17,7 +17,7 @@ const Utilities = ({ data, onClickMenuItem }) => {
           <SidebarItemWrapper
             key={item.id}
             onClick={() => onClickMenuItem(item)}
-            isActive={router.pathname.startsWith(item.url)}
+            isActive={pathname.startsWith(item.url)}
           >
             <img src={item.icon_url} width={24} height={24} alt="" />
             <span className="content">{item.name}</span>

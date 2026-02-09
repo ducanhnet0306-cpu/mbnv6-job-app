@@ -11,19 +11,21 @@ import {
   Badge,
   WrapperButtonRight
 } from './style';
-import { useAppContext } from 'context';
+import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
-import { useRouter } from 'next/router';
+
 import { useEffect, useRef, useState } from 'react';
 import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { commonServices, locationServices } from '@/services';
 import ChatNotification from '@/components/common/notification/chat';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import GroupMenu from '@/components/common/group-menu';
 import { UnderlineButton } from '../../../style';
 import LoginPopup from '@/components/common/login-popup';
+import { useAsPath } from '@/hooks/use-as-path';
+import { usePathname, useRouter } from 'next/navigation';
 
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -44,7 +46,8 @@ const TopbarUser = ({
   setStep,
   setReturnUrl
 }) => {
-  const router = useRouter();
+  const asPath = useAsPath();
+
   const [showMenu, setShowMenu] = useState(false);
   const [tab, setTab] = useState('tab1');
 
@@ -52,7 +55,7 @@ const TopbarUser = ({
 
   useEffect(() => {
     setShowMenu(false);
-  }, [router.asPath]);
+  }, [asPath]);
 
   useOnClickOutside(ref, () => {
     if (showMenu) {
@@ -158,6 +161,8 @@ const HeadNav = ({ menuConfig, config }) => {
     }
   } = useAppContext();
   const router = useRouter();
+  const asPath = useAsPath();
+  const pathname = usePathname();
 
   const [jobConfig, setJobConfig] = useState({});
   const [citiesConfig, setCitiesConfig] = useState({});
@@ -231,11 +236,11 @@ const HeadNav = ({ menuConfig, config }) => {
   };
 
   const onDeposit = () => {
-    const returnUrl = `${Resources.url.rootUrl}${router.pathname}`;
+    const returnUrl = `${Resources.url.rootUrl}${pathname}`;
     if (authorized) {
       router.push(Resources.mbnPages.deposit({ returnUrl: returnUrl }));
     } else {
-      router.push(Resources.mbnPages.login(router.asPath));
+      router.push(Resources.mbnPages.login(asPath));
     }
   };
 
@@ -287,7 +292,7 @@ const HeadNav = ({ menuConfig, config }) => {
           <WrapperButtonRight>
             <Button
               className="btn-posting"
-              variant={ButtonVariant.solidGreen}
+              variant={'solidGreen'}
               onClick={redirectToManageListing}
               size="small"
             >

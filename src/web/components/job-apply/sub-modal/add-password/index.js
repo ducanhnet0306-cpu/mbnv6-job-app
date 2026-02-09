@@ -1,13 +1,12 @@
 import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
-import { validationsPassword } from 'utils/validation';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
+import { validationsPassword } from '@/utils/validation';
 import { userServices } from '@/services';
 import { EyeIcon, RegisterPasswordContent } from './style';
 import {
   Button,
-  ButtonVariant,
   Input,
   InputError,
   InputWithIcon
@@ -106,12 +105,12 @@ export const AddPasswordModal = ({ setActive, data, dispatch }) => {
               )}
             </div>
 
-            <Button type="submit" variant={ButtonVariant.solidBlue}>
+            <Button type="submit" variant={'solidBlue'}>
               Tạo mật khẩu
             </Button>
 
             <div>
-              <Button variant={ButtonVariant.ghost} onClick={moveBack}>
+              <Button variant={'ghost'} onClick={moveBack}>
                 Bỏ qua
               </Button>
 

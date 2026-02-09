@@ -1,5 +1,5 @@
 import { FavoriteCandidateIcon } from '@/components/common';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
 import { Constant } from '@/resources';
@@ -19,7 +19,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import styled, { css } from 'styled-components';
 import { InputText } from '@/components/common/recruit-ai';
-import ReCaptcha from 'components/common/captcha/google-recaptcha';
+import ReCaptcha from '@/components/common/captcha/google-recaptcha';
 import OTPInput from '@/components/common/otp-input';
 import { useCountdown } from '@/hooks/use-countdown';
 
@@ -869,7 +869,7 @@ export const UpdateInfo = ({
           </BodyWrapper>
         }
         footer={
-          <Button variant={ButtonVariant.solidBlue} type="submit" form="info">
+          <Button variant={'solidBlue'} type="submit" form="info">
             Tiếp tục
           </Button>
         }
@@ -1054,7 +1054,7 @@ export const AddPhone = ({
         footer={
           <Button
             disabled={loading}
-            variant={ButtonVariant.solidBlue}
+            variant={'solidBlue'}
             type="submit"
             form="otp"
           >

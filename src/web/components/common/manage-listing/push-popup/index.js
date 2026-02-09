@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { Button, ButtonVariant } from '../../form';
+import { Button } from '../../form';
 
 const NotEnoughMoneyWrapper = styled.div`
   position: relative;
@@ -43,7 +43,7 @@ export const NotEnoughMoney = ({ onClose, handleOtherPayment }) => {
       <span className="content-not-enough">
         Bạn cần nạp tiền để tiếp tục thanh toán mua lượt đẩy tin
       </span>
-      <Button variant={ButtonVariant.solidBlue} onClick={handleOtherPayment}>
+      <Button variant={'solidBlue'} onClick={handleOtherPayment}>
         Thanh toán phương thức khác
       </Button>
     </NotEnoughMoneyWrapper>

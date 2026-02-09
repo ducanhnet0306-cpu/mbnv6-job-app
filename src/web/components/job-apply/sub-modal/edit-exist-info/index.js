@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ModalOptionRecruit } from '../option-recruit';
 import styled from 'styled-components';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import { useForm } from 'react-hook-form';
 import { device } from '@/styles/break-points';
 import { editExistInfoConfig } from '../../data';
@@ -193,6 +193,7 @@ export const EditExistInfoModal = ({
                           watch={watch}
                           citiesConfig={citiesConfig}
                           onOpenLocation={onOpenLocation}
+                          showRequired={item?.is_required || false}
                         />
                       ))}
                     </Stack>
@@ -206,7 +207,7 @@ export const EditExistInfoModal = ({
           <Button
             type="submit"
             form="edit-info"
-            variant={ButtonVariant.solidBlue}
+            variant={'solidBlue'}
             spinner={loading}
           >
             Lưu và ứng tuyển ngay

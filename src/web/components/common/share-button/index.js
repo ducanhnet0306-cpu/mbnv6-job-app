@@ -6,14 +6,15 @@ import dynamic from 'next/dynamic';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 
 const ContentPopup = dynamic(() =>
-  import('components/common/share-button/content-popup')
+  import('@/components/common/share-button/content-popup')
 );
 
 const ShareButton = ({
   turnOffOverflowWhenClose,
   detail,
   showShareMethod,
-  setShowShareMethod
+  setShowShareMethod,
+  scrollOver
 }) => {
   const {
     state: {
@@ -49,7 +50,7 @@ const ShareButton = ({
         />
       )}
 
-      <CopyAlertContent show={showCopyAlert}>
+      <CopyAlertContent show={showCopyAlert} scrollOver={scrollOver}>
         Đã sao chép liên kết
       </CopyAlertContent>
     </ShareButtonWrapper>

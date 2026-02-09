@@ -2,7 +2,8 @@ import { JobseekerBox } from '@/components/jobseeker-box';
 import { Resources } from '@/resources';
 import { device } from '@/styles/break-points';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
+
 import styled from 'styled-components';
 
 const NoProfile = styled.div`

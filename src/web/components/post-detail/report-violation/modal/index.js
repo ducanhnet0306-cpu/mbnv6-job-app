@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useEffect, useState } from 'react';
 import {
@@ -279,9 +279,7 @@ const ModalReportViolation = ({ onClose, open, detail, isChildrenModal }) => {
     return (
       <WrapperButton isChildrenModal={isChildrenModal}>
         <Button
-          variant={
-            checkDisable() ? ButtonVariant.solidGreen : ButtonVariant.solidBlue
-          }
+          variant={checkDisable() ? 'solidGreen' : 'solidBlue'}
           type="submit"
           form={FormReport}
           disabled={checkDisable() || loading}

@@ -441,8 +441,7 @@ export const DetailBlock = styled.div`
 export const JobDescription = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 12px;
-
+  gap: ${props => props.gap || '12px'};
   h2.title {
     font-size: 16px;
     font-weight: 700;

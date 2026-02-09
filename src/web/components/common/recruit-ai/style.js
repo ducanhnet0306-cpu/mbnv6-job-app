@@ -58,6 +58,10 @@ export const StyledInput = styled.div`
   ${props => (props.error ? 'border-color: #C8152B;' : '')}
 
   ${props => props?.customHeightArea && `height: ${props?.customHeightArea}px`}
+   font-size: 14px;
+  ${device.down.lg`
+    font-size: 16px;
+  `}
 `;
 
 export const StyledInputNumber = styled(NumericFormat).withConfig({
@@ -153,7 +157,7 @@ export const Input = styled.input`
     background-color: #f4f3f6;
   }
   ${device.down.lg`
-    font-size: 14px;
+    font-size: 16px;
   `}
   ${props =>
     props?.capitalize &&

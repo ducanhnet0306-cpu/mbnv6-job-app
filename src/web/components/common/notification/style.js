@@ -1,11 +1,12 @@
 import { inboxServices, jobServices } from '@/services';
 import styled, { css } from 'styled-components';
-import { Button, ButtonVariant } from '../form';
-import { useRouter } from 'next/router';
+import { Button } from '../form';
+
 import { Constant } from '@/resources';
 import { device } from '@/styles/break-points';
 import { useMemo, useState } from 'react';
 import LoginPopup from '../login-popup';
+import { useRouter } from 'next/navigation';
 
 export const NotifyContainer = styled.div`
   background-color: #fff;
@@ -244,7 +245,7 @@ const NotifyItem = ({
 
   const iconSrc = useMemo(() => {
     if (isIconUrl) {
-      return item.contact_content || '';
+      return item.contact_content || '/images/inbox/ho-so-duoc-duyet.png';
     } else {
       const iconName = item.is_read ? `${item.code}-da-xem` : item.code;
       return `/images/inbox/${iconName}.png`;
@@ -356,7 +357,7 @@ const NeedAuthorized = ({ description, setOpenLogin, setReturnUrl }) => {
             <p>{description}</p>
           </div>
         </EmptyDescription>
-        <Button variant={ButtonVariant.solidBlue} onClick={onLogin}>
+        <Button variant={'solidBlue'} onClick={onLogin}>
           Đăng nhập ngay
         </Button>
       </EmptyContent>

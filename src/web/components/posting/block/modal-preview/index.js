@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import {
   Buttons,
@@ -237,7 +237,7 @@ const ModalPreview = ({
         </JobHeaderInfo>
 
         <Buttons isFixed={scrollOver}>
-          <Button variant={ButtonVariant.solidGreen} onClick={fakeOnClick}>
+          <Button variant={'solidGreen'} onClick={fakeOnClick}>
             Ứng tuyển ngay
           </Button>
 

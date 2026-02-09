@@ -1,7 +1,7 @@
 import styled from 'styled-components';
-import { device } from 'styles/break-points';
+import { device } from '@/styles/break-points';
 import { useRouter } from 'next/router';
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 
 const ModalHeader = styled.div`
   display: flex;
@@ -137,14 +137,11 @@ export const ConfirmSwitchAccountModal = ({
                 </p>
               </ConfirmQuitContentWrapper>
 
-              <Button
-                variant={ButtonVariant.solidBlue}
-                onClick={handleChangeAccount}
-              >
+              <Button variant={'solidBlue'} onClick={handleChangeAccount}>
                 Chuyển sang tài khoản {data.phone ?? ''}
               </Button>
 
-              <Button variant={ButtonVariant.ghost} onClick={handleCancel}>
+              <Button variant={'ghost'} onClick={handleCancel}>
                 Tiếp tục tài khoản hiện tại
               </Button>
             </ModalContent>

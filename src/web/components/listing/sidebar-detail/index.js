@@ -1,4 +1,4 @@
-import { Button, ButtonVariant } from '@/components/common/form';
+import { Button } from '@/components/common/form';
 import {
   Buttons,
   DetailBodyMain,
@@ -28,7 +28,7 @@ import {
   addFavoriteClassified,
   deleteFavoriteClassified
 } from '@/utils/favorites';
-import { Constant, Resources } from '@/resources';
+import { Constant } from '@/resources';
 import ShareButton from '@/components/common/share-button';
 import Link from 'next/link';
 import { trackingContact } from '@/utils/listing';
@@ -39,8 +39,7 @@ import OrganizationInfo from './organization-info';
 import { getEncryptedPhone } from '@/utils/detail';
 import {
   PartnerBadgeWrapper,
-  PartnerDescriptionCard,
-  SplitLine
+  PartnerDescriptionCard
 } from '@/components/common';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
 import { MoreOptions, Option } from '../post/style';
@@ -50,6 +49,10 @@ import {
   NoteServiceWrapper
 } from '@/components/post-detail/style';
 import { friendlyOrgUrl } from '@/utils/organization';
+import JobDescriptionClient from '@/components/post-detail/job-description-client';
+import { getServiceCardAddon } from '@/utils/service';
+import { BlockJobBenefit } from '@/components/card/common-card';
+import { IconContent } from '@/components/common/button/icon/icon-content';
 
 const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 
@@ -151,58 +154,6 @@ export const SidebarDetail = ({
     return phone;
   };
 
-  const showPhoneHandle = child => {
-    if (!authorized) {
-      setShowLogin(true);
-      return;
-    }
-
-    child.querySelectorAll('span').forEach(async item => {
-      if (item.dataset.phone) {
-        item.innerText = item.dataset.phone;
-        copyToClipboard(item.textContent);
-        trackingContact(
-          detail.id,
-          detail.user_id,
-          Constant.tracking_contact_type.call
-        );
-      } else if (item.dataset.phoneEnc) {
-        const phone = await getEncryptedPhone(
-          detail.id,
-          item.dataset.phoneEnc,
-          self?.id
-        );
-        if (phone) {
-          item.innerText = phone;
-          copyToClipboard(item.textContent);
-        }
-        trackingContact(
-          detail.id,
-          detail.user_id,
-          Constant.tracking_contact_type.call
-        );
-      }
-      if (item.classList.value == 'tool-tips') {
-        item.classList.add('show');
-        setTimeout(() => {
-          item.classList.remove('show');
-        }, 6000);
-      }
-    });
-  };
-
-  const detectPhone = el => {
-    let f = false;
-    if (!el) return f;
-    el.querySelectorAll('div.phone-wrapper').forEach(child => {
-      child.onclick = () => {
-        handleWithServiceEnd(() => showPhoneHandle(child));
-      };
-      f = true;
-    });
-    return f;
-  };
-
   const gaPostDetail = (event, others) => {
     gaPostItemEvent(
       event,
@@ -279,6 +230,7 @@ export const SidebarDetail = ({
   }, [detail]);
 
   const LIST_TIME = [
+    { label: 'Tên dịch vụ', field: 'service_display' },
     { label: 'Ngày bắt đầu', field: 'service_start_display' },
     { label: 'Ngày hết hạn', field: 'service_end_display' },
     { label: 'Mã tin', field: 'id' }
@@ -303,6 +255,8 @@ export const SidebarDetail = ({
     : detail?.organization?.org_level == 3
     ? 'level3'
     : '';
+
+  const serviceAddon = getServiceCardAddon(detail.service_ids);
 
   return (
     <SidebarDetailWrapper>
@@ -355,14 +309,15 @@ export const SidebarDetail = ({
           <WrapperTooltipApply>
             {!isJobDelete && (
               <Button
-                variant={ButtonVariant.solidGreen}
+                variant={'solidBlue'}
                 onClick={() => {
                   pushApplyGA();
                   handleWithServiceEnd(onApply);
                 }}
                 disabled={loadingApply}
+                style={{ width: '110px', height: '40px' }}
               >
-                Ứng tuyển ngay
+                Ứng tuyển
               </Button>
             )}
 
@@ -375,18 +330,13 @@ export const SidebarDetail = ({
 
           <WrapperTooltipApply>
             <Button
-              variant={ButtonVariant.outlineGreen}
+              variant={'outline'}
               onClick={() => {
                 handleWithServiceEnd(onClickPhone);
               }}
               style={{ width: '156px', height: '40px' }}
             >
-              <img
-                alt="Call"
-                src="/icons/24/phone-green.svg"
-                width={24}
-                height={24}
-              />
+              <IconContent icon="/icons/phone.svg" size={24} />
               {!phoneDetail ? detail.phone_display : phoneDetail}
             </Button>
 
@@ -399,11 +349,11 @@ export const SidebarDetail = ({
 
           <div style={{ position: 'relative' }} ref={expandRef}>
             <Button
-              variant={ButtonVariant.default}
-              style={{ border: 'none', width: 40, height: 40 }}
+              variant={'outline'}
+              style={{ width: 40, height: 40 }}
               onClick={() => setExpand(!expand)}
             >
-              <img alt="more" src="/icons/3-dot.svg" width={32} height={32} />
+              <IconContent icon="/icons/24/dot-blue.svg" size={30} />
             </Button>
 
             {expand && (
@@ -504,36 +454,52 @@ export const SidebarDetail = ({
               </ParameterList>
             </ParameterListWrapper>
           </DetailBlock>
-          <Divider />
-          <DetailBlock>
-            <h3>Mô tả công việc</h3>
-            <JobDescription
-              dangerouslySetInnerHTML={{ __html: detail.body }}
-              ref={detectPhone}
-            />
-          </DetailBlock>
-          {detail.job_skills && (
-            <>
-              <Divider />
-
-              <DetailBlock>
-                <h3>Yêu cầu ứng viên</h3>
-                <JobDescription
-                  dangerouslySetInnerHTML={{ __html: detail.job_skills }}
-                />
-              </DetailBlock>
-            </>
+          {serviceAddon.hasTreat && (
+            <BlockJobBenefit list={detail.benefits_display} hasTreat={true} />
           )}
-          {detail.job_benefits && (
+          <Divider />
+
+          <DetailBlock>
+            <h3 className="mb-3">Mô tả công việc</h3>
+            <JobDescriptionClient
+              body={detail.body}
+              detail={detail}
+              self={self}
+              authorized={authorized}
+              setShowLogin={setShowLogin}
+            />
+
+            <div>
+              {detail.job_skills && (
+                <>
+                  <div className="flex flex-col">
+                    <h3 className="text-base font-bold">Yêu cầu ứng viên:</h3>
+                    <JobDescription
+                      dangerouslySetInnerHTML={{ __html: detail.job_skills }}
+                    />
+                  </div>
+                </>
+              )}
+              {detail.job_benefits && (
+                <>
+                  <div className="flex flex-col">
+                    <h3 className="text-base font-bold">Quyền lợi:</h3>
+                    <JobDescription
+                      dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
+                    />
+                  </div>
+                </>
+              )}
+            </div>
+          </DetailBlock>
+
+          {!serviceAddon.hasTreat && (
             <>
               <Divider />
-
-              <DetailBlock>
-                <h3>Quyền lợi</h3>
-                <JobDescription
-                  dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
-                />
-              </DetailBlock>
+              <BlockJobBenefit
+                list={detail.benefits_display}
+                hasTreat={false}
+              />
             </>
           )}
           {detail.images?.length > 0 && (
