@@ -210,7 +210,10 @@ const ListingPosting = ({
     const resp = await classifiedServices.getDetail({ id });
     if (resp.success) {
       quickClick ? setItemDetail(resp.data) : setDetail(resp.data);
-      trackingView(id, resp.data?.user_id);
+      if (!quickClick) {
+        trackingView(id, resp.data?.user_id);
+      }
+
       gaPostItemEvent(
         'view_job',
         categoryConfig,
@@ -384,7 +387,7 @@ const ListingPosting = ({
           ))}
         </SortByRadioWrapper>
       </SortByWrapper> */}
-        {classifieds?.length > 0 && !isHideTopAds && (
+        {/* {classifieds?.length > 0 && !isHideTopAds && (
           <SpecialJob
             specials={specials}
             jobConfig={jobConfig}
@@ -410,7 +413,7 @@ const ListingPosting = ({
             onApply={onApply}
             getDetail={getDetail}
           />
-        )}
+        )} */}
 
         {classifieds?.length > 0 && (
           <JobListWrapper
