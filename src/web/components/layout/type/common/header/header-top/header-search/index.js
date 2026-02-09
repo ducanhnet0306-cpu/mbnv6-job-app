@@ -11,7 +11,7 @@ import { useAppContext } from '@/context';
 import ModalSearch from './modal-search';
 import SearchDetail from './search-detail';
 import { filterServices, searchServices } from '@/services';
-import { convertObjectToObjectByID } from '@/utils/common';
+import { bodyOverflow, convertObjectToObjectByID } from '@/utils/common';
 
 import { getPopularSearches } from '@/components/home/search/data';
 import { Resources } from '@/resources';
@@ -37,6 +37,14 @@ const HeaderSearch = ({ config, filterValues }) => {
   const [isHaveInput, setIsHaveInput] = useState(false);
   const [listKeyword, setListKeyword] = useState([]);
   const [popularSearch, setPopularSearch] = useState([]);
+
+  useEffect(() => {
+    if (isMobile && isShowSearch) {
+      bodyOverflow(isShowSearch);
+    }
+
+    return () => bodyOverflow(false);
+  }, [isShowSearch]);
 
   /** Effects */
   useEffect(() => {

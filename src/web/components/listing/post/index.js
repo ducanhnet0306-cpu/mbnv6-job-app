@@ -80,6 +80,7 @@ const Similar = ({
               pushApplyGA={pushApplyGA}
               onApply={onApply}
               getDetail={getDetail}
+              isActive={detail?.id === item.id}
             />
           </ImpressionTrackingWrapper>
         ))}
@@ -207,6 +208,10 @@ const ListingPosting = ({
   const getDetail = async (id, quickClick) => {
     setLoadingDetail(true);
 
+    if (quickClick && itemDetail && itemDetail?.id === id) {
+      return { success: true, data: itemDetail };
+    }
+
     const resp = await classifiedServices.getDetail({ id });
     if (resp.success) {
       quickClick ? setItemDetail(resp.data) : setDetail(resp.data);
@@ -236,7 +241,7 @@ const ListingPosting = ({
     }
 
     setLoadingDetail(false);
-    return { success: resp.success };
+    return { success: resp.success, data: resp?.data };
   };
 
   const onCloseDetail = () => {
@@ -290,8 +295,8 @@ const ListingPosting = ({
     setLoadingApply(false);
   };
 
-  const gaPostDetail = (event, others) => {
-    const item = itemDetail || detail;
+  const gaPostDetail = (event, i, others) => {
+    const item = i || detail;
     gaPostItemEvent(event, categoryConfig, item, null, self, jobseeker, others);
   };
 
@@ -351,12 +356,13 @@ const ListingPosting = ({
 
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
 
-  const gaContactCall = success => {
+  const gaContactCall = (success, i) => {
+    const item = i || detail;
     if (success) {
-      gaPostDetail('contact_call');
-      gaPostDetail('apply_success', { post_action: 'call' });
+      gaPostDetail('contact_call', item);
+      gaPostDetail('apply_success', item, { post_action: 'call' });
     } else {
-      gaPostDetail('contact_call_start');
+      gaPostDetail('contact_call_start', item);
     }
   };
 
@@ -443,6 +449,7 @@ const ListingPosting = ({
                   pushApplyGA={pushApplyGA}
                   onApply={onApply}
                   getDetail={getDetail}
+                  isActive={detail?.id === item.id}
                 />
               </ImpressionTrackingWrapper>
             ))}
@@ -549,7 +556,7 @@ const ListingPosting = ({
       {showLogin && (
         <LoginModal
           onClose={() => setShowLogin(false)}
-          detail={detail}
+          detail={itemDetail || detail}
           open={showLogin}
         />
       )}

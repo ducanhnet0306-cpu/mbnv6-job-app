@@ -128,6 +128,10 @@ export const Input = styled.input.attrs(props => ({
   font-size: 14px;
   line-height: 21px;
   ${props => props.pointer && 'cursor: pointer'}
+
+  ${device.down.lg`
+    font-size: 16px;
+  `}
 `;
 
 export const TitleHome = styled.div`

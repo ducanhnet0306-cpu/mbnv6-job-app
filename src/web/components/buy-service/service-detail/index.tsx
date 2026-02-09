@@ -80,14 +80,14 @@ const ServiceDetail: React.FC<Props> = props => {
 
             {service.description && (
               <p
-                className="text-[12px] lg:text-[16px] lg:leading-[24px] text-[#425466]"
+                className="text-[13px] lg:text-[16px] lg:leading-[24px] text-[#425466]"
                 dangerouslySetInnerHTML={{ __html: service.description }}
               />
             )}
 
             <div className="flex flex-col lg:flex-row gap-2">
               {detailService.display_time && (
-                <p className="text-black text-sm leading-[21px]">
+                <p className="text-black text-xs lg:text-sm leading-[21px]">
                   {detailService.display_time}
                 </p>
               )}
@@ -97,7 +97,7 @@ const ServiceDetail: React.FC<Props> = props => {
               )}
 
               {detailService.addon_time && (
-                <p className="text-black text-sm leading-[21px]">
+                <p className="text-black text-xs lg:text-sm leading-[21px]">
                   {detailService.addon_time}
                 </p>
               )}

@@ -4,6 +4,7 @@ import {
   classifiedServices,
   filterServices,
   getApiResp,
+  jobServices,
   orgServices,
   seoServices
 } from '@/services';

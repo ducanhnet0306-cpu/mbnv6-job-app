@@ -26,7 +26,7 @@ const ServiceList = ({
   serviceSettings,
   onAddToCart,
   cart,
-  classified
+  classified,
 }: ServiceListProps) => {
   const [expanded, setExpanded] = useState(false);
   const getDisabledFree = (service_id: number): boolean => {

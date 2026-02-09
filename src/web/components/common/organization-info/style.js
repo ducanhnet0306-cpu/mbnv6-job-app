@@ -66,9 +66,23 @@ export const OrganizationName = styled.div`
     line-height: 30px;
     color: #38383d;
     text-align: center;
+
     .icon-verify {
+      width: 16px;
+      height: 16px;
       margin-left: 4px;
+      flex-shrink: 0;
     }
+  }
+
+  .has-verify::after {
+    content: '';
+    display: ${props => (props.orgType === 'level3' ? 'inline-block' : 'none')};
+    width: 16px;
+    height: 16px;
+    margin-left: 6px;
+    background: url('/icons/16/verify-green.svg') no-repeat center / contain;
+    transform: translateY(2px);
   }
 
   .link {

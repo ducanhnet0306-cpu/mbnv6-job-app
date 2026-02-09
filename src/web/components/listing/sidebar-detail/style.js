@@ -177,7 +177,6 @@ export const DetailBlock = styled.div`
   }
   display: flex;
   flex-direction: column;
-  gap: 12px;
 
   .phone-wrapper {
     position: relative;

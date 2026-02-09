@@ -190,7 +190,6 @@ export const Divider = styled.div`
 export const DetailBlock = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 12px;
 
   > h3,
   h4 {
