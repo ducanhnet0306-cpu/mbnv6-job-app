@@ -90,29 +90,32 @@ const CardItemListing: FC<ItemProps> = ({
   };
 
   const onClickPhone = async () => {
-    gaContactCall(false);
-    if (!authorized) {
-      setShowLogin(true);
-      return;
-    }
+    const { success, data } = await getDetail(item.id, true);
+    if (success) {
+      gaContactCall(false, data);
+      if (!authorized) {
+        setShowLogin(true);
+        return;
+      }
 
-    if (!phoneDetail) {
-      trackingContact(
-        item.id,
-        item.user_id,
-        Constant.tracking_contact_type.call
-      );
-    }
+      if (!phoneDetail) {
+        trackingContact(
+          item.id,
+          item.user_id,
+          Constant.tracking_contact_type.call
+        );
+      }
 
-    let phone = phoneDetail;
-    if (!phone) {
-      phone = await getPhoneDetail();
-    }
-    gaContactCall(true);
-    copyToClipboard(phone);
-    setShowTooltipCopy(true);
-    if (isMobile) {
-      window.location.href = `tel:${phone}`;
+      let phone = phoneDetail;
+      if (!phone) {
+        phone = await getPhoneDetail();
+      }
+      gaContactCall(true, data);
+      copyToClipboard(phone);
+      setShowTooltipCopy(true);
+      if (isMobile) {
+        window.location.href = `tel:${phone}`;
+      }
     }
   };
 
