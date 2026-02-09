@@ -126,13 +126,6 @@ export const ManageListingListMobileItem = ({
 
   const serviceIds = getClassifiedServiceIds(item);
 
-  //Kiểm tra xác thực Doanh nghiệp của user
-  const isVerifiedBusiness =
-    self?.[Constant.status_business.field] ==
-      Constant.status_business.status_value.approved ||
-    self?.[Constant.status_business.field] ==
-      Constant.status_business.status_value.is_business;
-
   const isCateDelete = item?.is_cate_delete || false;
 
   return (
@@ -210,10 +203,6 @@ export const ManageListingListMobileItem = ({
           />
         </div>
       </ButtonsAction>
-
-      {!isVerifiedBusiness && item.source_id !== Constant.sourceId.mbn && (
-        <ViewBoxVerifyBusiness />
-      )}
     </ManageListingListMobileItemWrapper>
   );
 };
