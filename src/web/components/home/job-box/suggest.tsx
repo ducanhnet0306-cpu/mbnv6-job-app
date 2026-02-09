@@ -88,7 +88,7 @@ const JobBoxSuggest: FC<RecruiterProps> = ({
     <>
       <ContainerWrapperV3>
         <div className="w-full bg-[#FFF] rounded-2xl max-lg:rounded-none  ">
-          <div className="mb-6 flex items-center justify-between  pt-6 px-6">
+          <div className="mb-6 flex items-center justify-between  pt-6 px-6 max-lg:pt-4 max-lg:px-4">
             <h2 className="text-[28px] max-sm:text-[18px] font-bold text-[#003A9B]">
               {title}
             </h2>
