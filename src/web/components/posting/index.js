@@ -241,15 +241,20 @@ const PostingLayout = props => {
         onPrev={onBack}
       />
 
-      <ProgressBar currentStep={step} />
+      {!isEdit && (
+        <>
+          <ProgressBar currentStep={step} />
+        </>
+      )}
+
       {isLoading && <PageLoader />}
       {config?.groups?.length > 0 && (
         <PageContainer>
-          {/* {!isMobile && (
+          {!isMobile && isEdit && (
             <TitlePost>
               <h3> Đăng tin tuyển dụng</h3>
             </TitlePost>
-          )} */}
+          )}
           <>
             {continuePosting && !isEdit ? (
               <>
