@@ -31,12 +31,6 @@ export const InputText = props => {
 
   useEffect(() => {
     if (record[item.name]) {
-      setValue(item.name, record[item.name], { shouldValidate: true });
-    }
-  }, []);
-
-  useEffect(() => {
-    if (record[item.name]) {
       setInputValue(record[item.name]);
     } else {
       setInputValue('');

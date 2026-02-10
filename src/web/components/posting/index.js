@@ -75,14 +75,12 @@ const PostingLayout = props => {
           record: record
         });
       }, 1000);
-
       return () => clearTimeout(tid);
     }
   }, [record, saveLocalStore]);
 
   useEffect(() => {
     getListingConfig();
-
     getSelf();
   }, []);
 
@@ -138,7 +136,7 @@ const PostingLayout = props => {
 
   // for group job_contact
   useEffect(() => {
-    if (!record[Constant.posting.anonymous]) {
+    if (!record[Constant.posting.anonymous] && !isEdit) {
       let recordTemp = { ...record };
       if (user !== null && user.full_name !== undefined) {
         recordTemp[Constant.posting.name] = user.full_name ?? user.phone;
@@ -150,7 +148,7 @@ const PostingLayout = props => {
       }
       setRecord(recordTemp);
     }
-  }, [user, userInfo]);
+  }, [user, userInfo, isEdit]);
 
   const onBack = () => {
     if (isMobile) {
@@ -195,6 +193,7 @@ const PostingLayout = props => {
         result[Constant.posting.job_business_type] =
           Constant.job_business_type.business.code;
       }
+      console.log('result >>', result);
 
       setRecord(result);
       setDisplayType(DISPLAY_TYPE.posting);
