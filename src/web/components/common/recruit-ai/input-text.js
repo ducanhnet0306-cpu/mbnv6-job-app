@@ -103,65 +103,68 @@ const InputText = props => {
         name={item.name}
         defaultValue=""
         rules={getRules()}
-        render={({ field }) => (
-          <InputWrapper width={item?.custom_width ?? ''}>
-            <StyledInput
-              focused={focused}
-              aria-invalid={!!errors[item.name]}
-              id={item.name}
-            >
-              <InputPlaceholder
-                isShow={showPlaceholder(field.value)}
+        render={({ field }) => {
+          return (
+            <InputWrapper width={item?.custom_width ?? ''}>
+              <StyledInput
                 focused={focused}
+                aria-invalid={!!errors[item.name]}
+                id={item.name}
               >
-                {showPlaceholder(field.value)
-                  ? item.placeholder || item.label
-                  : item.label}
-                {showRequired && item.is_required && <span>*</span>}
-              </InputPlaceholder>
-              <Input
-                {...field}
-                onBlur={() => setFocused(false)}
-                onFocus={() => setFocused(true)}
-                maxLength={item.max_length}
-                disabled={getDisabled(field.value)}
-                onKeyDown={onKeyDown}
-                name={item.name}
-                onChange={e => onChange(e)}
-                capitalize={item?.capitalize}
-              />
+                <InputPlaceholder
+                  isShow={showPlaceholder(field.value)}
+                  focused={focused}
+                >
+                  {showPlaceholder(field.value)
+                    ? item.placeholder || item.label
+                    : item.label}
+                  {showRequired && item.is_required && <span>*</span>}
+                </InputPlaceholder>
+                <Input
+                  {...field}
+                  value={field.value || ''}
+                  onBlur={() => setFocused(false)}
+                  onFocus={() => setFocused(true)}
+                  maxLength={item.max_length}
+                  disabled={getDisabled(field.value)}
+                  onKeyDown={onKeyDown}
+                  name={item.name}
+                  onChange={e => onChange(e)}
+                  capitalize={item?.capitalize}
+                />
 
-              {item?.icon_close &&
-                watch(item.name) != '' &&
-                !getDisabled(field.value) && (
-                  <WrapperCloseButton>
-                    <div className="button-close" onClick={onClose}>
-                      <img
-                        src="/icons/24/x-button.svg"
-                        alt="close"
-                        width={24}
-                        height={24}
-                      />
-                    </div>
-                  </WrapperCloseButton>
-                )}
-            </StyledInput>
+                {item?.icon_close &&
+                  watch(item.name) != '' &&
+                  !getDisabled(field.value) && (
+                    <WrapperCloseButton>
+                      <div className="button-close" onClick={onClose}>
+                        <img
+                          src="/icons/24/x-button.svg"
+                          alt="close"
+                          width={24}
+                          height={24}
+                        />
+                      </div>
+                    </WrapperCloseButton>
+                  )}
+              </StyledInput>
 
-            {!watch(item.name) && item.satisfiedRequired && (
-              <SatisfiedRequired />
-            )}
+              {!watch(item.name) && item.satisfiedRequired && (
+                <SatisfiedRequired />
+              )}
 
-            {itemWithGroup?.length > 0 ? (
-              <RenderErrorGroup />
-            ) : (
-              <>
-                {errors[item.name] && (
-                  <ErrorSpan>{errors[item.name].message}</ErrorSpan>
-                )}
-              </>
-            )}
-          </InputWrapper>
-        )}
+              {itemWithGroup?.length > 0 ? (
+                <RenderErrorGroup />
+              ) : (
+                <>
+                  {errors[item.name] && (
+                    <ErrorSpan>{errors[item.name].message}</ErrorSpan>
+                  )}
+                </>
+              )}
+            </InputWrapper>
+          );
+        }}
       />
     </div>
   );

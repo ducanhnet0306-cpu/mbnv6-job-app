@@ -115,6 +115,8 @@ const ManageListingList = ({
           setShowBoxPromotion={setShowBoxPromotion}
           openPushService={openPushService}
           setOpenPushService={setOpenPushService}
+          openBenefit={openBenefit}
+          setOpenBenefit={setOpenBenefit}
         />
       ) : (
         <ManageListingListPC

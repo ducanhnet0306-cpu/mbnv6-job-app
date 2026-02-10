@@ -103,7 +103,7 @@ export const InputSpin = props => {
     if (item?.min_value > 0 && !record[item.name]) {
       const minValue = item?.min_value;
       setInputValue(minValue);
-      setValue(parseFloat(minValue - 1));
+      setValue(item.name, parseFloat(minValue - 1));
     }
   }, []);
 

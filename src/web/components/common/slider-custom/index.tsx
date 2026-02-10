@@ -46,6 +46,7 @@ const SliderCustom = <T,>({
   const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
 
   const actualDesktopRows = data.length > DESKTOP_COLS ? DESKTOP_ROWS : 1;
+  const isInfinite = data.length > 6
 
   const isLastPage = currentPage + 1 === totalPages;
 
@@ -59,14 +60,14 @@ const SliderCustom = <T,>({
 
   const slideSettings: Settings = {
     dots: true,
-    infinite: true,
+    infinite: data.length > 6,
     speed: 500,
     initialSlide: 0,
     slidesToShow,
     slidesToScroll: slidesToShow,
     rows: actualDesktopRows,
     slidesPerRow: 1,
-    autoplay: false,
+    autoplay: true,
     autoplaySpeed: 10000,
     swipe: false,
     waitForAnimate: true,
@@ -86,9 +87,10 @@ const SliderCustom = <T,>({
     },
     responsive: [
       {
-        breakpoint: 990,
+        breakpoint: 1330,
         settings: {
           swipe: true,
+          infinite: data.length > 3,
           slidesToShow: slidesToShowMobile,
           slidesToScroll: slidesToShowMobile,
           rows: 3,
@@ -104,8 +106,13 @@ const SliderCustom = <T,>({
         {children}
       </Slider>
 
-      <ArrowLeft onClick={previous} />
-      <ArrowRight onClick={next} />
+      {index !== 0 && !isMobile && (
+        <ArrowLeft onClick={previous} disabled={index === 0} />
+      )}
+
+      {!isLastPage && !isMobile && (
+        <ArrowRight onClick={next} disabled={isLastPage} />
+      )}
     </SliderContainer>
   );
 };

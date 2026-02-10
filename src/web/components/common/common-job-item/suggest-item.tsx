@@ -46,7 +46,7 @@ const SuggestItem: FC<ItemProps> = ({
   const hasBadgesService = serviceAddon.badges?.length > 0;
 
   return (
-    <div className="w-[382px] max-md:w-full h-220px min-h-[20px]">
+    <div className="w-[382px] max-lg:w-full h-220px min-h-[20px]">
       <div
         className={`h-[202px] w-full relative cursor-pointer rounded-lg border-[1px] border-solid p-4 hover:shadow-md transition-shadow  group/card`}
         style={{

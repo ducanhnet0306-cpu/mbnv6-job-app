@@ -15,8 +15,16 @@ import dynamic from 'next/dynamic';
 import { PageLoader } from '../common/loader';
 import { useCommon, UseCommonType } from '@/hooks/use-common';
 import { gaPageView } from '@/utils/ga-pageview';
-const ModalContinue = dynamic(() => import('./modal-continue'));
+import ProgressBar from '../common/progress-bar/progress-bar';
+
 const UpdateName = dynamic(() => import('./customer/update-name'));
+
+const RestorePopup = dynamic(
+  () => import('@/components/posting/restore-popup'),
+  {
+    ssr: false
+  }
+);
 
 export const DISPLAY_TYPE = {
   default: 0,
@@ -58,6 +66,7 @@ const PostingLayout = props => {
   const [config, setConfig] = useState({});
   const [saveLocalStore, setSaveLocalStore] = useState(false);
   const [postByStaff, setPostByStaff] = useState(false);
+  const [step, setStep] = useState(1);
 
   useEffect(() => {
     if (!isEdit && record && saveLocalStore) {
@@ -231,24 +240,33 @@ const PostingLayout = props => {
         btnRight={false}
         onPrev={onBack}
       />
+
+      {!isEdit && (
+        <>
+          <ProgressBar currentStep={step} />
+        </>
+      )}
+
       {isLoading && <PageLoader />}
       {config?.groups?.length > 0 && (
         <PageContainer>
-          {!isMobile && (
+          {!isMobile && isEdit && (
             <TitlePost>
               <h3> Đăng tin tuyển dụng</h3>
             </TitlePost>
           )}
           <>
             {continuePosting && !isEdit ? (
-              <ModalContinue
-                setIsLoading={setIsLoading}
-                setRecord={setRecord}
-                setDisplayType={setDisplayType}
-                setContinuePosting={setContinuePosting}
-                postByStaff={postByStaff}
-                user={user}
-              />
+              <>
+                <RestorePopup
+                  setIsLoading={setIsLoading}
+                  setRecord={setRecord}
+                  setDisplayType={setDisplayType}
+                  setContinuePosting={setContinuePosting}
+                  postByStaff={postByStaff}
+                  user={user}
+                />
+              </>
             ) : (
               <>
                 {/* flow user là đại lý */}

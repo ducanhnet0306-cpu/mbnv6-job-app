@@ -1,4 +1,4 @@
-const BENEFIT_DATA = [
+export const BENEFIT_DATA = [
   {
     id: 1,
     name: 'Môi trường chuyên nghiệp'

@@ -19,6 +19,7 @@ import {
   InputTextArea,
   ListInput
 } from './input';
+import TextMultiple from './input/text-multiple';
 
 const BlockItem = props => {
   const {
@@ -43,7 +44,10 @@ const BlockItem = props => {
     dataListAPI,
     setDataListAPI,
     actionSaveLocalStore,
-    errorBusinessRef
+    errorBusinessRef,
+    watch,
+    control,
+    trigger
   } = props;
 
   const [blockData, setBlockData] = useState({ fields: [] });
@@ -201,15 +205,17 @@ const BlockItem = props => {
                         />
                       ),
                       textarea: (
-                        <InputTextArea
-                          isEdit={isEdit}
-                          item={config.items[id]}
-                          register={register}
-                          setValue={setValue}
-                          errors={errors}
-                          record={record}
-                          setRecord={setRecord}
-                        />
+                        <>
+                          <InputTextArea
+                            isEdit={isEdit}
+                            item={config.items[id]}
+                            register={register}
+                            setValue={setValue}
+                            errors={errors}
+                            record={record}
+                            setRecord={setRecord}
+                          />
+                        </>
                       ),
                       text_readonly: (
                         <InputReadOnly
@@ -273,6 +279,21 @@ const BlockItem = props => {
                           actionSaveLocalStore={actionSaveLocalStore}
                           isEdit={isEdit}
                           errorBusinessRef={errorBusinessRef}
+                        />
+                      ),
+                      textmulti: (
+                        <TextMultiple
+                          isEdit={isEdit}
+                          item={config.items[id]}
+                          register={register}
+                          setValue={setValue}
+                          errors={errors}
+                          record={record}
+                          setRecord={setRecord}
+                          watch={watch}
+                          control={control}
+                          clearErrors={clearErrors}
+                          trigger={trigger}
                         />
                       )
                     }[config.items[id].input_type]
