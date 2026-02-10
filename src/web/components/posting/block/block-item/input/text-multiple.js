@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useFieldArray } from 'react-hook-form';
 import { BENEFIT_DATA } from '@/resources/benefit';
 import { IconContent } from '@/components/common/button/icon/icon-content';
@@ -32,7 +32,6 @@ const TextMultiple = props => {
   } = props;
   const filedName = item.name;
 
-  const inputCount = item.input_count || 3;
   const [optionsData, setOptionsData] = useState([]);
   const [listValue, setListValue] = useState([]);
 
@@ -60,13 +59,15 @@ const TextMultiple = props => {
     const valueField = record?.[filedName] || '';
     const arr = getValuesField(valueField);
     const finalList = [...arr];
+    while (finalList.length < 3) {
+      finalList.push('');
+    }
     setListValue(finalList);
     const recordTemp = { ...record };
-
     finalList.forEach((value, index) => {
       recordTemp[`${filedName}.${index}`] = value;
     });
-    append(arr);
+    append(finalList);
     setRecord(recordTemp);
   }, [isEdit, record]);
 
@@ -112,11 +113,8 @@ const TextMultiple = props => {
   };
 
   return (
-    <div className="w-full flex flex-col gap-4">
-      <div className="text-[#000] text-sm">
-        Tin đăng của bạn được hiển thị thêm những Đãi ngộ hấp dẫn của công việc.
-        Cung cấp thêm thông tin để chúng tôi giúp bạn nổi bật hơn nhé!
-      </div>
+    <div className="w-full flex flex-col  gap-4">
+      <div className="text-[#000] text-sm max-lg:text-xs">{item.suggest}</div>
       <div className="flex flex-col">
         {fields.map((field, index) => {
           return (
@@ -143,18 +141,16 @@ const TextMultiple = props => {
             </div>
           );
         })}
-        <div className="flex flex-col gap-4 mt-4">
+        <div className="flex flex-col gap-4 pb-2 ">
           <div className="text-sm text-[#181414]">Gợi ý dành cho bạn:</div>
           <div className="flex flex-row gap-2 flex-wrap">
             {optionsData.map((option, inx) => {
               const values = getValuesField(record?.[filedName]);
-
               const isItemSelected = values.includes(option.name.trim());
-
               const isFull = values?.length >= 3;
               return (
                 <div
-                  key={option.id + inx}
+                  key={inx}
                   className={`flex flex-row gap-1 rounded-lg pl-4 pr-2 py-2 text-sm 
                     ${
                       isItemSelected

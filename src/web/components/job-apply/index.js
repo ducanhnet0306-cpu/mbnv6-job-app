@@ -160,7 +160,7 @@ const JobApply = ({
 
     const resp = await jobServices.jobApply(applyParams);
     if (resp.success) {
-      gaApplyEvent('apply_success', { post_action: 'apply' });
+      gaApplyEvent('apply_success', detail, { post_action: 'apply' });
       toast.success(resp.data.message);
       await reloadJobseeker();
       setActive(false);
