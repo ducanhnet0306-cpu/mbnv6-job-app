@@ -6,13 +6,11 @@ import {
   ClassifiedStatus,
   InfoClassified,
   RenderButtonsClassified,
-  RenderButtonsPopupClassified,
-  ViewBoxVerifyBusiness
+  RenderButtonsPopupClassified
 } from '../style';
 import { useEffect, useState } from 'react';
 import { Constant, Resources } from '@/resources';
 import { getClassifiedServiceIds } from '@/utils/common';
-import { useAppContext } from '@/context';
 
 export const ManageListingListMobileContainer = styled.div`
   display: flex;
@@ -90,15 +88,12 @@ export const ManageListingListMobileItem = ({
   setLoading,
   setOpenPushService,
   dataHistoryPush,
-  setDataHistoryPush
+  setDataHistoryPush,
+  setOpenBenefit
 }) => {
   const [data, setData] = useState({});
   const [isLoading, setIsLoading] = useState(true);
-  const {
-    state: {
-      user: { self }
-    }
-  } = useAppContext();
+  const [showBenefit, setShowBenefit] = useState(true);
 
   useEffect(() => {
     if (Object.entries(dataTracking).length > 0) {
@@ -142,6 +137,34 @@ export const ManageListingListMobileItem = ({
           item={item}
           totalApplied={item.total_applies}
         />
+      )}
+
+      {item.has_benefits && showBenefit && (
+        <div className="flex gap-2 items-center rounded-lg border border-solid border-[#FFDD6A] bg-[#FFF7E2] p-2 relative">
+          <img src={'/icons/24/loa.svg'} alt="" width={24} height={24} />
+          <p className="text-[13px] text-[#222]">
+            Tin đăng của bạn được hiển thị thêm 3 lý do ứng tuyển. Bổ sung nội
+            dung{' '}
+            <span
+              className="underline text-[13px] text-[#003A9B] cursor-pointer"
+              onClick={() => {
+                setOpenBenefit(true);
+                setSelectedClassified(item);
+              }}
+            >
+              Tại đây
+            </span>
+          </p>
+
+          <img
+            src={'/icons/20/x-circle-gray.svg'}
+            alt=""
+            width={18}
+            height={18}
+            className="absolute top-[-8px] right-[-8px] cursor-pointer"
+            onClick={() => setShowBenefit(false)}
+          />
+        </div>
       )}
 
       <ButtonsAction isBetween={item.source_id === Constant.sourceId.mbn}>
