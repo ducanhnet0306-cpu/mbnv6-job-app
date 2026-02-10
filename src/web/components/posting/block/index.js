@@ -22,16 +22,6 @@ import dynamic from 'next/dynamic';
 
 const ModalPreview = dynamic(() => import('./modal-preview'));
 
-const itemGroupBenefits = {
-  id: 22,
-  code: 'job_benefits',
-  name: 'Đãi ngộ',
-  step: 2,
-  auto_next: false,
-  site_id: 3,
-  fields: [1128]
-};
-
 const BlockPosting = props => {
   const {
     record,
@@ -215,17 +205,6 @@ const BlockPosting = props => {
       : false;
   };
 
-  const getConfigData = useMemo(() => {
-    const groupCurrent = config.groups;
-    const groupLast = config.groups.pop();
-    const configData = {
-      ...config,
-      groups: [...groupCurrent, itemGroupBenefits, groupLast]
-    };
-    console.log('configData >>', configData);
-    return configData;
-  }, [config]);
-
   return (
     <>
       <BlockWrapper>
@@ -236,11 +215,11 @@ const BlockPosting = props => {
             autoComplete="off"
           >
             <div className="input-wrapper">
-              {getConfigData.groups.map(item => {
+              {config.groups.map(item => {
                 return (
                   <Fragment key={item.id}>
                     <BlockItem
-                      config={getConfigData}
+                      config={config}
                       item={item}
                       key={item.id}
                       cities={cities}

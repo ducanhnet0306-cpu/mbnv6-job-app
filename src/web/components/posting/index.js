@@ -16,6 +16,7 @@ import { PageLoader } from '../common/loader';
 import { useCommon, UseCommonType } from '@/hooks/use-common';
 import { gaPageView } from '@/utils/ga-pageview';
 import ProgressBar from '../common/progress-bar/progress-bar';
+import { DATA_POSTING } from './data';
 const UpdateName = dynamic(() => import('./customer/update-name'));
 
 const RestorePopup = dynamic(
@@ -163,7 +164,7 @@ const PostingLayout = props => {
     setIsLoading(true);
     const resp = await postingServices.getJobPostings();
     if (resp.success && resp.data) {
-      setConfig(resp.data);
+      setConfig(DATA_POSTING);
     }
     setIsLoading(false);
   };

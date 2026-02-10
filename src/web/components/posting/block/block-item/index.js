@@ -19,7 +19,7 @@ import {
   InputTextArea,
   ListInput
 } from './input';
-import OptionBenefits from './input/benefits';
+import TextMultiple from './input/text-multiple';
 
 const BlockItem = props => {
   const {
@@ -206,36 +206,15 @@ const BlockItem = props => {
                       ),
                       textarea: (
                         <>
-                          {config.items[id]?.name === 'benefits' ||
-                          config.items[id]?.name === 'skills' ? (
-                            <>
-                              {blockData.code == 'job_benefits' ? (
-                                <OptionBenefits
-                                  isEdit={isEdit}
-                                  item={config.items[id]}
-                                  register={register}
-                                  setValue={setValue}
-                                  errors={errors}
-                                  record={record}
-                                  setRecord={setRecord}
-                                  watch={watch}
-                                  control={control}
-                                  clearErrors={clearErrors}
-                                  trigger={trigger}
-                                />
-                              ) : null}
-                            </>
-                          ) : (
-                            <InputTextArea
-                              isEdit={isEdit}
-                              item={config.items[id]}
-                              register={register}
-                              setValue={setValue}
-                              errors={errors}
-                              record={record}
-                              setRecord={setRecord}
-                            />
-                          )}
+                          <InputTextArea
+                            isEdit={isEdit}
+                            item={config.items[id]}
+                            register={register}
+                            setValue={setValue}
+                            errors={errors}
+                            record={record}
+                            setRecord={setRecord}
+                          />
                         </>
                       ),
                       text_readonly: (
@@ -300,6 +279,21 @@ const BlockItem = props => {
                           actionSaveLocalStore={actionSaveLocalStore}
                           isEdit={isEdit}
                           errorBusinessRef={errorBusinessRef}
+                        />
+                      ),
+                      textmulti: (
+                        <TextMultiple
+                          isEdit={isEdit}
+                          item={config.items[id]}
+                          register={register}
+                          setValue={setValue}
+                          errors={errors}
+                          record={record}
+                          setRecord={setRecord}
+                          watch={watch}
+                          control={control}
+                          clearErrors={clearErrors}
+                          trigger={trigger}
                         />
                       )
                     }[config.items[id].input_type]
