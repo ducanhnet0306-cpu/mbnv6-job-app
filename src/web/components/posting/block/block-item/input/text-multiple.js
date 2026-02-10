@@ -1,9 +1,20 @@
 import React, { useEffect, useMemo, useState } from 'react';
-
 import { useFieldArray } from 'react-hook-form';
 import { BENEFIT_DATA } from '@/resources/benefit';
 import { IconContent } from '@/components/common/button/icon/icon-content';
 import { InputText } from './text';
+
+const getValuesField = valueField => {
+  const value = valueField || '';
+  const arr = value
+    ? value
+        ?.trim()
+        ?.split('@-@')
+        .map(item => item.trim())
+        .filter(Boolean)
+    : [];
+  return arr;
+};
 
 const TextMultiple = props => {
   const {
@@ -20,28 +31,15 @@ const TextMultiple = props => {
     trigger
   } = props;
   const filedName = item.name;
-  const inputCount = item.input_count || 3;
 
+  const inputCount = item.input_count || 3;
   const [optionsData, setOptionsData] = useState([]);
-  const [listValue, setListValue] = useState(Array(inputCount).fill(''));
+  const [listValue, setListValue] = useState([]);
 
   const { fields, append } = useFieldArray({
     control,
     name: `${filedName}`
   });
-
-  const benefitValues = useMemo(() => {
-    const valueField = record[filedName] || '';
-    const arr = valueField
-      ? valueField
-          ?.trim()
-          ?.split('@-@')
-          .map(item => item.trim())
-          .filter(Boolean)
-      : [];
-
-    return arr;
-  }, [record]);
 
   useEffect(() => {
     const getRandomBenefit = [...BENEFIT_DATA]
@@ -51,15 +49,26 @@ const TextMultiple = props => {
   }, []);
 
   useEffect(() => {
-    if (
-      fields.length === 0 &&
-      (!record?.benefits || record.benefits.length === 0)
-    ) {
-      let list = [];
-      listValue.map(i => list.push(''));
-      append(list);
+    if (fields.length > 0) return;
+
+    if (!record?.[filedName]) {
+      const initList = ['', '', ''];
+      setListValue(initList);
+      append(initList);
+      return;
     }
-  }, [fields.length, append, record]);
+    const valueField = record?.[filedName] || '';
+    const arr = getValuesField(valueField);
+    const finalList = [...arr];
+    setListValue(finalList);
+    const recordTemp = { ...record };
+
+    finalList.forEach((value, index) => {
+      recordTemp[`${filedName}.${index}`] = value;
+    });
+    append(arr);
+    setRecord(recordTemp);
+  }, [isEdit, record]);
 
   const getInputItem = index => {
     return {
@@ -70,11 +79,12 @@ const TextMultiple = props => {
       max_length: 100
     };
   };
-
   const handleSelectBenefit = option => {
     const isAlreadySelected = listValue.includes(option.name);
+
     if (isAlreadySelected) return;
     const indexEmpty = listValue.findIndex(v => !v?.trim());
+
     if (indexEmpty === -1) return;
     setValue(`${filedName}.${indexEmpty}`, option.name);
     const list = [...listValue];
@@ -107,7 +117,6 @@ const TextMultiple = props => {
         Tin đăng của bạn được hiển thị thêm những Đãi ngộ hấp dẫn của công việc.
         Cung cấp thêm thông tin để chúng tôi giúp bạn nổi bật hơn nhé!
       </div>
-
       <div className="flex flex-col">
         {fields.map((field, index) => {
           return (
@@ -126,19 +135,23 @@ const TextMultiple = props => {
                   clearErrors={clearErrors}
                   trigger={trigger}
                   isGroup={true}
+                  updateRecord={updateRecord}
+                  listValue={listValue}
+                  setListValue={setListValue}
                 />
               </div>
             </div>
           );
         })}
-
         <div className="flex flex-col gap-4 mt-4">
           <div className="text-sm text-[#181414]">Gợi ý dành cho bạn:</div>
           <div className="flex flex-row gap-2 flex-wrap">
             {optionsData.map((option, inx) => {
-              const isItemSelected = listValue.includes(option.name.trim());
-              const isFull = benefitValues?.length >= 3;
+              const values = getValuesField(record?.[filedName]);
 
+              const isItemSelected = values.includes(option.name.trim());
+
+              const isFull = values?.length >= 3;
               return (
                 <div
                   key={option.id + inx}
@@ -147,17 +160,15 @@ const TextMultiple = props => {
                       isItemSelected
                         ? 'text-[#084AB9] bg-[#ECF6FE] '
                         : isFull && !isItemSelected
-                        ? 'cursor-not-allowed bg-[#F4F3F6] '
-                        : ' bg-[#F4F3F6] cursor-pointer '
+                        ? 'cursor-not-allowed bg-[#F4F3F6] text-[#ADADAD] '
+                        : ' bg-[#F4F3F6] cursor-pointer text-[#474747] '
                     }
-                   
                   `}
                   onClick={() => {
                     if (!isItemSelected || isFull) handleSelectBenefit(option);
                   }}
                 >
                   <div>{option.name}</div>
-
                   {isItemSelected && (
                     <IconContent
                       icon="/icons/16/close-blue.svg"
@@ -178,5 +189,4 @@ const TextMultiple = props => {
     </div>
   );
 };
-
 export default TextMultiple;

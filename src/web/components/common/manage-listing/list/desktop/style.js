@@ -163,7 +163,7 @@ export const ManageListingListPCItem = ({
         <InfoClassifiedDetailWrapper>
           <InfoClassified item={item} />
 
-          {item.has_benefits && showBenefit && (
+          {!item.has_benefits && showBenefit && (
             <div className="flex gap-1 items-center rounded-lg border border-solid border-[#FFDD6A] bg-[#FFF7E2] p-2 relative">
               <img src={'/icons/24/loa.svg'} alt="" width={24} height={24} />
               <p className="text-[13px] text-[#222]">
