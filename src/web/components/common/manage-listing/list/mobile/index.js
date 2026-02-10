@@ -24,6 +24,9 @@ const ModalWarningJob = dynamic(() => import('../modal/modal-warning-job'), {
 const PushService = dynamic(() => import('../../push-popup/push-service'), {
   ssr: false
 });
+const BenefitPopup = dynamic(() => import('../modal/benefit-popup'), {
+  ssr: false
+});
 
 const ManageListingListMobile = ({
   classifieds,
@@ -50,7 +53,9 @@ const ManageListingListMobile = ({
   showBoxPromotion,
   setShowBoxPromotion,
   openPushService,
-  setOpenPushService
+  setOpenPushService,
+  openBenefit,
+  setOpenBenefit
 }) => {
   const [dataTracking, setDataTracking] = useState({});
   const [classifiedTracking, setClassifiedTracking] = useState([]);
@@ -176,6 +181,7 @@ const ManageListingListMobile = ({
             setOpenPushService={setOpenPushService}
             dataHistoryPush={dataHistoryPush}
             setDataHistoryPush={setDataHistoryPush}
+            setOpenBenefit={setOpenBenefit}
           />
         ))}
 
@@ -201,6 +207,13 @@ const ManageListingListMobile = ({
           setIsBuySucceed={setIsBuySucceed}
           setWarningJobType={setWarningJobType}
           fetchAfterAction={fetchAfterAction}
+        />
+      )}
+
+      {openBenefit && (
+        <BenefitPopup
+          onClose={() => setOpenBenefit(false)}
+          classified={selectedClassified}
         />
       )}
 

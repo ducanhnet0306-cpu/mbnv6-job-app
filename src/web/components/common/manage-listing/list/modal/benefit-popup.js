@@ -60,9 +60,10 @@ const BenefitPopup = ({ onClose, classified }) => {
   }, []);
 
   const onSubmit = async data => {
+    const benefitsString = data.benefits.filter(b => b?.trim()).join('@-@');
     const body = {
       ...classified,
-      job_benefits: data.benefits,
+      benefits: benefitsString,
       source_id: Constant.sourceId.vln
     };
     const resp = await classifiedServices.putClassified(body);

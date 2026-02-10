@@ -6,14 +6,12 @@ import {
   ClassifiedStatus,
   InfoClassified,
   RenderButtonsClassified,
-  RenderButtonsPopupClassified,
-  ViewBoxVerifyBusiness
+  RenderButtonsPopupClassified
 } from '../style';
 import { useEffect, useState } from 'react';
 import { device } from '@/styles/break-points';
 import { Constant, Resources } from '@/resources';
 import { getClassifiedServiceIds } from '@/utils/common';
-import { useAppContext } from '@/context';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 
 export const ManageListingListPCContainer = styled.div`
@@ -120,12 +118,7 @@ export const ManageListingListPCItem = ({
 }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState({});
-
-  const {
-    state: {
-      user: { self }
-    }
-  } = useAppContext();
+  const [showBenefit, setShowBenefit] = useState(true);
 
   useEffect(() => {
     if (Object.entries(dataTracking).length > 0) {
@@ -170,8 +163,8 @@ export const ManageListingListPCItem = ({
         <InfoClassifiedDetailWrapper>
           <InfoClassified item={item} />
 
-          {item.has_benefits && (
-            <div className="flex gap-1 items-center rounded-lg border border-solid border-[#FFDD6A] bg-[#FFF7E2] p-2">
+          {item.has_benefits && showBenefit && (
+            <div className="flex gap-1 items-center rounded-lg border border-solid border-[#FFDD6A] bg-[#FFF7E2] p-2 relative">
               <img src={'/icons/24/loa.svg'} alt="" width={24} height={24} />
               <p className="text-[13px] text-[#222]">
                 Tin đăng của bạn được hiển thị thêm 3 lý do nên ứng tuyển. Bổ
@@ -186,6 +179,14 @@ export const ManageListingListPCItem = ({
                   Tại đây
                 </span>
               </p>
+              <img
+                src={'/icons/20/x-circle-gray.svg'}
+                alt=""
+                width={18}
+                height={18}
+                className="absolute top-[-8px] right-[-8px] cursor-pointer"
+                onClick={() => setShowBenefit(false)}
+              />
             </div>
           )}
 
