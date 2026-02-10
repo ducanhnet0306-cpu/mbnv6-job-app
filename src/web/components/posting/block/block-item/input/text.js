@@ -23,6 +23,14 @@ export const InputText = props => {
     }
   }, []);
 
+  useEffect(() => {
+    if (record[item.name]) {
+      setInputValue(record[item.name]);
+    } else {
+      setInputValue('');
+    }
+  }, [record]);
+
   const onFocus = () => {
     setFocused(true);
   };
@@ -69,7 +77,7 @@ export const InputText = props => {
           {item.is_required && <span> * </span>}
         </InputPlaceholder>
         <InputTextSub focused={focused} error={!!errors[item.name]}>
-          {inputValue.length}/{item.max_length}
+          {inputValue?.length}/{item.max_length}
         </InputTextSub>
         <MeasureContent isRight={inputValue != ''}>
           {inputValue != '' ? (
