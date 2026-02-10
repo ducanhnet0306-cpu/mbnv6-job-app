@@ -1,7 +1,6 @@
 import styled, { css } from 'styled-components';
 import {
   BoxError,
-  ClassifiedBadges,
   ClassifiedPerformance,
   ClassifiedStatus,
   InfoClassified,
@@ -157,7 +156,6 @@ export const ManageListingListPCItem = ({
 
   return (
     <ManageListingListPCItemWrapper key={item.id}>
-      <ClassifiedBadges serviceIds={serviceIds} />
       <ClassifiedStatus item={item} />
       <InfoClassifiedWrapper>
         <InfoClassifiedDetailWrapper>
