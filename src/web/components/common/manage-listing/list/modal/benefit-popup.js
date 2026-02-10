@@ -49,6 +49,7 @@ const BenefitPopup = ({ onClose, classified }) => {
   } = useForm();
 
   const [benefits, setBenefits] = useState([]);
+  const [classifiedDetail, setClassifiedDetail] = useState({});
 
   const watchBenefits = watch('benefits') || [];
 
@@ -59,10 +60,22 @@ const BenefitPopup = ({ onClose, classified }) => {
     setBenefits(getRandomBenefit);
   }, []);
 
+  useEffect(() => {
+    const getClassified = async () => {
+      const resp = await classifiedServices.getEdit({ id: classified.id });
+
+      if (resp.success) {
+        setClassifiedDetail(resp.data);
+      }
+    };
+
+    getClassified();
+  }, [classified.id]);
+
   const onSubmit = async data => {
     const benefitsString = data.benefits.filter(b => b?.trim()).join('@-@');
     const body = {
-      ...classified,
+      ...classifiedDetail,
       benefits: benefitsString,
       source_id: Constant.sourceId.vln
     };
