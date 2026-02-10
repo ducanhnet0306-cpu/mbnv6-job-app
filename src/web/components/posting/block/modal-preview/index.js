@@ -197,6 +197,26 @@ const ModalPreview = ({
     setScrollOver(scrollTop > pinnedOffset);
   };
 
+  const DetailBenefits = ({ data }) => {
+    const value = data || '';
+    const arr = value
+      ? value
+          .trim()
+          .split('@-@')
+          .map(item => item.trim())
+          .filter(Boolean)
+      : [];
+
+    if (arr.length <= 0) return '';
+    return (
+      <ul className="pl-4 list-disc text-[--cement-darkest] text-[15px]">
+        {arr.map((_item, inx) => (
+          <li key={inx}>{_item}</li>
+        ))}
+      </ul>
+    );
+  };
+
   const body = (
     <ContentWrapper>
       <JobHeaderWrapper>
@@ -312,10 +332,8 @@ const ModalPreview = ({
             <>
               <Divider />
               <DetailBlock>
-                <h3 className="title">Quyền lợi</h3>
-                <JobDescriptionContent
-                  dangerouslySetInnerHTML={{ __html: detail.benefits }}
-                />
+                <h3 className="title">Đãi ngộ</h3>
+                <DetailBenefits data={detail.benefits} />
               </DetailBlock>
             </>
           )}

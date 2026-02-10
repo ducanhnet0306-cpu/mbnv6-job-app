@@ -127,7 +127,7 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
               <Button
                 variant={'outline'}
                 onClick={onRedirectManage}
-                style={{ width: '174px', height: '32px' }}
+                style={{ width: '130px', height: '32px' }}
               >
                 Đến tuyển dụng
               </Button>
