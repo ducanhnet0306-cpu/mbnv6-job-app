@@ -193,8 +193,6 @@ const PostingLayout = props => {
         result[Constant.posting.job_business_type] =
           Constant.job_business_type.business.code;
       }
-      console.log('result >>', result);
-
       setRecord(result);
       setDisplayType(DISPLAY_TYPE.posting);
     } else {
