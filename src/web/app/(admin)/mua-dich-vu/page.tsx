@@ -1,12 +1,7 @@
 import BuyServiceClient from '@/components/client/buy-service/client';
-import { Suspense } from 'react';
 
 export default async function BuyServicePage() {
-  return (
-    <Suspense fallback={null}>
-      <BuyServiceClient />
-    </Suspense>
-  );
+  return <BuyServiceClient />;
 }
 
 // ============= Metadata Generation =============
