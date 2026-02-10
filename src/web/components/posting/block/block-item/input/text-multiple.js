@@ -32,7 +32,6 @@ const TextMultiple = props => {
   } = props;
   const filedName = item.name;
 
-  const inputCount = item.input_count || 3;
   const [optionsData, setOptionsData] = useState([]);
   const [listValue, setListValue] = useState([]);
 
@@ -60,13 +59,15 @@ const TextMultiple = props => {
     const valueField = record?.[filedName] || '';
     const arr = getValuesField(valueField);
     const finalList = [...arr];
+    while (finalList.length < 3) {
+      finalList.push('');
+    }
     setListValue(finalList);
     const recordTemp = { ...record };
-
     finalList.forEach((value, index) => {
       recordTemp[`${filedName}.${index}`] = value;
     });
-    append(arr);
+    append(finalList);
     setRecord(recordTemp);
   }, [isEdit, record]);
 
@@ -149,7 +150,7 @@ const TextMultiple = props => {
               const isFull = values?.length >= 3;
               return (
                 <div
-                  key={option.id + inx}
+                  key={inx}
                   className={`flex flex-row gap-1 rounded-lg pl-4 pr-2 py-2 text-sm 
                     ${
                       isItemSelected
