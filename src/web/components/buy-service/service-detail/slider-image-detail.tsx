@@ -53,8 +53,7 @@ const SliderImageDetail: React.FC<SliderImageDetailProps> = ({
     appendDots: dots => (
       <div className="mt-4">
         <ul className="flex items-center justify-center gap-2 list-none p-0 m-0">
-          {' '}
-          {dots}{' '}
+          {dots}
         </ul>
       </div>
     ),

@@ -7,6 +7,7 @@ import {
   Fragment,
   useCallback,
   useEffect,
+  useMemo,
   useReducer,
   useRef,
   useState
@@ -52,6 +53,9 @@ const BlockPosting = props => {
     setValue,
     clearErrors,
     reset,
+    watch,
+    control,
+    trigger,
     formState: { errors, isDirty }
   } = useForm({ mode: 'onBlur', defaultValues: {} });
 
@@ -181,7 +185,7 @@ const BlockPosting = props => {
           recordTemp.user_id = user.is_staff ? user.id : self.id;
           gaPostItemEvent('new_job', categoryConfig, recordTemp, null, user);
           const buyServiceUrl = Resources.pages.buyService;
-          const url = `${buyServiceUrl}#id=${result.id}`;
+          const url = `${buyServiceUrl}#id=${result.id}&show_progress_bar=true`;
           router.push(url);
         } else {
           toast.error(res.error.message);
@@ -239,6 +243,9 @@ const BlockPosting = props => {
                       actionSaveLocalStore={actionSaveLocalStore}
                       setIsLoading={setIsLoading}
                       errorBusinessRef={errorBusinessRef}
+                      watch={watch}
+                      control={control}
+                      trigger={trigger}
                     />
                   </Fragment>
                 );

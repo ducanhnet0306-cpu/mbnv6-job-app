@@ -491,30 +491,6 @@ export const ModalDetail = ({
               authorized={authorized}
               setShowLogin={setShowLogin}
             />
-
-            <div>
-              {detail.job_skills && (
-                <>
-                  <div className="flex flex-col">
-                    <h3 className="text-base font-bold">Yêu cầu ứng viên:</h3>
-                    <JobDescription
-                      dangerouslySetInnerHTML={{ __html: detail.job_skills }}
-                    />
-                  </div>
-                </>
-              )}
-
-              {detail.job_benefits && (
-                <>
-                  <div className="flex flex-col">
-                    <h3 className="text-base font-bold">Quyền lợi:</h3>
-                    <JobDescription
-                      dangerouslySetInnerHTML={{ __html: detail.job_benefits }}
-                    />
-                  </div>
-                </>
-              )}
-            </div>
           </DetailBlock>
 
           {!serviceAddon.hasTreat && (

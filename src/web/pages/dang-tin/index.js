@@ -26,7 +26,8 @@ Posting.config = {
       showToFindJob: false
     },
     footer: true,
-    onTop: true
+    onTop: true,
+    fullWidth: true
   },
   mobile: {
     header: {

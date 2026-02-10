@@ -852,34 +852,6 @@ const PostDetail = ({
                   authorized={authorized}
                   setShowLogin={setShowLogin}
                 />
-                <div>
-                  {detail.job_skills && (
-                    <>
-                      <div className="flex flex-col">
-                        <h3 className="text-base font-bold">
-                          Yêu cầu ứng viên:
-                        </h3>
-                        <JobDescriptionContent
-                          dangerouslySetInnerHTML={{
-                            __html: detail.job_skills
-                          }}
-                        />
-                      </div>
-                    </>
-                  )}
-                  {detail.job_benefits && (
-                    <>
-                      <div className="flex flex-col">
-                        <h3 className="text-base font-bold">Quyền lợi:</h3>
-                        <JobDescriptionContent
-                          dangerouslySetInnerHTML={{
-                            __html: detail.job_benefits
-                          }}
-                        />
-                      </div>
-                    </>
-                  )}
-                </div>
               </JobDescription>
 
               {!serviceAddon.hasTreat && (

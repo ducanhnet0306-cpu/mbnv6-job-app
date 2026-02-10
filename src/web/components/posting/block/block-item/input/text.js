@@ -12,7 +12,19 @@ import {
 } from './style';
 
 export const InputText = props => {
-  const { item, register, errors, record, setRecord, setValue, isEdit } = props;
+  const {
+    item,
+    register,
+    errors,
+    record,
+    setRecord,
+    setValue,
+    isEdit,
+    isGroup,
+    updateRecord,
+    listValue,
+    setListValue
+  } = props;
 
   const [focused, setFocused] = useState(false);
   const [inputValue, setInputValue] = useState(record[item.name] ?? '');
@@ -22,6 +34,14 @@ export const InputText = props => {
       setValue(item.name, record[item.name], { shouldValidate: true });
     }
   }, []);
+
+  useEffect(() => {
+    if (record[item.name]) {
+      setInputValue(record[item.name]);
+    } else {
+      setInputValue('');
+    }
+  }, [record]);
 
   const onFocus = () => {
     setFocused(true);
@@ -35,6 +55,13 @@ export const InputText = props => {
   };
 
   const onChangeText = value => {
+    if (isGroup) {
+      const fieldGroup = item.name.split('.');
+      const list = [...listValue];
+      list[fieldGroup[1]] = value;
+      setListValue(list);
+      updateRecord(fieldGroup[1], value, list);
+    }
     setValue(item.name, value, { shouldValidate: true });
     setInputValue(value);
   };
@@ -42,9 +69,33 @@ export const InputText = props => {
   const onRemoveData = () => {
     setInputValue('');
     let recordTemp = { ...record };
+    if (isGroup) {
+      const fieldGroup = item.name.split('.');
+      const fieldGroupName = fieldGroup[0];
+      const fieldGroupIndex = fieldGroup[1];
+      const valueFieldGroup = recordTemp[fieldGroupName];
+      const arr = getValuesFieldGroup(valueFieldGroup);
+      const listCurrent = arr.filter(i => i?.trim() != recordTemp[item.name]);
+      recordTemp[fieldGroupName] = listCurrent.join('@-@');
+      const list = [...listValue];
+      list[fieldGroupIndex] = '';
+      setListValue(list);
+    }
     delete recordTemp[item.name];
     setRecord(recordTemp);
     setValue(item.name, '', { shouldValidate: true });
+  };
+
+  const getValuesFieldGroup = valueField => {
+    const value = valueField || '';
+    const arr = value
+      ? value
+          ?.trim()
+          ?.split('@-@')
+          .map(item => item.trim())
+          .filter(Boolean)
+      : [];
+    return arr;
   };
 
   return (
@@ -69,7 +120,7 @@ export const InputText = props => {
           {item.is_required && <span> * </span>}
         </InputPlaceholder>
         <InputTextSub focused={focused} error={!!errors[item.name]}>
-          {inputValue.length}/{item.max_length}
+          {inputValue?.length}/{item.max_length}
         </InputTextSub>
         <MeasureContent isRight={inputValue != ''}>
           {inputValue != '' ? (
