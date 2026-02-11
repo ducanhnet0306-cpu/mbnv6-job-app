@@ -17,12 +17,14 @@ import ClassifiedCardSkeleton from '../../skeleton';
 import dynamic from 'next/dynamic';
 import { ListingNotFound } from '../not-found';
 import BoxDeposit from '../box-deposit';
-import BenefitPopup from '../modal/benefit-popup';
 
 const ModalWarningJob = dynamic(() => import('../modal/modal-warning-job'), {
   ssr: false
 });
 const PushService = dynamic(() => import('../../push-popup/push-service'), {
+  ssr: false
+});
+const BenefitPopup = dynamic(() => import('../modal/benefit-popup'), {
   ssr: false
 });
 

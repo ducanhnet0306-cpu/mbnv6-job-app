@@ -53,8 +53,7 @@ const SliderImageDetail: React.FC<SliderImageDetailProps> = ({
     appendDots: dots => (
       <div className="mt-4">
         <ul className="flex items-center justify-center gap-2 list-none p-0 m-0">
-          {' '}
-          {dots}{' '}
+          {dots}
         </ul>
       </div>
     ),
@@ -64,7 +63,8 @@ const SliderImageDetail: React.FC<SliderImageDetailProps> = ({
         breakpoint: 992,
         settings: {
           swipe: true,
-          arrows: false
+          arrows: false,
+          dots: true
         }
       }
     ]
@@ -75,7 +75,7 @@ const SliderImageDetail: React.FC<SliderImageDetailProps> = ({
         {images.map((image, index) => (
           <div
             key={index}
-            className="rounded-lg xs:aspect-auto lg:w-[618px] lg:h-[265px] relative"
+            className="rounded-lg min-h-[180px] lg:aspect-auto lg:w-[618px] lg:h-[265px] relative"
           >
             <Image
               src={image}
@@ -84,7 +84,7 @@ const SliderImageDetail: React.FC<SliderImageDetailProps> = ({
               height={265}
               priority
               quality={100}
-              className="object-cover rounded-lg  lg:w-full lg:h-full"
+              className="object-cover rounded-lg lg:w-full lg:h-full z-0"
             />
           </div>
         ))}

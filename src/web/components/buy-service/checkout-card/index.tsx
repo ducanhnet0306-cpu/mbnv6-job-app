@@ -4,7 +4,7 @@ import { useAppContext } from '@/context';
 import { bodyOverflow, numberWithDots, toVND } from '@/utils/common';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ADDON_SERVICE, DISPLAY_SERVICE } from '@/resources';
+import { ADDON_SERVICE, DISPLAY_SERVICE, Resources } from '@/resources';
 import CouponList from '@/components/common/coupon-list';
 import PopupCoupon from '../common/popup-coupon';
 import {
@@ -13,6 +13,7 @@ import {
   Coupon,
   ServiceItem
 } from '@/components/client/buy-service/type';
+import queryString from 'query-string';
 
 interface CheckoutCardProps {
   onOpenPayment: () => void;
@@ -47,6 +48,7 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
   const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(
     cart?.coupon ?? null
   );
+  const hash = queryString.parse(location.hash, { parseNumbers: true });
 
   const OPEN_BACKDROP = openCart || openCoupons;
 
@@ -195,7 +197,11 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
               <Button
                 variant="outlineGreen"
                 style={{ width: isMobile ? '100%' : '160px' }}
-                onClick={() => router.back()}
+                onClick={() =>
+                  router.replace(
+                    `${Resources.pages.postingFlow}#id=${hash.id}&is_flow_create=true`
+                  )
+                }
               >
                 Quay lại
               </Button>
@@ -234,7 +240,7 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
           </div>
 
           {openCart && (
-            <div className="absolute z-50 bg-white bottom-[153px] lg:bottom-[140px] left-0 rounded-ss-lg rounded-se-lg lg:rounded-2xl flex flex-col gap-4 w-full xs:h-[calc(100vh-352px)] lg:h-auto lg:min-h-[200px] lg:w-[360px]">
+            <div className="absolute z-50 bg-white bottom-[153px] lg:bottom-[140px] left-0 rounded-ss-lg rounded-se-lg lg:rounded-2xl flex flex-col gap-4 w-full xs:h-[calc(100vh-280px)] lg:h-auto lg:min-h-[200px] lg:w-[360px]">
               <div className="flex gap-2 items-center justify-between border-b border-solid border-[#ECEDEF] lg:border-b-0 p-3 lg:pb-0">
                 <div className="w-7 h-7 block lg:hidden"></div>
                 <p className="text-[18px] lg:text-[14px] flex gap-1 font-semibold">

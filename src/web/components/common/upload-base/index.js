@@ -278,7 +278,6 @@ export const UploadBase = forwardRef((props, ref) => {
               src={imageUpload}
               ref={cropperRef}
               style={{ width: '100%' }}
-              zoomTo={0}
               initialAspectRatio={1}
               viewMode={1}
               background={false}
@@ -356,16 +355,17 @@ export const UploadBase = forwardRef((props, ref) => {
                 onBack: closeModal,
                 hasClose: true
               }}
-              isSubModal
+              isSubModal={true}
               onClose={closeModal}
               type={isMobile ? PopupType.mobileFull : PopupType.center}
               open
-              width={'450px'}
+              width="450px"
               scrollBody={true}
               body={cropContent}
               footer={cropFooter}
               scrollConfig={{ scrollable: scrollBodyToMiddle, offset: 210 }}
               subBackdrop={true}
+              zIndex={1002}
             />
           </>
         )}

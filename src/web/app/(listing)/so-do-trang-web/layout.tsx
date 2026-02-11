@@ -1,0 +1,64 @@
+import { PropsWithChildren } from 'react';
+import { Constant } from '@/resources';
+import { getCommonConfig } from '@/services';
+import LayoutClient from '@/components/layout/layout-client';
+
+interface HeaderConfig {
+  main: boolean;
+  mobile: boolean;
+  showSearch: boolean;
+  showLogo?: boolean;
+  showBack?: boolean;
+  showHamburgerMenu?: boolean;
+}
+
+interface DeviceConfig {
+  header: HeaderConfig;
+  footer: boolean;
+  onTop: boolean;
+}
+
+interface LayoutConfig {
+  auth: boolean;
+  layout: string;
+  footer: boolean;
+  desktop: DeviceConfig;
+  mobile: DeviceConfig;
+  isBgr: boolean;
+}
+
+interface PageProps {
+  config: LayoutConfig;
+}
+
+const config: LayoutConfig = {
+  auth: false,
+  layout: Constant.layout.style.common,
+  footer: true,
+  desktop: {
+    header: { main: true, mobile: false, showSearch: true },
+    footer: true,
+    onTop: true
+  },
+  mobile: {
+    header: {
+      main: true,
+      mobile: false,
+      showSearch: true,
+      showLogo: true,
+      showBack: true,
+      showHamburgerMenu: true
+    },
+    footer: true,
+    onTop: false
+  },
+  isBgr: true
+};
+
+export default async function SitemapLayout({ children }: PropsWithChildren) {
+  const pageProps: PageProps = {
+    config
+  };
+
+  return <LayoutClient {...pageProps}>{children}</LayoutClient>;
+}

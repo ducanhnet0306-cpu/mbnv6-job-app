@@ -7,6 +7,10 @@ const ErrorWrapper = styled.div`
   max-width: 600px;
   text-align: center;
   padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 
   p {
     margin-top: 4px;
