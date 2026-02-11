@@ -7,7 +7,7 @@ const ListingQuickLink = props => {
   const cities = quicklink?.city;
 
   return (
-    <div>
+    <div className="flex flex-col gap-2">
       {cities && <QuickLinkBlock item={cities} />}
       {categories && <QuickLinkBlock item={categories} />}
     </div>

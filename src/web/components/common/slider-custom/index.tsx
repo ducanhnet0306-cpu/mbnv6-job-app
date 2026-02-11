@@ -2,6 +2,36 @@ import { ArrowLeft, ArrowRight, SliderContainer } from './style';
 import Slider, { Settings } from 'react-slick';
 import { useAppContext } from '@/context';
 import React from 'react';
+import Image from 'next/image';
+
+interface SliderArrowProps {
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  direction: 'left' | 'right';
+}
+
+function SliderArrow({ onClick, direction }: SliderArrowProps) {
+  const isLeft = direction === 'left';
+
+  return (
+    <button
+      onClick={onClick}
+      className={`
+        absolute top-1/2 -translate-y-1/2 z-10
+        h-[60px] w-[30px] bg-[#fff] shadow-md
+        hidden lg:flex items-center justify-center transition
+        ${isLeft ? 'left-0 rounded-r-full' : 'right-0 rounded-l-full'}
+      `}
+    >
+      <Image
+        src="/icons/20/arrow-black-left.svg"
+        alt="arrow"
+        width={20}
+        height={20}
+        className={isLeft ? 'mr-2' : 'rotate-180 ml-2'}
+      />
+    </button>
+  );
+}
 
 interface SliderCustomProps<T> {
   children: React.ReactNode;
@@ -43,10 +73,9 @@ const SliderCustom = <T,>({
 
   const slideCount = data.length;
 
-  const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
+  const actualDesktopRows = data.length > 4 ? DESKTOP_ROWS : 1;
 
-  const actualDesktopRows = data.length > DESKTOP_COLS ? DESKTOP_ROWS : 1;
-  const isInfinite = data.length > 6
+  const totalPages = Math.ceil(slideCount / (slidesToShow * actualDesktopRows));
 
   const isLastPage = currentPage + 1 === totalPages;
 
@@ -107,11 +136,11 @@ const SliderCustom = <T,>({
       </Slider>
 
       {index !== 0 && !isMobile && (
-        <ArrowLeft onClick={previous} disabled={index === 0} />
+        <SliderArrow direction="left" onClick={previous} />
       )}
 
       {!isLastPage && !isMobile && (
-        <ArrowRight onClick={next} disabled={isLastPage} />
+        <SliderArrow onClick={next} direction="right" />
       )}
     </SliderContainer>
   );
