@@ -61,8 +61,7 @@ const ServiceItems: React.FC<ServiceItemsProps> = ({
           const isDisabled =
             item.service_id === SERVICE_ID.FREE && !item.has_free;
           const isShowRecentBadge =
-            item.service_id === classified?.recent_service &&
-            getActiveService(item);
+            item.service_id === classified?.recent_service;
           return (
             <div
               key={item.service_id}

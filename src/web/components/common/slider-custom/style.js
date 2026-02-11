@@ -3,7 +3,6 @@ import { device } from '@/styles/break-points';
 import styled, { css } from 'styled-components';
 
 export const SliderContainer = styled.div`
-  position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;

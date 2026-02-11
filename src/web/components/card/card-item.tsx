@@ -150,8 +150,8 @@ const CardItemListing: FC<ItemProps> = ({
           borderColor: isActive ? '#084AB9' : `${borderColor}`,
           backgroundColor: `${serviceDisplay.background}`
         }}
-        className={`relative  overflow-visible  cursor-pointer rounded-lg border-[1px] border-solid p-4 hover:shadow-md transition-shadow  group/card 
-          ${isActive ? 'border-2 ' : ''}
+        className={`relative  overflow-visible  cursor-pointer rounded-lg  border-solid p-4 hover:shadow-md transition-shadow  group/card 
+          ${isActive ? 'border-2 ' : 'border-[1px]'}
           `}
         onClick={() => {
           if (!showDetail && !isMobile) {
@@ -220,7 +220,12 @@ const CardItemListing: FC<ItemProps> = ({
           </div>
 
           <div className="flex flex-col gap-2 flex-1 min-w-0 w-full">
-            <div className="flex items-center gap-2 flex-wrap flex-row max-lg:flex-col max-lg:items-start">
+            <div
+              className={`flex items-center gap-2 flex-wrap flex-row max-lg:flex-col max-lg:items-start
+               ${showDetail ? 'lg:flex-col lg:items-start' : ''}
+             
+              `}
+            >
               <BadgeService badges={serviceAddon.badges} />
 
               <h3
@@ -228,7 +233,6 @@ const CardItemListing: FC<ItemProps> = ({
                   isPinCard ? 'pr-6' : ''
                 } 
                 ${serviceAddon.isOutstanding ? 'text-[#BF1D28]' : ''}
-
                 ${!hasBadgesService && isPinCard ? 'max-lg:pr-4' : ''}
                 `}
               >
@@ -242,7 +246,9 @@ const CardItemListing: FC<ItemProps> = ({
             />
 
             <PriceDisplay
-              className="max-lg:hidden"
+              className={`max-lg:hidden 
+                ${showDetail ? 'lg:hidden' : ''}
+                `}
               price={item.price_display}
             />
           </div>
@@ -262,19 +268,24 @@ const CardItemListing: FC<ItemProps> = ({
         <OrganizationBlock
           orgType={orgType}
           companyName={item.company_name}
-          className="lg:hidden"
+          className="lg:hidden max-lg:pb-2"
         />
 
-        <PriceDisplay className="lg:hidden" price={item.price_display} />
+        <PriceDisplay
+          className={`block ${showDetail ? 'lg:block lg:pt-2' : 'lg:hidden'}`}
+          price={item.price_display}
+        />
         <div
-          className={`w-full relative flex gap-4 flex-col items-start pt-[10px] ${
-            !showTreat ? 'lg:mb-4' : ''
-          }`}
+          className={`w-full relative flex gap-4 flex-col items-start pt-[10px] max-lg:gap-2 max-lg:pt-2
+          ${showDetail ? 'lg:pt-2 lg:gap-2' : ''}
+          ${!showDetail && !showTreat ? 'lg:mb-4' : ''}
+            `}
         >
           <div
-            className={`flex w-full items-start gap-4 max-lg:flex-col max-lg:gap-2 ${
-              showDetail ? 'flex-col gap-2' : ''
-            }`}
+            className={`flex w-full items-start gap-4 max-lg:flex-col max-lg:gap-2 
+              ${showDetail ? 'flex-col lg:gap-2' : ''}
+               ${!showTreat ? 'max-lg:pb-2' : ''}
+              `}
           >
             {getJobsName && (
               <div
@@ -302,7 +313,11 @@ const CardItemListing: FC<ItemProps> = ({
           </div>
 
           {showTreat && (
-            <div className="w-full border-solid border-t-[1px] border-[#DEDEDE]">
+            <div
+              className={`w-full border-solid border-t-[1px] border-[#DEDEDE] max-lg:pb-[12px] 
+             ${showTreat && showDetail ? 'lg:pb-2' : ''}
+            `}
+            >
               <ul className="w-full mt-2 list-disc pl-5 marker:text-[#BF1D28] text-[--gray70] text-xs">
                 {item.benefits.map((treat: string, index: number) => (
                   <li key={index} className="pt-1">
