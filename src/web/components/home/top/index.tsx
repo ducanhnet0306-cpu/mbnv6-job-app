@@ -189,9 +189,14 @@ const JobCategory = ({ items, itemsPerPage = 5 }: JobCategoryProps) => {
                       />
                     </div>
 
-                    <span className="flex-1 ml-1 line-clamp-1 text-sm font-normal">
+                    <div className="flex-1 items-start ml-1 line-clamp-1 text-sm font-normal">
                       {item.name}
-                    </span>
+                      {item?.hot && (
+                        <span className="px-[6px] py-[2px] text-[10px] bg-[#F60011] font-bold text-[#FFF] ml-2 rounded ">
+                          Hot
+                        </span>
+                      )}
+                    </div>
                   </div>
                   {item.total && (
                     <span className="text-xs text-[#A9A9A9] font-normal flex-shrink-0">
