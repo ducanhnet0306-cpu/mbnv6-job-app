@@ -18,7 +18,7 @@ function SliderArrow({ onClick, direction }: SliderArrowProps) {
       className={`
         absolute top-1/2 -translate-y-1/2 z-10
         h-[60px] w-[30px] bg-[#fff] shadow-md
-        hidden lg:flex items-center justify-center transition
+        flex items-center justify-center transition
         ${isLeft ? 'left-0 rounded-r-full' : 'right-0 rounded-l-full'}
       `}
     >
@@ -73,11 +73,13 @@ const SliderCustom = <T,>({
 
   const slideCount = data.length;
 
-  const actualDesktopRows = data.length > 4 ? DESKTOP_ROWS : 1;
+  const actualDesktopRows = data.length > 3 ? DESKTOP_ROWS : 1;
 
-  const totalPages = Math.ceil(slideCount / (slidesToShow * actualDesktopRows));
+  const actualRows = isMobile ? rows : actualDesktopRows;
 
-  const isLastPage = currentPage + 1 === totalPages;
+  const totalPages = Math.ceil(slideCount / (slidesToShow * actualRows));
+
+  // const isLastPage = currentPage + 1 === totalPages;
 
   const next = () => {
     sliderRef.current?.slickNext();
@@ -94,9 +96,9 @@ const SliderCustom = <T,>({
     initialSlide: 0,
     slidesToShow,
     slidesToScroll: slidesToShow,
-    rows: actualDesktopRows,
+    rows: actualRows,
     slidesPerRow: 1,
-    autoplay: true,
+    autoplay: false,
     autoplaySpeed: 10000,
     swipe: false,
     waitForAnimate: true,
@@ -135,13 +137,8 @@ const SliderCustom = <T,>({
         {children}
       </Slider>
 
-      {index !== 0 && !isMobile && (
-        <SliderArrow direction="left" onClick={previous} />
-      )}
-
-      {!isLastPage && !isMobile && (
-        <SliderArrow onClick={next} direction="right" />
-      )}
+      <SliderArrow direction="left" onClick={previous} />
+      <SliderArrow onClick={next} direction="right" />
     </SliderContainer>
   );
 };
