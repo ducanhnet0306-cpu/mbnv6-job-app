@@ -223,16 +223,18 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
 
     setCurrentDisplayService(serviceToUse);
     newItems = [serviceToUse];
+    const newServiceCodes = buildServiceCodes(newItems);
 
     const price = calculatePrice(newItems, null, invalidServiceIds);
     const newCart = { ...cart, items: newItems, ...price, coupon: null };
     setCart(newCart);
+    setServiceCodes(newServiceCodes);
   }, [classified, serviceSettings]);
 
   useEffect(() => {
-    if (currentDisplayService.service_code) {
-      getCoupons();
-    }
+    if (!currentDisplayService.service_code) return;
+    if (!serviceCodes) return;
+    getCoupons(serviceCodes);
   }, [currentDisplayService, serviceCodes]);
 
   const getCategoryConfig = async () => {
@@ -268,7 +270,7 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     setLoadingSettings(false);
   };
 
-  const getCoupons = async () => {
+  const getCoupons = async (serviceCodes: string[]) => {
     const resp = await couponServices.getMyCoupons({
       site_id: Constant.siteId,
       category_id: Constant.posting_categories.category_id,

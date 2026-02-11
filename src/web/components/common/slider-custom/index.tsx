@@ -2,6 +2,36 @@ import { ArrowLeft, ArrowRight, SliderContainer } from './style';
 import Slider, { Settings } from 'react-slick';
 import { useAppContext } from '@/context';
 import React from 'react';
+import Image from 'next/image';
+
+interface SliderArrowProps {
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  direction: 'left' | 'right';
+}
+
+function SliderArrow({ onClick, direction }: SliderArrowProps) {
+  const isLeft = direction === 'left';
+
+  return (
+    <button
+      onClick={onClick}
+      className={`
+        absolute top-1/2 -translate-y-1/2 z-10
+        h-[60px] w-[30px] bg-[#fff] shadow-md
+        flex items-center justify-center transition
+        ${isLeft ? 'left-0 rounded-r-full' : 'right-0 rounded-l-full'}
+      `}
+    >
+      <Image
+        src="/icons/20/arrow-black-left.svg"
+        alt="arrow"
+        width={20}
+        height={20}
+        className={isLeft ? 'mr-2' : 'rotate-180 ml-2'}
+      />
+    </button>
+  );
+}
 
 interface SliderCustomProps<T> {
   children: React.ReactNode;
@@ -43,12 +73,13 @@ const SliderCustom = <T,>({
 
   const slideCount = data.length;
 
-  const totalPages = Math.ceil(slideCount / (slidesToShow * rows));
+  const actualDesktopRows = data.length > 3 ? DESKTOP_ROWS : 1;
 
-  const actualDesktopRows = data.length > DESKTOP_COLS ? DESKTOP_ROWS : 1;
-  const isInfinite = data.length > 6
+  const actualRows = isMobile ? rows : actualDesktopRows;
 
-  const isLastPage = currentPage + 1 === totalPages;
+  const totalPages = Math.ceil(slideCount / (slidesToShow * actualRows));
+
+  // const isLastPage = currentPage + 1 === totalPages;
 
   const next = () => {
     sliderRef.current?.slickNext();
@@ -65,9 +96,9 @@ const SliderCustom = <T,>({
     initialSlide: 0,
     slidesToShow,
     slidesToScroll: slidesToShow,
-    rows: actualDesktopRows,
+    rows: actualRows,
     slidesPerRow: 1,
-    autoplay: true,
+    autoplay: false,
     autoplaySpeed: 10000,
     swipe: false,
     waitForAnimate: true,
@@ -106,13 +137,8 @@ const SliderCustom = <T,>({
         {children}
       </Slider>
 
-      {index !== 0 && !isMobile && (
-        <ArrowLeft onClick={previous} disabled={index === 0} />
-      )}
-
-      {!isLastPage && !isMobile && (
-        <ArrowRight onClick={next} disabled={isLastPage} />
-      )}
+      <SliderArrow direction="left" onClick={previous} />
+      <SliderArrow onClick={next} direction="right" />
     </SliderContainer>
   );
 };

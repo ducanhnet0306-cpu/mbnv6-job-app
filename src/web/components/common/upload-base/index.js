@@ -357,7 +357,7 @@ export const UploadBase = forwardRef((props, ref) => {
               }}
               isSubModal={true}
               onClose={closeModal}
-              type={isMobile ? PopupType.pinBottom : PopupType.center}
+              type={isMobile ? PopupType.mobileFull : PopupType.center}
               open
               width="450px"
               scrollBody={true}
@@ -365,7 +365,7 @@ export const UploadBase = forwardRef((props, ref) => {
               footer={cropFooter}
               scrollConfig={{ scrollable: scrollBodyToMiddle, offset: 210 }}
               subBackdrop={true}
-              pinMarginTop="90px"
+              zIndex={1002}
             />
           </>
         )}

@@ -83,6 +83,8 @@ const JobBoxSuggest: FC<RecruiterProps> = ({
     }
   };
 
+  const showSlide = isMobile ? listCurrent.length > 3 : listCurrent.length > 6;
+
   return (
     <>
       <ContainerWrapperV3>
@@ -107,23 +109,31 @@ const JobBoxSuggest: FC<RecruiterProps> = ({
             </div>
           </div>
 
-          <SliderCustom
-            slidesToShow={slidesToShowPc}
-            slidesToShowMobile={slidesToShowMobile}
-            sliderRef={sliderRef}
-            data={listCurrent || []}
-            total={listCurrent.length}
-            limit={currentLimit}
-            rows={isMobile ? 3 : 2}
-            index={index}
-            setIndex={setIndex}
-            currentPage={currentPage}
-            setCurrentPage={setCurrentPage}
-          >
-            {listCurrent.map((item, index) => (
-              <div key={`${item.id}-${index}`}>{renderTypeCard(item)}</div>
-            ))}
-          </SliderCustom>
+          {showSlide ? (
+            <SliderCustom
+              slidesToShow={slidesToShowPc}
+              slidesToShowMobile={slidesToShowMobile}
+              sliderRef={sliderRef}
+              data={listCurrent || []}
+              total={listCurrent.length}
+              limit={currentLimit}
+              rows={isMobile ? 3 : 2}
+              index={index}
+              setIndex={setIndex}
+              currentPage={currentPage}
+              setCurrentPage={setCurrentPage}
+            >
+              {listCurrent.map((item, index) => (
+                <div key={`${item.id}-${index}`}>{renderTypeCard(item)}</div>
+              ))}
+            </SliderCustom>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pb-6 px-6">
+              {listCurrent.map((item, index) => (
+                <div key={`${item.id}-${index}`}>{renderTypeCard(item)}</div>
+              ))}
+            </div>
+          )}
         </div>
       </ContainerWrapperV3>
     </>

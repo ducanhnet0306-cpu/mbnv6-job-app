@@ -336,6 +336,7 @@ const JobApplyInfoAI = props => {
         type={PopupType.mobileFull}
         closeWhenClickOutside={false}
         headerConfig={{ title: 'Tạo hồ sơ và ứng tuyển' }}
+        zIndex={1000}
         body={
           <ModalInputWrapper>
             <form
