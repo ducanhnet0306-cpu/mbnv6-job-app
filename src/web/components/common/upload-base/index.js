@@ -347,28 +347,26 @@ export const UploadBase = forwardRef((props, ref) => {
         </Wrapper>
 
         {modalUpload && (
-          <>
-            <Popup
-              headerConfig={{
-                title: 'Chọn ảnh đại diện',
-                hasBack: false,
-                onBack: closeModal,
-                hasClose: true
-              }}
-              isSubModal={true}
-              onClose={closeModal}
-              type={PopupType.center}
-              open
-              width="450px"
-              height={isMobile && '550px'}
-              scrollBody={true}
-              body={cropContent}
-              footer={cropFooter}
-              scrollConfig={{ scrollable: scrollBodyToMiddle, offset: 210 }}
-              subBackdrop={true}
-              zIndex={1002}
-            />
-          </>
+          <Popup
+            headerConfig={{
+              title: 'Chọn ảnh đại diện',
+              hasBack: false,
+              onBack: closeModal,
+              hasClose: true
+            }}
+            isSubModal={true}
+            onClose={closeModal}
+            type={PopupType.center}
+            open
+            width="450px"
+            height={isMobile && '500px'}
+            scrollBody={true}
+            body={cropContent}
+            footer={cropFooter}
+            scrollConfig={{ scrollable: scrollBodyToMiddle, offset: 210 }}
+            subBackdrop={true}
+            zIndex={1002}
+          />
         )}
       </>
     );
