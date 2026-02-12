@@ -357,9 +357,10 @@ export const UploadBase = forwardRef((props, ref) => {
               }}
               isSubModal={true}
               onClose={closeModal}
-              type={isMobile ? PopupType.mobileFull : PopupType.center}
+              type={PopupType.center}
               open
               width="450px"
+              height={isMobile && '550px'}
               scrollBody={true}
               body={cropContent}
               footer={cropFooter}
