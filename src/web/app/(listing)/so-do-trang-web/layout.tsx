@@ -27,8 +27,15 @@ interface LayoutConfig {
   isBgr: boolean;
 }
 
+interface CommonConfigResponse {
+  config?: Record<string, any>;
+  footer?: Record<string, any>;
+}
+
 interface PageProps {
   config: LayoutConfig;
+  menuConfig: Record<string, any>;
+  footer: Record<string, any>;
 }
 
 const config: LayoutConfig = {
@@ -56,7 +63,11 @@ const config: LayoutConfig = {
 };
 
 export default async function SitemapLayout({ children }: PropsWithChildren) {
+  const commonConfig: CommonConfigResponse = await getCommonConfig();
+
   const pageProps: PageProps = {
+    menuConfig: commonConfig.config || {},
+    footer: commonConfig.footer || {},
     config
   };
 

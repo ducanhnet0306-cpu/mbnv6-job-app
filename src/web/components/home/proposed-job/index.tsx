@@ -134,10 +134,10 @@ const ProposedJob: FC<ProposedJobProps> = ({
 
   return (
     <ContainerWrapperV3>
-      <div className="w-full h-[253px] bg-no-repeat bg-center bg-cover bg-[url('/images/home-search/banner-create.svg')] max-[990px]:bg-[url('/images/home-search/banner-create-mobile.svg')]">
+      <div className="w-full lg:h-[253px] bg-no-repeat bg-center bg-cover bg-[url('/images/home-search/banner-create.svg')] max-[990px]:bg-[url('/images/home-search/banner-create-mobile.svg')]">
         <div className="flex flex-col p-6 gap-4 items-start max-lg:p-4">
           <div className="flex flex-col gap-2">
-            <div className="text-lg max-md:text-sm font-bold text-[#222]  transition-colors leading-[normal]">
+            <div className="text-lg font-bold text-[#222]  transition-colors leading-[normal]">
               Tạo hồ sơ miễn phí – Cơ hội việc làm trong tầm tay!
             </div>
             <p className="text-sm max-lg:text-xs text-[#717171] font-normal leading-[19px]">
@@ -216,15 +216,17 @@ const ProposedJob: FC<ProposedJobProps> = ({
             </div>
           </form>
 
-          <Button
-            variant={'solidBlue'}
-            style={{ width: '110px', height: '40px' }}
-            type="submit"
-            form="create-home"
-            spinner={loading}
-          >
-            Tạo hồ sơ
-          </Button>
+          <div className="h-[40px] max-lg:h-[32px]">
+            <Button
+              variant={'solidBlue'}
+              style={{ width: '110px', height: '100%' }}
+              type="submit"
+              form="create-home"
+              spinner={loading}
+            >
+              Tạo hồ sơ
+            </Button>
+          </div>
         </div>
       </div>
     </ContainerWrapperV3>

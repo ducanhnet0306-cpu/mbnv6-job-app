@@ -108,7 +108,7 @@ const InputUploadAvatar = props => {
 };
 
 const UploadAvatar = props => {
-  const { label, file, setFiles, fileUrl } = props;
+  const { label, file, setFiles, fileUrl, onOpen, onClose } = props;
 
   const disableBtn = file?.status === Constant.upload.image.status.waiting;
 

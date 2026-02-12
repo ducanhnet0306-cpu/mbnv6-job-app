@@ -37,7 +37,11 @@ const InfoAutoApplyPopup = dynamic(
 
 const defaultAvatar = '/images/default-avatar.png';
 const sourceCode = 'vln-listing';
-const BoxJobseekerJobSuitable = () => {
+const BoxJobseekerJobSuitable = ({
+  getSuggestCV
+}: {
+  getSuggestCV: Function;
+}) => {
   const {
     state: {
       common: {
@@ -167,9 +171,10 @@ const BoxJobseekerJobSuitable = () => {
     </div>
   );
 
-  const onCloseAndReload = () => {
+  const onCloseAndReload = async () => {
     setOpenEdit(false);
     reloadJobseeker();
+    await getSuggestCV(0, true, true);
   };
 
   return (
