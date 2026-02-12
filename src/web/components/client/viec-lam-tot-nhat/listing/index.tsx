@@ -23,6 +23,7 @@ import { trackingContact, trackingView } from '@/utils/listing';
 import Image from 'next/image';
 import React, { useRef, useState } from 'react';
 import { toast } from 'react-toastify';
+import LoadingCard from './loading-card';
 
 interface CategoryConfig {
   [key: string]: any;
@@ -46,6 +47,8 @@ interface ListingPostingProps {
   setIsTracking?: (tracking: boolean) => void;
   quickLinks?: QuickLink[];
   isHiddenJobseeker?: boolean;
+  hasLoadCard?: boolean;
+  loading?: boolean;
 }
 
 const ListingPosting: React.FC<ListingPostingProps> = ({
@@ -65,7 +68,9 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
   setReturnUrl,
   setIsTracking,
   quickLinks,
-  isHiddenJobseeker = false
+  isHiddenJobseeker = false,
+  hasLoadCard = false,
+  loading = false
 }) => {
   const {
     state: {
@@ -245,8 +250,8 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
   const onOpenFormReport = () => setOpenFormReport(true);
 
   const isJobTypeDelete = jobseeker?.is_job_type_delete;
-
   const isEmpty = classifieds?.length === 0;
+  const lengthList = Math.max(classifieds?.length, 10);
 
   return (
     <div
@@ -263,58 +268,68 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
       >
         {isHiddenJobseeker && (
           <div className="text-base text-[#212325] max-lg:pt-3 max-lg:text-xs">
-            Đang có <b>{numberWithDots(total)} việc làm</b> phù hợp dành cho
-            bạn.
+            Đang có
+            <b>
+              {` ${
+                loading && hasLoadCard ? '_' : numberWithDots(total)
+              } việc làm `}
+            </b>
+            phù hợp dành cho bạn.
           </div>
         )}
-        {!isEmpty ? (
-          classifieds?.map(item => (
-            <ImpressionTrackingWrapper
-              key={item.id}
-              item={item}
-              trackingIds={trackingIds}
-            >
-              <CardItemListing
-                item={item}
-                jobConfig={jobConfig}
-                showDetail={!!detail}
-                onClick={onClickJob}
-                post_listing={Constant.ga.post_list_name.listing}
-                gaContactCall={gaContactCall}
-                setShowLogin={setShowLogin}
-                pushApplyGA={pushApplyGA}
-                onApply={onApply}
-                getDetail={getDetail}
-                isHiddenQuickView={isHiddenJobseeker}
-                isActive={detail?.id === item.id}
-              />
-            </ImpressionTrackingWrapper>
-          ))
+        {loading && hasLoadCard ? (
+          <LoadingCard length={lengthList} />
         ) : (
-          <div className="flex flex-col gap-6 items-center justify-center">
-            <Image
-              src={'/images/empty/empty-listing.png'}
-              width={320}
-              height={295}
-              className="max-lg:w-[173px] max-lg:h-[160px]"
-              alt=""
-            />
-            <p className="text-[15px] leading-[22.5px] text-center text-[#B1B3B5] max-lg:text-xs max-lg:w-[80%]">
-              Rất tiếc, không có công việc nào <br /> Bạn có thể điều chỉnh lại
-              bộ lọc để tìm thêm các công việc khác
-            </p>
-          </div>
+          <>
+            {!isEmpty ? (
+              classifieds?.map(item => (
+                <ImpressionTrackingWrapper
+                  key={item.id}
+                  item={item}
+                  trackingIds={trackingIds}
+                >
+                  <CardItemListing
+                    item={item}
+                    jobConfig={jobConfig}
+                    showDetail={!!detail}
+                    onClick={onClickJob}
+                    post_listing={Constant.ga.post_list_name.listing}
+                    gaContactCall={gaContactCall}
+                    setShowLogin={setShowLogin}
+                    pushApplyGA={pushApplyGA}
+                    onApply={onApply}
+                    getDetail={getDetail}
+                    isHiddenQuickView={isHiddenJobseeker}
+                    isActive={detail?.id === item.id}
+                  />
+                </ImpressionTrackingWrapper>
+              ))
+            ) : (
+              <div className="flex flex-col gap-6 items-center justify-center">
+                <Image
+                  src={'/images/empty/empty-listing.png'}
+                  width={320}
+                  height={295}
+                  className="max-lg:w-[173px] max-lg:h-[160px]"
+                  alt=""
+                />
+                <p className="text-[15px] leading-[22.5px] text-center text-[#B1B3B5] max-lg:text-xs max-lg:w-[80%]">
+                  Rất tiếc, không có công việc nào <br /> Bạn có thể điều chỉnh
+                  lại bộ lọc để tìm thêm các công việc khác
+                </p>
+              </div>
+            )}
+            <div className="mx-auto pt-2">
+              <ListingPagination
+                totalPage={Math.ceil(total / Constant.pagination.limit)}
+                activePage={activePage}
+                onPageChange={onPageChange}
+                wrapperClassName="pagination-wrapper"
+                loading={false}
+              />
+            </div>
+          </>
         )}
-
-        <div className="mx-auto pt-2">
-          <ListingPagination
-            totalPage={Math.ceil(total / Constant.pagination.limit)}
-            activePage={activePage}
-            onPageChange={onPageChange}
-            wrapperClassName="pagination-wrapper"
-            loading={false}
-          />
-        </div>
       </div>
 
       {!detail && !isHiddenJobseeker && (

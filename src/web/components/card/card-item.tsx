@@ -234,6 +234,13 @@ const CardItemListing: FC<ItemProps> = ({
                 } 
                 ${serviceAddon.isOutstanding ? 'text-[#BF1D28]' : ''}
                 ${!hasBadgesService && isPinCard ? 'max-lg:pr-4' : ''}
+                ${
+                  showDetail &&
+                  (!hasBadgesService ||
+                    (hasBadgesService && !item?.company_name))
+                    ? 'line-clamp-2'
+                    : ''
+                }
                 `}
               >
                 {item.title}
@@ -318,10 +325,13 @@ const CardItemListing: FC<ItemProps> = ({
              ${showTreat && showDetail ? 'lg:pb-2' : ''}
             `}
             >
-              <ul className="w-full mt-2 list-disc pl-5 marker:text-[#BF1D28] text-[--gray70] text-xs">
+              <ul className="w-full mt-2  text-[--gray70] text-xs flex flex-col gap-1">
                 {item.benefits.map((treat: string, index: number) => (
-                  <li key={index} className="pt-1">
-                    <span className="flex-1 line-clamp-1">{treat}</span>
+                  <li key={index} className="flex items-center gap-2">
+                    <span className="w-[6px] h-[6px] rounded-full bg-[#BF1D28]" />
+                    <span className="text-[--gray70] line-clamp-1 flex-1">
+                      {treat}
+                    </span>
                   </li>
                 ))}
               </ul>

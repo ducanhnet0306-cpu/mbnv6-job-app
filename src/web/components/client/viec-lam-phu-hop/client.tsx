@@ -22,6 +22,7 @@ const SuitableJobClient = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = searchParams?.get('page') ?? '1';
+  const [loading, setLoading] = useState(true);
 
   const {
     state: {
@@ -45,7 +46,7 @@ const SuitableJobClient = () => {
   useEffect(() => {
     if (authorized && !loadingJobseeker) {
       if (jobseeker) {
-        getSuggestCV(0, false);
+        getSuggestCV(0, false, true);
       } else {
         router.push(Resources.pages.createJobseeker);
       }
@@ -74,7 +75,15 @@ const SuitableJobClient = () => {
     );
   };
 
-  const getSuggestCV = async (offset: number, isResp: boolean) => {
+  const getSuggestCV = async (
+    offset: number,
+    isResp: boolean,
+    isLoading: boolean
+  ) => {
+    scrollToTopSmoothly(0);
+    if (isLoading) {
+      setLoading(true);
+    }
     const resp = await jobServices.getListSuggestCV({
       offset,
       limit: Constant.pagination.limit,
@@ -82,13 +91,17 @@ const SuitableJobClient = () => {
       category_id: 2,
       subcategory_id: 3
     });
-
     if (resp.success) {
       setClassifiedList(resp.data);
     } else {
       if (!isResp) {
         setClassifiedList({ items: [], total: 0 });
       }
+    }
+    if (loading) {
+      setTimeout(() => {
+        setLoading(false);
+      }, 2000);
     }
     if (isResp) {
       return {
@@ -101,12 +114,11 @@ const SuitableJobClient = () => {
   const onPageChange = async (newPage: number) => {
     if (newPage > 0 && newPage !== currentPage) {
       const offset = (newPage - 1) * Constant.pagination.limit;
-      const resp = await getSuggestCV(offset, true);
+      const resp = await getSuggestCV(offset, true, false);
       if (resp?.message) {
         toast.error(resp?.message);
       }
       setCurrentPage(newPage);
-      scrollToTopSmoothly(500);
     }
   };
 
@@ -135,12 +147,14 @@ const SuitableJobClient = () => {
               detail={detail}
               setDetail={setDetail}
               isHiddenJobseeker={true}
+              hasLoadCard={true}
+              loading={loading}
             />
           </div>
         </div>
 
-        <div className="flex items-start min-w-[296px]">
-          {jobseeker && <BoxJobseekerJobSuitable />}
+        <div className="flex items-start min-w-[296px] w-[296px] max-lg:w-full  ">
+          {jobseeker && <BoxJobseekerJobSuitable getSuggestCV={getSuggestCV} />}
         </div>
       </div>
     </div>
