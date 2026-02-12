@@ -214,6 +214,7 @@ const ManageListingListPC = ({
         <BenefitPopup
           onClose={() => setOpenBenefit(false)}
           classified={selectedClassified}
+          fetchAfterAction={fetchAfterAction}
         />
       )}
 
