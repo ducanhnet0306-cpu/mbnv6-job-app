@@ -63,10 +63,11 @@ const WarningInvalidInfoModal = ({ onClose }) => {
       }
       body={
         <Content>
-          <div className="container">
+          <div className="w-full">
             <button type="button" className="close-btn" onClick={onClose} />
-
-            <img alt="" src="/images/edit-profile.png" />
+            <div className="w-full flex items-center justify-center">
+              <img alt="" src="/images/edit-profile.png" />
+            </div>
             <p>
               Hồ sơ của bạn đã vi phạm chính sách, sửa hồ sơ để tiếp tục ứng
               tuyển.
