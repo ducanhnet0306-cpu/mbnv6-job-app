@@ -1910,7 +1910,14 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
                         <div className="wrapper" key={invoiceCode}>
                           {/* Header cho mỗi nhóm invoice */}
                           <div className="invoice-group-header">
-                            Mã hóa đơn {invoiceCode}
+                            Mã hóa đơn:{' '}
+                            {invoiceCode > 0 ? (
+                              invoiceCode
+                            ) : (
+                              <span className="italic">
+                                Không có mã hóa đơn
+                              </span>
+                            )}
                           </div>
 
                           {/* Các services trong nhóm */}
@@ -1975,7 +1982,12 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
                       <div className="wrapper" key={invoiceCode}>
                         {/* Header cho mỗi nhóm invoice */}
                         <div className="invoice-group-header">
-                          Mã hóa đơn {invoiceCode}
+                          Mã hóa đơn:{' '}
+                          {invoiceCode > 0 ? (
+                            invoiceCode
+                          ) : (
+                            <span className="italic">Không có mã hóa đơn</span>
+                          )}
                         </div>
                         <ServiceHistoryHeader>
                           <span className="title_header custom_width">
