@@ -22,7 +22,7 @@ const SuitableJobClient = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = searchParams?.get('page') ?? '1';
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const {
     state: {
@@ -46,7 +46,7 @@ const SuitableJobClient = () => {
   useEffect(() => {
     if (authorized && !loadingJobseeker) {
       if (jobseeker) {
-        getSuggestCV(0, false, false);
+        getSuggestCV(0, false, true);
       } else {
         router.push(Resources.pages.createJobseeker);
       }
@@ -98,10 +98,10 @@ const SuitableJobClient = () => {
         setClassifiedList({ items: [], total: 0 });
       }
     }
-    if (isLoading) {
+    if (loading) {
       setTimeout(() => {
         setLoading(false);
-      }, 3000);
+      }, 2000);
     }
     if (isResp) {
       return {
@@ -153,7 +153,7 @@ const SuitableJobClient = () => {
           </div>
         </div>
 
-        <div className="flex items-start min-w-[296px]">
+        <div className="flex items-start min-w-[296px] w-[296px] max-lg:w-full  ">
           {jobseeker && <BoxJobseekerJobSuitable getSuggestCV={getSuggestCV} />}
         </div>
       </div>
