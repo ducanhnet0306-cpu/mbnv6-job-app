@@ -214,6 +214,7 @@ const ManageListingListMobile = ({
         <BenefitPopup
           onClose={() => setOpenBenefit(false)}
           classified={selectedClassified}
+          fetchAfterAction={fetchAfterAction}
         />
       )}
 

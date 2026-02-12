@@ -33,7 +33,7 @@ const INPUT_DATA = [
   }
 ];
 
-const BenefitPopup = ({ onClose, classified }) => {
+const BenefitPopup = ({ onClose, classified, fetchAfterAction }) => {
   const {
     state: {
       common: { isMobile }
@@ -82,6 +82,7 @@ const BenefitPopup = ({ onClose, classified }) => {
     const resp = await classifiedServices.putClassified(body);
     if (resp.success) {
       toast.success('Đã lưu nội dung thành công');
+      fetchAfterAction();
       onClose();
     } else {
       toast.error(resp.error?.message);

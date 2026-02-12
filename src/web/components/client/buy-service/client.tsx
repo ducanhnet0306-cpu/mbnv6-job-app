@@ -232,10 +232,11 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
   }, [classified, serviceSettings]);
 
   useEffect(() => {
-    if (!currentDisplayService.service_code) return;
-    if (!serviceCodes) return;
+    if (!currentDisplayService?.service_code) return;
+    if (!serviceCodes.length) return;
+
     getCoupons(serviceCodes);
-  }, [currentDisplayService, serviceCodes]);
+  }, [serviceCodes]);
 
   const getCategoryConfig = async () => {
     const resp = await categoryServices.getConfig();
