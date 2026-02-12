@@ -234,6 +234,13 @@ const CardItemListing: FC<ItemProps> = ({
                 } 
                 ${serviceAddon.isOutstanding ? 'text-[#BF1D28]' : ''}
                 ${!hasBadgesService && isPinCard ? 'max-lg:pr-4' : ''}
+                ${
+                  showDetail &&
+                  (!hasBadgesService ||
+                    (hasBadgesService && !item?.company_name))
+                    ? 'line-clamp-2'
+                    : ''
+                }
                 `}
               >
                 {item.title}

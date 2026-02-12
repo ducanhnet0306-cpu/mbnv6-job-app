@@ -80,6 +80,7 @@ const SuitableJobClient = () => {
     isResp: boolean,
     isLoading: boolean
   ) => {
+    scrollToTopSmoothly(0);
     if (isLoading) {
       setLoading(true);
     }
@@ -118,7 +119,6 @@ const SuitableJobClient = () => {
         toast.error(resp?.message);
       }
       setCurrentPage(newPage);
-      scrollToTopSmoothly(500);
     }
   };
 
