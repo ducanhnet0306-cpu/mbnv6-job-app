@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import { commonServices, getApiResp, orgServices } from '@/services';
 
 import { getMetadataSeo } from '@/components/common/seo/meta-data';
-import SitemapContent from '@/components/client/sitemap-content';
+import SitemapClient from '@/components/client/so-do-trang-web/sitemap-content';
 
 export default async function SitemapPage() {
   const [sitemapTask, orgTask] = await Promise.all([
@@ -37,7 +37,7 @@ export default async function SitemapPage() {
 
   const combinedSitemapData = [...baseSitemapData, orgSitemapGroup];
 
-  return <SitemapContent data={combinedSitemapData} />;
+  return <SitemapClient data={combinedSitemapData} />;
 }
 
 export async function generateMetadata(): Promise<Metadata> {

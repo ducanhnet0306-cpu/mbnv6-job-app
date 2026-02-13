@@ -10,6 +10,8 @@ interface HeaderConfig {
   showLogo?: boolean;
   showBack?: boolean;
   showHamburgerMenu?: boolean;
+  showOtherBtn?: boolean;
+  isShowManage?: boolean;
 }
 
 interface DeviceConfig {
@@ -64,6 +66,7 @@ const config: LayoutConfig = {
 
 export default async function SitemapLayout({ children }: PropsWithChildren) {
   const commonConfig: CommonConfigResponse = await getCommonConfig();
+  console.warn('commonConfig: ', commonConfig);
 
   const pageProps: PageProps = {
     config,
