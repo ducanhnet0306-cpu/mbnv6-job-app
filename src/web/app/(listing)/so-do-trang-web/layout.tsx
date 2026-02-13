@@ -66,9 +66,9 @@ export default async function SitemapLayout({ children }: PropsWithChildren) {
   const commonConfig: CommonConfigResponse = await getCommonConfig();
 
   const pageProps: PageProps = {
+    config,
     menuConfig: commonConfig.config || {},
-    footer: commonConfig.footer || {},
-    config
+    footer: commonConfig.footer || {}
   };
 
   return <LayoutClient {...pageProps}>{children}</LayoutClient>;
