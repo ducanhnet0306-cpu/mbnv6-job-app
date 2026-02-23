@@ -106,3 +106,5 @@ export async function generateMetadata(): Promise<Metadata> {
     description: 'Tìm việc làm tốt nhất'
   };
 }
+
+export const revalidate = 3600;

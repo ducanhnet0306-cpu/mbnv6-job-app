@@ -268,7 +268,7 @@ export const UpdateStatus = styled.div`
     padding-top: 11px;
     border-top: 1px solid #E4E8EA;
     margin-top: 8px;
-     align-items: center;
+    align-items: center;
   `}
   .status-action {
     position: relative;

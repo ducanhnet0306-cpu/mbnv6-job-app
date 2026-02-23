@@ -17,6 +17,7 @@ import { toast } from 'react-toastify';
 import { jobseekerServices } from '@/services';
 import { userAction } from '@/context/actions/user-action';
 import { useRouter } from 'next/navigation';
+import { useAppContext } from '@/context';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -43,6 +44,7 @@ export const JobseekerBox = ({
   isMenuMobile = false,
   sourceCode
 }) => {
+  const { dispatch } = useAppContext();
   const [isOpenInfoAutoApply, setIsOpenInfoAutoApply] = useState(false);
   const [isOpenEmailPopup, setIsOpenEmailPopup] = useState(false);
   const [isOpenTurnOffPopup, setIsOpenTurnOffPopup] = useState(false);

@@ -186,7 +186,7 @@ const JobseekerProfile = ({
                   )}
                   {!isMobile && (
                     <UpdateStatus>
-                      <div className="flex">
+                      <div className="flex items-center">
                         <img
                           src="/icons/24/i-blue.svg"
                           width={20}

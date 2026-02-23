@@ -175,7 +175,7 @@ const InfoAutoApplyPopup = ({ onClose, jobseeker = {}, sourceCode = '' }) => {
   return (
     <Popup
       open
-      width="400px"
+      width={!isMobile ? '400px' : null}
       onClose={!loading ? onClose : () => {}}
       closeWhenClickOutside={loading ? false : true}
       type={isMobile ? PopupType.pinBottom : PopupType.center}

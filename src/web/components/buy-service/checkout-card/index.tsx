@@ -299,11 +299,11 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
                     );
                   })
                 ) : (
-                  <div className="flex flex-col gap-2 items-center justify-center mt-1">
+                  <div className="flex flex-col gap-2 items-center justify-center mt-1 h-[250px]">
                     <Image
-                      src={'/images/empty/empty-box.png'}
-                      width={48}
-                      height={48}
+                      src={'/images/empty/empty-box-large.png'}
+                      width={88}
+                      height={88}
                       alt=""
                     />
                     <p className="text-[13px] text-[#B1B3B5] leading-[19.5px] text-center">

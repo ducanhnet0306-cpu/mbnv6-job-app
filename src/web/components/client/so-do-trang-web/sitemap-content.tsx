@@ -1,6 +1,6 @@
 'use client';
 
-import { Breadcrumb, Container, SplitLine } from '@/components/common';
+import { Breadcrumb, Container } from '@/components/common';
 import Link from 'next/link';
 import React from 'react';
 
@@ -14,7 +14,7 @@ interface SitemapGroup {
   }>;
 }
 
-export default function SitemapContent({ data }: { data: SitemapGroup[] }) {
+export default function SitemapClient({ data }: { data: SitemapGroup[] }) {
   return (
     <Container style={{ marginBottom: '28px' }}>
       <div className="w-full max-xl:px-4 max-md:px-2">
