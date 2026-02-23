@@ -1,17 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  expireTime: 604800, // 7 days
+  staticPageGenerationTimeout: 120,
   async headers() {
     return [
       {
-        source: '/test',
+        source: '/:folder(icons|images|logo)/:path*',
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=11'
-          },
-          {
-            key: 'Cache-Control-Config',
-            value: 'public, max-age=10'
+            value: 'public, max-age=2592000, s-maxage=31536000'
           }
         ]
       }
