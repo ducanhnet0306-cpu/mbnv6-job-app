@@ -219,12 +219,11 @@ const ProposedJob: FC<ProposedJobProps> = ({
           <div className="h-[40px] max-lg:h-[32px]">
             <Button
               variant={'solidBlue'}
-              style={{ width: '110px', height: '100%' }}
               type="submit"
               form="create-home"
               spinner={loading}
             >
-              Tạo hồ sơ
+              Tiếp tục tạo hồ sơ
             </Button>
           </div>
         </div>

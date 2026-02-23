@@ -162,6 +162,7 @@ const BlockPosting = props => {
           toast.success(res.data.message);
           gaPostItemEvent('edit_job', categoryConfig, recordTemp, null, user);
           router.push(Resources.pages.manageListing);
+          localStorage.removeItem('show-progress-bar');
         } else {
           setIsLoading(false);
           toast.error(res.error.message);

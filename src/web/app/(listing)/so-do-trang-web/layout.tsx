@@ -10,6 +10,8 @@ interface HeaderConfig {
   showLogo?: boolean;
   showBack?: boolean;
   showHamburgerMenu?: boolean;
+  showOtherBtn?: boolean;
+  isShowManage?: boolean;
 }
 
 interface DeviceConfig {

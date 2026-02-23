@@ -194,8 +194,8 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
   }, [isAddEmail, cart]);
 
   useEffect(() => {
-    setNeedConfirmChangeUrl(cart?.items.length > 0);
-  }, [cart?.items]);
+    setNeedConfirmChangeUrl(cart?.items.length > 0 && !showProgressBar);
+  }, [cart?.items, showProgressBar]);
 
   useEffect(() => {
     if (Object.keys(classified || {}).length === 0) return;
@@ -547,6 +547,7 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
         getAccount();
         setBuySuccess(true);
         setCart(DEFAULT_CART);
+        localStorage.removeItem('show-progress-bar');
       } else {
         // Xử lý lưu localStorage trước khi redirect qua trang nạp tiền ở MBN để thanh toán hóa đơn
         // Mục đích dùng để tracking event purchase
