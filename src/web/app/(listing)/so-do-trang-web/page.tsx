@@ -50,3 +50,5 @@ export async function generateMetadata(): Promise<Metadata> {
   const seo = getMetadataSeo(respSeo);
   return seo;
 }
+
+export const revalidate = 3600;

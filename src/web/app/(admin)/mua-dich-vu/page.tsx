@@ -12,3 +12,5 @@ export async function generateMetadata() {
     description: 'Mua dịch vụ để đăng tin hiệu quả hơn'
   };
 }
+
+export const revalidate = 3600;

@@ -235,7 +235,7 @@ const TurnOffPopup = ({ onClose, jobseeker, sourceCode = '' }) => {
   return (
     <Popup
       open
-      width="400px"
+      width={!isMobile ? '400px' : null}
       height={!isMobile ? '610px' : null}
       onClose={!loading ? onClose : () => {}}
       closeWhenClickOutside={false}

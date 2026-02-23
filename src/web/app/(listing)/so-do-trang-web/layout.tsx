@@ -66,7 +66,6 @@ const config: LayoutConfig = {
 
 export default async function SitemapLayout({ children }: PropsWithChildren) {
   const commonConfig: CommonConfigResponse = await getCommonConfig();
-  console.warn('commonConfig: ', commonConfig);
 
   const pageProps: PageProps = {
     config,
