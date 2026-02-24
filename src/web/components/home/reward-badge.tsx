@@ -1,14 +1,15 @@
-import { useAsPath } from '@/hooks/use-as-path';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import { Resources } from '@/resources';
 import { isDateHasReward } from '@/utils/range-date';
 import Image from 'next/image';
-import Link from 'next/link';
+
+import { usePathname } from 'next/navigation';
 
 import React, { useEffect, useState } from 'react';
 const RewardBadgeNotify = () => {
-  const asPath = useAsPath();
+  const pathname = usePathname();
   const [isShow, setIsShow] = useState<boolean>(false);
+
   useEffect(() => {
     const isStore = sessionStorage.getItem('is-badge-reward');
     if (isDateHasReward) {
@@ -23,7 +24,7 @@ const RewardBadgeNotify = () => {
   };
 
   const onRedirectMBN = () => {
-    const returnUrl = decodeURIComponent(`${Resources.url.rootUrl}${asPath}`);
+    const returnUrl = decodeURIComponent(`${Resources.url.rootUrl}${pathname}`);
     const url = Resources.mbnPages.deposit({
       returnUrl
     });
