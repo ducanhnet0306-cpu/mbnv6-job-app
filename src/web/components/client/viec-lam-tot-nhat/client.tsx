@@ -23,6 +23,7 @@ import ListingPosting from './listing';
 import LoginPopup from '@/components/common/login-popup';
 import { QuickLink } from '@/types/seo.types';
 import BannerListing from '@/components/banner-listing';
+import RewardBadgeNotify from '@/components/home/reward-badge';
 
 const trackingIds: number[] = [];
 
@@ -180,6 +181,7 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
           { url: Resources.pages.bestJobs, name: 'Việc làm tốt nhất' }
         ]}
       />
+      <RewardBadgeNotify />
       <div className="flex flex-col bg-white rounded-2xl max-lg:rounded-b-none">
         <BannerListing />
 
