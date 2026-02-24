@@ -220,13 +220,24 @@ export const MBPayMenu = styled.div`
     }
 
     .sale {
-      background-color: #bf1d28;
-      border-radius: 16px;
-      padding: 0 8px;
+      background-color: #d93843;
+      border-radius: 8px;
+      padding: 0.5px 4px;
       color: #fff;
-      font-size: 12px;
-      line-height: 18px;
+      font-size: 10px;
+      line-height: 15px;
       text-align: center;
+      position: relative;
+      width: 74px;
+      &::before {
+        position: absolute;
+        content: ' ';
+        width: 12px;
+        height: 12px;
+        background: url('/icons/16/reward-flower.svg') center center no-repeat;
+        left: -2px;
+        top: -3px;
+      }
     }
   }
 `;

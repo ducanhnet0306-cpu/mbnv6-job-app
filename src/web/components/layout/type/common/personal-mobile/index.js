@@ -49,7 +49,7 @@ const PersonalMobile = ({
           >
             Nhà tuyển dụng
           </TabItem>
-          {self?.has_deposit_reward && <BadgeHot>HOT</BadgeHot>}
+          {/* {self?.has_deposit_reward && <BadgeHot>HOT</BadgeHot>} */}
         </TabWrapper>
       ) : (
         <ShowTitle>

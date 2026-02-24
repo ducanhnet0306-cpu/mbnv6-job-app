@@ -47,6 +47,8 @@ import {
   SpecialList
 } from '@/types/listing.types';
 import { pushDataLayer } from '@/utils/data-layer';
+import { isDateHasReward } from '@/utils/range-date';
+import RewardBadgeNotify from '../home/reward-badge';
 
 const LoginPopup = dynamic(() => import('../common/login-popup'), {
   ssr: false
@@ -397,7 +399,7 @@ const ListingBase: FC<ListingBaseProps> = props => {
     <>
       <ListingWrapper {...bgConfig}>
         <SlickStyle />
-
+        <RewardBadgeNotify />
         <Filter
           filterConfig={filterConfig}
           recordFilter={filters}
@@ -512,7 +514,7 @@ const ListingBase: FC<ListingBaseProps> = props => {
           <SplitLine heightMobile={14} heightDesktop={30} />
         </Container>
 
-        {isShowSuggestPosting && (
+        {isShowSuggestPosting && !isDateHasReward && (
           <SuggestBottomBar
             content={() => (
               <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>

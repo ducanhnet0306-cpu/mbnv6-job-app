@@ -29,6 +29,8 @@ import CreateJobseekerHome from '@/components/home/create-jobseeker';
 import ProposedJob from '@/components/home/proposed-job';
 import JobBoxSuggest from '@/components/home/job-box/suggest';
 import { ClassifiedList } from '@/types/listing.types';
+import RewardBadgeNotify from '@/components/home/reward-badge';
+import { isDateHasReward } from '@/utils/range-date';
 
 const LoginPopup = dynamic(() => import('@/components/common/login-popup'), {
   ssr: false
@@ -292,7 +294,7 @@ export default function HomeClient(props: HomeClientProps) {
       />
 
       <SlickStyle />
-
+      <RewardBadgeNotify />
       <TopHomeContent
         banners={banners || []}
         citiesConfig={cities || {}}
@@ -401,7 +403,7 @@ export default function HomeClient(props: HomeClientProps) {
         />
       )}
 
-      {isShowSuggestPosting && (
+      {isShowSuggestPosting && !isDateHasReward && (
         <SuggestBottomBar
           content={() => (
             <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
