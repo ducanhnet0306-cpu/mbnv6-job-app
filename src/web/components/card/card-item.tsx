@@ -220,7 +220,7 @@ const CardItemListing: FC<ItemProps> = ({
 
           <div className="flex flex-col gap-2 flex-1 min-w-0 w-full">
             <h3
-              className={`text-[#000] font-bold text-base leading-6 line-clamp-2
+              className={`text-[#000] h-[48px] lg:h-auto font-bold text-base text-ellipsis leading-6 line-clamp-2
                   ${isPinCard ? 'pr-6' : ''}
                   ${serviceAddon.isOutstanding ? 'text-[#BF1D28]' : ''}
                   ${!hasBadgesService && isPinCard ? 'max-lg:pr-4' : ''}
