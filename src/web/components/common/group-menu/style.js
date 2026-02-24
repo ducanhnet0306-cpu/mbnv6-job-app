@@ -71,7 +71,6 @@ const SaleWrapper = styled.div`
   background-color: #d93843;
   border-radius: 8px;
   padding: 0.5px 4px;
-  width: 74px;
   display: flex;
   align-items: center;
   text-align: center;

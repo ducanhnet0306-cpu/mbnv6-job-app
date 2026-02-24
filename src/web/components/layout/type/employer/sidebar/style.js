@@ -242,7 +242,6 @@ export const Badge = styled.div`
   color: #ffffff;
   margin-right: 8px;
   position: relative;
-  width: 74px;
   &::before {
     position: absolute;
     content: ' ';
