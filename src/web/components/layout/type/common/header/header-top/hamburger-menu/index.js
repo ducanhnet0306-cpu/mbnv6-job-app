@@ -31,9 +31,7 @@ const HamburgerMenu = ({ config, setShowMenu }) => {
 
   return (
     <HamburgerMenuWrapper config={config} onClick={() => setShowMenu(true)}>
-      {self?.has_deposit_reward ? (
-        <BadgeHot>HOT</BadgeHot>
-      ) : badgeCount > 0 ? (
+      {self?.has_deposit_reward ? null : badgeCount > 0 ? ( // <BadgeHot>HOT</BadgeHot>
         <NotiNum>
           {hasNewNotify
             ? badgeCount > maxBadge
