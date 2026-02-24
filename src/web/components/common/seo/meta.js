@@ -37,6 +37,7 @@ const Meta = props => {
       <meta name="resource-type" content="Document" />
       <meta name="distribution" content="Global" />
       <meta name="revisit-after" content="1 days" />
+      <meta name="google-adsense-account" content="ca-pub-3000426983537206" />
       {/* <meta httpEquiv="audience" content="General" /> */}
       <meta name="dcterms.rightsHolder" content="Vieclam.net" />
       <meta name="dcterms.dateCopyrighted" content="2009" />

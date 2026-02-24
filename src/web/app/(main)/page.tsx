@@ -13,8 +13,6 @@ import HomeClient from '@/components/client/home/client';
 import { Metadata } from 'next';
 import { getMetadataSeo } from '@/components/common/seo/meta-data';
 
-export const revalidate = 60;
-
 async function getPageData() {
   try {
     const filterValuesTask = getApiResp(filterServices.getFilterValues, {
@@ -107,3 +105,5 @@ export async function generateMetadata(): Promise<Metadata> {
     return getMetadataSeo();
   }
 }
+
+export const revalidate = 3600;

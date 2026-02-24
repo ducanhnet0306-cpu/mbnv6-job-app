@@ -41,7 +41,9 @@ const AddonService: React.FC<AddonServiceProps> = ({
         {items?.map((item: ServiceItem) => (
           <div
             key={item.service_id}
-            className="flex flex-col border border-solid border-[#DADCDF] rounded-lg cursor-pointer select-none overflow-hidden relative"
+            className={`flex flex-col border border-solid rounded-lg cursor-pointer select-none overflow-hidden relative ${
+              getActiveService(item) ? 'border-[#078959]' : 'border-[#DADCDF]'
+            }`}
             onClick={() => onAddToCart?.(item)}
           >
             <img

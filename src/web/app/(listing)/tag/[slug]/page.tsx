@@ -35,8 +35,6 @@ const getSeoParam = (p: Record<string, any>): string => {
   return s;
 };
 
-export const revalidate = 60;
-
 interface PageData extends ListingBaseProps {}
 
 interface PageProps {
@@ -208,3 +206,5 @@ export async function generateMetadata({
     return getMetadataSeo({ canonical: path });
   }
 }
+
+export const revalidate = 3600;

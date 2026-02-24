@@ -12,7 +12,7 @@ import { pushDataLayer } from '@/utils/data-layer';
 import { getJobTypes } from '@/utils/job-types';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 
 const EmailPopup = dynamic(
@@ -60,6 +60,16 @@ const BoxJobseekerJobSuitable = ({
   const candidateStatus = getCandidateStatus(jobseeker?.is_ready, true);
   const avatar = jobseeker?.avatar || defaultAvatar;
   const [openEdit, setOpenEdit] = useState(false);
+  const [openTooltip, setOpenTooltip] = useState(false);
+
+  useEffect(() => {
+    if (openTooltip && jobseeker?.publish) {
+      const timer = setTimeout(() => {
+        setOpenTooltip(false);
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [openTooltip, jobseeker?.publish]);
 
   const getJobConfigValue = (name: string, id: number) => {
     const items = jobConfig[name];
@@ -226,9 +236,14 @@ const BoxJobseekerJobSuitable = ({
             </div>
 
             <div className="w-full px-4 pb-4">
-              <div className="flex-1 flex justify-between items-center py-6 border-b border-solid border-[#E4E8EA]">
+              <div className="flex-1 flex justify-between items-center py-6 border-b border-solid border-[#E4E8EA] relative">
                 <div className="flex justify-center items-center gap-1 ">
-                  <IconContent icon="/icons/24/i-blue.svg" size={24} />
+                  <IconContent
+                    icon="/icons/24/i-blue.svg"
+                    size={24}
+                    onClick={() => setOpenTooltip(!openTooltip)}
+                    className="cursor-pointer"
+                  />
                   <div className="text-[#000] text-sm font-normal">
                     Bạn đang tìm việc?
                   </div>
@@ -239,6 +254,12 @@ const BoxJobseekerJobSuitable = ({
                   isSmall
                   onChange={onChangePublish}
                 />
+
+                {openTooltip && (
+                  <div className="absolute w-[177px] p-[6px] rounded bg-[#001018] text-center text-white text-xs bottom-[56px] right-0 md:left-auto md:right-0 before:content-[''] before:absolute before:pointer-events-none before:w-0 before:h-0 before:border-[8px] before:border-transparent before:top-full before:left-1/2 before:-translate-x-1/2 before:border-t-[#001018] xs:before:left-[90%]">
+                    Tắt hồ sơ nếu bạn không còn nhu cầu tìm việc
+                  </div>
+                )}
               </div>
 
               <div className="flex flex-col gap-4 py-4">
@@ -273,7 +294,12 @@ const BoxJobseekerJobSuitable = ({
 
               <div className="flex-1 flex justify-between items-center pt-3 border-t border-solid border-[#E4E8EA]">
                 <div className="flex justify-center items-center gap-1 ">
-                  <IconContent icon="/icons/24/i-blue.svg" size={24} />
+                  <IconContent
+                    icon="/icons/24/i-blue.svg"
+                    size={24}
+                    onClick={() => setIsOpenInfoAutoApply(true)}
+                    className="cursor-pointer"
+                  />
                   <div className="text-[#000] text-sm font-normal">
                     Tự động ứng tuyển
                   </div>
