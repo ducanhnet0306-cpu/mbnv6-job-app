@@ -12,4 +12,4 @@ const isInRange = (startStr: string, endStr: string, target = new Date()) => {
   return time >= start && time < end;
 };
 
-export const isDateHasReward = isInRange('26/02/2026', '27/02/2026');
+export const isDateHasReward = isInRange('24/02/2026', '27/02/2026');
