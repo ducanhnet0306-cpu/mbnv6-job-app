@@ -16,6 +16,7 @@ import { scrollToTopSmoothly } from '@/utils/common';
 import { toast } from 'react-toastify';
 import { useCommon, UseCommonType } from '@/hooks/use-common';
 import BoxJobseekerJobSuitable from './box-jobseeker';
+import RewardBadgeNotify from '@/components/home/reward-badge';
 const trackingIds: number[] = [];
 
 const SuitableJobClient = () => {
@@ -130,6 +131,7 @@ const SuitableJobClient = () => {
           { url: Resources.pages.suggestJDs, name: 'Việc làm phù hợp' }
         ]}
       />
+      <RewardBadgeNotify />
       <div className="flex flex-1 w-full min-w-0 gap-6 max-lg:flex-col max-lg:gap-4">
         <div className="w-full flex flex-col">
           <BannerListing data={bannerDataSuitable} />

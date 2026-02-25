@@ -232,15 +232,25 @@ export const SidebarOptions = styled.div`
 `;
 
 export const Badge = styled.div`
-  border-radius: 16px;
-  padding: 0 8px;
+  border-radius: 8px;
+  padding: 0.5px 4px;
   text-align: center;
-  background-color: #bf1d28;
-  font-size: 12px;
+  background-color: #d93843;
+  font-size: 10px;
   font-weight: 400;
-  line-height: 18px;
+  line-height: 15px;
   color: #ffffff;
   margin-right: 8px;
+  position: relative;
+  &::before {
+    position: absolute;
+    content: ' ';
+    width: 12px;
+    height: 12px;
+    background: url('/icons/16/reward-flower.svg') center center no-repeat;
+    left: -2px;
+    top: -3px;
+  }
 `;
 
 export const DepositBadge = styled.div`

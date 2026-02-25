@@ -68,14 +68,26 @@ const ContentRight = styled.div`
 `;
 
 const SaleWrapper = styled.div`
-  background-color: #bf1d28;
-  border-radius: 16px;
-  padding: 0 8px;
+  background-color: #d93843;
+  border-radius: 8px;
+  padding: 0.5px 4px;
+  display: flex;
+  align-items: center;
   text-align: center;
-
+  position: relative;
+  &::before {
+    position: absolute;
+    content: ' ';
+    width: 12px;
+    height: 12px;
+    background: url('/icons/16/reward-flower.svg') center center no-repeat;
+    left: -2px;
+    top: -3px;
+  }
   > span {
-    font-size: 12px;
-    line-height: 18px;
+    font-size: 10px;
+    line-height: 15px;
+    font-weight: 400;
     color: #ffffff;
   }
 `;
@@ -228,7 +240,7 @@ export const MenuItem = ({
         <>
           {self?.has_deposit_reward ? (
             <SaleWrapper>
-              <span>Tặng 15%</span>
+              <span>Tặng đến 30%</span>
             </SaleWrapper>
           ) : (
             isDeposit && <DepositBadge>Tặng thêm 50%</DepositBadge>

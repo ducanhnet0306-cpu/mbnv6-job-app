@@ -314,14 +314,14 @@ const HeadNav = ({ menuConfig, config }) => {
         setStep={setStep}
         setReturnUrl={setReturnUrl}
       />
-
+      {/* 
       {self?.has_deposit_reward && (
         <ButtonSale onClick={onDeposit}>
-          {/* <img src="/images/newyear/gold.png" alt="" /> */}
+          <img src="/images/newyear/gold.png" alt="" />
           <span>Nạp tiền</span>
-          <Badge>+15%</Badge>
+          <Badge>+30%</Badge>
         </ButtonSale>
-      )}
+      )} */}
 
       {config.desktop.header.showToFindJob ? (
         <UnderlineButton
