@@ -91,8 +91,14 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
     setOpenCouponsMobile(false);
   };
 
-  const showButtonBack =
-    typeof window !== 'undefined' && localStorage.getItem('show-progress-bar');
+  const showButtonBack = () => {
+    const parsed = queryString.parse(location.hash, {
+      parseNumbers: true,
+      parseBooleans: true
+    });
+
+    return typeof window !== 'undefined' && parsed.show_progress_bar;
+  };
 
   return (
     <>
@@ -193,7 +199,7 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
           </div>
 
           <div className="flex gap-2 lg:gap-4 items-center lg:justify-between">
-            {showButtonBack ? (
+            {showButtonBack() ? (
               <Button
                 variant="outlineGreen"
                 style={{ width: isMobile ? '100%' : '160px' }}

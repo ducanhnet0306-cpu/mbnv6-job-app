@@ -165,10 +165,6 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
 
       if (parsed.show_progress_bar) {
         setShowProgressBar(parsed.show_progress_bar as boolean);
-        localStorage.setItem(
-          'show-progress-bar',
-          parsed.show_progress_bar as string
-        );
       }
     }
   }, [window.location?.hash]);
@@ -546,7 +542,6 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
         getAccount();
         setBuySuccess(true);
         setCart(DEFAULT_CART);
-        localStorage.removeItem('show-progress-bar');
       } else {
         // Xử lý lưu localStorage trước khi redirect qua trang nạp tiền ở MBN để thanh toán hóa đơn
         // Mục đích dùng để tracking event purchase
