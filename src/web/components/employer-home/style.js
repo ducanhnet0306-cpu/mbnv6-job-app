@@ -228,7 +228,6 @@ export const MBPayMenu = styled.div`
       line-height: 15px;
       text-align: center;
       position: relative;
-      width: 74px;
       &::before {
         position: absolute;
         content: ' ';
