@@ -15,6 +15,9 @@ const AddonService: React.FC<AddonServiceProps> = ({
   onAddToCart,
   cart
 }) => {
+  const activeBorder = 'border-[#078959]';
+  const inactiveBorder = 'border-[#DADCDF]';
+
   const getActiveService = (item: ServiceItem): boolean => {
     return !!cart?.items?.some(i => i.service_id === item.service_id);
   };
@@ -38,42 +41,45 @@ const AddonService: React.FC<AddonServiceProps> = ({
       <div className="w-full h-[1px] bg-[#DADCDF]" />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {items?.map((item: ServiceItem) => (
-          <div
-            key={item.service_id}
-            className={`flex flex-col border border-solid rounded-lg cursor-pointer select-none overflow-hidden relative ${
-              getActiveService(item) ? 'border-[#078959]' : 'border-[#DADCDF]'
-            }`}
-            onClick={() => onAddToCart?.(item)}
-          >
-            <img
-              src={
-                getActiveService(item)
-                  ? '/icons/form/checkbox-green-active.svg'
-                  : '/icons/form/checkbox.svg'
-              }
-              alt=""
-              className="absolute top-[11px] right-[11px]"
-            />
+        {items?.map((item: ServiceItem) => {
+          const borderClass = getActiveService(item)
+            ? activeBorder
+            : inactiveBorder;
+          return (
+            <div
+              key={item.service_id}
+              className={`flex flex-col border border-solid rounded-lg cursor-pointer select-none overflow-hidden relative ${borderClass}`}
+              onClick={() => onAddToCart?.(item)}
+            >
+              <img
+                src={
+                  getActiveService(item)
+                    ? '/icons/form/checkbox-green-active.svg'
+                    : '/icons/form/checkbox.svg'
+                }
+                alt=""
+                className="absolute top-[11px] right-[11px]"
+              />
 
-            <img
-              src={`/icons/buy-service/addon/${item.service_id}.webp`}
-              alt=""
-            />
+              <img
+                src={`/icons/buy-service/addon/${item.service_id}.webp`}
+                alt=""
+              />
 
-            <div className="flex flex-col p-4">
-              <span className="text-black text-[15px] lg:text-lg font-semibold">
-                {item.name}
-              </span>
-              <p className="text-[12px] lg:text-[14px] lg:leading-[18px] text-[#425466]">
-                {item.description}
-              </p>
-              <p className="text-[#084AB9] text-[15px] lg:text-lg font-semibold mt-4">
-                {item.amount}
-              </p>
+              <div className="flex flex-col p-4">
+                <span className="text-black text-[15px] lg:text-lg font-semibold">
+                  {item.name}
+                </span>
+                <p className="text-[12px] lg:text-[14px] lg:leading-[18px] text-[#425466]">
+                  {item.description}
+                </p>
+                <p className="text-[#084AB9] text-[15px] lg:text-lg font-semibold mt-4">
+                  {item.amount}
+                </p>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
