@@ -170,7 +170,6 @@ const BlockPosting = props => {
             }, [2000]);
           } else {
             router.push(Resources.pages.manageListing);
-            localStorage.removeItem('show-progress-bar');
           }
         } else {
           setIsLoading(false);
