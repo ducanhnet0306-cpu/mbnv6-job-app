@@ -47,7 +47,7 @@ const SuitableJobClient = () => {
   useEffect(() => {
     if (authorized && !loadingJobseeker) {
       if (jobseeker) {
-        getSuggestCV(0, false, true);
+        getSuggestCV(0, false, false);
       } else {
         router.push(Resources.pages.createJobseeker);
       }

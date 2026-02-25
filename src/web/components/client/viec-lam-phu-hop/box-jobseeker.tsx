@@ -318,6 +318,13 @@ const BoxJobseekerJobSuitable = ({
                   bgColor="#084ab9"
                 />
               </div>
+              {jobseeker &&
+                jobseeker?.apply_auto &&
+                jobseeker?.expired_message && (
+                  <span className="text-[10px] text-[#64646d] ml-[28px]">
+                    {jobseeker?.expired_message}
+                  </span>
+                )}
             </div>
           </div>
         </>
