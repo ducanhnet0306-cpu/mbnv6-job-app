@@ -11,6 +11,7 @@ import {
   Form,
   Header,
   HighlightPhone,
+  InputPhone,
   LoginByGoogle,
   LoginWrapper,
   LogoWrapper,
@@ -413,7 +414,7 @@ const LoginModal = ({ detail, onClose, open }) => {
         <hr />
       </AnotherLogin>
       <PhoneStep>
-        <InputPhoneItem
+        <InputPhone
           {...{
             register,
             getValues,
