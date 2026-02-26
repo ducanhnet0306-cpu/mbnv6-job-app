@@ -305,60 +305,48 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
   };
 
   const onAddToCart = (service: ServiceItem) => {
-    // Update cart items.
-    const serviceId = service.service_id;
+    const { service_id } = service;
 
-    const isDisplayService = DISPLAY_SERVICE.includes(serviceId);
-    const isAddonService = ADDON_SERVICE.includes(serviceId);
+    const isDisplay = DISPLAY_SERVICE.includes(service_id);
+    const isAddon = ADDON_SERVICE.includes(service_id);
 
-    if (!isDisplayService && !isAddonService) {
-      return;
-    }
+    if (!isDisplay && !isAddon) return;
 
     let newItems = [...cart.items];
 
-    const existingIndex = newItems.findIndex(
-      item => item.service_id === serviceId
+    const currentDisplay = newItems.find(item =>
+      DISPLAY_SERVICE.includes(item.service_id)
     );
 
-    if (isDisplayService) {
-      const currentDisplayItem = newItems.find(item =>
-        DISPLAY_SERVICE.includes(item.service_id)
-      );
+    const isSameDisplay = currentDisplay?.service_id === service_id;
 
-      // ===== CASE: Tin hết hạn =====
-      if (classified.is_expired) {
-        if (currentDisplayItem?.service_id === serviceId) {
-        } else {
-          newItems = newItems.filter(
+    // ===== DISPLAY SERVICE =====
+    if (isDisplay) {
+      // Tin chưa hết hạn → click lại thì remove
+      if (!classified.is_expired && isSameDisplay) {
+        setCoupons([]);
+        newItems = newItems.filter(item => item.service_id !== service_id);
+      } else if (!isSameDisplay) {
+        // Replace display service
+        newItems = [
+          ...newItems.filter(
             item => !DISPLAY_SERVICE.includes(item.service_id)
-          );
-          newItems.push(service);
-        }
-      } else {
-        // ===== CASE: Tin chưa hết hạn =====
-        // Nếu click lại item đang chọn → bỏ chọn
-        if (currentDisplayItem?.service_id === serviceId) {
-          setCoupons([]);
-          newItems = newItems.filter(item => item.service_id !== serviceId);
-        } else {
-          newItems = newItems.filter(
-            item => !DISPLAY_SERVICE.includes(item.service_id)
-          );
-          newItems.push(service);
-        }
-      }
-    } else if (isAddonService) {
-      // Nếu là ADDON_SERVICE: được chọn nhiều
-      if (existingIndex !== -1) {
-        // Nếu đã tồn tại thì remove (toggle behavior)
-        newItems.splice(existingIndex, 1);
-      } else {
-        // Nếu chưa có thì thêm vào
-        newItems.push(service);
+          ),
+          service
+        ];
       }
     }
 
+    // ===== ADDON SERVICE =====
+    if (isAddon) {
+      const exists = newItems.some(item => item.service_id === service_id);
+
+      newItems = exists
+        ? newItems.filter(item => item.service_id !== service_id)
+        : [...newItems, service];
+    }
+
+    // ===== FINAL =====
     const newServiceCodes = buildServiceCodes(newItems);
 
     onCartChanged(newItems, service);
@@ -383,56 +371,28 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     setCart(newCart);
   };
 
-  const calculatePrice = (
+  const calculatePrice = async (
     items: ServiceItem[],
     coupon: Coupon | null,
     excludeServices: number[] = []
   ) => {
-    let amount = 0;
-    let discount_amount = 0;
-    let coupon_amount = 0;
-    let total = 0;
+    const validItems = items.filter(
+      item =>
+        item && !item.has_free && !excludeServices.includes(item.service_id)
+    );
 
-    items.forEach((item: ServiceItem) => {
-      // Không tính tiền dịch vụ miễn phí và dịch vụ không hợp lệ.
-      if (
-        item &&
-        !item.has_free &&
-        !excludeServices.includes(item.service_id)
-      ) {
-        amount += item.unit_amount;
-        total += item?.amount_value;
-        discount_amount += item?.discount_amount;
-      }
+    const resp = await serviceServices.calculateAmount({
+      classified_id: classified.id,
+      service_cart: validItems,
+      coupon_code: coupon?.code || ''
     });
 
-    if (coupon) {
-      coupon_amount = geCouponAmount(total, coupon);
-      total -= coupon_amount;
-      discount_amount += coupon_amount;
+    if (resp.success) {
+      return resp.data;
+    } else {
+      toast.error(resp.error?.message || Resources.generalError);
+      return { amount: 0, discount_amount: 0, coupon_amount: 0, total: 0 };
     }
-
-    if (total < 0) {
-      total = 0;
-    }
-
-    return { amount, total, discount_amount, coupon_amount };
-  };
-
-  const geCouponAmount = (total: number, coupon: Coupon | null): number => {
-    if (!coupon || total <= 0) {
-      return 0;
-    }
-
-    let discount = coupon.amount || 0;
-    if (coupon.is_percent) {
-      const limit = coupon.limit_max_amount || 0;
-      discount = (total * discount) / 100;
-      if (limit > 0 && discount > limit) {
-        discount = limit;
-      }
-    }
-    return Math.round(discount);
   };
 
   const onRemoveFromCart = (service: ServiceItem) => {

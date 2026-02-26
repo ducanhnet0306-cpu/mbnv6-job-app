@@ -15,10 +15,10 @@ export const detailServiceData: Record<number, DetailService> = {
       '30 lần mở khóa xem hồ sơ '
     ],
     images: [
-      '/images/buy-service/topads/topads-1.webp',
-      '/images/buy-service/topads/topads-2.webp',
-      '/images/buy-service/topads/topads-3.webp',
-      '/images/buy-service/topads/topads-4.webp'
+      '/images/buy-service/topads/topads-1.png',
+      '/images/buy-service/topads/topads-2.png',
+      '/images/buy-service/topads/topads-3.png',
+      '/images/buy-service/topads/topads-4.png'
     ]
   },
   9016: {
@@ -30,10 +30,10 @@ export const detailServiceData: Record<number, DetailService> = {
       '10 lần mở khóa xem hồ sơ '
     ],
     images: [
-      '/images/buy-service/advance/advance-1.webp',
-      '/images/buy-service/advance/advance-2.webp',
-      '/images/buy-service/advance/advance-3.webp',
-      '/images/buy-service/advance/advance-4.webp'
+      '/images/buy-service/advance/advance-1.png',
+      '/images/buy-service/advance/advance-2.png',
+      '/images/buy-service/advance/advance-3.png',
+      '/images/buy-service/advance/advance-4.png'
     ]
   },
   9008: {
@@ -45,9 +45,9 @@ export const detailServiceData: Record<number, DetailService> = {
       '7 lần mở khóa xem hồ sơ '
     ],
     images: [
-      '/images/buy-service/pro/pro-1.webp',
-      '/images/buy-service/pro/pro-2.webp',
-      '/images/buy-service/pro/pro-3.webp'
+      '/images/buy-service/pro/pro-1.png',
+      '/images/buy-service/pro/pro-2.png',
+      '/images/buy-service/pro/pro-3.png'
     ]
   },
   9004: {
@@ -57,9 +57,9 @@ export const detailServiceData: Record<number, DetailService> = {
       '7 lần đẩy tin khung giờ thường (các khung giờ còn lại)  trong 7 ngày'
     ],
     images: [
-      '/images/buy-service/standard/standard-1.webp',
-      '/images/buy-service/standard/standard-2.webp',
-      '/images/buy-service/standard/standard-3.webp'
+      '/images/buy-service/standard/standard-1.png',
+      '/images/buy-service/standard/standard-2.png',
+      '/images/buy-service/standard/standard-3.png'
     ]
   },
   9002: {
@@ -69,9 +69,9 @@ export const detailServiceData: Record<number, DetailService> = {
       '2 lần đẩy tin khung giờ thường (các khung giờ còn lại)  trong 7 ngày'
     ],
     images: [
-      '/images/buy-service/save/save-1.webp',
-      '/images/buy-service/save/save-2.webp',
-      '/images/buy-service/save/save-3.webp'
+      '/images/buy-service/save/save-1.png',
+      '/images/buy-service/save/save-2.png',
+      '/images/buy-service/save/save-3.png'
     ]
   },
   9001: {
@@ -79,9 +79,9 @@ export const detailServiceData: Record<number, DetailService> = {
     addon_time: '',
     benefit: [],
     images: [
-      '/images/buy-service/free/free-1.webp',
-      '/images/buy-service/free/free-2.webp',
-      '/images/buy-service/free/free-3.webp'
+      '/images/buy-service/free/free-1.png',
+      '/images/buy-service/free/free-2.png',
+      '/images/buy-service/free/free-3.png'
     ]
   }
 };
