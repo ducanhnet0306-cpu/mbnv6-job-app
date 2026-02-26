@@ -238,11 +238,11 @@ const PostingLayout = props => {
         onPrev={onBack}
       />
 
-      {!isEdit && (
+      {hashPath.show_progress_bar || !isEdit ? (
         <>
           <ProgressBar currentStep={step} />
         </>
-      )}
+      ) : null}
 
       {isLoading && <PageLoader />}
       {config?.groups?.length > 0 && (
@@ -308,6 +308,7 @@ const PostingLayout = props => {
                         setSaveLocalStore={setSaveLocalStore}
                         isLoading={isLoading}
                         setIsLoading={setIsLoading}
+                        hashPath={hashPath}
                       />
                     ),
 

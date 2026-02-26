@@ -34,7 +34,8 @@ const BlockPosting = props => {
     userInfo,
     actionSaveLocalStore,
     setSaveLocalStore,
-    setIsLoading
+    setIsLoading,
+    hashPath
   } = props;
 
   const [showRequiredUpload, setShowRequiredUpload] = useState(false);
@@ -161,8 +162,15 @@ const BlockPosting = props => {
         if (res.success) {
           toast.success(res.data.message);
           gaPostItemEvent('edit_job', categoryConfig, recordTemp, null, user);
-          router.push(Resources.pages.manageListing);
-          localStorage.removeItem('show-progress-bar');
+          if (hashPath.show_progress_bar) {
+            const buyServiceUrl = Resources.pages.buyService;
+            const url = `${buyServiceUrl}#id=${hashPath.id}&show_progress_bar=true`;
+            setTimeout(() => {
+              router.push(url);
+            }, [2000]);
+          } else {
+            router.push(Resources.pages.manageListing);
+          }
         } else {
           setIsLoading(false);
           toast.error(res.error.message);

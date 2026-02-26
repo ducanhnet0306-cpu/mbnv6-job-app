@@ -91,8 +91,14 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
     setOpenCouponsMobile(false);
   };
 
-  const showButtonBack =
-    typeof window !== 'undefined' && localStorage.getItem('show-progress-bar');
+  const showButtonBack = () => {
+    const parsed = queryString.parse(location.hash, {
+      parseNumbers: true,
+      parseBooleans: true
+    });
+
+    return typeof window !== 'undefined' && parsed.show_progress_bar;
+  };
 
   return (
     <>
@@ -193,13 +199,13 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
           </div>
 
           <div className="flex gap-2 lg:gap-4 items-center lg:justify-between">
-            {showButtonBack ? (
+            {showButtonBack() ? (
               <Button
                 variant="outlineGreen"
                 style={{ width: isMobile ? '100%' : '160px' }}
                 onClick={() =>
                   router.replace(
-                    `${Resources.pages.postingFlow}#id=${hash.id}&is_flow_create=true`
+                    `${Resources.pages.postingFlow}#id=${hash.id}&is_flow_create=true&show_progress_bar=true`
                   )
                 }
               >
@@ -299,12 +305,13 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
                     );
                   })
                 ) : (
-                  <div className="flex flex-col gap-2 items-center justify-center mt-1 h-[250px]">
+                  <div className="flex flex-col gap-2 items-center justify-center mt-1 h-[250px] lg:h-auto">
                     <Image
                       src={'/images/empty/empty-box-large.png'}
                       width={88}
                       height={88}
                       alt=""
+                      className="w-[88px] h-[88px] lg:w-[48px] lg:h-[48px]"
                     />
                     <p className="text-[13px] text-[#B1B3B5] leading-[19.5px] text-center">
                       Bạn chưa chọn dịch vụ nào.

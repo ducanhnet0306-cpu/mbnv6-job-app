@@ -165,10 +165,6 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
 
       if (parsed.show_progress_bar) {
         setShowProgressBar(parsed.show_progress_bar as boolean);
-        localStorage.setItem(
-          'show-progress-bar',
-          parsed.show_progress_bar as string
-        );
       }
     }
   }, [window.location?.hash]);
@@ -216,8 +212,7 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     const defaultService = allServiceDisplay[0];
 
     const shouldUseRecent =
-      recentService &&
-      (recentService.service_id !== SERVICE_ID.FREE || recentService.has_free);
+      recentService && recentService?.service_id !== SERVICE_ID.FREE;
 
     const serviceToUse = shouldUseRecent ? recentService : defaultService;
 
@@ -547,7 +542,6 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
         getAccount();
         setBuySuccess(true);
         setCart(DEFAULT_CART);
-        localStorage.removeItem('show-progress-bar');
       } else {
         // Xử lý lưu localStorage trước khi redirect qua trang nạp tiền ở MBN để thanh toán hóa đơn
         // Mục đích dùng để tracking event purchase
@@ -627,27 +621,24 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
 
   const onCancelModalEmail = (isSetItems: boolean) => {
     setOpenEmail(false);
-    if (isSetItems) return;
-    let newItems = [];
-    let allServiceDisplay: ServiceItem[] = [];
-    if (serviceSettings) {
-      allServiceDisplay = [
-        ...serviceSettings.premiums,
-        ...serviceSettings.standards
-      ];
-    }
+    if (isSetItems || !serviceSettings) return;
 
-    const recentService = allServiceDisplay.find(
+    const allServices = [
+      ...serviceSettings.premiums,
+      ...serviceSettings.standards
+    ];
+
+    const firstService = allServices[0];
+    const recentService = allServices.find(
       i => i.service_id === classified.recent_service
     );
 
-    if (recentService) {
-      newItems.push(recentService);
-    } else {
-      newItems = [allServiceDisplay[0]];
-    }
+    const newItems =
+      recentService && recentService.service_id !== SERVICE_ID.FREE
+        ? [recentService]
+        : [firstService];
 
-    setCart({ ...cart, items: newItems });
+    setCart(prev => ({ ...prev, items: newItems }));
   };
 
   const renderLoadingConfig = () => (
