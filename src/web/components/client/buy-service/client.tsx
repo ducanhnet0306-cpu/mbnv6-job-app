@@ -83,7 +83,7 @@ const DEFAULT_CART = {
   // Giảm giá từ coupon.
   coupon_amount: 0,
   // Tổng tiền cần thanh toán sau giảm giá bao gồm coupon, chiết khấu lượt mua.
-  total: 0,
+  total_amount: 0,
   // Coupon đã chọn.
   coupon: null,
   // Danh sách dịch vụ.
@@ -391,7 +391,12 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
       return resp.data;
     } else {
       toast.error(resp.error?.message || Resources.generalError);
-      return { amount: 0, discount_amount: 0, coupon_amount: 0, total: 0 };
+      return {
+        amount: 0,
+        discount_amount: 0,
+        coupon_amount: 0,
+        total_amount: 0
+      };
     }
   };
 
@@ -479,7 +484,7 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
       'begin_checkout',
       categoryConfig,
       self,
-      { amount: cart?.total },
+      { amount: cart?.total_amount },
       detailClassified,
       items,
       cart.coupon

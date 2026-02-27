@@ -31,7 +31,7 @@ export interface Cart {
   amount: number;
   discount_amount: number;
   coupon_amount: number;
-  total: number;
+  total_amount: number;
   coupon: Coupon | null;
   items: ServiceItem[];
 }
