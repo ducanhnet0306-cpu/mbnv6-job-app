@@ -54,7 +54,7 @@ const PostingLayout = props => {
 
   const [isEdit, setIsEdit] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  // flow user là đại lý
+  // flow user là đại lý,
   // const [isAgent, setIsAgent] = useState(false);
   const [user, setUser] = useState(null);
   const [userInfo, setUserInfo] = useState({});
