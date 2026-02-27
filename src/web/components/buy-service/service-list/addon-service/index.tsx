@@ -15,9 +15,6 @@ const AddonService: React.FC<AddonServiceProps> = ({
   onAddToCart,
   cart
 }) => {
-  const activeBorder = 'border-[#078959]';
-  const inactiveBorder = 'border-[#DADCDF]';
-
   const getActiveService = (item: ServiceItem): boolean => {
     return !!cart?.items?.some(i => i.service_id === item.service_id);
   };
@@ -42,13 +39,12 @@ const AddonService: React.FC<AddonServiceProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {items?.map((item: ServiceItem) => {
-          const borderClass = getActiveService(item)
-            ? activeBorder
-            : inactiveBorder;
           return (
             <div
               key={item.service_id}
-              className={`flex flex-col border border-solid rounded-lg cursor-pointer select-none overflow-hidden relative ${borderClass}`}
+              className={`flex flex-col border border-solid rounded-lg cursor-pointer select-none overflow-hidden relative ${
+                getActiveService(item) ? 'border-[#078959]' : 'border-[#DADCDF]'
+              } `}
               onClick={() => onAddToCart?.(item)}
             >
               <img

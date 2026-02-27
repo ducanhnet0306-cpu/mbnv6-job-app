@@ -1,8 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  generateBuildId: async () => {
-    return `${Date.now()}`;
-  },
   expireTime: 604800,
   staticPageGenerationTimeout: 120,
   async headers() {
