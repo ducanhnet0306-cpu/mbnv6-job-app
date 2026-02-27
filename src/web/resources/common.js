@@ -46,7 +46,7 @@ export const Resources = {
     employer: '/employer',
     manageListing: '/dashboard/manage-listing',
     promo: '/promo',
-    buyService: '/mua-dich-vu',
+    buyService: '/mua-dich-vu-v2',
     addPhone: '/dashboard/profile/phones/add',
     postingFlow: '/dang-tin',
     contact: '',
