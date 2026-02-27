@@ -2,6 +2,8 @@
 import { createGlobalStyle } from 'styled-components';
 import { device } from '@/styles/break-points';
 
+/** global style */
+
 const GlobalStyle = createGlobalStyle`
 * {
   border: 0;
