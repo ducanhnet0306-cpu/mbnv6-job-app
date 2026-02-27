@@ -27,7 +27,7 @@ const nextConfig = {
       },
       {
         protocol: 'http',
-        hostname: '**.m.net',
+        hostname: '**.muaban.net',
         pathname: '/**'
       }
     ],
