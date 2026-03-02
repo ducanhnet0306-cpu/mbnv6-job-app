@@ -381,18 +381,18 @@ const ListingBase: FC<ListingBaseProps> = props => {
     setToggleEmail(false);
   };
 
-  const DRIVER_ROUTES = ['/tag/viec-lam-tet'];
-  const getBackgroundConfig = (path: string) => {
-    if (DRIVER_ROUTES.some(route => path?.includes(route))) {
-      return {
-        hasBackground: true,
-        bgDesktop: Resources.images.bgDesktop,
-        bgMobile: Resources.images.bgMobile
-      };
-    }
-    return { hasBackground: false, bgDesktop: null, bgMobile: null };
-  };
-  const bgConfig = getBackgroundConfig(asPath);
+  // const DRIVER_ROUTES = ['/tag/viec-lam-tet'];
+  // const getBackgroundConfig = (path: string) => {
+  //   if (DRIVER_ROUTES.some(route => path?.includes(route))) {
+  //     return {
+  //       hasBackground: true,
+  //       bgDesktop: Resources.images.bgDesktop,
+  //       bgMobile: Resources.images.bgMobile
+  //     };
+  //   }
+  //   return { hasBackground: false, bgDesktop: null, bgMobile: null };
+  // };
+  const bgConfig = { hasBackground: false, bgDesktop: null, bgMobile: null };
   const isEmpty = classifiedList?.items?.length === 0;
 
   return (
