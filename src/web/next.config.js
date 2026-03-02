@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  expireTime: 604800, // 7 days
+  expireTime: 604800,
   staticPageGenerationTimeout: 120,
   async headers() {
     return [
@@ -38,5 +38,4 @@ const nextConfig = {
     styledComponents: true
   }
 };
-
 module.exports = nextConfig;

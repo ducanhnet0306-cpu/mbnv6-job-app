@@ -44,7 +44,8 @@ async function getPageData() {
       sort: 0,
       job_sort: Constant.sort_type_latest,
       limit: 18,
-      is_best: true
+      is_best: true,
+      is_best_homepage: true
     });
 
     const latestJobTask = getApiResp(classifiedServices.getLatestJobs, {
