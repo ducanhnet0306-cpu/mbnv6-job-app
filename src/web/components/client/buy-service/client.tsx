@@ -200,30 +200,34 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
 
     let newItems = [];
 
-    const allServiceDisplay = [
-      ...serviceSettings.premiums,
-      ...serviceSettings.standards
-    ];
+    const getInfoService = async () => {
+      const allServiceDisplay = [
+        ...serviceSettings.premiums,
+        ...serviceSettings.standards
+      ];
 
-    const recentService = allServiceDisplay.find(
-      i => i.service_id === classified.recent_service
-    );
+      const recentService = allServiceDisplay.find(
+        i => i.service_id === classified.recent_service
+      );
 
-    const defaultService = allServiceDisplay[0];
+      const defaultService = allServiceDisplay[0];
 
-    const shouldUseRecent =
-      recentService && recentService?.service_id !== SERVICE_ID.FREE;
+      const shouldUseRecent =
+        recentService && recentService?.service_id !== SERVICE_ID.FREE;
 
-    const serviceToUse = shouldUseRecent ? recentService : defaultService;
+      const serviceToUse = shouldUseRecent ? recentService : defaultService;
 
-    setCurrentDisplayService(serviceToUse);
-    newItems = [serviceToUse];
-    const newServiceCodes = buildServiceCodes(newItems);
+      setCurrentDisplayService(serviceToUse);
+      newItems = [serviceToUse];
+      const newServiceCodes = buildServiceCodes(newItems);
 
-    const price = calculatePrice(newItems, null, invalidServiceIds);
-    const newCart = { ...cart, items: newItems, ...price, coupon: null };
-    setCart(newCart);
-    setServiceCodes(newServiceCodes);
+      const price = await calculatePrice(newItems, null, invalidServiceIds);
+      const newCart = { ...cart, items: newItems, ...price, coupon: null };
+      setCart(newCart);
+      setServiceCodes(newServiceCodes);
+    };
+
+    getInfoService();
   }, [classified, serviceSettings]);
 
   useEffect(() => {
@@ -355,7 +359,10 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     setServiceCodes(newServiceCodes);
   };
 
-  const onCartChanged = (newItems: ServiceItem[], service: ServiceItem) => {
+  const onCartChanged = async (
+    newItems: ServiceItem[],
+    service: ServiceItem
+  ) => {
     // Xóa mã thưởng khi update service.
     const coupon = null;
 
@@ -366,7 +373,7 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     setInvalidServiceIds(newInvalidServiceIds);
 
     // Tính lại thông tin giá, KM, ...
-    const price = calculatePrice(newItems, coupon, newInvalidServiceIds);
+    const price = await calculatePrice(newItems, coupon, newInvalidServiceIds);
     const newCart = { ...cart, coupon, items: newItems, ...price };
     setCart(newCart);
   };
@@ -381,9 +388,15 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
         item && !item.has_free && !excludeServices.includes(item.service_id)
     );
 
+    const serviceCart = validItems.map(item => ({
+      service_id: item.service_id,
+      service_type: item.service_type,
+      quantity: 1
+    }));
+
     const resp = await serviceServices.calculateAmount({
       classified_id: classified.id,
-      service_cart: validItems,
+      service_cart: serviceCart,
       coupon_code: coupon?.code || ''
     });
 
@@ -536,7 +549,7 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
       setOpenExpiredService(invalid_service_ids.length > 0);
 
       // Tính lại giá tiền, xóa coupon nếu có dịch vụ hết hạn.
-      const price = calculatePrice(cart.items, null, invalid_service_ids);
+      const price = await calculatePrice(cart.items, null, invalid_service_ids);
       setCart({ ...cart, ...price, items: [], coupon: null });
 
       if (classified.id) await getClassified(classified.id);
@@ -564,8 +577,8 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     }
   };
 
-  const onChangeCoupon = (coupon: Coupon | null) => {
-    const price = calculatePrice(cart.items, coupon, invalidServiceIds);
+  const onChangeCoupon = async (coupon: Coupon | null) => {
+    const price = await calculatePrice(cart.items, coupon, invalidServiceIds);
     setCart({ ...cart, ...price, coupon });
   };
 
