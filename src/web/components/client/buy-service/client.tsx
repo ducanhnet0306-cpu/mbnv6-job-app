@@ -233,9 +233,10 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
   useEffect(() => {
     if (!currentDisplayService?.service_code) return;
     if (!serviceCodes.length) return;
+    if (cart.amount === 0) return;
 
-    getCoupons(serviceCodes);
-  }, [serviceCodes]);
+    getCoupons(serviceCodes, cart);
+  }, [cart]);
 
   const getCategoryConfig = async () => {
     const resp = await categoryServices.getConfig();
@@ -270,7 +271,7 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     setLoadingSettings(false);
   };
 
-  const getCoupons = async (serviceCodes: string[]) => {
+  const getCoupons = async (serviceCodes: string[], cart: Cart) => {
     const resp = await couponServices.getMyCoupons({
       site_id: Constant.siteId,
       category_id: Constant.posting_categories.category_id,
@@ -318,14 +319,13 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
 
     let newItems = [...cart.items];
 
-    const currentDisplay = newItems.find(item =>
-      DISPLAY_SERVICE.includes(item.service_id)
-    );
-
-    const isSameDisplay = currentDisplay?.service_id === service_id;
-
     // ===== DISPLAY SERVICE =====
     if (isDisplay) {
+      const currentDisplay = newItems.find(item =>
+        DISPLAY_SERVICE.includes(item.service_id)
+      );
+
+      const isSameDisplay = currentDisplay?.service_id === service_id;
       // Tin chưa hết hạn → click lại thì remove
       if (!classified.is_expired && isSameDisplay) {
         setCoupons([]);
@@ -338,6 +338,8 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
           ),
           service
         ];
+      } else {
+        return;
       }
     }
 
