@@ -11,7 +11,6 @@ import {
   Form,
   Header,
   HighlightPhone,
-  InputPhone,
   LoginByGoogle,
   LoginWrapper,
   LogoWrapper,
@@ -414,7 +413,7 @@ const LoginModal = ({ detail, onClose, open }) => {
         <hr />
       </AnotherLogin>
       <PhoneStep>
-        <InputPhone
+        <InputPhoneItem
           {...{
             register,
             getValues,
@@ -424,6 +423,7 @@ const LoginModal = ({ detail, onClose, open }) => {
             autoFill: false,
             trigger
           }}
+          placeholder="Nhập số điện thoại để tiếp tục"
         />
         <Button type="submit" disabled={loading}>
           Tiếp tục

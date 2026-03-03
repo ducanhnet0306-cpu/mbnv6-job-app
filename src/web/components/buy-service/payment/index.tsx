@@ -24,7 +24,7 @@ const Payment = ({
     amount: 0,
     discount_amount: 0,
     coupon_amount: 0,
-    total: 0,
+    total_amount: 0,
     coupon: null
   },
   services,
@@ -127,7 +127,7 @@ const Payment = ({
           )}`}
         />
         <div className="bg-[#ecedef] w-full h-[1px]" />
-        <Row label="Tổng thanh toán" value={toVND(cart.total)} bold />
+        <Row label="Tổng thanh toán" value={toVND(cart.total_amount)} bold />
       </div>
     </div>
   );
