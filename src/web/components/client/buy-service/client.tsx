@@ -232,8 +232,6 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
 
   useEffect(() => {
     if (!currentDisplayService?.service_code) return;
-    if (!serviceCodes.length) return;
-    if (cart.amount === 0) return;
 
     getCoupons(serviceCodes, cart);
   }, [cart]);
