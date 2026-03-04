@@ -194,7 +194,7 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
               Tổng thanh toán:
             </p>
             <p className="text-[20px] leading-[30px] text-[#000] font-semibold">
-              {toVND(cart.total)}
+              {toVND(cart.total_amount)}
             </p>
           </div>
 
@@ -221,7 +221,7 @@ const CheckoutCard: React.FC<CheckoutCardProps> = ({
                   Tổng thanh toán:
                 </p>
                 <p className="text-[20px] leading-[30px] text-[#000] font-semibold">
-                  {toVND(cart.total)}
+                  {toVND(cart.total_amount)}
                 </p>
               </div>
               <Button

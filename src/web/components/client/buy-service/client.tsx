@@ -83,7 +83,7 @@ const DEFAULT_CART = {
   // Giảm giá từ coupon.
   coupon_amount: 0,
   // Tổng tiền cần thanh toán sau giảm giá bao gồm coupon, chiết khấu lượt mua.
-  total: 0,
+  total_amount: 0,
   // Coupon đã chọn.
   coupon: null,
   // Danh sách dịch vụ.
@@ -200,38 +200,41 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
 
     let newItems = [];
 
-    const allServiceDisplay = [
-      ...serviceSettings.premiums,
-      ...serviceSettings.standards
-    ];
+    const getInfoService = async () => {
+      const allServiceDisplay = [
+        ...serviceSettings.premiums,
+        ...serviceSettings.standards
+      ];
 
-    const recentService = allServiceDisplay.find(
-      i => i.service_id === classified.recent_service
-    );
+      const recentService = allServiceDisplay.find(
+        i => i.service_id === classified.recent_service
+      );
 
-    const defaultService = allServiceDisplay[0];
+      const defaultService = allServiceDisplay[0];
 
-    const shouldUseRecent =
-      recentService && recentService?.service_id !== SERVICE_ID.FREE;
+      const shouldUseRecent =
+        recentService && recentService?.service_id !== SERVICE_ID.FREE;
 
-    const serviceToUse = shouldUseRecent ? recentService : defaultService;
+      const serviceToUse = shouldUseRecent ? recentService : defaultService;
 
-    setCurrentDisplayService(serviceToUse);
-    newItems = [serviceToUse];
-    const newServiceCodes = buildServiceCodes(newItems);
+      setCurrentDisplayService(serviceToUse);
+      newItems = [serviceToUse];
+      const newServiceCodes = buildServiceCodes(newItems);
 
-    const price = calculatePrice(newItems, null, invalidServiceIds);
-    const newCart = { ...cart, items: newItems, ...price, coupon: null };
-    setCart(newCart);
-    setServiceCodes(newServiceCodes);
+      const price = await calculatePrice(newItems, null, invalidServiceIds);
+      const newCart = { ...cart, items: newItems, ...price, coupon: null };
+      setCart(newCart);
+      setServiceCodes(newServiceCodes);
+    };
+
+    getInfoService();
   }, [classified, serviceSettings]);
 
   useEffect(() => {
     if (!currentDisplayService?.service_code) return;
-    if (!serviceCodes.length) return;
 
-    getCoupons(serviceCodes);
-  }, [serviceCodes]);
+    getCoupons(serviceCodes, cart);
+  }, [cart]);
 
   const getCategoryConfig = async () => {
     const resp = await categoryServices.getConfig();
@@ -266,7 +269,7 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     setLoadingSettings(false);
   };
 
-  const getCoupons = async (serviceCodes: string[]) => {
+  const getCoupons = async (serviceCodes: string[], cart: Cart) => {
     const resp = await couponServices.getMyCoupons({
       site_id: Constant.siteId,
       category_id: Constant.posting_categories.category_id,
@@ -305,60 +308,49 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
   };
 
   const onAddToCart = (service: ServiceItem) => {
-    // Update cart items.
-    const serviceId = service.service_id;
+    const { service_id } = service;
 
-    const isDisplayService = DISPLAY_SERVICE.includes(serviceId);
-    const isAddonService = ADDON_SERVICE.includes(serviceId);
+    const isDisplay = DISPLAY_SERVICE.includes(service_id);
+    const isAddon = ADDON_SERVICE.includes(service_id);
 
-    if (!isDisplayService && !isAddonService) {
-      return;
-    }
+    if (!isDisplay && !isAddon) return;
 
     let newItems = [...cart.items];
 
-    const existingIndex = newItems.findIndex(
-      item => item.service_id === serviceId
-    );
-
-    if (isDisplayService) {
-      const currentDisplayItem = newItems.find(item =>
+    // ===== DISPLAY SERVICE =====
+    if (isDisplay) {
+      const currentDisplay = newItems.find(item =>
         DISPLAY_SERVICE.includes(item.service_id)
       );
 
-      // ===== CASE: Tin hết hạn =====
-      if (classified.is_expired) {
-        if (currentDisplayItem?.service_id === serviceId) {
-        } else {
-          newItems = newItems.filter(
+      const isSameDisplay = currentDisplay?.service_id === service_id;
+      // Tin chưa hết hạn → click lại thì remove
+      if (!classified.is_expired && isSameDisplay) {
+        setCoupons([]);
+        newItems = newItems.filter(item => item.service_id !== service_id);
+      } else if (!isSameDisplay) {
+        // Replace display service
+        newItems = [
+          ...newItems.filter(
             item => !DISPLAY_SERVICE.includes(item.service_id)
-          );
-          newItems.push(service);
-        }
+          ),
+          service
+        ];
       } else {
-        // ===== CASE: Tin chưa hết hạn =====
-        // Nếu click lại item đang chọn → bỏ chọn
-        if (currentDisplayItem?.service_id === serviceId) {
-          setCoupons([]);
-          newItems = newItems.filter(item => item.service_id !== serviceId);
-        } else {
-          newItems = newItems.filter(
-            item => !DISPLAY_SERVICE.includes(item.service_id)
-          );
-          newItems.push(service);
-        }
-      }
-    } else if (isAddonService) {
-      // Nếu là ADDON_SERVICE: được chọn nhiều
-      if (existingIndex !== -1) {
-        // Nếu đã tồn tại thì remove (toggle behavior)
-        newItems.splice(existingIndex, 1);
-      } else {
-        // Nếu chưa có thì thêm vào
-        newItems.push(service);
+        return;
       }
     }
 
+    // ===== ADDON SERVICE =====
+    if (isAddon) {
+      const exists = newItems.some(item => item.service_id === service_id);
+
+      newItems = exists
+        ? newItems.filter(item => item.service_id !== service_id)
+        : [...newItems, service];
+    }
+
+    // ===== FINAL =====
     const newServiceCodes = buildServiceCodes(newItems);
 
     onCartChanged(newItems, service);
@@ -367,7 +359,10 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     setServiceCodes(newServiceCodes);
   };
 
-  const onCartChanged = (newItems: ServiceItem[], service: ServiceItem) => {
+  const onCartChanged = async (
+    newItems: ServiceItem[],
+    service: ServiceItem
+  ) => {
     // Xóa mã thưởng khi update service.
     const coupon = null;
 
@@ -378,69 +373,54 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     setInvalidServiceIds(newInvalidServiceIds);
 
     // Tính lại thông tin giá, KM, ...
-    const price = calculatePrice(newItems, coupon, newInvalidServiceIds);
+    const price = await calculatePrice(newItems, coupon, newInvalidServiceIds);
     const newCart = { ...cart, coupon, items: newItems, ...price };
     setCart(newCart);
   };
 
-  const calculatePrice = (
+  const calculatePrice = async (
     items: ServiceItem[],
     coupon: Coupon | null,
     excludeServices: number[] = []
   ) => {
-    let amount = 0;
-    let discount_amount = 0;
-    let coupon_amount = 0;
-    let total = 0;
+    const validItems = items.filter(
+      item =>
+        item && !item.has_free && !excludeServices.includes(item.service_id)
+    );
 
-    items.forEach((item: ServiceItem) => {
-      // Không tính tiền dịch vụ miễn phí và dịch vụ không hợp lệ.
-      if (
-        item &&
-        !item.has_free &&
-        !excludeServices.includes(item.service_id)
-      ) {
-        amount += item.unit_amount;
-        total += item?.amount_value;
-        discount_amount += item?.discount_amount;
-      }
+    const serviceCart = validItems.map(item => ({
+      service_id: item.service_id,
+      service_type: item.service_type,
+      quantity: 1
+    }));
+
+    const resp = await serviceServices.calculateAmount({
+      classified_id: classified.id,
+      service_cart: serviceCart,
+      coupon_code: coupon?.code || ''
     });
 
-    if (coupon) {
-      coupon_amount = geCouponAmount(total, coupon);
-      total -= coupon_amount;
-      discount_amount += coupon_amount;
+    if (resp.success) {
+      return resp.data;
+    } else {
+      toast.error(resp.error?.message || Resources.generalError);
+      return {
+        amount: 0,
+        discount_amount: 0,
+        coupon_amount: 0,
+        total_amount: 0
+      };
     }
-
-    if (total < 0) {
-      total = 0;
-    }
-
-    return { amount, total, discount_amount, coupon_amount };
-  };
-
-  const geCouponAmount = (total: number, coupon: Coupon | null): number => {
-    if (!coupon || total <= 0) {
-      return 0;
-    }
-
-    let discount = coupon.amount || 0;
-    if (coupon.is_percent) {
-      const limit = coupon.limit_max_amount || 0;
-      discount = (total * discount) / 100;
-      if (limit > 0 && discount > limit) {
-        discount = limit;
-      }
-    }
-    return Math.round(discount);
   };
 
   const onRemoveFromCart = (service: ServiceItem) => {
     const items = cart.items.filter(
       item => item.service_id !== service.service_id
     );
+    const newServiceCodes = buildServiceCodes(items);
 
     onCartChanged(items, service);
+    setServiceCodes(newServiceCodes);
   };
 
   const onOpenPayment = () => {
@@ -497,37 +477,45 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
   };
 
   const onPayment = async () => {
-    setLoadingPayment(true);
+    try {
+      setLoadingPayment(true);
 
-    const body = preparePaymentBody();
-    const items: any = [];
-    let index = 0;
-    cart?.items.forEach(item => {
-      items.push({
+      const body = preparePaymentBody();
+
+      // ===== Build items =====
+      const items = (cart?.items || []).map((item, index) => ({
         item_id: item.service_id,
         item_name: getServiceName(item.service_id),
         coupon: cart.coupon ?? null,
         discount: item.discount ?? null,
-        index: index++,
+        index,
         item_category: 'Dịch vụ đăng tin',
         price: item.amount ?? 0,
         quantity: item.quantity ?? 0
-      });
-    });
+      }));
 
-    gaPurchase(
-      'begin_checkout',
-      categoryConfig,
-      self,
-      { amount: cart?.total },
-      detailClassified,
-      items,
-      cart.coupon
-    );
+      // ===== Tracking begin checkout =====
+      gaPurchase(
+        'begin_checkout',
+        categoryConfig,
+        self,
+        { amount: cart?.total_amount },
+        detailClassified,
+        items,
+        cart.coupon
+      );
 
-    const resp = await serviceServices.buyService(body);
-    if (resp.success) {
+      const resp = await serviceServices.buyService(body);
+
+      // ===== ERROR =====
+      if (!resp.success) {
+        toast.error(resp.error?.message);
+        return;
+      }
+
       const data = resp.data;
+
+      // ===== PAID SUCCESS =====
       if (data?.is_paid) {
         gaPurchase(
           'purchase',
@@ -542,50 +530,60 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
         getAccount();
         setBuySuccess(true);
         setCart(DEFAULT_CART);
-      } else {
-        // Xử lý lưu localStorage trước khi redirect qua trang nạp tiền ở MBN để thanh toán hóa đơn
-        // Mục đích dùng để tracking event purchase
-        // Sau khi thanh toán thành công ở MBN -> redirect về VLN và lấy data từ local để tracking
-        const dataPurchase = {
-          amount: data.amount,
-          cart: items,
-          coupon: cart?.coupon || ''
-        };
-        localStorage.setItem('event-purchase', JSON.stringify(dataPurchase));
-        await processBuyServiceError(resp.data);
+        return;
       }
-    } else {
-      toast.error(resp.error?.message);
-    }
 
-    setLoadingPayment(false);
+      // ===== NOT PAID → redirect flow =====
+      const dataPurchase = {
+        amount: data.amount,
+        cart: items,
+        coupon: cart?.coupon || ''
+      };
+
+      localStorage.setItem('event-purchase', JSON.stringify(dataPurchase));
+
+      await processBuyServiceError(data);
+    } finally {
+      setLoadingPayment(false);
+    }
   };
 
   const processBuyServiceError = async (data: any) => {
-    // Xử lí case hết hạn dịch vụ.
     const { invalid_service_ids = [], id: invoice_id } = data;
 
-    // Có dịch vụ hết hạn.
-    if (invalid_service_ids.length > 0) {
+    // ===== CASE: Có service hết hạn =====
+    if (invalid_service_ids.length) {
       setInvalidServiceIds(invalid_service_ids);
-      setOpenExpiredService(invalid_service_ids.length > 0);
+      setOpenExpiredService(true);
 
-      // Tính lại giá tiền, xóa coupon nếu có dịch vụ hết hạn.
-      const price = calculatePrice(cart.items, null, invalid_service_ids);
-      setCart({ ...cart, ...price, items: [], coupon: null });
+      const price = await calculatePrice(cart.items, null, invalid_service_ids);
 
-      if (classified.id) await getClassified(classified.id);
-    } else {
-      // Không đủ tiền thanh toán.
-      const returnUrl = decodeURIComponent(`${Resources.url.rootUrl}${asPath}`);
-      setNeedConfirmChangeUrl(false);
-      const url = Resources.mbnPages.deposit({
-        invoice_id,
-        is_manage_VLN: true,
-        returnUrl
-      });
-      redirectToMBN(url, true, false);
+      setCart(prev => ({
+        ...prev,
+        ...price,
+        items: [],
+        coupon: null
+      }));
+
+      if (classified.id) {
+        await getClassified(classified.id);
+      }
+
+      return;
     }
+
+    // ===== CASE: Không đủ tiền =====
+    const returnUrl = decodeURIComponent(`${Resources.url.rootUrl}${asPath}`);
+
+    setNeedConfirmChangeUrl(false);
+
+    const url = Resources.mbnPages.deposit({
+      invoice_id,
+      is_manage_VLN: true,
+      returnUrl
+    });
+
+    redirectToMBN(url, true, false);
   };
 
   const getDetailClassified = async (id: number) => {
@@ -599,8 +597,8 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     }
   };
 
-  const onChangeCoupon = (coupon: Coupon | null) => {
-    const price = calculatePrice(cart.items, coupon, invalidServiceIds);
+  const onChangeCoupon = async (coupon: Coupon | null) => {
+    const price = await calculatePrice(cart.items, coupon, invalidServiceIds);
     setCart({ ...cart, ...price, coupon });
   };
 

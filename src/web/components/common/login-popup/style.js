@@ -183,7 +183,8 @@ export const InputPhoneItem = props => {
     errors,
     autoFill,
     trigger,
-    validationCustom = null
+    validationCustom = null,
+    placeholder = 'Số điện thoại'
   } = props;
   const {
     state: {
@@ -229,7 +230,7 @@ export const InputPhoneItem = props => {
         $focused={focused}
         error={!!errors.phone}
       >
-        Số điện thoại <span>*</span>
+        {placeholder} <span>*</span>
       </InputPlaceholder>
       <InputWithIcon iconPosition="right">
         <Input

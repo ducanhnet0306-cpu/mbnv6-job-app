@@ -24,7 +24,7 @@ const Payment = ({
     amount: 0,
     discount_amount: 0,
     coupon_amount: 0,
-    total: 0,
+    total_amount: 0,
     coupon: null
   },
   services,
@@ -44,8 +44,6 @@ const Payment = ({
 
   const getService = (service_id: number) =>
     services.find(s => s.service_id === service_id);
-
-  const discountWithoutCoupon = cart.discount_amount - cart.coupon_amount;
 
   const body = (
     <div className="flex flex-col py-6">
@@ -116,8 +114,8 @@ const Payment = ({
         <Row label="Tổng tiền dịch vụ" value={toVND(cart.amount)} />
         <Row
           label="Chiết khấu"
-          value={`${discountWithoutCoupon > 0 ? '-' : ''}${toVND(
-            discountWithoutCoupon
+          value={`${cart.discount_amount > 0 ? '-' : ''}${toVND(
+            cart.discount_amount
           )}`}
         />
         <Row
@@ -127,7 +125,7 @@ const Payment = ({
           )}`}
         />
         <div className="bg-[#ecedef] w-full h-[1px]" />
-        <Row label="Tổng thanh toán" value={toVND(cart.total)} bold />
+        <Row label="Tổng thanh toán" value={toVND(cart.total_amount)} bold />
       </div>
     </div>
   );
