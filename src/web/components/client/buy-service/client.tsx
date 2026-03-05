@@ -270,12 +270,15 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
   };
 
   const getCoupons = async (serviceCodes: string[], cart: Cart) => {
+    // Giá đã trừ chiết khấu
+    const totalAmount = cart.amount - (cart.discount_amount || 0);
+
     const resp = await couponServices.getMyCoupons({
       site_id: Constant.siteId,
       category_id: Constant.posting_categories.category_id,
       subcategory_id: Constant.posting_categories.subcategory_id,
       service_code: 'SERVICE_CART',
-      amount: cart.amount,
+      amount: totalAmount,
       service_codes: serviceCodes,
       invoice_type_id: 5
     });
