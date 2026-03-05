@@ -3,13 +3,14 @@ import queryString from 'query-string';
 const staticUrl = process.env.NEXT_PUBLIC_STATIC_URL;
 export const MBNUrl = process.env.NEXT_PUBLIC_MUABAN_URL;
 const rootUrl = process.env.NEXT_PUBLIC_ROOT;
+const version = process.env.NEXT_PUBLIC_VERSION;
 
 export const Resources = {
   generalError: 'Có lỗi xảy ra trong quá trình xử lý, bạn hãy thử lại sau!',
   gtm: `${process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID}`,
   icon: {
-    logo: staticUrl + '/logo/vieclam.svg',
-    logoFooter: staticUrl + '/logo/vieclam.svg',
+    logo: staticUrl + '/logo/vieclam.svg?v=' + version,
+    logoFooter: staticUrl + '/logo/vieclam.svg?v=' + version,
     staticUrl: staticUrl
   },
   images: {

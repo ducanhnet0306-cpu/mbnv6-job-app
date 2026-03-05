@@ -1,6 +1,7 @@
 import queryString from 'query-string';
 import { publicApi } from './api';
 import { getCache } from './cache';
+const version = process.env.NEXT_PUBLIC_VERSION;
 
 export const filterServices = {
   getFilterConfig: p => {
@@ -8,7 +9,9 @@ export const filterServices = {
     return getCache(url, () => publicApi(url));
   },
   getFilterValues: p => {
-    const url = `/listing/v1/jobfilters/values?${queryString.stringify(p)}`;
+    const url = `/listing/v1/jobfilters/values?v={version}&${queryString.stringify(
+      p
+    )}`;
     return getCache(url, () => publicApi(url));
   },
   getFilterCandidatesValues: p => {
