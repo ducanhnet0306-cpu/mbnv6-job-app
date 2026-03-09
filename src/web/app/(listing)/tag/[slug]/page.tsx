@@ -102,10 +102,7 @@ async function getPageData(
         limit: Constant.pagination.limit
       });
 
-      const seoTask = getApiResp(
-        seoServices.getSeo,
-        getSeoParamForCandidate(objFilter)
-      );
+      const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));
 
       const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
       const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
