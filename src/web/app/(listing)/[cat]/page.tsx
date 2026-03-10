@@ -68,9 +68,13 @@ async function getPageData(
       };
     }
 
-    if (filterValues?.redirect && filterValues?.url) {
+    if (
+      filterValues?.redirect &&
+      filterValues?.redirect > 0 &&
+      filterValues?.url
+    ) {
       const redirectUrl = filterValues.url;
-      const redirectPath = redirectUrl.replace(/^https?:\/\/[^/]+/i, '') || '/';
+      const redirectPath = redirectUrl.replace(/^https?:\/\/[^/]+/i, '');
       if (path !== redirectPath) {
         if (filterValues.redirect === 301) {
           permanentRedirect(redirectUrl);
