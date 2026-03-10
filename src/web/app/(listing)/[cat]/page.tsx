@@ -10,7 +10,6 @@ import {
   seoServices
 } from '@/services';
 import {
-  convertFilterValues,
   convertObjectToObjectByID,
   convertObjectToParam
 } from '@/utils/common';
@@ -45,38 +44,40 @@ async function getPageData(
   cat: string,
   searchParams: SearchParams
 ): Promise<PageData> {
-  try {
-    const commonConfig: CommonConfigData = await getCommonConfig();
+  const commonConfig: CommonConfigData = await getCommonConfig();
 
-    let filterValues: FilterValues = {};
-    const { page, job_sort, ...queryParams } = searchParams;
-    const path = `/${cat}`;
+  let filterValues: FilterValues = {};
+  const { page, job_sort, ...queryParams } = searchParams;
+  const path = `/${cat}`;
 
-    const getFilterValuesResp = await filterServices.getFilterValues({
-      path,
-      ...queryParams
-    });
+  const getFilterValuesResp = await filterServices.getFilterValues({
+    path,
+    ...queryParams
+  });
 
-    if (getFilterValuesResp.success) {
-      filterValues = getFilterValuesResp.data || {};
-    }
+  if (getFilterValuesResp.success) {
+    filterValues = getFilterValuesResp.data || {};
+  }
 
-    if (
-      filterValues?.redirect &&
-      filterValues?.redirect > 0 &&
-      filterValues?.url
-    ) {
-      const redirectUrl = filterValues.url;
-      const redirectPath = redirectUrl.replace(/^https?:\/\/[^/]+/i, '');
-      if (path !== redirectPath) {
-        if (filterValues.redirect === 301) {
-          permanentRedirect(redirectUrl);
-        } else {
-          redirect(redirectUrl);
-        }
+  // redirect phải để ngoài try/catch
+  if (
+    filterValues?.redirect &&
+    filterValues?.redirect > 0 &&
+    filterValues?.url
+  ) {
+    const redirectUrl = filterValues.url;
+    const redirectPath = redirectUrl.replace(/^https?:\/\/[^/]+/i, '') || '/';
+
+    if (path !== redirectPath) {
+      if (filterValues.redirect === 301) {
+        permanentRedirect(redirectUrl);
+      } else {
+        redirect(redirectUrl);
       }
     }
+  }
 
+  try {
     if (!filterValues.filters) {
       return {
         filterValues: {},
@@ -89,7 +90,6 @@ async function getPageData(
     if (filterValues.filters && 'category_id' in filterValues.filters) {
       const filters = filterValues.filters;
       const objFilter = convertObjectToObjectByID(filters);
-      const specialFilter = convertFilterValues(filters);
 
       const quicklinkTask = getApiResp(classifiedServices.getQuickLinks, {
         ...objFilter
@@ -107,7 +107,6 @@ async function getPageData(
       });
 
       const seoTask = getApiResp(seoServices.getSeo, getSeoParam(objFilter));
-
       const filterConfigTask = getApiResp(filterServices.getFilterConfig, null);
       const jobConfigTask = getApiResp(commonServices.getJobConfig, null);
 
