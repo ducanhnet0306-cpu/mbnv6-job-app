@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import { permanentRedirect, redirect } from 'next/navigation';
 import { Constant } from '@/resources';
 import {
   classifiedServices,
@@ -70,11 +70,17 @@ async function getPageData(
 
     if (
       filterValues?.redirect &&
-      filterValues.redirect > 0 &&
-      filterValues.url
+      filterValues?.redirect > 0 &&
+      filterValues?.url
     ) {
-      if (path !== filterValues.url) {
-        redirect(filterValues.url);
+      const redirectUrl = filterValues.url;
+      const redirectPath = redirectUrl.replace(/^https?:\/\/[^/]+/i, '');
+      if (path !== redirectPath) {
+        if (filterValues.redirect === 301) {
+          permanentRedirect(redirectUrl);
+        } else {
+          redirect(redirectUrl);
+        }
       }
     }
 
