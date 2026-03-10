@@ -61,13 +61,6 @@ async function getPageData(
       filterValues = getFilterValuesResp.data || {};
     }
 
-    if (!filterValues.filters) {
-      return {
-        filterValues: {},
-        notfound: true
-      };
-    }
-
     if (
       filterValues?.redirect &&
       filterValues?.redirect > 0 &&
@@ -82,6 +75,13 @@ async function getPageData(
           redirect(redirectUrl);
         }
       }
+    }
+
+    if (!filterValues.filters) {
+      return {
+        filterValues: {},
+        notfound: true
+      };
     }
 
     let listingConfig: ListingBaseProps = { filterValues: {} };
