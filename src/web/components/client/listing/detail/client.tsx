@@ -241,6 +241,7 @@ export default function DetailClient(props: DetailClientProps) {
         jobConfig={props.jobConfig}
         refTooltip={refTooltip}
         openTooltip={openTooltip}
+        suggests={detail.suggests}
       />
 
       <SplitLine heightDesktop={32} heightMobile={18} />
