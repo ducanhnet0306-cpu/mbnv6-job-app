@@ -352,7 +352,7 @@ const ContactColumn = styled.ul`
   }
 
   .support {
-    max-width: 375px;
+    max-width: 223px;
 
     ${device.down.lg`
       max-width: 100%;
