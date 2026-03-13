@@ -352,7 +352,7 @@ const ContactColumn = styled.ul`
   }
 
   .support {
-    max-width: 223px;
+    max-width: 375px;
 
     ${device.down.lg`
       max-width: 100%;
@@ -429,13 +429,28 @@ export const FooterContent = ({
                   <b>Hotline:</b> 028 7300 1234 - 024 7300 1234
                 </span>
               </li>
+
               <li className="location">
                 <span>
-                  <b>Văn phòng giao dịch</b>
+                  <b>Trụ sở chính:</b>
                 </span>
                 <ul>
-                  <li>A35 Nam Quang 2, P.Tân Phong, Quận 7, TPHCM </li>
-                  <li>38 Cửa Đông, P.Cửa Đông, Quận Hoàn Kiếm, Hà Nội </li>
+                  <li>
+                    Số 28 - 30 Đường số 2, Khu phố Hưng Gia 5, Phường Tân Hưng,
+                    Thành phố Hồ Chí Minh, Việt Nam
+                  </li>
+                </ul>
+              </li>
+              <li className="location">
+                <span>
+                  <b>Văn phòng giao dịch:</b>
+                </span>
+                <ul>
+                  <li>
+                    67/3 Lý Long Tường, Khu phố Nam Quang 2, Phường Tân Hưng,
+                    Thành phố Hồ Chí Minh
+                  </li>
+                  <li>38 Cửa Đông, Phường Hoàn Kiếm, Thành phố Hà Nội</li>
                 </ul>
               </li>
 
