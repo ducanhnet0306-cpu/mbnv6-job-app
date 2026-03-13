@@ -222,17 +222,17 @@ export default function HomeClient(props: HomeClientProps) {
     return () => clearInterval(timer);
   }, []);
 
-  // Xử lý hiển thị bottom bar đăng tin miễn phí
-  useEffect(() => {
-    const isShowOnce = sessionStorage.getItem('is_show_posting_home_once');
-    const timer = setTimeout(() => {
-      if (!isShowOnce) {
-        setIsShowSuggestPosting(true);
-      }
-    }, 3000);
+  // // Xử lý hiển thị bottom bar đăng tin miễn phí
+  // useEffect(() => {
+  //   const isShowOnce = sessionStorage.getItem('is_show_posting_home_once');
+  //   const timer = setTimeout(() => {
+  //     if (!isShowOnce) {
+  //       setIsShowSuggestPosting(true);
+  //     }
+  //   }, 3000);
 
-    return () => clearTimeout(timer);
-  }, []);
+  //   return () => clearTimeout(timer);
+  // }, []);
 
   const handlePosting = async (
     e: MouseEvent<HTMLAnchorElement>
@@ -403,7 +403,7 @@ export default function HomeClient(props: HomeClientProps) {
         />
       )}
 
-      {isShowSuggestPosting && !isDateHasReward && (
+      {/* {isShowSuggestPosting && !isDateHasReward && (
         <SuggestBottomBar
           content={() => (
             <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
@@ -416,7 +416,7 @@ export default function HomeClient(props: HomeClientProps) {
           isOpen={isShowSuggestPosting}
           handleClose={handleClose}
         />
-      )}
+      )} */}
     </>
   );
 }
