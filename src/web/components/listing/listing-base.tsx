@@ -144,24 +144,24 @@ const ListingBase: FC<ListingBaseProps> = props => {
     gaPageView('Listing', null, self);
   }, [self]);
 
-  // Xử lý hiển thị bottom bar đăng tin miễn phí chỉ xuất hiện 1 lần và khi chưa filter
-  useEffect(() => {
-    const isShowOnce = sessionStorage.getItem('is_show_posting_once');
+  // // Xử lý hiển thị bottom bar đăng tin miễn phí chỉ xuất hiện 1 lần và khi chưa filter
+  // useEffect(() => {
+  //   const isShowOnce = sessionStorage.getItem('is_show_posting_once');
 
-    if (Object.keys(filters || {}).length > 2) {
-      setIsShowSuggestPosting(false);
-      return;
-    }
+  //   if (Object.keys(filters || {}).length > 2) {
+  //     setIsShowSuggestPosting(false);
+  //     return;
+  //   }
 
-    const timer = setTimeout(() => {
-      if (!isShowOnce && Object.keys(filters || {}).length <= 2) {
-        setIsShowSuggestPosting(true);
-        sessionStorage.setItem('is_show_posting_once', 'true');
-      }
-    }, 3000);
+  //   const timer = setTimeout(() => {
+  //     if (!isShowOnce && Object.keys(filters || {}).length <= 2) {
+  //       setIsShowSuggestPosting(true);
+  //       sessionStorage.setItem('is_show_posting_once', 'true');
+  //     }
+  //   }, 3000);
 
-    return () => clearTimeout(timer);
-  }, [filters]);
+  //   return () => clearTimeout(timer);
+  // }, [filters]);
 
   // Xử lý hiển thị bottom bar thu thâp email chỉ xuất hiện 1 lần và khi không có tin khi filter
   useEffect(() => {
@@ -327,10 +327,10 @@ const ListingBase: FC<ListingBaseProps> = props => {
 
   const handleClose = (type: string) => {
     switch (type) {
-      case 'posting':
-        setIsShowSuggestPosting(false);
-        sessionStorage.setItem('is_show_posting_once', 'true');
-        break;
+      // case 'posting':
+      //   setIsShowSuggestPosting(false);
+      //   sessionStorage.setItem('is_show_posting_once', 'true');
+      //   break;
 
       case 'email':
         setIsShowSuggestEmail(false);
@@ -514,7 +514,7 @@ const ListingBase: FC<ListingBaseProps> = props => {
           <SplitLine heightMobile={14} heightDesktop={30} />
         </Container>
 
-        {isShowSuggestPosting && !isDateHasReward && (
+        {/* {isShowSuggestPosting && !isDateHasReward && (
           <SuggestBottomBar
             content={() => (
               <div>Bạn đang cần tuyển dụng? Đăng tin miễn phí ngay!</div>
@@ -527,7 +527,7 @@ const ListingBase: FC<ListingBaseProps> = props => {
             isOpen={isShowSuggestPosting}
             handleClose={() => handleClose('posting')}
           />
-        )}
+        )} */}
 
         {isShowSuggestEmail && classifiedList?.items?.length === 0 && (
           <SuggestBottomBar
