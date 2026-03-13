@@ -23,6 +23,7 @@ jobs:
         run: |
           cp /ansible/deployments/.env.production.local ./src/web/.env.local
           cp /ansible/deployments/robots.txt ./src/web/public/robots.txt
+          cp /ansible/deployments/ads.txt ./src/web/public/ads.txt
           docker build --tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest -f ./src/web/Dockerfile .
       - name: Push Image
         run: |
