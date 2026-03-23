@@ -5,7 +5,7 @@ import { Button } from '@/components/common/form';
 import { toast } from 'react-toastify';
 import OTPInput from './otp-input';
 import { OtpCountdown } from '../../otp-countdown';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAppContext } from '@/context';
 import { jobServices } from '@/services';
 import { device } from '@/styles/break-points';
@@ -152,8 +152,11 @@ export const AccountOtp = props => {
   const [disabledOTP, setDisabledOTP] = useState(false);
   const [hotline, setHotline] = useState('');
 
+  const calledRef = useRef(false);
+
   useEffect(() => {
-    if (!phone) return;
+    if (!phone || calledRef.current) return;
+    calledRef.current = true;
     getHotline(phone);
   }, [phone]);
 
@@ -170,7 +173,7 @@ export const AccountOtp = props => {
   const getHotline = async phone => {
     const resp = await jobServices.getHotline({ phone });
     if (resp.success) {
-      setHotline(resp.response.hotline);
+      setHotline(resp.data.hotline);
     }
   };
 
