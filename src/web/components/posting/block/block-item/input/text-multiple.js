@@ -67,9 +67,13 @@ const TextMultiple = props => {
     finalList.forEach((value, index) => {
       recordTemp[`${filedName}.${index}`] = value;
     });
+
     append(finalList);
-    setRecord(recordTemp);
-  }, [isEdit, record]);
+
+    setTimeout(() => {
+      setRecord({ ...recordTemp });
+    }, 100);
+  }, [isEdit, record, setRecord]);
 
   const getInputItem = index => {
     return {

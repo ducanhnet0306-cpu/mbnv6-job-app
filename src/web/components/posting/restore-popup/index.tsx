@@ -13,6 +13,7 @@ interface RestorePopupProps {
   setDisplayType: (type: number) => void;
   postByStaff: boolean;
   user: any;
+  isAgent: boolean;
 }
 
 const DISPLAY_TYPE = {
@@ -28,7 +29,8 @@ const RestorePopup = ({
   setRecord,
   setDisplayType,
   postByStaff,
-  user
+  user,
+  isAgent
 }: RestorePopupProps) => {
   useEffect(() => {
     setIsLoading(false);
@@ -56,7 +58,6 @@ const RestorePopup = ({
   const onContinue = async () => {
     storage.removeCache(Constant.storageKey.posting);
     setContinuePosting(false);
-    setDisplayType(DISPLAY_TYPE.posting);
   };
 
   const body = (

@@ -12,6 +12,7 @@ export const PageContainer = styled.div`
   ${device.down.lg`
   width: 100%;
   `}
+  ${props => props.styledCss && `${props.styledCss}`}
 `;
 
 export const TitlePost = styled.div`
