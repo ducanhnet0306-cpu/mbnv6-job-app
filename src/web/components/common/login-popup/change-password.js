@@ -64,6 +64,7 @@ const StepChangePassword = ({ onClose, onSetStep }) => {
     handleSubmit,
     trigger,
     setError,
+    watch,
     formState: { errors, isSubmitting }
   } = useForm({ mode: 'onBlur' });
   const {
@@ -156,7 +157,8 @@ const StepChangePassword = ({ onClose, onSetStep }) => {
                 errors,
                 field: fieldNames.oldPassword,
                 trigger,
-                label: 'Mật khẩu cũ'
+                label: 'Mật khẩu cũ',
+                watch
               }}
             />
 
@@ -168,7 +170,8 @@ const StepChangePassword = ({ onClose, onSetStep }) => {
                 errors,
                 field: fieldNames.newPassword,
                 trigger,
-                label: 'Mật khẩu mới'
+                label: 'Mật khẩu mới',
+                watch
               }}
             />
             <InputGroupItem>

@@ -110,6 +110,7 @@ const StepForgotPassword = ({ onClose, onSetNewStep, parentStep }) => {
     setError,
     handleSubmit,
     trigger,
+    watch,
     formState: { errors, isSubmitting }
   } = useForm({ mode: 'onBlur' });
 
@@ -342,7 +343,8 @@ const StepForgotPassword = ({ onClose, onSetNewStep, parentStep }) => {
                   setValue,
                   errors,
                   autoFill,
-                  trigger
+                  trigger,
+                  watch
                 }}
               />
               <InputGroupItem>

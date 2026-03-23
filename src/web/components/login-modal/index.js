@@ -94,6 +94,7 @@ const LoginModal = ({ detail, onClose, open }) => {
     trigger,
     reset,
     setError,
+    watch,
     formState: { errors }
   } = useForm({ defaultValues, mode: 'onBlur' });
 
@@ -490,7 +491,8 @@ const LoginModal = ({ detail, onClose, open }) => {
           setFocus,
           errors,
           autoFill: false,
-          trigger
+          trigger,
+          watch
         }}
       />
 
@@ -530,7 +532,8 @@ const LoginModal = ({ detail, onClose, open }) => {
           setFocus,
           errors,
           autoFill: false,
-          trigger
+          trigger,
+          watch
         }}
       />
 
