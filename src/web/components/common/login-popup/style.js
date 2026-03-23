@@ -264,8 +264,7 @@ export const InputPhoneItem = props => {
 };
 
 export const InputPasswordItem = props => {
-  const { register, getValues, setValue, errors, autoFill, trigger, watch } =
-    props;
+  const { register, errors, autoFill, trigger, watch } = props;
   const [focused, setFocused] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const field = props.field ?? 'password';
