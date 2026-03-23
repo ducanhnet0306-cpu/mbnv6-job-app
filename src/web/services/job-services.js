@@ -23,5 +23,5 @@ export const jobServices = {
   buyJob: p => privateApi('/listing/v1/services/buy-job', method.post, p),
   getListSuggestCV: p =>
     privateApi(`/job/v1/classifieds/suitable?${stringify(p)}`),
-  getHotline: p => publicApi(`/job/v1/otps/hotline?phone=${p.phone}`)
+  getHotline: p => publicApi(`/identity/v1/otps/hotline?phone=${p.phone}`)
 };

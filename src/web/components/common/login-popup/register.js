@@ -225,6 +225,7 @@ const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
     handleSubmit,
     trigger,
     setError,
+    watch,
     formState: { errors, isSubmitting }
   } = useForm({ mode: 'onSubmit' });
 
@@ -435,7 +436,8 @@ const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
                   setValue,
                   errors,
                   autoFill: false,
-                  trigger
+                  trigger,
+                  watch
                 }}
               />
 

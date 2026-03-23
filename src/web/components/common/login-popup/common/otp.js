@@ -170,7 +170,7 @@ export const AccountOtp = props => {
   const getHotline = async phone => {
     const resp = await jobServices.getHotline({ phone });
     if (resp.success) {
-      setHotline(resp.response);
+      setHotline(resp.response.hotline);
     }
   };
 

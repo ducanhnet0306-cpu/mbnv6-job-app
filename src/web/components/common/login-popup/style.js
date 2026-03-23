@@ -300,7 +300,7 @@ export const InputPasswordItem = props => {
               trigger(field);
             }
           }}
-          autoComplete="off"
+          autoComplete="current-password"
           error={!!error}
         />
         <InputIcon
