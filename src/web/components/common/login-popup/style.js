@@ -264,15 +264,17 @@ export const InputPhoneItem = props => {
 };
 
 export const InputPasswordItem = props => {
-  const { register, getValues, setValue, errors, autoFill, trigger } = props;
+  const { register, getValues, setValue, errors, autoFill, trigger, watch } =
+    props;
   const [focused, setFocused] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const field = props.field ?? 'password';
   const label = props.label ?? 'Mật khẩu';
   const error = errors[field];
+  const value = watch(field, '');
 
   const showPlaceholder = () => {
-    return autoFill || focused || !!getValues(field);
+    return autoFill || focused || !!value;
   };
 
   return (
@@ -286,10 +288,7 @@ export const InputPasswordItem = props => {
       </InputPlaceholder>
       <InputWithIcon iconPosition="right">
         <Input
-          {...register(field, {
-            ...validationPassword,
-            onChange: e => setValue(field, e.target.value)
-          })}
+          {...register(field, validationPassword)}
           type={showPassword ? 'text' : 'password'}
           id={field}
           name={field}
@@ -298,7 +297,7 @@ export const InputPasswordItem = props => {
           onFocus={() => setFocused(true)}
           onBlur={() => {
             setFocused(false);
-            if (getValues(field)) {
+            if (value) {
               trigger(field);
             }
           }}

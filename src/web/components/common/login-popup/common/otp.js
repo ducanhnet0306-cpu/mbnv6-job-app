@@ -5,7 +5,10 @@ import { Button } from '@/components/common/form';
 import { toast } from 'react-toastify';
 import OTPInput from './otp-input';
 import { OtpCountdown } from '../../otp-countdown';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useAppContext } from '@/context';
+import { jobServices } from '@/services';
+import { device } from '@/styles/break-points';
 
 const AccountOtpContainer = styled.div`
   display: flex;
@@ -26,13 +29,14 @@ const AccountOtpContainer = styled.div`
 
 const AccountOtpDescription = styled.div`
   > span {
-    font-size: 12px;
-    line-height: 18px;
+    font-size: 14px;
+    line-height: 24px;
   }
 `;
 
 const HighlightPhone = styled.span`
-  font-size: 12px;
+  font-size: 14px;
+  line-height: 24px;
   color: #078959;
 `;
 
@@ -48,16 +52,62 @@ const ButtonCancel = styled.div`
   cursor: pointer;
 `;
 
+const HotlineWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  padding: 12px 8px;
+  border-radius: 8px;
+  background: #fff8f6;
+
+  > img {
+    margin: 2px 0;
+  }
+`;
+
+const HotlineContent = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  .content {
+    color: #000;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .description {
+    color: #000;
+    font-size: 13px;
+    line-height: 20px;
+
+    > span {
+      color: #000;
+      font-size: 13px;
+      line-height: 20px;
+
+      ${device.down.lg`
+        color: #0671CA;
+      `}
+    }
+  }
+`;
+
 const fieldNames = {
   otp: 'otp'
 };
 
 const PhoneDescription = ({ phone }) => {
+  const formatPhone = phone => {
+    if (!phone) return '';
+    const phoneStr = phone.toString().replace(/\D/g, '');
+    const last3 = phoneStr.slice(-3);
+    return `+xxx xxx ${last3}`;
+  };
   return (
     <span>
-      Bạn hãy <HighlightPhone>nhận cuộc gọi </HighlightPhone>đến số{' '}
-      <HighlightPhone>{phone}</HighlightPhone> hoặc kiểm tra tin nhắn{' '}
-      <HighlightPhone>SMS, Zalo</HighlightPhone> để lấy mã xác thực OTP.
+      Mã OTP gồm 6 số đã được gửi đến{' '}
+      <HighlightPhone>{formatPhone(phone)}</HighlightPhone> qua zalo, sms hoặc
+      cuộc gọi thoại
     </span>
   );
 };
@@ -93,7 +143,19 @@ export const AccountOtp = props => {
     formState: { errors, isSubmitting }
   } = useForm({ mode: 'onBlur' });
 
+  const {
+    state: {
+      common: { isMobile }
+    }
+  } = useAppContext();
+
   const [disabledOTP, setDisabledOTP] = useState(false);
+  const [hotline, setHotline] = useState('');
+
+  useEffect(() => {
+    if (!phone) return;
+    getHotline(phone);
+  }, [phone]);
 
   const handleSendOtp = async () => {
     const resp = await sendOtp();
@@ -102,6 +164,13 @@ export const AccountOtp = props => {
     } else {
       reset({ [fieldNames.otp]: getValues(fieldNames.otp) });
       toast.error(resp.error.message);
+    }
+  };
+
+  const getHotline = async phone => {
+    const resp = await jobServices.getHotline({ phone });
+    if (resp.success) {
+      setHotline(resp.response);
     }
   };
 
@@ -118,6 +187,11 @@ export const AccountOtp = props => {
       }
       setError('otp', { type: 'custom', message: resp.error.message });
     }
+  };
+
+  const handleCallHotline = () => {
+    if (!isMobile) return;
+    window.location.href = `tel:${hotline}`;
   };
 
   return (
@@ -160,6 +234,19 @@ export const AccountOtp = props => {
             <span>{cancel}</span>
           </ButtonCancel>
         ) : null}
+        {hotline && (
+          <HotlineWrapper>
+            <img src="/icons/20/i-red.svg" width={20} height={20} />
+            <HotlineContent>
+              <p className="content">Bạn chưa nhận được OTP?</p>
+              <p className="description">
+                Gọi ngay đến hotline:{' '}
+                <span onClick={handleCallHotline}>{hotline}</span> để nhận mã
+                ngay
+              </p>
+            </HotlineContent>
+          </HotlineWrapper>
+        )}
       </form>
     </AccountOtpContainer>
   );

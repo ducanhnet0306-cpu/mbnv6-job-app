@@ -24,7 +24,7 @@ import {
 } from './style';
 import { device } from '@/styles/break-points';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
-import { MBNUrl, Resources } from '@/resources';
+import { MBNUrl } from '@/resources';
 import { useAppContext } from '@/context';
 import { useRouter } from 'next/navigation';
 
@@ -144,6 +144,7 @@ const StepLogin = ({ onClose, onResolved, onSetStep, parentStep }) => {
     setFocus,
     handleSubmit,
     trigger,
+    watch,
     formState: { errors, isSubmitting }
   } = useForm({ mode: 'onBlur' });
   const router = useRouter();
@@ -309,7 +310,8 @@ const StepLogin = ({ onClose, onResolved, onSetStep, parentStep }) => {
                   setValue,
                   errors,
                   autoFill,
-                  trigger
+                  trigger,
+                  watch
                 }}
               />
 

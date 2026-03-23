@@ -1,5 +1,5 @@
 import queryString from 'query-string';
-import { method, privateApi } from './api';
+import { method, privateApi, publicApi } from './api';
 import { stringify } from 'querystring';
 
 export const jobServices = {
@@ -22,5 +22,6 @@ export const jobServices = {
   getJobServices: () => privateApi('/listing/v1/service-prices/job'),
   buyJob: p => privateApi('/listing/v1/services/buy-job', method.post, p),
   getListSuggestCV: p =>
-    privateApi(`/job/v1/classifieds/suitable?${stringify(p)}`)
+    privateApi(`/job/v1/classifieds/suitable?${stringify(p)}`),
+  getHotline: p => publicApi(`/job/v1/otps/hotline?phone=${p.phone}`)
 };
