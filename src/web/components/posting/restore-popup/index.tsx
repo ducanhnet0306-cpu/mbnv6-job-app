@@ -52,12 +52,13 @@ const RestorePopup = ({
       setRecord(record);
     }
     setContinuePosting(false);
-    setDisplayType(DISPLAY_TYPE.posting);
+    setDisplayType(isAgent ? DISPLAY_TYPE.default : DISPLAY_TYPE.posting);
   };
 
   const onContinue = async () => {
     storage.removeCache(Constant.storageKey.posting);
     setContinuePosting(false);
+    setDisplayType(isAgent ? DISPLAY_TYPE.default : DISPLAY_TYPE.posting);
   };
 
   const body = (

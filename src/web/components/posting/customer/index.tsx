@@ -73,7 +73,6 @@ const CustomerInfo: FC<CustomerInfoProps> = props => {
         <form
           className="w-full flex flex-wrap gap-6 max-lg:gap-4"
           id="update-info"
-          autoComplete="off"
           onSubmit={handleSubmit(submitForm)}
         >
           {inputs.map(item => {

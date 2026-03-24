@@ -17,9 +17,9 @@ import { useCommon, UseCommonType } from '@/hooks/use-common';
 import { gaPageView } from '@/utils/ga-pageview';
 import ProgressBar from '../common/progress-bar/progress-bar';
 import { IconContent } from '../common/button/icon/icon-content';
-import CustomerInfo from './customer';
 
 const UpdateName = dynamic(() => import('./customer/update-name'));
+const CustomerInfo = dynamic(() => import('./customer'));
 
 const RestorePopup = dynamic(
   () => import('@/components/posting/restore-popup'),
@@ -125,8 +125,7 @@ const PostingLayout = props => {
     if (user && Object.keys(user).length > 0 && !hashPath.id) {
       setIsLoading(false);
       // flow user là đại lý
-      setIsAgent(self.is_agent);
-
+      setIsAgent(user.is_agent);
       if (!user.full_name || !user.phone) {
         // flow cập nhật thông tin user
         changeDisplayType(false, DISPLAY_TYPE.update_name);
