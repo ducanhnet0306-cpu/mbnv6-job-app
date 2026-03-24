@@ -134,7 +134,10 @@ const PostingLayout = props => {
       if ('is_anonymous' in hashPath) {
         const isAnonymous = hashPath.is_anonymous === 'true';
         setTimeout(() => {
-          changeDisplayType(isAnonymous, DISPLAY_TYPE.posting);
+          changeDisplayType(
+            isAnonymous,
+            isAnonymous ? DISPLAY_TYPE.customer : DISPLAY_TYPE.posting
+          );
         }, 100);
       } else {
         if (!user.is_agent) {
