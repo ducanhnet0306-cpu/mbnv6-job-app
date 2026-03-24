@@ -210,6 +210,8 @@ export const BackButton = styled(Button)`
 `;
 
 export const HighlightPhone = styled.span`
+  font-size: 14px;
+  line-height: 21px;
   color: #078959;
 `;
 
@@ -263,6 +265,48 @@ export const OTPButtons = styled.div`
 
   button:nth-child(n + 2) {
     margin-top: 8px;
+  }
+`;
+
+export const HotlineWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  padding: 12px 8px;
+  border-radius: 8px;
+  background: #fff8f6;
+  align-items: flex-start;
+  margin-top: 8px;
+
+  > img {
+    margin: 2px 0;
+  }
+`;
+
+export const HotlineContent = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  .content {
+    color: #000;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .description {
+    color: #000;
+    font-size: 13px;
+    line-height: 20px;
+
+    > span {
+      color: #000;
+      font-size: 13px;
+      line-height: 20px;
+
+      ${device.down.lg`
+        color: #0671CA;
+      `}
+    }
   }
 `;
 

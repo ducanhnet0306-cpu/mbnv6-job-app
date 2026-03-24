@@ -58,6 +58,7 @@ const HotlineWrapper = styled.div`
   padding: 12px 8px;
   border-radius: 8px;
   background: #fff8f6;
+  align-items: flex-start;
 
   > img {
     margin: 2px 0;
@@ -101,7 +102,7 @@ const PhoneDescription = ({ phone }) => {
     if (!phone) return '';
     const phoneStr = phone.toString().replace(/\D/g, '');
     const last3 = phoneStr.slice(-3);
-    return `+xxx xxx ${last3}`;
+    return `+xxx xxxx ${last3}`;
   };
   return (
     <span>

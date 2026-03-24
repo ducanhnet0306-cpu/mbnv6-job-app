@@ -11,6 +11,8 @@ import {
   Form,
   Header,
   HighlightPhone,
+  HotlineContent,
+  HotlineWrapper,
   LoginByGoogle,
   LoginWrapper,
   LogoWrapper,
@@ -26,13 +28,14 @@ import {
 } from './style';
 import { Constant, MBNUrl, Resources } from '@/resources';
 import { useForm } from 'react-hook-form';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import OTPInput from '@/components/common/otp-input';
 import GoogleRecaptcha from '@/components/common/captcha/google-recaptcha';
 import { toast } from 'react-toastify';
 import {
   inboxServices,
   jobseekerServices,
+  jobServices,
   otpServices,
   userServices
 } from '@/services';
@@ -80,10 +83,12 @@ const LoginModal = ({ detail, onClose, open }) => {
   const [isUpdatePassword, setIsUpdatePassword] = useState(false);
   const [dataOtp, setDataOtp] = useState({});
   const [loading, setLoading] = useState(false);
+  const [hotline, setHotline] = useState('');
   const { counter, resetCounter } = useCountdown(0);
 
   const refCaptcha = useRef();
   const popupRef = useRef(null);
+  const calledRef = useRef(false);
 
   const {
     register,
@@ -97,6 +102,12 @@ const LoginModal = ({ detail, onClose, open }) => {
     watch,
     formState: { errors }
   } = useForm({ defaultValues, mode: 'onBlur' });
+
+  useEffect(() => {
+    if (!getValues('phone') || calledRef.current) return;
+    calledRef.current = true;
+    getHotline(getValues('phone'));
+  }, [getValues('phone')]);
 
   const onSubmit = async data => {
     if (step === Step.phone) {
@@ -131,6 +142,13 @@ const LoginModal = ({ detail, onClose, open }) => {
       setIsUpdatePassword(true);
     } else if (step === Step.update_password) {
       onUpdatePassword(data);
+    }
+  };
+
+  const getHotline = async phone => {
+    const resp = await jobServices.getHotline({ phone });
+    if (resp.success) {
+      setHotline(resp.data.hotline);
     }
   };
 
@@ -402,6 +420,18 @@ const LoginModal = ({ detail, onClose, open }) => {
     );
   };
 
+  const formatPhone = phone => {
+    if (!phone) return '';
+    const phoneStr = phone.toString().replace(/\D/g, '');
+    const last3 = phoneStr.slice(-3);
+    return `+xxx xxxx ${last3}`;
+  };
+
+  const handleCallHotline = () => {
+    if (!isMobile) return;
+    window.location.href = `tel:${hotline}`;
+  };
+
   const renderPhone = () => (
     <PhoneWrapper>
       <LoginByGoogle onClick={() => loginSocial('google')}>
@@ -436,11 +466,9 @@ const LoginModal = ({ detail, onClose, open }) => {
   const renderOtp = () => (
     <>
       <PhoneInfo>
-        Bạn hãy
-        <HighlightPhone> nhận cuộc gọi </HighlightPhone>đến số
-        <HighlightPhone>{' ' + getValues('phone') + ' '}</HighlightPhone>hoặc
-        kiểm tra tin nhắn <HighlightPhone>SMS, Zalo</HighlightPhone> để lấy mã
-        xác thực OTP
+        Mã OTP gồm 6 số đã được gửi đến{' '}
+        <HighlightPhone>{formatPhone(getValues('phone'))}</HighlightPhone> qua
+        zalo, sms hoặc cuộc gọi thoại
       </PhoneInfo>
 
       <OtpWrapper>
@@ -478,6 +506,19 @@ const LoginModal = ({ detail, onClose, open }) => {
         </Button>
         <BackButton onClick={() => setStep(Step.phone)}>Quay lại</BackButton>
       </OTPButtons>
+
+      {hotline && (
+        <HotlineWrapper>
+          <img src="/icons/20/i-red.svg" width={20} height={20} />
+          <HotlineContent>
+            <p className="content">Bạn chưa nhận được OTP?</p>
+            <p className="description">
+              Gọi ngay đến hotline:{' '}
+              <span onClick={handleCallHotline}>{hotline}</span> để nhận mã ngay
+            </p>
+          </HotlineContent>
+        </HotlineWrapper>
+      )}
     </>
   );
 
