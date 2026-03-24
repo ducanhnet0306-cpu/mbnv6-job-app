@@ -65,6 +65,7 @@ const PostingLayout = props => {
   );
   const [record, setRecord] = useState({});
   const [displayType, setDisplayType] = useState(DISPLAY_TYPE.default);
+
   const [config, setConfig] = useState({});
   const [saveLocalStore, setSaveLocalStore] = useState(false);
   const [postByStaff, setPostByStaff] = useState(false);
@@ -115,10 +116,10 @@ const PostingLayout = props => {
     }
 
     // Kiểm tra luồng đăng hộ nếu không phải là nhân viên thì không cho phép đăng hộ.
-    if (hashPath.user_id && self.id && !self.is_cpanel) {
-      toast.error(Resources.auth.forbidden);
-      router.push(Resources.pages.manageListing);
-    }
+    // if (hashPath.user_id && self.id && !self.is_cpanel) {
+    //   toast.error(Resources.auth.forbidden);
+    //   router.push(Resources.pages.manageListing);
+    // }
   }, [self]);
 
   useEffect(() => {
@@ -129,12 +130,20 @@ const PostingLayout = props => {
       if (!user.full_name || !user.phone) {
         // flow cập nhật thông tin user
         changeDisplayType(false, DISPLAY_TYPE.update_name);
-      } else if (!user.is_agent) {
-        // Nếu flow user là Đại lý cần kiểm tra: !user.is_agent
-        changeDisplayType(false, DISPLAY_TYPE.posting);
+      }
+      if ('is_anonymous' in hashPath) {
+        const isAnonymous = hashPath.is_anonymous === 'true';
+        setTimeout(() => {
+          changeDisplayType(isAnonymous, DISPLAY_TYPE.posting);
+        }, 100);
+      } else {
+        if (!user.is_agent) {
+          // Nếu flow user là Đại lý cần kiểm tra: !user.is_agent
+          changeDisplayType(false, DISPLAY_TYPE.posting);
+        }
       }
     }
-  }, [user, self]);
+  }, [user]);
 
   // for group job_contact
   useEffect(() => {
@@ -205,10 +214,11 @@ const PostingLayout = props => {
   };
 
   const changeDisplayType = (is_anonymous, id) => {
-    let temp = { ...record };
-    temp[Constant.posting.anonymous] = is_anonymous;
-    setRecord(temp);
     setDisplayType(id);
+    setRecord(prev => ({
+      ...prev,
+      [Constant.posting.anonymous]: is_anonymous
+    }));
   };
 
   const getUser = async id => {
