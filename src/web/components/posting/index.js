@@ -16,8 +16,10 @@ import { PageLoader } from '../common/loader';
 import { useCommon, UseCommonType } from '@/hooks/use-common';
 import { gaPageView } from '@/utils/ga-pageview';
 import ProgressBar from '../common/progress-bar/progress-bar';
+import { IconContent } from '../common/button/icon/icon-content';
 
 const UpdateName = dynamic(() => import('./customer/update-name'));
+const CustomerInfo = dynamic(() => import('./customer'));
 
 const RestorePopup = dynamic(
   () => import('@/components/posting/restore-popup'),
@@ -55,7 +57,7 @@ const PostingLayout = props => {
   const [isEdit, setIsEdit] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   // flow user là đại lý,
-  // const [isAgent, setIsAgent] = useState(false);
+  const [isAgent, setIsAgent] = useState(false);
   const [user, setUser] = useState(null);
   const [userInfo, setUserInfo] = useState({});
   const [continuePosting, setContinuePosting] = useState(
@@ -63,6 +65,7 @@ const PostingLayout = props => {
   );
   const [record, setRecord] = useState({});
   const [displayType, setDisplayType] = useState(DISPLAY_TYPE.default);
+
   const [config, setConfig] = useState({});
   const [saveLocalStore, setSaveLocalStore] = useState(false);
   const [postByStaff, setPostByStaff] = useState(false);
@@ -113,23 +116,34 @@ const PostingLayout = props => {
     }
 
     // Kiểm tra luồng đăng hộ nếu không phải là nhân viên thì không cho phép đăng hộ.
-    if (hashPath.user_id && self.id && !self.is_cpanel) {
-      toast.error(Resources.auth.forbidden);
-      router.push(Resources.pages.manageListing);
-    }
+    // if (hashPath.user_id && self.id && !self.is_cpanel) {
+    //   toast.error(Resources.auth.forbidden);
+    //   router.push(Resources.pages.manageListing);
+    // }
   }, [self]);
 
   useEffect(() => {
     if (user && Object.keys(user).length > 0 && !hashPath.id) {
       setIsLoading(false);
       // flow user là đại lý
-      // setIsAgent(self.is_agent);
+      setIsAgent(user.is_agent);
       if (!user.full_name || !user.phone) {
         // flow cập nhật thông tin user
         changeDisplayType(false, DISPLAY_TYPE.update_name);
+      }
+      if ('is_anonymous' in hashPath) {
+        const isAnonymous = hashPath.is_anonymous === 'true';
+        setTimeout(() => {
+          changeDisplayType(
+            isAnonymous,
+            isAnonymous ? DISPLAY_TYPE.customer : DISPLAY_TYPE.posting
+          );
+        }, 100);
       } else {
-        // Nếu flow user là Đại lý cần kiểm tra: !user.is_agent
-        changeDisplayType(false, DISPLAY_TYPE.posting);
+        if (!user.is_agent) {
+          // Nếu flow user là Đại lý cần kiểm tra: !user.is_agent
+          changeDisplayType(false, DISPLAY_TYPE.posting);
+        }
       }
     }
   }, [user]);
@@ -203,10 +217,11 @@ const PostingLayout = props => {
   };
 
   const changeDisplayType = (is_anonymous, id) => {
-    let temp = { ...record };
-    temp[Constant.posting.anonymous] = is_anonymous;
-    setRecord(temp);
     setDisplayType(id);
+    setRecord(prev => ({
+      ...prev,
+      [Constant.posting.anonymous]: is_anonymous
+    }));
   };
 
   const getUser = async id => {
@@ -246,7 +261,16 @@ const PostingLayout = props => {
 
       {isLoading && <PageLoader />}
       {config?.groups?.length > 0 && (
-        <PageContainer>
+        <PageContainer
+          styledCss={`${
+            !isEdit &&
+            isAgent &&
+            (displayType === DISPLAY_TYPE.default ||
+              displayType === DISPLAY_TYPE.customer)
+              ? 'margin: 24px auto;'
+              : ''
+          }`}
+        >
           {!isMobile && isEdit && (
             <TitlePost>
               <h3> Đăng tin tuyển dụng</h3>
@@ -262,36 +286,81 @@ const PostingLayout = props => {
                   setContinuePosting={setContinuePosting}
                   postByStaff={postByStaff}
                   user={user}
+                  isAgent={isAgent}
                 />
               </>
             ) : (
               <>
                 {/* flow user là đại lý */}
-                {/* {!isEdit && isAgent && type == DISPLAY_TYPE.default ? (
-                  <PostingChoiceWrapper>
-                    <h4>Chọn hình thức đăng tin</h4>
-                    <PostingChoice>
-                      <ChoiceItem
-                        onClick={() => changeType(false, DISPLAY_TYPE.posting)}
-                      >
-                        <div>
-                          <InputRadio type="radio" />
-                          <p>Đăng tin cho tôi</p>
-                          <IconArrow />
+                {!isEdit && isAgent && displayType == DISPLAY_TYPE.default ? (
+                  <>
+                    <div className="w-full max-lg:h-[calc(100vh-130px)] m-auto flex justify-center items-center max-lg:items-start mb-[200px] max-lg:m-0 max-lg:mt-4 max-lg:bg-[--state-white] ">
+                      <div className="flex flex-col w-[480px] gap-6 max-lg:gap-4 max-lg:px-3 max-lg:py-4">
+                        <h4 className="text-center max-lg:text-left  text-[28px] max-lg:text-[15px] leading-[42px] max-lg:leading-[22.5px] text-[#000] font-bold">
+                          Chọn hình thức đăng tin
+                        </h4>
+
+                        <div className="w-full flex flex-col gap-6 max-lg:gap-4">
+                          {[
+                            {
+                              value: DISPLAY_TYPE.posting,
+                              label: 'Đăng tin cho tôi',
+                              isAnonymous: false
+                            },
+                            {
+                              value: DISPLAY_TYPE.customer,
+                              label: 'Đăng tin cho khách',
+                              isAnonymous: true
+                            }
+                          ].map(option => {
+                            const isSelected = displayType === option.value;
+
+                            return (
+                              <div
+                                key={option.value}
+                                className={`shadow-[0_1px_4px_0_rgba(0,83,125,0.16)] bg-[--state-white] w-full flex flex-row items-center justify-between px-[32px] py-[38px] max-lg:py-[28px] rounded-2xl border cursor-pointer  group/option
+                              ${
+                                isSelected
+                                  ? 'border-[--default]'
+                                  : 'border-[--cement-light]'
+                              }`}
+                                onClick={() =>
+                                  changeDisplayType(
+                                    option.isAnonymous,
+                                    option.value
+                                  )
+                                }
+                              >
+                                <div className="flex flex-row items-center gap-2">
+                                  <div
+                                    className={` bg-[--state-white] relative w-6 h-6 flex items-center justify-center rounded-full border border-solid group-hover/option:border-[--default]
+                             ${
+                               isSelected
+                                 ? 'border-[--default]'
+                                 : 'border-[--cement-light]'
+                             }
+                                `}
+                                  >
+                                    {isSelected && (
+                                      <span className="w-3 h-3 rounded-full bg-[--default]" />
+                                    )}
+                                  </div>
+                                  <span className="text-base leading-[22px] font-bold text-[#000]">
+                                    {option.label}
+                                  </span>
+                                </div>
+                                <IconContent
+                                  icon="/icons/20/arrow-black-left.svg"
+                                  className="rotate-180"
+                                />
+                              </div>
+                            );
+                          })}
                         </div>
-                      </ChoiceItem>
-                      <ChoiceItem
-                        onClick={() => changeType(true, DISPLAY_TYPE.customer)}
-                      >
-                        <div>
-                          <InputRadio type="radio" />
-                          <p>Đăng tin cho khách</p>
-                          <IconArrow />
-                        </div>
-                      </ChoiceItem>
-                    </PostingChoice>
-                  </PostingChoiceWrapper>
-                ) : null} */}
+                      </div>
+                    </div>
+                  </>
+                ) : null}
                 {
                   {
                     [DISPLAY_TYPE.posting]: (
@@ -312,13 +381,13 @@ const PostingLayout = props => {
                       />
                     ),
 
-                    // [DISPLAY_TYPE.customer]: (
-                    //   <CustomerInfor
-                    //     record={record}
-                    //     setRecord={setRecord}
-                    //     setType={setType}
-                    //   />
-                    // ),
+                    [DISPLAY_TYPE.customer]: (
+                      <CustomerInfo
+                        record={record}
+                        setRecord={setRecord}
+                        setDisplayType={setDisplayType}
+                      />
+                    ),
                     [DISPLAY_TYPE.update_name]: <UpdateName user={user} />
                   }[displayType]
                 }
