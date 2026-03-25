@@ -525,7 +525,7 @@ const RenderExpand = ({
         break;
 
       case Constant.manage_listing.keyCode.manage:
-        redirectToMBN(classified?.mbn_url, true, false);
+        redirectToMBN(classified?.mbn_url, true, true);
         break;
 
       default:
@@ -728,7 +728,7 @@ const RenderExpandMobile = ({
         break;
 
       case Constant.manage_listing.keyCode.manage:
-        redirectToMBN(classified?.mbn_url, true, false);
+        redirectToMBN(classified?.mbn_url, true, true);
         break;
 
       default:
