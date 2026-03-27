@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useImperativeHandle, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useState
+} from 'react';
 import { Constant } from '@/resources';
 import styled from 'styled-components';
 import { device } from '@/styles/break-points';
@@ -102,6 +108,7 @@ const businessTypes = [
 ];
 
 const idBusinessType = Constant.job_business_type.business.code;
+const idPersonalType = Constant.job_business_type.personal.code;
 
 /**
  * Những trạng thái user: Đã có TTDN và đang chờ duyệt
@@ -119,7 +126,9 @@ export const InputShortListSpecial = props => {
     setRecord,
     actionSaveLocalStore,
     isEdit,
-    errorBusinessRef
+    errorBusinessRef,
+    user,
+    setUser
   } = props;
 
   let {
@@ -130,30 +139,43 @@ export const InputShortListSpecial = props => {
   } = useAppContext();
 
   const [options, setOptions] = useState([]);
-
   const [error, setError] = useState('');
 
+  const userId = useMemo(
+    () => (user?.id != self?.id ? user?.id : 0),
+    [user, self]
+  );
+  const relevantUser = useMemo(
+    () => (userId ? user : self),
+    [userId, user, self]
+  );
+
   useEffect(() => {
+    if (options.length <= 0) return;
     const isFiled = Object.hasOwn(record, Constant.posting.job_business_type);
+
     if (!isFiled) {
+      const idTemp =
+        isEdit && !record?.is_company ? idPersonalType : options[0].id;
+
       setRecord(prevState => ({
         ...prevState,
-        job_business_type: idBusinessType
+        job_business_type: idTemp
       }));
 
       actionSaveLocalStore();
     }
-  }, [record?.job_business_type, actionSaveLocalStore]);
+  }, [actionSaveLocalStore, options]);
 
   useImperativeHandle(
     errorBusinessRef,
     () => {
       return {
         setError() {
-          const hasBusinessInfo = isOnlyTypeBusiness(self);
+          const hasBusinessInfo = isOnlyTypeBusiness(relevantUser);
 
           const isOrgRejected =
-            self?.[Constant.status_business.field] ==
+            relevantUser?.[Constant.status_business.field] ==
             Constant.status_business.status_value.org_rejected;
 
           //submit lỗi khi chưa có TTDN hoặc TTDN bị vi phạm
@@ -173,25 +195,33 @@ export const InputShortListSpecial = props => {
         }
       };
     },
-    [self, record, self]
+    [self, record, relevantUser]
   );
 
   useEffect(() => {
-    let list =
-      isEdit && !record?.is_company
-        ? businessTypes
-        : isOnlyTypeBusiness(self)
-        ? businessTypes.filter(
-            item => item.id === Constant.job_business_type.business.code
-          )
-        : businessTypes;
+    let list = [];
+
+    if (record?.is_anonymous) {
+      list = businessTypes.filter(
+        item => item.id == Constant.job_business_type.personal.code
+      );
+    } else {
+      list =
+        isEdit && !record?.is_company
+          ? businessTypes
+          : isOnlyTypeBusiness(relevantUser)
+          ? businessTypes.filter(
+              item => item.id === Constant.job_business_type.business.code
+            )
+          : businessTypes;
+    }
 
     setOptions(list);
     // clear error
-    if (isOnlyTypeBusiness(self) && error) {
+    if (isOnlyTypeBusiness(relevantUser) && error) {
       errorBusinessRef.current.ClearError();
     }
-  }, [item, self, error, isEdit]);
+  }, [item, self, error, isEdit, relevantUser]);
 
   /**
    *
@@ -222,17 +252,27 @@ export const InputShortListSpecial = props => {
 
   // Get thông tin user
   const getSelf = async () => {
-    const resp = await userServices.getSelf();
     const filedName = Constant.status_business.field;
+    let resp = null;
+    let userData = null;
+
+    if (userId) {
+      resp = await userServices.getUser(relevantUser.id);
+    } else {
+      resp = await userServices.getSelf();
+    }
     if (resp.success) {
       const data = {
         ...resp.data
       };
-      if (data?.[filedName] != self?.[filedName]) {
-        dispatch({
-          type: userAction.LOGIN,
-          payload: { self: { ...data } }
-        });
+
+      if (relevantUser?.[filedName] != data?.[filedName]) {
+        userId
+          ? setUser({ ...user, [filedName]: data?.[filedName] })
+          : dispatch({
+              type: userAction.LOGIN,
+              payload: { self: { ...data } }
+            });
       }
     }
   };
@@ -272,7 +312,7 @@ export const InputShortListSpecial = props => {
 
       {record?.job_business_type === idBusinessType && (
         <RenderBusinessInfo
-          status={self?.[Constant.status_business.field]}
+          status={relevantUser?.[Constant.status_business.field]}
           actionReload={actionReload}
           recordBusinessType={record?.job_business_type}
         />
