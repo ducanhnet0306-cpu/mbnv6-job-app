@@ -212,6 +212,10 @@ const PostingLayout = props => {
       }
       setRecord(result);
       setDisplayType(DISPLAY_TYPE.posting);
+      if (result?.user_id !== self.id) {
+        getUser(result.user_id);
+        getLoginInfo(result.user_id);
+      }
     } else {
       toast.error(res.error.message);
       router.push(Resources.pages.manageListing);
