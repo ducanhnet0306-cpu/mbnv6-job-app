@@ -120,7 +120,9 @@ const PostingLayout = props => {
     if (hashPath.user_id && self.id && !self.is_cpanel) {
       if (!('is_anonymous' in hashPath)) {
         toast.error(Resources.auth.forbidden);
-        router.push(Resources.pages.manageListing);
+        setTimeout(() => {
+          router.push(Resources.pages.manageListing);
+        }, 200);
       }
     }
   }, [self]);
