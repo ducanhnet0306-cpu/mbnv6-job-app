@@ -116,10 +116,13 @@ const PostingLayout = props => {
     }
 
     // Kiểm tra luồng đăng hộ nếu không phải là nhân viên thì không cho phép đăng hộ.
-    // if (hashPath.user_id && self.id && !self.is_cpanel) {
-    //   toast.error(Resources.auth.forbidden);
-    //   router.push(Resources.pages.manageListing);
-    // }
+    //is_anonymous flow đi từ MBN -> pass
+    if (hashPath.user_id && self.id && !self.is_cpanel) {
+      if (!('is_anonymous' in hashPath)) {
+        toast.error(Resources.auth.forbidden);
+        router.push(Resources.pages.manageListing);
+      }
+    }
   }, [self]);
 
   useEffect(() => {
@@ -378,6 +381,7 @@ const PostingLayout = props => {
                         isLoading={isLoading}
                         setIsLoading={setIsLoading}
                         hashPath={hashPath}
+                        setUser={setUser}
                       />
                     ),
 

@@ -47,7 +47,8 @@ const BlockItem = props => {
     errorBusinessRef,
     watch,
     control,
-    trigger
+    trigger,
+    setUser
   } = props;
 
   const [blockData, setBlockData] = useState({ fields: [] });
@@ -279,6 +280,8 @@ const BlockItem = props => {
                           actionSaveLocalStore={actionSaveLocalStore}
                           isEdit={isEdit}
                           errorBusinessRef={errorBusinessRef}
+                          user={user}
+                          setUser={setUser}
                         />
                       ),
                       textmulti: (

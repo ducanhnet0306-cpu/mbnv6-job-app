@@ -35,7 +35,8 @@ const BlockPosting = props => {
     actionSaveLocalStore,
     setSaveLocalStore,
     setIsLoading,
-    hashPath
+    hashPath,
+    setUser
   } = props;
 
   const [showRequiredUpload, setShowRequiredUpload] = useState(false);
@@ -255,6 +256,7 @@ const BlockPosting = props => {
                       watch={watch}
                       control={control}
                       trigger={trigger}
+                      setUser={setUser}
                     />
                   </Fragment>
                 );

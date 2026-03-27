@@ -159,7 +159,6 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
         } else {
           getClassified(+parsed.id);
           getDetailClassified(+parsed.id);
-          getServiceSetting();
         }
       }
 
@@ -168,6 +167,12 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
       }
     }
   }, [window.location?.hash]);
+
+  useEffect(() => {
+    if (classified?.id) {
+      getServiceSetting(classified);
+    }
+  }, [classified]);
 
   const isAddEmail = useMemo(
     () =>
@@ -249,15 +254,17 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
       setClassified(resp.data);
     } else {
       toast.error(resp.error?.message || Resources.generalError);
+      router.replace(Resources.pages.manageListing);
     }
     setLoadingClassified(false);
   };
 
-  const getServiceSetting = async () => {
+  const getServiceSetting = async (data: Classified) => {
     const resp = await serviceServices.getServiceSetting({
       id: self.user_type_id,
       category_id: Constant.posting_categories.category_id,
-      subcategory_id: Constant.posting_categories.subcategory_id
+      subcategory_id: Constant.posting_categories.subcategory_id,
+      user_id: data.user_id
     });
     if (resp.success && resp.data) {
       setServiceSettings({ ...resp.data });
@@ -272,7 +279,12 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
   const getCoupons = async (serviceCodes: string[], cart: Cart) => {
     // Giá đã trừ chiết khấu
     const totalAmount = cart.amount - (cart.discount_amount || 0);
-
+    const params =
+      classified?.user_id && classified.is_staff
+        ? {
+            user_id: classified.user_id
+          }
+        : {};
     const resp = await couponServices.getMyCoupons({
       site_id: Constant.siteId,
       category_id: Constant.posting_categories.category_id,
@@ -280,7 +292,8 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
       service_code: 'SERVICE_CART',
       amount: totalAmount,
       service_codes: serviceCodes,
-      invoice_type_id: 5
+      invoice_type_id: 5,
+      params
     });
     if (resp.success) {
       setCoupons(resp.data || []);
