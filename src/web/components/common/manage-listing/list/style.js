@@ -476,11 +476,7 @@ const RenderExpand = ({
         });
 
         if (checkBlockResp.success) {
-          if (classified?.source_id === Constant.sourceId.mbn) {
-            window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
-          } else {
-            router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
-          }
+          router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
         } else {
           toast.error(checkBlockResp.error?.message || Resources.generalError);
         }
@@ -553,16 +549,15 @@ const RenderExpand = ({
             >
               <img src={`/icons/icon-${b.code}.svg`} alt={b.code} />
               <span className="title">{b.label}</span>
-              {b.code === Constant.manage_listing.keyCode.manage &&
-                classified.source_id === Constant.sourceId.mbn && (
-                  <Image
-                    src="/images/logo-mbn.png"
-                    width={80}
-                    height={11}
-                    alt={b.code}
-                    className="max-w-20 h-[11px]"
-                  />
-                )}
+              {b.code === Constant.manage_listing.keyCode.manage && (
+                <img
+                  src="/images/logo-mbn.png"
+                  width={80}
+                  height={11}
+                  alt={b.code}
+                  className="max-w-20 h-[11px]"
+                />
+              )}
               {b.code == Constant.manage_listing.keyCode.upHistory &&
                 dataHistoryPush?.waiting?.length > 0 && (
                   <BadgeCount>{dataHistoryPush?.waiting?.length}</BadgeCount>
@@ -679,11 +674,7 @@ const RenderExpandMobile = ({
         });
 
         if (checkBlockResp.success) {
-          if (classified?.source_id === Constant.sourceId.mbn) {
-            window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
-          } else {
-            router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
-          }
+          router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
         } else {
           toast.error(checkBlockResp.error?.message || Resources.generalError);
         }
@@ -762,16 +753,15 @@ const RenderExpandMobile = ({
             >
               <img src={`/icons/icon-${item.code}.svg`} alt={item.code} />
               <span>{item.label}</span>
-              {item.code === Constant.manage_listing.keyCode.manage &&
-                classified.source_id === Constant.sourceId.mbn && (
-                  <Image
-                    src="/images/logo-mbn.png"
-                    width={80}
-                    height={11}
-                    alt={item.code}
-                    className="max-w-20 h-[11px]"
-                  />
-                )}
+              {item.code === Constant.manage_listing.keyCode.manage && (
+                <img
+                  src="/images/logo-mbn.png"
+                  width={80}
+                  height={11}
+                  alt={item.code}
+                  className="max-w-20 h-[11px]"
+                />
+              )}
 
               {item.code == Constant.manage_listing.keyCode.upHistory &&
                 dataHistoryPush?.waiting?.length > 0 && (
