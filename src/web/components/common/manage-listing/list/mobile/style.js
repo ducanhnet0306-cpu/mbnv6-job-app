@@ -166,34 +166,7 @@ export const ManageListingListMobileItem = ({
       )}
 
       <ButtonsAction isBetween={item.source_id === Constant.sourceId.mbn}>
-        {item.source_id === Constant.sourceId.mbn ? (
-          <ClassifiedFromMBNWrapper>
-            <span>
-              Tin từ{' '}
-              <img
-                src="/images/logo-mbn.png"
-                width={80}
-                height={12}
-                alt="logo MBN"
-              />
-            </span>
-
-            {isCateDelete ? (
-              <span className="link" onClick={() => setWarningJobType(true)}>
-                Gia hạn tin
-              </span>
-            ) : (
-              <a
-                href={`${Resources.mbnPages.buyServiceJob(item.id)}`}
-                target="_blank"
-              >
-                Gia hạn tin
-              </a>
-            )}
-          </ClassifiedFromMBNWrapper>
-        ) : (
-          <div></div>
-        )}
+        <div></div>
 
         <div className="button-wrapper">
           <RenderButtonsClassified

@@ -20,6 +20,7 @@ import queryString from 'query-string';
 import Image from 'next/image';
 import { LineHR } from '@/components/layout/type/common/header/header-top/header-search/search-detail/style';
 import { classifiedServices } from '@/services';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 
 const StatusWrapper = styled.div`
   display: flex;
@@ -524,7 +525,7 @@ const RenderExpand = ({
         break;
 
       case Constant.manage_listing.keyCode.manage:
-        window.open(`${Resources.mbnPages.manageListing}`);
+        redirectToMBN(classified?.mbn_url, true, true);
         break;
 
       default:
@@ -608,6 +609,7 @@ const RenderExpandMobileWrapper = styled.div`
 
 const MenuItemMobile = styled.div`
   display: flex;
+  align-items: center;
   gap: 8px;
   border-bottom: 1px solid #ecedef;
   padding: 16px;
@@ -726,7 +728,7 @@ const RenderExpandMobile = ({
         break;
 
       case Constant.manage_listing.keyCode.manage:
-        window.open(`${Resources.mbnPages.manageListing}`);
+        redirectToMBN(classified?.mbn_url, true, true);
         break;
 
       default:

@@ -191,45 +191,7 @@ export const ManageListingListPCItem = ({
           <InfoClassifiedButtonsWrapper
             flexEnd={item.source_id === Constant.sourceId.mbn}
           >
-            {item.source_id === Constant.sourceId.mbn ? (
-              <ClassifiedFromMBNWrapper>
-                <span>
-                  Tin từ{' '}
-                  <div className="inline-block">
-                    <img
-                      src="/images/logo-mbn.png"
-                      width={80}
-                      height={12}
-                      alt="logo MBN"
-                    />
-                  </div>
-                </span>
-
-                {isCateDelete ? (
-                  <span
-                    className="link"
-                    onClick={() => setWarningJobType(true)}
-                  >
-                    Gia hạn tin
-                  </span>
-                ) : (
-                  <a
-                    href={`${Resources.mbnPages.buyServiceJob(item.id)}`}
-                    onClick={e =>
-                      onRedirectMBN(
-                        Resources.mbnPages.buyServiceJob(item.id),
-                        e
-                      )
-                    }
-                  >
-                    Gia hạn tin
-                  </a>
-                )}
-              </ClassifiedFromMBNWrapper>
-            ) : (
-              <div></div>
-            )}
-
+            <div></div>
             <div className="button-wrapper">
               <RenderButtonsClassified
                 item={item}
