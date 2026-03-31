@@ -2133,6 +2133,10 @@ const BodyErrorWrapper = styled.div`
   gap: 12px;
   padding: 12px 16px;
 
+  li {
+    margin-left: 8px;
+  }
+
   .title {
     font-size: 14px;
     line-height: 20px;
@@ -2225,12 +2229,7 @@ export const BoxError = ({ message, item }) => {
         );
       }
     } else {
-      let newUrl = '';
-      if (item.source_id == Constant.sourceId.mbn) {
-        newUrl = `${Resources.mbnPages.addPost}#id=${item.id}`;
-      } else {
-        newUrl = `${Resources.pages.postingFlow}#id=${item.id}`;
-      }
+      let newUrl = `${Resources.pages.postingFlow}#id=${item.id}`;
 
       window.location.href = newUrl;
     }
