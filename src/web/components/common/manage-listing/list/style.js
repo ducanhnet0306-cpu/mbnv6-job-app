@@ -2134,7 +2134,7 @@ const BodyErrorWrapper = styled.div`
   padding: 12px 16px;
 
   li {
-    margin-left: 8px;
+    margin-left: 24px;
   }
 
   .title {
