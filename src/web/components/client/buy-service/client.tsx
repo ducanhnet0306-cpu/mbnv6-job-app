@@ -254,7 +254,9 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
       setClassified(resp.data);
     } else {
       toast.error(resp.error?.message || Resources.generalError);
-      router.replace(Resources.pages.manageListing);
+      setTimeout(() => {
+        router.replace(Resources.pages.manageListing);
+      }, 200)
     }
     setLoadingClassified(false);
   };

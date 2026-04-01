@@ -253,11 +253,7 @@ const ButtonsClassified = ({
         setShowPushClassified(false);
         return;
       }
-      if (classified?.source_id === Constant.sourceId.mbn) {
-        window.open(`${Resources.mbnPages.addPost}#id=${classified.id}`);
-      } else {
-        router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
-      }
+      router.push(`${Resources.pages.postingFlow}#id=${classified.id}`);
     } else {
       toastUnimplementFeature();
     }
