@@ -78,10 +78,10 @@ import CommonJobItemHome from '../common/common-job-item-home';
 import { useAsPath } from '@/hooks/use-as-path';
 import { useRouter } from 'next/navigation';
 import JobDescriptionClient from './job-description-client';
-
 import { getServiceCardAddon } from '@/utils/service';
 import { BlockJobBenefit } from '../card/common-card';
 import { IconContent } from '../common/button/icon/icon-content';
+import LoginPopup from '../common/login-popup';
 
 const InfoAutoApplyPopup = dynamic(
   () => import('../common/auto-apply/info-auto-apply'),
@@ -89,9 +89,6 @@ const InfoAutoApplyPopup = dynamic(
     ssr: false
   }
 );
-const LoginPopup = dynamic(() => import('../common/login-popup'), {
-  ssr: false
-});
 const EmailPopup = dynamic(() => import('../common/email-popup'), {
   ssr: false
 });
