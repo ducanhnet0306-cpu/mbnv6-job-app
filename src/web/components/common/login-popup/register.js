@@ -7,7 +7,6 @@ import { toast } from 'react-toastify';
 import {
   ContactInfo,
   FooterWrapper,
-  InputCheckboxItem,
   InputPasswordItem,
   InputPhoneItem,
   LoginHeader,
@@ -176,8 +175,7 @@ const fields = {
   phone: 'phone',
   password: 'password',
   accepted: 'accepted',
-  captcha: 'captcha',
-  role: 'role'
+  captcha: 'captcha'
 };
 
 const titles = {
@@ -359,8 +357,7 @@ const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
       password: getValues(fields.password),
       otp: dataOtp.otp,
       otp_verify: dataOtp.otp_verify,
-      verify_hash: verifyHash,
-      role_id: getValues(fields.role)
+      verify_hash: verifyHash
     };
 
     const resp = await userServices.register(p);
@@ -370,7 +367,7 @@ const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
       dataLayer.push({
         event: 'sign_up',
         user_id: resp.data.id ?? null,
-        user_role: getUserRole(getValues(fields.role)),
+        user_role: 'jobseeker',
         method: 'phone'
       });
       setStep(steps.success);
@@ -406,18 +403,6 @@ const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
           </LoginHeader>
           {step == steps.phone && (
             <LoginContent onSubmit={handleSubmit(handlePhoneSubmit)}>
-              <InputCheckboxItem
-                {...{
-                  register,
-                  getValues,
-                  setValue,
-                  errors
-                }}
-                roleOptions={roleOptions}
-                fieldName={fields.role}
-                label="Bạn là:"
-                validation={validationsRole}
-              />
               <InputPhoneItem
                 {...{
                   register,
