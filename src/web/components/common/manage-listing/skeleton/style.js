@@ -53,6 +53,7 @@ const SkeletonBase = styled.div`
 
 export const TitleSkeleton = styled(SkeletonBase)`
   height: 24px;
+  width: 30%;
   margin-bottom: 12px;
   border-radius: 4px;
 `;
@@ -113,4 +114,11 @@ export const InfoSkeleton = styled.div`
   ${device.down.md`
     width: 100%;
   `}
+`;
+
+export const PositionSkeleton = styled(SkeletonBase)`
+  width: 100%;
+  height: 64px;
+  border-radius: 4px;
+  margin-bottom: 8px;
 `;

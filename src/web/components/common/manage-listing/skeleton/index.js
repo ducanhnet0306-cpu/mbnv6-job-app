@@ -6,6 +6,7 @@ import {
   InfoSkeleton,
   LineVertical,
   LocationSkeleton,
+  PositionSkeleton,
   StatItem,
   StatsSkeleton,
   TitleSkeleton
@@ -29,6 +30,7 @@ const ClassifiedCardSkeleton = () => {
 
       <StatsSkeleton>
         <TitleSkeleton />
+        <PositionSkeleton />
         <div className="item">
           <StatItem />
           <StatItem />
