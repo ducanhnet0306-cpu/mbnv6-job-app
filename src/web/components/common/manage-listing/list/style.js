@@ -1606,7 +1606,7 @@ export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
         </ClassifiedPerformanceBox>
 
         <ClassifiedPerformanceBox>
-          <span className="title">Lượt xem SDT</span>
+          <span className="title">Lượt xem SĐT</span>
           <span className="content">{item.total_contacts}</span>
         </ClassifiedPerformanceBox>
       </ClassifiedPerformanceBoxWrapper>
