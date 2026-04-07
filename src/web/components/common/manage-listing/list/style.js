@@ -1558,12 +1558,7 @@ const InfoRow = styled.div`
 `;
 
 export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
-  const router = useRouter();
-  const handleClick = () => {
-    router.push(`/dashboard/manage-listing/detail#id=${item.id}`);
-  };
   const isExpired = item?.service_expired || item?.is_hidden;
-  console.log('data', item);
   return (
     <ClassifiedPerformanceWrapper width={width}>
       <ClassifiedPerformanceTitle>Hiệu quả đăng tin</ClassifiedPerformanceTitle>
