@@ -1487,66 +1487,134 @@ const DropClassified = styled.div`
   }
 `;
 
+const CurrentPositionWrapper = styled.div`
+  background-color: #f7f7f7;
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+`;
+
+const EmptyServiceWrapper = styled.div`
+  background-color: #f7f7f7;
+  border-radius: 4px;
+  padding: 24px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    font-size: 13px;
+    color: #8c8c8c;
+    font-weight: 400;
+  }
+`;
+
+const InfoRow = styled.div`
+  display: flex;
+  align-items: flex-start;
+  font-size: 14px;
+  color: #444;
+  width: 100%;
+
+  .label {
+    white-space: nowrap;
+    margin-right: 8px;
+    flex-shrink: 0;
+    line-height: 20px;
+  }
+
+  .value-wrapper {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    max-width: 170px;
+    text-decoration: none;
+    color: #000;
+  }
+
+  .value {
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 20px;
+  }
+
+  .highlight {
+    color: #2b57ac;
+    font-weight: 700;
+  }
+
+  .chevron {
+    color: #2b57ac;
+    flex-shrink: 0;
+    font-size: 18px;
+    line-height: 18px;
+    padding-left: 4px;
+  }
+`;
+
 export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
   const router = useRouter();
   const handleClick = () => {
     router.push(`/dashboard/manage-listing/detail#id=${item.id}`);
   };
-
+  const isExpired = item?.service_expired || item?.is_hidden;
+  console.log('data', item);
   return (
     <ClassifiedPerformanceWrapper width={width}>
       <ClassifiedPerformanceTitle>Hiệu quả đăng tin</ClassifiedPerformanceTitle>
 
+      {isExpired ? (
+        <EmptyServiceWrapper>
+          <span>Tin chưa mua dịch vụ hoặc đã ẩn</span>
+        </EmptyServiceWrapper>
+      ) : (
+        <CurrentPositionWrapper>
+          <InfoRow>
+            <span className="label">Xem trên danh sách tin:</span>
+            <a
+              className="value-wrapper"
+              target="_blank"
+              href={data?.url ?? '#'}
+              rel="noreferrer"
+            >
+              <span className="value">{data?.title ?? ''}</span>
+              <span className="chevron">»</span>
+            </a>
+          </InfoRow>
+          <InfoRow>
+            <span className="label">Vị trí hiện tại:</span>
+            <span className="highlight">
+              {data?.is_updating ? (
+                <img src="/icons/spinner.svg" alt="" />
+              ) : (
+                `Trang ${data?.page || 1}`
+              )}
+            </span>
+          </InfoRow>
+        </CurrentPositionWrapper>
+      )}
+
       <ClassifiedPerformanceBoxWrapper>
-        <ClassifiedPerformanceBox>
-          <span className="title">Vị trí</span>
-          <span className="content">
-            {data?.is_updating ? (
-              <img src="/icons/spinner.svg" alt="" />
-            ) : item.is_hidden || data?.page === 0 ? (
-              '-'
-            ) : data?.page ? (
-              <DropClassified>
-                <span>Trang {data?.page}</span>
-                <div>
-                  {!item.has_schedule && (
-                    <>
-                      {data.page - 1 > 0 && (
-                        <div className="drop-wrapper">
-                          <span className="title-drop">-{data.page - 1}</span>
-                          <img
-                            src="/icons/drop-classified.svg"
-                            alt=""
-                            width={12}
-                            height={12}
-                          />
-                        </div>
-                      )}
-                    </>
-                  )}
-                </div>
-              </DropClassified>
-            ) : (
-              ''
-            )}
-          </span>
-        </ClassifiedPerformanceBox>
         <ClassifiedPerformanceBox>
           <span className="title">Lượt xem tin</span>
           <span className="content">{item.total_views}</span>
         </ClassifiedPerformanceBox>
+
         <ClassifiedPerformanceBox>
           <span className="title">Lượt ứng tuyển</span>
           <span className="content">{totalApplied || 0}</span>
         </ClassifiedPerformanceBox>
-      </ClassifiedPerformanceBoxWrapper>
 
-      <ClassifiedPerformanceDetail>
-        <div onClick={handleClick}>
-          <span>Xem thống kê chi tiết</span>
-          <span className="img"></span>
-        </div>
-      </ClassifiedPerformanceDetail>
+        <ClassifiedPerformanceBox>
+          <span className="title">Lượt xem SDT</span>
+          <span className="content">{item.total_contacts}</span>
+        </ClassifiedPerformanceBox>
+      </ClassifiedPerformanceBoxWrapper>
     </ClassifiedPerformanceWrapper>
   );
 };
