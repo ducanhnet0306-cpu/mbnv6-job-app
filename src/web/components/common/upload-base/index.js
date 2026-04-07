@@ -300,7 +300,7 @@ export const UploadBase = forwardRef((props, ref) => {
       <>
         {imageUpload ? (
           <WrapperButton>
-            <Button variant={'outline'} onClick={rotateClick}>
+            <Button type="button" variant={'outline'} onClick={rotateClick}>
               <img alt="" src="/icons/lineal-primary.svg" />
               <span>Xoay hình</span>
             </Button>
