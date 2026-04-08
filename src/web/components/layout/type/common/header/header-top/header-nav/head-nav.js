@@ -117,7 +117,7 @@ const TopbarUser = ({
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '24px',
+                gap: '4px',
                 marginTop: '24px'
               }}
             >

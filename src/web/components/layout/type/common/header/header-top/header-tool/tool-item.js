@@ -74,8 +74,6 @@ const ToolItem = ({
   const toolRef = useRef();
   const [showContent, setShowContent] = useState(false);
 
-  useOnClickOutside(toolRef, () => setShowContent(false));
-
   const toggleContent = item => {
     if (selectedTool?.id === item.id) {
       setSelectedTool({});
@@ -84,6 +82,12 @@ const ToolItem = ({
     }
     setShowContent(true);
   };
+
+  useOnClickOutside(toolRef, () => {
+    if (!showContent) return;
+    setSelectedTool({});
+    setShowContent(false);
+  });
 
   const onClickLink = (e, item) => {
     e.preventDefault();

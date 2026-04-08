@@ -123,7 +123,8 @@ const PersonalMobile = ({
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '4px'
+                  gap: '4px',
+                  marginTop: '4px'
                 }}
               >
                 {renderTool()}
@@ -141,29 +142,49 @@ const PersonalMobile = ({
             </>
           ) : (
             <div
-              style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '4px',
+                marginTop: '4px'
+              }}
             >
               {renderTool()}
-              <Button
-                variant={'solidBlue'}
-                onClick={onCreateJobseeker}
-                style={{ margin: '20px 16px 0', width: 'calc(100% - 32px)' }}
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '16px'
+                }}
               >
-                <span>Tạo hồ sơ miễn phí</span>
-              </Button>
+                <Button
+                  variant={'solidBlue'}
+                  onClick={onCreateJobseeker}
+                  style={{ margin: '20px 16px 0', width: 'calc(100% - 32px)' }}
+                >
+                  <span>Tạo hồ sơ miễn phí</span>
+                </Button>
 
-              <Button
-                variant={'ghostBlueColor'}
-                onClick={onLogin}
-                style={{ margin: '0 16px', width: 'calc(100% - 32px)' }}
-              >
-                <span>Đăng nhập</span>
-              </Button>
+                <Button
+                  variant={'ghostBlueColor'}
+                  onClick={onLogin}
+                  style={{ margin: '0 16px', width: 'calc(100% - 32px)' }}
+                >
+                  <span>Đăng nhập</span>
+                </Button>
+              </div>
             </div>
           )}
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4px',
+            marginTop: '4px'
+          }}
+        >
           <GroupMenu
             data={menuConfig.utilities_employer}
             title="Tiện ích"
@@ -177,7 +198,7 @@ const PersonalMobile = ({
             setReturnUrl={setReturnUrl}
           />
 
-          {authorized ? (
+          {authorized && (
             <GroupMenu
               data={menuConfig.wallet_utilities}
               title="Tiện ích ví"
@@ -187,16 +208,20 @@ const PersonalMobile = ({
               isOpenNewTab={true}
               config={config}
             />
-          ) : (
-            <>
-              <Button
-                variant={'solidBlue'}
-                onClick={onPosting}
-                style={{ margin: '20px 16px 0', width: 'calc(100% - 32px)' }}
-              >
-                <span>Đăng tuyển miễn phí</span>
-              </Button>
+          )}
 
+          <div
+            style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}
+          >
+            <Button
+              variant={'solidBlue'}
+              onClick={onPosting}
+              style={{ margin: '20px 16px 0', width: 'calc(100% - 32px)' }}
+            >
+              <span>Đăng tuyển miễn phí</span>
+            </Button>
+
+            {!authorized && (
               <Button
                 variant={'ghostBlueColor'}
                 onClick={onLogin}
@@ -204,8 +229,8 @@ const PersonalMobile = ({
               >
                 <span>Đăng nhập</span>
               </Button>
-            </>
-          )}
+            )}
+          </div>
         </div>
       )}
 
