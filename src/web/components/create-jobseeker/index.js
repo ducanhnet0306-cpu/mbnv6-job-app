@@ -85,16 +85,20 @@ const UploadStep = ({ watch, setValue, input, onNext, control }) => {
 
       <StepUploadButtonWrapper>
         {avatar ? (
-          <Button onClick={onNext} variant={'solidBlue'}>
+          <Button type="button" onClick={onNext} variant={'solidBlue'}>
             Tiếp tục
           </Button>
         ) : (
-          <Button onClick={handleOpenParent} variant={'solidBlue'}>
+          <Button
+            type="button"
+            onClick={handleOpenParent}
+            variant={'solidBlue'}
+          >
             Thêm ảnh đại diện
           </Button>
         )}
 
-        <Button onClick={onIgnore} variant={'ghost'}>
+        <Button type="button" onClick={onIgnore} variant={'ghost'}>
           Bỏ qua, tôi sẽ làm sau
         </Button>
       </StepUploadButtonWrapper>
