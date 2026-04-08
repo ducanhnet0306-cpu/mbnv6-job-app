@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { MenuItem, MenuItemTitle, GroupMenuWrapper } from './style';
 
 const GroupMenu = ({
@@ -12,32 +11,32 @@ const GroupMenu = ({
   config,
   setOpenLogin,
   setStep,
-  setReturnUrl
+  setReturnUrl,
+  icon_title
 }) => {
   return (
     <GroupMenuWrapper>
-      {authorized && (
-        <MenuItemTitle isSidebar={isSidebar}>{title}</MenuItemTitle>
-      )}
+      <MenuItemTitle isSidebar={isSidebar}>
+        <img src={icon_title} width={24} height={24} alt="" />
+        {title}
+      </MenuItemTitle>
 
-      <Suspense fallback={null}>
-        {data?.map(item => (
-          <MenuItem
-            key={item.id}
-            item={item}
-            suffixIcon={suffixIcon}
-            prefixIcon={item.icon_url}
-            isOpenNewTab={isOpenNewTab}
-            authorized={authorized}
-            authType={authType}
-            isSidebar={isSidebar}
-            config={config}
-            setOpenLogin={setOpenLogin}
-            setStep={setStep}
-            setReturnUrl={setReturnUrl}
-          />
-        ))}
-      </Suspense>
+      {data?.map(item => (
+        <MenuItem
+          key={item.id}
+          item={item}
+          suffixIcon={suffixIcon}
+          prefixIcon={item.icon_url}
+          isOpenNewTab={isOpenNewTab}
+          authorized={authorized}
+          authType={authType}
+          isSidebar={isSidebar}
+          config={config}
+          setOpenLogin={setOpenLogin}
+          setStep={setStep}
+          setReturnUrl={setReturnUrl}
+        />
+      ))}
     </GroupMenuWrapper>
   );
 };

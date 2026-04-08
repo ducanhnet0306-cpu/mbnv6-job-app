@@ -145,11 +145,12 @@ const PersonalMenu = ({
   setReturnUrl
 }) => {
   return (
-    <div>
+    <>
       <GroupMenu
         data={menuConfig?.utilities_jobseeker || []}
         title="Tiện ích"
         suffixIcon="/icons/arrow-right.svg"
+        icon_title="/icons/menus/utilities.svg"
         authorized={authorized}
         authType={authType}
         isSidebar={isSidebar}
@@ -159,6 +160,7 @@ const PersonalMenu = ({
       <GroupMenu
         data={menuConfig?.personal_jobseeker || []}
         title="Cá nhân"
+        icon_title="/icons/menus/personal.svg"
         suffixIcon="/icons/arrow-right.svg"
         authorized={authorized}
         authType={authType}
@@ -168,7 +170,7 @@ const PersonalMenu = ({
         setStep={setStep}
         setReturnUrl={setReturnUrl}
       />
-    </div>
+    </>
   );
 };
 

@@ -9,6 +9,7 @@ import {
 } from './style';
 import HeadNavBlock from './header-nav';
 import HeaderSearch from './header-search';
+import HeaderTool from './header-tool';
 
 import HamburgerMenu from './hamburger-menu';
 import OtherBtn from './other-btn';
@@ -20,6 +21,7 @@ import { Drawer } from '@/components/common';
 import { usePathname, useRouter } from 'next/navigation';
 import { Button } from '@/components/common/form';
 import { Resources } from '@/resources';
+import LoginPopup from '@/components/common/login-popup';
 
 const HeaderTop = ({ config, filterValues, menuConfig }) => {
   const router = useRouter();
@@ -36,6 +38,9 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
   const [citiesConfig, setCitiesConfig] = useState({});
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const [openLogin, setOpenLogin] = useState(false);
+  const [step, setStep] = useState('');
+  const [returnUrl, setReturnUrl] = useState('');
 
   useEffect(() => {
     const controlHeader = () => {
@@ -110,7 +115,10 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
   return (
     <>
       <HeaderTopWrapper config={config} $isVisible={isVisible}>
-        <LeftContent $hiddenRightIcon={config.desktop.header.hiddenRightIcon}>
+        <LeftContent
+          $hiddenRightIcon={config.desktop.header.hiddenRightIcon}
+          $showTool={config.desktop.header.showTool}
+        >
           <BackIcon
             src="/icons/chevron-left.svg"
             alt="back"
@@ -119,6 +127,13 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
           />
 
           <Logo config={config} />
+
+          <HeaderTool
+            config={config}
+            setOpenLogin={setOpenLogin}
+            setStep={setStep}
+            setReturnUrl={setReturnUrl}
+          />
 
           <HeaderSearch config={config} filterValues={filterValues} />
           <MenuWrapper config={config}>
@@ -142,7 +157,13 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
 
         <RightContent>
           <HeadNavWrapper>
-            <HeadNavBlock menuConfig={menuConfig} config={config} />
+            <HeadNavBlock
+              menuConfig={menuConfig}
+              config={config}
+              setOpenLogin={setOpenLogin}
+              setStep={setStep}
+              setReturnUrl={setReturnUrl}
+            />
           </HeadNavWrapper>
         </RightContent>
       </HeaderTopWrapper>
@@ -158,6 +179,15 @@ const HeaderTop = ({ config, filterValues, menuConfig }) => {
           authType={authType}
         />
       </Drawer>
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+          currentStep={step}
+        />
+      )}
     </>
   );
 };

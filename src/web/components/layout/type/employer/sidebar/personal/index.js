@@ -31,7 +31,10 @@ const Personal = ({ data, onClickMenuItem, authorized }) => {
 
   return (
     <SidebarItemsWrapper>
-      <SidebarItemsTitle>Cá nhân</SidebarItemsTitle>
+      <SidebarItemsTitle>
+        <img src={'/icons/menus/personal.svg'} height={24} width={24} alt="" />
+        <span>Cá nhân</span>
+      </SidebarItemsTitle>
       <SidebarItemsContent>
         {data?.map(item => (
           <SidebarItemWrapper
@@ -41,7 +44,6 @@ const Personal = ({ data, onClickMenuItem, authorized }) => {
             onClick={() => onClickItem(item)}
             isActive={item?.url && pathname.startsWith(item.url)}
           >
-            <img src={item.icon_url} width={24} height={24} alt="" />
             <span className="content">{item.name}</span>
           </SidebarItemWrapper>
         ))}

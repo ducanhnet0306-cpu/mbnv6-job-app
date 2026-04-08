@@ -51,37 +51,3 @@ export const BackIcon = styled.img`
     display: ${props => (props.showBack ? 'block' : 'none')};
   }
 `;
-
-export const LogoWrapperEmployer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  cursor: pointer;
-
-  display: ${props =>
-    !props.config
-      ? 'flex'
-      : props.config.desktop?.header?.showLogo
-      ? 'flex'
-      : 'none'};
-
-  img {
-    width: 100%;
-    height: 100%;
-  }
-
-  .title {
-    font-size: 10px;
-    line-height: 15px;
-    color: #01163a;
-  }
-
-  @media (max-width: ${size.lg}px) {
-    display: ${props =>
-      !props.config
-        ? 'flex'
-        : props.config.mobile?.header?.showLogo
-        ? 'flex'
-        : 'none'};
-  }
-`;

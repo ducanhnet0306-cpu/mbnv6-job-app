@@ -216,28 +216,6 @@ const EmployerHome = ({ menuConfig }) => {
       </UnauthorizeContent>
     );
 
-  const renderUtilities = () => (
-    <UtilityWrapper>
-      {menuConfig.utilities_employer?.map(menu => (
-        <UltilityItem
-          key={menu.id}
-          bgImg={UtilityConfig[menu.code]?.bgImg}
-          onClick={() => onClickMenuItem(menu)}
-        >
-          <div className="icon">
-            <img alt="" src={menu.icon_url} />
-            {menu.code === Constant.menu.code.manageCandidate && unread > 0 && (
-              <Bagde>
-                <span>{unread}</span>
-              </Bagde>
-            )}
-          </div>
-          <span className="name">{menu.name}</span>
-        </UltilityItem>
-      ))}
-    </UtilityWrapper>
-  );
-
   const renderMBPayMenus = () => (
     <MBPayMenu>
       {menuConfig.mbpay_wallet?.map(menu => (
@@ -302,35 +280,32 @@ const EmployerHome = ({ menuConfig }) => {
   const renderLogout = menu =>
     authorized && (
       <PersonalMenu key={menu.id} onClick={onLogout}>
-        <img className="icon" alt="" src={menu.icon_url} />
         <span className="name">{menu.name}</span>
-        <img className="arrow" alt="" src="/icons/personal-arrow-right.svg" />
       </PersonalMenu>
     );
 
-  const renderPersonal = () => (
-    <PersonalWrapper>
-      <h3 className="title">Cá nhân</h3>
+  const RenderContent = ({ title = '', icon_title = '', data = [] }) => {
+    return (
+      <PersonalWrapper>
+        <h3 className="title">
+          <img src={icon_title} alt="" />
+          <span>{title}</span>
+        </h3>
 
-      <div>
-        {menuConfig.personal_employer?.map(menu =>
-          menu.action === Constant.menu.action.signOut ? (
-            renderLogout(menu)
-          ) : (
-            <PersonalMenu key={menu.id} onClick={() => onClickMenuItem(menu)}>
-              <img className="icon" alt="" src={menu.icon_url} />
-              <span className="name">{menu.name}</span>
-              <img
-                className="arrow"
-                alt=""
-                src="/icons/personal-arrow-right.svg"
-              />
-            </PersonalMenu>
-          )
-        )}
-      </div>
-    </PersonalWrapper>
-  );
+        <div>
+          {data.map(menu =>
+            menu.action === Constant.menu.action.signOut ? (
+              renderLogout(menu)
+            ) : (
+              <PersonalMenu key={menu.id} onClick={() => onClickMenuItem(menu)}>
+                <span className="name">{menu.name}</span>
+              </PersonalMenu>
+            )
+          )}
+        </div>
+      </PersonalWrapper>
+    );
+  };
 
   if (loading) {
     return <PageLoader />;
@@ -342,12 +317,23 @@ const EmployerHome = ({ menuConfig }) => {
 
       {renderHeader()}
       {renderUserInfo()}
-      {renderUtilities()}
       {renderMBPay()}
 
-      <SplitLine bgrcolor="#fff" heightMobile={authorized ? 40 : 24} />
+      <SplitLine bgrcolor="#fff" heightMobile={authorized ? 12 : 24} />
 
-      {renderPersonal()}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <RenderContent
+          title={'Tiện ích'}
+          icon_title={'/icons/menus/utilities.svg'}
+          data={menuConfig.utilities_employer}
+        />
+
+        <RenderContent
+          title={'Cá nhân'}
+          icon_title={'/icons/menus/personal.svg'}
+          data={menuConfig.personal_employer}
+        />
+      </div>
 
       {openLogin && (
         <LoginPopup

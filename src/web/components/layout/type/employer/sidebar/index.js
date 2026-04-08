@@ -1,6 +1,5 @@
 import {
   AccountName,
-  ButtonClassified,
   LineDot,
   NameWrapper,
   SidebarFlex,
@@ -12,12 +11,13 @@ import MBPayWallet from './mbpay';
 import Personal from './personal';
 import { Resources } from '@/resources';
 import { MBN_VLN_MAPPINGS } from '@/utils/common';
-import { classifiedServices } from '@/services';
-import { toast } from 'react-toastify';
 import { useState } from 'react';
 import LoginPopup from '@/components/common/login-popup';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 import { useRouter } from 'next/navigation';
+import { Button } from '@/components/common/form';
+import { classifiedServices } from '@/services';
+import { toast } from 'react-toastify';
 
 const Sidebar = ({ account, data, authorized, menuConfig }) => {
   const router = useRouter();
@@ -53,7 +53,15 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
     }
   };
 
-  const onAddPosting = async () => {
+  const getMenuData = menus => {
+    if (!authorized) {
+      return menus?.filter(item => !item.is_auth);
+    }
+
+    return menus;
+  };
+
+  const redirectToPosting = async () => {
     const resp = await classifiedServices.postingCheckBlock({ site_id: 3 });
 
     if (resp.success) {
@@ -61,14 +69,6 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
     } else {
       toast.error(resp.error?.message || Resources.generalError);
     }
-  };
-
-  const getMenuData = menus => {
-    if (!authorized) {
-      return menus?.filter(item => !item.is_auth);
-    }
-
-    return menus;
   };
 
   const avatar = data?.image_url || Resources.images.defaultAvatar;
@@ -92,31 +92,22 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
           </WelcomeContent>
         )}
 
+        <Button
+          variant="outline"
+          onClick={redirectToPosting}
+          style={{ margin: '0 12px', width: 'calc(100% - 24px)' }}
+        >
+          Đăng tuyển miễn phí
+        </Button>
+
         <LineDot />
 
-        {/* <ButtonClassified onClick={onAddPosting}>
-          <img
-            src="/icons/classified-icon-white.svg"
-            width={24}
-            height={24}
-            alt=""
-          />
-          <span className="title">Đăng tin</span>
-        </ButtonClassified>
-
-        <LineDot /> */}
+        <MBPayWallet account={account} authorized={authorized} />
 
         <Utilities
           data={getMenuData(menuConfig?.utilities_employer)}
           onClickMenuItem={onClickMenuItem}
           authorized={authorized}
-        />
-
-        <MBPayWallet
-          data={getMenuData(menuConfig?.mbpay_wallet)}
-          account={account}
-          authorized={authorized}
-          onClickMenuItem={onClickMenuItem}
         />
 
         <Personal

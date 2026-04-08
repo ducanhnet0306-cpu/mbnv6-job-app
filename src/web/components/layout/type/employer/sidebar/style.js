@@ -75,25 +75,6 @@ export const LineDot = () => {
   );
 };
 
-export const ButtonClassified = styled.div`
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: center;
-  background-color: #02296a;
-  padding: 8px 0;
-  border-radius: 8px;
-  margin: 0 16px;
-  cursor: pointer;
-
-  .title {
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 23px;
-    color: #ffffff;
-  }
-`;
-
 export const SidebarItemsWrapper = styled.div`
   display: flex;
   gap: 4px;
@@ -101,14 +82,20 @@ export const SidebarItemsWrapper = styled.div`
 `;
 
 export const SidebarItemsTitle = styled.div`
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 21px;
-  padding: 0 16px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0 12px;
+
+  > span {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 21px;
+    color: #000;
+  }
 `;
 
 export const SidebarItemsContent = styled.div`
-  margin: 0 8px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -118,17 +105,16 @@ export const SidebarItemWrapper = styled.div`
   display: flex;
   gap: 8px;
   align-items: center;
-  padding: 8px;
-  border-radius: 8px;
+  padding: 12px;
   cursor: pointer;
 
   span {
     font-size: 14px;
     line-height: 21px;
+    color: #000;
   }
 
-  ${props =>
-    props.isActive && 'background-color: #DCF4FD; span {font-weight: 700;}'}
+  ${props => props.isActive && 'background-color: #DCF4FD;'}
   ${props => (props.isLogout && !props.isAuthorized ? 'display: none;' : '')}
 `;
 
@@ -150,7 +136,6 @@ export const SidebarPay = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 0 16px;
   gap: 8px;
 
   .content-rank {
@@ -158,25 +143,15 @@ export const SidebarPay = styled.div`
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-  }
-`;
-
-export const PayRankItems = styled.div`
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-
-  p {
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 22.5px;
-    color: #000000;
+    position: absolute;
+    top: 0;
+    left: 0;
   }
 `;
 
 export const TypeRankInfo = styled.div`
   background: ${props => props.backgroundColor};
-  border-radius: 4px;
+  border-radius: 0 0 8px 0;
   overflow: hidden;
   position: relative;
   width: fit-content;
@@ -212,59 +187,16 @@ export const TypeRankInfo = styled.div`
 
 export const PayRankMore = styled.div`
   display: flex;
+  align-items: center;
+  justify-content: flex-end;
 
   a {
-    color: #000000;
+    color: #003a9b;
     cursor: pointer;
     font-size: 12px;
-    text-decoration: underline;
-    font-weight: 400;
-    line-height: 18px;
+    line-height: 15px;
+    display: flex;
+    gap: 2px;
+    align-items: center;
   }
-`;
-
-export const SidebarOptions = styled.div`
-  display: flex;
-  gap: 8px;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-`;
-
-export const Badge = styled.div`
-  border-radius: 8px;
-  padding: 0.5px 4px;
-  text-align: center;
-  background-color: #d93843;
-  font-size: 10px;
-  font-weight: 400;
-  line-height: 15px;
-  color: #ffffff;
-  margin-right: 8px;
-  position: relative;
-  &::before {
-    position: absolute;
-    content: ' ';
-    width: 12px;
-    height: 12px;
-    background: url('/icons/16/reward-flower.svg') center center no-repeat;
-    left: -2px;
-    top: -3px;
-  }
-`;
-
-export const DepositBadge = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0.5px 5.5px;
-  height: 16px;
-  background-color: #ef4444;
-  text-align: center;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 15px;
-  text-transform: capitalize;
-  color: var(--state-white);
-  border-radius: 8px;
 `;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BadgeHot, HamburgerMenuWrapper, NotiNum } from './style';
+import { HamburgerMenuWrapper, NotiNum } from './style';
 import { useAppContext } from '@/context';
 import Image from 'next/image';
 

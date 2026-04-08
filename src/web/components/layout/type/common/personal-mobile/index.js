@@ -2,10 +2,12 @@ import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import { TabItem, TabWrapper } from '../header/header-top/header-nav/style';
 import { useState } from 'react';
 import GroupMenu from '@/components/common/group-menu';
-import { BadgeHot, ShowTitle, TitleBottom } from './style';
 import { useRouter } from 'next/navigation';
-import { Resources } from '@/resources';
+import { jobConst, Resources, toolConst } from '@/resources';
 import LoginPopup from '@/components/common/login-popup';
+import { Button } from '@/components/common/form';
+import { classifiedServices } from '@/services';
+import { toast } from 'react-toastify';
 
 const PersonalMobile = ({
   menuConfig,
@@ -27,88 +29,184 @@ const PersonalMobile = ({
     setTab(tab);
   };
 
-  const redirectToEmployer = () => {
-    router.push(Resources.pages.promo);
+  const onLogin = () => {
+    setOpenLogin(true);
+    setStep('login');
+    setReturnUrl(window.location.href);
   };
+
+  const onCreateJobseeker = () => {
+    setOpenLogin(true);
+    setStep('login');
+    setReturnUrl(`${Resources.pages.createJobseeker}?is_reader=true`);
+  };
+
+  const onPosting = async () => {
+    if (!authorized) {
+      setOpenLogin(true);
+      setStep('login');
+      setReturnUrl(Resources.pages.postingFlow);
+      return;
+    }
+    const resp = await classifiedServices.postingCheckBlock({ site_id: 3 });
+
+    if (resp.success) {
+      router.push(Resources.pages.postingFlow);
+    } else {
+      toast.error(resp.error?.message || Resources.generalError);
+    }
+  };
+
+  const renderTool = () => (
+    <>
+      <GroupMenu
+        data={jobConst}
+        title="Việc làm"
+        icon_title="/icons/menus/job.svg"
+        authorized={authorized}
+        authType={authType}
+        isOpenNewTab={true}
+        config={config}
+        setOpenLogin={setOpenLogin}
+        setStep={setStep}
+        setReturnUrl={setReturnUrl}
+      />
+      <GroupMenu
+        data={toolConst}
+        title="Công cụ"
+        icon_title="/icons/menus/tool.svg"
+        authorized={authorized}
+        authType={authType}
+        isOpenNewTab={true}
+        config={config}
+        setOpenLogin={setOpenLogin}
+        setStep={setStep}
+        setReturnUrl={setReturnUrl}
+      />
+    </>
+  );
 
   return (
     <div>
-      {authorized ? (
-        <TabWrapper>
-          <TabItem
-            tabIndex="0"
-            onClick={() => onSwitchTab('tab1')}
-            className={tab === 'tab1' && 'active'}
-          >
-            Ứng viên
-          </TabItem>
-          <TabItem
-            tabIndex="0"
-            onClick={() => onSwitchTab('tab2')}
-            className={tab === 'tab2' && 'active'}
-          >
-            Nhà tuyển dụng
-          </TabItem>
-          {/* {self?.has_deposit_reward && <BadgeHot>HOT</BadgeHot>} */}
-        </TabWrapper>
-      ) : (
-        <ShowTitle>
-          Đăng nhập trải nghiệm các tính năng của Vieclam.net
-        </ShowTitle>
-      )}
+      <TabWrapper>
+        <TabItem
+          tabIndex="0"
+          onClick={() => onSwitchTab('tab1')}
+          className={tab === 'tab1' && 'active'}
+        >
+          Ứng viên
+        </TabItem>
+        <TabItem
+          tabIndex="0"
+          onClick={() => onSwitchTab('tab2')}
+          className={tab === 'tab2' && 'active'}
+        >
+          Nhà tuyển dụng
+        </TabItem>
+        {/* {self?.has_deposit_reward && <BadgeHot>HOT</BadgeHot>} */}
+      </TabWrapper>
       {tab === 'tab1' ? (
         <div className="scroll">
-          <JobseekerCard
-            self={self}
-            authorized={authorized}
-            jobConfig={jobConfig}
-            citiesConfig={citiesConfig}
-            isMenu={true}
-            setOpenLogin={setOpenLogin}
-            setStep={setStep}
-            setReturnUrl={setReturnUrl}
-          />
+          {authorized ? (
+            <>
+              <JobseekerCard
+                self={self}
+                authorized={authorized}
+                jobConfig={jobConfig}
+                citiesConfig={citiesConfig}
+                isMenu={true}
+                setOpenLogin={setOpenLogin}
+                setStep={setStep}
+                setReturnUrl={setReturnUrl}
+              />
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '4px'
+                }}
+              >
+                {renderTool()}
+                <PersonalMenu
+                  self={self}
+                  authorized={authorized}
+                  menuConfig={menuConfig}
+                  config={config}
+                  authType={authType}
+                  setOpenLogin={setOpenLogin}
+                  setStep={setStep}
+                  setReturnUrl={setReturnUrl}
+                />
+              </div>
+            </>
+          ) : (
+            <div
+              style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}
+            >
+              {renderTool()}
+              <Button
+                variant={'solidBlue'}
+                onClick={onCreateJobseeker}
+                style={{ margin: '20px 16px 0', width: 'calc(100% - 32px)' }}
+              >
+                <span>Tạo hồ sơ miễn phí</span>
+              </Button>
 
-          <PersonalMenu
-            self={self}
-            authorized={authorized}
-            menuConfig={menuConfig}
-            config={config}
-            authType={authType}
-            setOpenLogin={setOpenLogin}
-            setStep={setStep}
-            setReturnUrl={setReturnUrl}
-          />
+              <Button
+                variant={'ghostBlueColor'}
+                onClick={onLogin}
+                style={{ margin: '0 16px', width: 'calc(100% - 32px)' }}
+              >
+                <span>Đăng nhập</span>
+              </Button>
+            </div>
+          )}
         </div>
       ) : (
-        <>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
           <GroupMenu
             data={menuConfig.utilities_employer}
-            title="Tiện ích tuyển dụng"
+            title="Tiện ích"
+            icon_title="/icons/menus/utilities.svg"
             authorized={authorized}
             authType={authType}
             isOpenNewTab={true}
             config={config}
+            setOpenLogin={setOpenLogin}
+            setStep={setStep}
+            setReturnUrl={setReturnUrl}
           />
 
-          <GroupMenu
-            data={menuConfig.wallet_utilities}
-            title="Tiện ích ví"
-            authorized={authorized}
-            authType={authType}
-            isOpenNewTab={true}
-            config={config}
-          />
-        </>
-      )}
+          {authorized ? (
+            <GroupMenu
+              data={menuConfig.wallet_utilities}
+              title="Tiện ích ví"
+              icon_title="/icons/menus/wallet.svg"
+              authorized={authorized}
+              authType={authType}
+              isOpenNewTab={true}
+              config={config}
+            />
+          ) : (
+            <>
+              <Button
+                variant={'solidBlue'}
+                onClick={onPosting}
+                style={{ margin: '20px 16px 0', width: 'calc(100% - 32px)' }}
+              >
+                <span>Đăng tuyển miễn phí</span>
+              </Button>
 
-      {!authorized && (
-        <TitleBottom>
-          <span className="title">Bạn là nhà tuyển dụng?</span>{' '}
-          <span className="link" onClick={redirectToEmployer}>
-            Đăng tin ngay
-          </span>
-        </TitleBottom>
+              <Button
+                variant={'ghostBlueColor'}
+                onClick={onLogin}
+                style={{ margin: '0 16px', width: 'calc(100% - 32px)' }}
+              >
+                <span>Đăng nhập</span>
+              </Button>
+            </>
+          )}
+        </div>
       )}
 
       {openLogin && (
