@@ -31,10 +31,11 @@ Promo.config = {
   mobile: {
     header: {
       main: true,
-      mobile: false,
+      mobile: true,
       showSearch: false,
       showLogo: true,
-      showHamburgerMenu: true
+      showHamburgerMenu: true,
+      layout: Constant.layout.style.employer
     },
     footer: true,
     onTop: false,

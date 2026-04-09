@@ -22,14 +22,15 @@ Employer.config = {
   mobile: {
     header: {
       main: false,
-      mobile: false,
+      mobile: true,
       showSearch: false,
-      showLogo: false
+      showLogo: false,
+      layout: Constant.layout.style.employer
     },
     footer: false,
     onTop: false
   },
-  isBgr: true
+  isBgr: false
 };
 
 Employer.getInitialProps = async () => {
