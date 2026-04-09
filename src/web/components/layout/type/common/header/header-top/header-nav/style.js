@@ -130,6 +130,7 @@ export const TabItem = styled.div`
   color: #b1b3b5;
   cursor: pointer;
   transition: all ease-in 0.25;
+  user-select: none;
 `;
 
 export const Badge = styled.div`

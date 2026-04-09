@@ -118,7 +118,7 @@ const TopbarUser = ({
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '4px',
-                marginTop: '24px'
+                marginTop: '16px'
               }}
             >
               <GroupMenu
@@ -245,29 +245,6 @@ const HeadNav = ({
   const offTooltip = () => {
     if (openTooltip) {
       setOpenTooltip(false);
-    }
-  };
-
-  const onDeposit = () => {
-    const returnUrl = `${Resources.url.rootUrl}${pathname}`;
-    if (authorized) {
-      router.push(Resources.mbnPages.deposit({ returnUrl: returnUrl }));
-    } else {
-      router.push(Resources.mbnPages.login(asPath));
-    }
-  };
-
-  const redirectToManageListing = () => {
-    if (!authorized) {
-      setOpenLogin(true);
-      setStep('login');
-      setReturnUrl(
-        `${Resources.pages.createJobseeker}?code=jobseeker&is_reader=true`
-      );
-    } else {
-      router.push(
-        `${Resources.pages.createJobseeker}?code=jobseeker&is_reader=true`
-      );
     }
   };
 

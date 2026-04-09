@@ -4,6 +4,8 @@ import MBPayRankInfo from './rank-info';
 import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
 
 const MBPayContent = styled.div`
   display: flex;
@@ -109,12 +111,24 @@ const DepositManage = styled.div`
 const MBPayWallet = ({ account, authorized }) => {
   const {
     state: {
-      user: { self, loginInfo }
+      user: { loginInfo }
     }
   } = useAppContext();
 
+  const pathname = usePathname();
+
   // Flag Nạp đầu
   const isDeposit = isAccountHasDeposit(loginInfo);
+
+  const onDeposit = e => {
+    e.stopPropagation();
+    const returnUrl = `${Resources.url.rootUrl}${pathname}`;
+    redirectToMBN(
+      Resources.mbnPages.deposit({ returnUrl: returnUrl }),
+      true,
+      false
+    );
+  };
 
   return (
     <SidebarItemsWrapper isSale={isDeposit}>
@@ -143,7 +157,7 @@ const MBPayWallet = ({ account, authorized }) => {
           </MBPayBalance>
 
           <DepositWrapper>
-            <Link href={Resources.pages.deposit}>
+            <Link href={Resources.mbnPages.deposit()} onClick={onDeposit}>
               <img
                 src={'/icons/20/plus-white.svg'}
                 width={20}

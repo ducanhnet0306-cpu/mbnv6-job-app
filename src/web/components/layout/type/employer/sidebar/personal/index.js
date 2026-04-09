@@ -8,6 +8,8 @@ import { Constant, Resources } from '@/resources';
 import { storage } from '@/browser/storage';
 import { userServices } from '@/services';
 import { usePathname } from 'next/navigation';
+import { Fragment } from 'react';
+import { LineHR } from '@/components/common';
 
 const Personal = ({ data, onClickMenuItem, authorized }) => {
   const pathname = usePathname();

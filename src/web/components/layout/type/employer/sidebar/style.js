@@ -107,6 +107,7 @@ export const SidebarItemWrapper = styled.div`
   align-items: center;
   padding: 12px;
   cursor: pointer;
+  border-bottom: 1px solid #e5e5e5;
 
   span {
     font-size: 14px;
@@ -116,6 +117,10 @@ export const SidebarItemWrapper = styled.div`
 
   ${props => props.isActive && 'background-color: #DCF4FD;'}
   ${props => (props.isLogout && !props.isAuthorized ? 'display: none;' : '')}
+
+  &:last-child {
+    border-bottom: none;
+  }
 `;
 
 export const WelcomeContent = styled.div`

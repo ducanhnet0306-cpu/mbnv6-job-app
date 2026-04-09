@@ -116,7 +116,7 @@ const TopbarUser = ({
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '4px',
-                marginTop: '24px'
+                marginTop: '16px'
               }}
             >
               <GroupMenu

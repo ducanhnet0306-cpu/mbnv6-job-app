@@ -105,7 +105,7 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
         <MBPayWallet account={account} authorized={authorized} />
 
         <Utilities
-          data={getMenuData(menuConfig?.utilities_employer)}
+          data={getMenuData(menuConfig?.utilities_wallet)}
           onClickMenuItem={onClickMenuItem}
           authorized={authorized}
         />

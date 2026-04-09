@@ -145,7 +145,7 @@ const PersonalMenu = ({
   setReturnUrl
 }) => {
   return (
-    <>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
       <GroupMenu
         data={menuConfig?.utilities_jobseeker || []}
         title="Tiện ích"
@@ -170,7 +170,7 @@ const PersonalMenu = ({
         setStep={setStep}
         setReturnUrl={setReturnUrl}
       />
-    </>
+    </div>
   );
 };
 
