@@ -1580,8 +1580,8 @@ export const ClassifiedPerformance = ({
     const publishDate = new Date(item?.publish_at).getTime();
     const diffInMinutes = (Date.now() - publishDate) / 60000;
 
-    const isJustPublished = diffInMinutes >= 0 && diffInMinutes < 1;
-    const isUpdating = data?.is_updating || isJustPublished;
+    const isPublished = diffInMinutes >= 0 && diffInMinutes < 1;
+    const isUpdating = data?.is_updating || isPublished;
 
     if (isUpdating) {
       setIsWaitingMessage(true);
