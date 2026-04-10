@@ -11,8 +11,8 @@ import { useAppContext } from '@/context';
 export const staticUrl = process.env.NEXT_PUBLIC_STATIC_URL;
 
 const resourceIconForm = {
-  eye: staticUrl + '/icons/eye.svg',
-  eyeClose: staticUrl + '/icons/eye-close.svg'
+  eye: '/icons/eye.svg',
+  eyeClose: '/icons/eye-close.svg'
 };
 
 const InputGroupItem = styled.div`
@@ -306,6 +306,7 @@ export const InputPasswordItem = props => {
         <InputIcon
           $iconStyle={showPassword ? 'eye' : 'eyeClose'}
           onClick={() => setShowPassword(!showPassword)}
+          visible={true}
         />
       </InputWithIcon>
       {error && <LabelError>{error.message}</LabelError>}
