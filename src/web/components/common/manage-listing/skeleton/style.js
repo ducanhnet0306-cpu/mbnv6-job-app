@@ -104,7 +104,7 @@ export const StatsSkeleton = styled.div`
 
 export const StatItem = styled(SkeletonBase)`
   width: 100%;
-  height: 40px;
+  height: 51px;
   border-radius: 4px;
 `;
 
@@ -118,7 +118,7 @@ export const InfoSkeleton = styled.div`
 
 export const PositionSkeleton = styled(SkeletonBase)`
   width: 100%;
-  height: 64px;
+  height: 61px;
   border-radius: 4px;
   margin-bottom: 8px;
 `;

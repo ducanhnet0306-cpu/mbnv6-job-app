@@ -1420,7 +1420,7 @@ const ClassifiedPerformanceBox = styled.div`
 
   ${device.down.md`
     min-width: 100px;
-    padding: 4px 4px;
+    padding: 4px 8px;
   `}
 `;
 
@@ -1557,58 +1557,108 @@ const InfoRow = styled.div`
   }
 `;
 
-export const ClassifiedPerformance = ({ data, item, width, totalApplied }) => {
-  const isExpired = item?.service_expired || item?.is_hidden;
+export const ClassifiedPerformance = ({
+  data: initialData,
+  item,
+  width,
+  totalApplied
+}) => {
+  const [data, setData] = useState(initialData);
+  const [isWaitingMessage, setIsWaitingMessage] = useState(false);
+
+  useEffect(() => setData(initialData), [initialData]);
+  const updateDataTracking = async id => {
+    const resp = await manageServices.getClassifiedsTracking({
+      classified_id: [id]
+    });
+    if (resp?.success && resp.response?.[0]) {
+      setData(resp.response[0]);
+    }
+  };
+
+  useEffect(() => {
+    const publishDate = new Date(item?.publish_at).getTime();
+    const diffInMinutes = (Date.now() - publishDate) / 60000;
+
+    const isJustPublished = diffInMinutes >= 0 && diffInMinutes < 1;
+    const isUpdating = data?.is_updating || isJustPublished;
+
+    if (isUpdating) {
+      setIsWaitingMessage(true);
+      const timer = setTimeout(() => {
+        setIsWaitingMessage(false);
+        if (item?.id) updateDataTracking(item.id);
+      }, 60000);
+      return () => clearTimeout(timer);
+    }
+
+    setIsWaitingMessage(false);
+  }, [data?.is_updating, item?.publish_at, item?.id]);
+
+  const renderLoading = () => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <img src="/icons/spinner.svg" alt="loading" style={{ width: '16px' }} />
+      <span> Đang cập nhật vị trí...</span>
+    </div>
+  );
+
+  const stats = [
+    { title: 'Lượt xem tin', value: item.total_views },
+    { title: 'Lượt ứng tuyển', value: totalApplied || 0 },
+    { title: 'Lượt xem SĐT', value: item.total_contacts }
+  ];
+
   return (
     <ClassifiedPerformanceWrapper width={width}>
       <ClassifiedPerformanceTitle>Hiệu quả đăng tin</ClassifiedPerformanceTitle>
 
-      {isExpired ? (
+      {data?.message ? (
         <EmptyServiceWrapper>
-          <span>Tin chưa mua dịch vụ hoặc đã ẩn</span>
+          <span>{data.message}</span>
         </EmptyServiceWrapper>
       ) : (
         <CurrentPositionWrapper>
           <InfoRow>
-            <span className="label">Xem trên danh sách tin:</span>
-            <a
-              className="value-wrapper"
-              target="_blank"
-              href={data?.url ?? '#'}
-              rel="noreferrer"
-            >
-              <span className="value">{data?.title ?? ''}</span>
-              <span className="chevron">»</span>
-            </a>
+            {isWaitingMessage ? (
+              renderLoading()
+            ) : (
+              <>
+                <span className="label">Xem trên danh sách tin:</span>
+                <a
+                  className="value-wrapper"
+                  target="_blank"
+                  href={data?.url ?? '#'}
+                  rel="noreferrer"
+                >
+                  <span className="value">{data?.title ?? ''}</span>
+                  <span className="chevron">»</span>
+                </a>
+              </>
+            )}
           </InfoRow>
-          <InfoRow>
-            <span className="label">Vị trí hiện tại:</span>
-            <span className="highlight">
-              {data?.is_updating ? (
-                <img src="/icons/spinner.svg" alt="" />
-              ) : (
-                `Trang ${data?.page || 1}`
-              )}
-            </span>
-          </InfoRow>
+
+          {!isWaitingMessage && (
+            <InfoRow>
+              <span className="label">Vị trí hiện tại:</span>
+              <span className="highlight">
+                {data?.is_updating ? (
+                  <img src="/icons/spinner.svg" alt="loading" />
+                ) : (
+                  `Trang ${data?.page || 1}`
+                )}
+              </span>
+            </InfoRow>
+          )}
         </CurrentPositionWrapper>
       )}
 
       <ClassifiedPerformanceBoxWrapper>
-        <ClassifiedPerformanceBox>
-          <span className="title">Lượt xem tin</span>
-          <span className="content">{item.total_views}</span>
-        </ClassifiedPerformanceBox>
-
-        <ClassifiedPerformanceBox>
-          <span className="title">Lượt ứng tuyển</span>
-          <span className="content">{totalApplied || 0}</span>
-        </ClassifiedPerformanceBox>
-
-        <ClassifiedPerformanceBox>
-          <span className="title">Lượt xem SĐT</span>
-          <span className="content">{item.total_contacts}</span>
-        </ClassifiedPerformanceBox>
+        {stats.map((stat, idx) => (
+          <ClassifiedPerformanceBox key={idx}>
+            <span className="title">{stat.title}</span>
+            <span className="content">{stat.value}</span>
+          </ClassifiedPerformanceBox>
+        ))}
       </ClassifiedPerformanceBoxWrapper>
     </ClassifiedPerformanceWrapper>
   );
