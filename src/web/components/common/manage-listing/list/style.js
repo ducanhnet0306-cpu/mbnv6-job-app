@@ -1598,7 +1598,7 @@ export const ClassifiedPerformance = ({
   const renderLoading = () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
       <img src="/icons/spinner.svg" alt="loading" style={{ width: '16px' }} />
-      <span> Đang cập nhật vị trí...</span>
+      <span> Đang cập nhật vị trí</span>
     </div>
   );
 
