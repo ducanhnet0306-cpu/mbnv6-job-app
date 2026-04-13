@@ -10,7 +10,7 @@ import Utilities from './utilities';
 import MBPayWallet from './mbpay';
 import Personal from './personal';
 import { Resources } from '@/resources';
-import { MBN_VLN_MAPPINGS } from '@/utils/common';
+import { MBN_VLN_MAPPINGS, toastUnimplementFeature } from '@/utils/common';
 import { useState } from 'react';
 import LoginPopup from '@/components/common/login-popup';
 import { redirectToMBN } from '@/hooks/use-redirect-to-mbn';
@@ -20,6 +20,7 @@ import { classifiedServices } from '@/services';
 import { toast } from 'react-toastify';
 
 const Sidebar = ({ account, data, authorized, menuConfig }) => {
+  console.log('menuConfig: ', menuConfig);
   const router = useRouter();
   const [openLogin, setOpenLogin] = useState(false);
   const [step, setStep] = useState('');
@@ -45,6 +46,11 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
         if (item.code == 'change_password') {
           setOpenLogin(true);
           setStep('change_password');
+          return;
+        }
+
+        if (item.code === 'coupon') {
+          toastUnimplementFeature();
           return;
         }
       }
