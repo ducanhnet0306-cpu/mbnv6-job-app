@@ -20,7 +20,6 @@ import { classifiedServices } from '@/services';
 import { toast } from 'react-toastify';
 
 const Sidebar = ({ account, data, authorized, menuConfig }) => {
-  console.log('menuConfig: ', menuConfig);
   const router = useRouter();
   const [openLogin, setOpenLogin] = useState(false);
   const [step, setStep] = useState('');
@@ -28,6 +27,11 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
   const onClickMenuItem = item => {
     const isMBNPage = Object.keys(MBN_VLN_MAPPINGS).includes(item.code);
     const mbnUrl = MBN_VLN_MAPPINGS[item.code];
+
+    if (item.code === 'coupon') {
+      toastUnimplementFeature();
+      return;
+    }
 
     if (item.is_anonymous === false && !authorized) {
       setOpenLogin(true);
@@ -46,11 +50,6 @@ const Sidebar = ({ account, data, authorized, menuConfig }) => {
         if (item.code == 'change_password') {
           setOpenLogin(true);
           setStep('change_password');
-          return;
-        }
-
-        if (item.code === 'coupon') {
-          toastUnimplementFeature();
           return;
         }
       }
