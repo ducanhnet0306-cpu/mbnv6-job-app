@@ -78,6 +78,7 @@ export const AddPhoneWithAutoSendOTP = ({
 }) => {
   const [isShow, setIsShow] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [isCaptchaReady, setIsCaptchaReady] = useState(false);
 
   const refCaptcha = useRef();
 
@@ -97,15 +98,28 @@ export const AddPhoneWithAutoSendOTP = ({
     autoSent = true;
   }, []);
 
-  // Trigger auto send otp lần đầu tiên.
-  const onResolvedOtp = captcha => {
-    if (autoSent) {
-      autoSent = false;
-      sendOtp(captcha);
-    }
-  };
+  // Do khi vào page cần gọi sendOTP liền nên lúc gọi recapcha sẽ không chạy kịp
+  // useEffect dưới dùng để đợi cho recapcha đã được chạy thì mới gọi sendOTP
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (window?.grecaptcha) {
+        window.grecaptcha.ready(() => {
+          setIsCaptchaReady(true);
+        });
+        clearInterval(interval);
+      }
+    }, 300);
 
-  const sendOtp = async captcha => {
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    if (!phonePosting || !isCaptchaReady) return;
+    sendOtp();
+  }, [phonePosting, isCaptchaReady]);
+
+  const sendOtp = async () => {
+    const captcha = await refCaptcha.current.execute();
     if (captcha) {
       const resp = await otpServices.send({
         captcha: captcha,
@@ -182,7 +196,7 @@ export const AddPhoneWithAutoSendOTP = ({
 
   return (
     <>
-      <ReCaptcha ref={refCaptcha} executeOnLoad onResolved={onResolvedOtp} />
+      <ReCaptcha ref={refCaptcha} executeOnLoad />
 
       {isShow ? (
         <Content>
