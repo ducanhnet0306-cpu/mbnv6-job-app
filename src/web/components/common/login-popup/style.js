@@ -11,8 +11,8 @@ import { useAppContext } from '@/context';
 export const staticUrl = process.env.NEXT_PUBLIC_STATIC_URL;
 
 const resourceIconForm = {
-  eye: '/icons/eye.svg',
-  eyeClose: '/icons/eye-close.svg'
+  eye: staticUrl + '/icons/eye.svg',
+  eyeClose: staticUrl + '/icons/eye-close.svg'
 };
 
 const InputGroupItem = styled.div`
