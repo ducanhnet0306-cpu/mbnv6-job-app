@@ -30,7 +30,7 @@ const PhoneAdd = () => {
   return (
     <Suspense>
       <Meta title={'Thêm số điện thoại'} />
-      <AccountNavigator title="Thông tin tài khoản" />
+      <AccountNavigator title="Xác thực OTP" />
       <div>
         {hashPath['phone'] && (
           <AddPhoneWithAutoSendOTP

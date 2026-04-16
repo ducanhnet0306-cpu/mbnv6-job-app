@@ -10,6 +10,7 @@ import OTPInput from '@/components/common/otp-input';
 import { useForm } from 'react-hook-form';
 import { useCountdown } from '@/hooks/use-countdown';
 import { Button } from '@/components/common/form';
+import { device } from '@/styles/break-points';
 
 const PageLoadingWrapper = styled.ul``;
 
@@ -24,6 +25,10 @@ const Form = styled.form`
   flex-direction: column;
   gap: 8px;
   margin: 24px 0;
+  background-color: #fff;
+  border-radius: 8px;
+  width: 500px;
+  padding: 16px;
 
   max-width: 750px;
 
@@ -39,6 +44,12 @@ const Form = styled.form`
       color: var(--default);
     }
   }
+
+  ${device.down.lg`
+    width: 100%;
+    max-width: unset;
+    border-radius: 0;
+  `}
 `;
 
 const OTPCountdown = styled.div`
