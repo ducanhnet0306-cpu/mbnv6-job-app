@@ -47,7 +47,7 @@ const PhoneAdd = () => {
 PhoneAdd.config = {
   auth: true,
   layout: Constant.layout.style.common,
-  footer: true,
+  footer: false,
   desktop: {
     header: {
       main: true,
