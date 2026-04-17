@@ -16,8 +16,11 @@ export const commonServices = {
     const url = `/job/v1/common/config?v=${version}`;
     return getCache(url, () => publicApi(url));
   },
-  getSitemap: () => {
-    const url = `/listing/v1/common/sitemap?v=${version}&site_id=3`;
+  getSitemap: p => {
+    const type = p?.type || '';
+    const url = `/listing/v1/common/sitemap?v=${version}&site_id=3${
+      type ? `&type=${type}` : ''
+    }`;
     return getCache(url, () => publicApi(url));
   }
 };
