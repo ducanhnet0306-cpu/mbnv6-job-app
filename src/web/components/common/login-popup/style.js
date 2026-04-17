@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components';
 import { device } from '@/styles/break-points';
 import { numberOnly } from '@/utils/common';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { validationPassword } from '@/utils/validations/validation-password';
 import { validationPhone } from '@/utils/validations/validation-phone';
 import PropTypes from 'prop-types';
@@ -264,17 +264,50 @@ export const InputPhoneItem = props => {
 };
 
 export const InputPasswordItem = props => {
-  const { register, errors, autoFill, trigger, watch } = props;
+  const { register, setValue, errors, autoFill, trigger, watch } = props;
   const [focused, setFocused] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const field = props.field ?? 'password';
   const label = props.label ?? 'Mật khẩu';
   const error = errors[field];
   const value = watch(field, '');
+  const inputRef = useRef(null);
+
+  // Merge register ref với local ref để truy cập DOM element
+  const { ref: registerRef, ...registerRest } = register(
+    field,
+    validationPassword
+  );
 
   const showPlaceholder = () => {
     return autoFill || focused || !!value;
   };
+
+  const pendingToggle = useRef(false);
+
+  const handleTogglePassword = () => {
+    // Đọc giá trị từ DOM (browser autofill ghi trực tiếp vào DOM)
+    // và sync vào react-hook-form state trước khi re-render
+    if (inputRef.current) {
+      const domValue = inputRef.current.value;
+      if (domValue && !value && setValue) {
+        // Sync giá trị DOM vào form state TRƯỚC
+        setValue(field, domValue, { shouldDirty: true });
+        // Đánh dấu chờ toggle — sẽ thực hiện ở useEffect sau khi state đã cập nhật
+        pendingToggle.current = true;
+        return;
+      }
+    }
+    setShowPassword(prev => !prev);
+  };
+
+  // Sau khi setValue cập nhật xong (value thay đổi), thực hiện toggle
+  useEffect(() => {
+    if (pendingToggle.current && value) {
+      pendingToggle.current = false;
+      setShowPassword(prev => !prev);
+    }
+  }, [value]);
 
   return (
     <InputGroupItem>
@@ -287,7 +320,11 @@ export const InputPasswordItem = props => {
       </InputPlaceholder>
       <InputWithIcon iconPosition="right">
         <Input
-          {...register(field, validationPassword)}
+          {...registerRest}
+          ref={e => {
+            registerRef(e);
+            inputRef.current = e;
+          }}
           type={showPassword ? 'text' : 'password'}
           id={field}
           name={field}
@@ -305,7 +342,8 @@ export const InputPasswordItem = props => {
         />
         <InputIcon
           $iconStyle={showPassword ? 'eye' : 'eyeClose'}
-          onClick={() => setShowPassword(!showPassword)}
+          onMouseDown={e => e.preventDefault()}
+          onClick={handleTogglePassword}
           visible={true}
         />
       </InputWithIcon>

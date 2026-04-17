@@ -306,6 +306,7 @@ const StepLogin = ({ onClose, onResolved, onSetStep, parentStep }) => {
               <InputPasswordItem
                 {...{
                   register,
+                  setValue,
                   errors,
                   autoFill,
                   trigger,
