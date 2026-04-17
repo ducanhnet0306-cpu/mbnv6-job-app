@@ -18,12 +18,7 @@ import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import GroupMenu from '@/components/common/group-menu';
 import { useEffect, useRef, useState } from 'react';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import {
-  classifiedServices,
-  commonServices,
-  locationServices
-} from '@/services';
-import { toast } from 'react-toastify';
+import { commonServices, locationServices } from '@/services';
 import LoginPopup from '@/components/common/login-popup';
 import { useRouter } from 'next/navigation';
 import { useAsPath } from '@/hooks/use-as-path';
@@ -115,11 +110,20 @@ const TopbarUser = ({
               />
             </div>
           ) : (
-            <div className="scroll">
+            <div
+              className="scroll"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '4px',
+                marginTop: '16px'
+              }}
+            >
               <GroupMenu
                 GroupMenu
                 data={menuConfig.utilities_employer}
-                title="Tiện ích tuyển dụng"
+                title="Tiện ích"
+                icon_title="/icons/menus/utilities.svg"
                 authorized={authorized}
                 authType={authType}
                 isOpenNewTab={true}
@@ -129,6 +133,7 @@ const TopbarUser = ({
               <GroupMenu
                 data={menuConfig.wallet_utilities}
                 title="Tiện ích ví"
+                icon_title="/icons/menus/wallet.svg"
                 authorized={authorized}
                 authType={authType}
                 isOpenNewTab={true}
@@ -148,7 +153,9 @@ const TopbarUser = ({
   };
 
   return (
-    <UnderlineButton content="Đăng nhập" onClick={onLogin} color={'#000000'} />
+    <Button onClick={onLogin} variant={'solidBlue'}>
+      Đăng nhập ngay
+    </Button>
   );
 };
 
@@ -207,28 +214,10 @@ const HeadNav = ({ menuConfig, config }) => {
     }
   };
 
-  const onSwitch = () => {
-    router.push('/');
-  };
-
-  const redirectToPosting = async () => {
-    if (!authorized) {
-      setOpenLogin(true);
-      setStep('login');
-      setReturnUrl(Resources.pages.postingFlow);
-      return;
-    }
-    const resp = await classifiedServices.postingCheckBlock({ site_id: 3 });
-
-    if (resp.success) {
-      router.push(Resources.pages.postingFlow);
-    } else {
-      toast.error(resp.error?.message || Resources.generalError);
-    }
-  };
   const redirectToManageListing = () => {
     router.push(Resources.pages.manageListing);
   };
+
   return (
     <MenuWrapper>
       {allowChat && (
@@ -248,37 +237,17 @@ const HeadNav = ({ menuConfig, config }) => {
         </DropdownWrapper>
       )}
 
-      <RightTopbarIcon
-        icon={
-          <img
-            src="/icons/heart.svg"
-            width="20px"
-            height="20px"
-            alt="favorite"
-          />
-        }
-      />
-
       <NotifyDropDown badgeCount={unreadInbox} maxBadge={maxBadge} />
 
-      {config.desktop.header.showToManageListing ? (
+      {config.desktop.header.showToManageListing && (
         <UnderlineButton
           onClick={redirectToManageListing}
           content="Về quản lý tin"
         />
-      ) : (
-        <Button
-          className="btn-switch"
-          variant={'solidBlue'}
-          onClick={redirectToPosting}
-        >
-          <span>Đăng tin miễn phí!</span>
-        </Button>
       )}
 
       {!config.desktop.header.showToManageListing && (
         <>
-          <LineVertical color="#A3A3A3" />
           <TopbarUser
             authorized={authorized}
             self={self}
@@ -291,11 +260,18 @@ const HeadNav = ({ menuConfig, config }) => {
             setStep={setStep}
             setReturnUrl={setReturnUrl}
           />
+          <LineVertical color="#A3A3A3" />
         </>
       )}
 
       {config.desktop.header.showToFindJob === false ? null : (
-        <UnderlineButton onClick={onSwitch} content="Xem & Tìm kiếm tin đăng" />
+        <Button
+          onClick={() => router.push('/')}
+          variant={'outline'}
+          style={{ width: 'fit-content' }}
+        >
+          Đến xem tin đăng
+        </Button>
       )}
 
       {openLogin && (

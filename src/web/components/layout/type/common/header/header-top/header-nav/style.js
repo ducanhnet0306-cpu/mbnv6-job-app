@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 import { device } from '@/styles/break-points';
 
 export const UserMenuWrapper = styled.div`
@@ -49,10 +49,6 @@ export const MenuWrapper = styled.div`
     display: none;
     flex: 0;
   `};
-`;
-
-export const TopbarWrapper = styled.div`
-  position: relative;
 `;
 
 export const TopbarIcon = styled.span`
@@ -123,22 +119,6 @@ export const TabWrapper = styled.div`
   }
 `;
 
-export const BadgeHot = styled.div`
-  position: absolute;
-  top: 0px;
-  right: 0px;
-
-  font-size: 10px;
-  color: #ffffff;
-  line-height: 15px;
-  font-weight: 700;
-
-  padding: 0px 4px;
-  background-color: #bf1d28;
-  border-radius: 8px;
-  border: 1px solid white;
-`;
-
 export const TabItem = styled.div`
   width: 50%;
   text-align: center;
@@ -150,30 +130,7 @@ export const TabItem = styled.div`
   color: #b1b3b5;
   cursor: pointer;
   transition: all ease-in 0.25;
-`;
-
-export const ButtonSale = styled.div`
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  border-radius: 8px;
-  border: 1px solid #d14200;
-  padding: 8px 12px;
-  cursor: pointer;
-  flex: none;
-
-  > span {
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 22.5px;
-    color: #d14200;
-    white-space: nowrap;
-  }
-
-  > img {
-    width: 100%;
-    height: 100%;
-  }
+  user-select: none;
 `;
 
 export const Badge = styled.div`
@@ -185,10 +142,4 @@ export const Badge = styled.div`
   font-weight: 700;
   line-height: 14px;
   color: #ffffff;
-`;
-
-export const WrapperButtonRight = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: 16px;
 `;

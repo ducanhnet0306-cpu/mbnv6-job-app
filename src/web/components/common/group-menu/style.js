@@ -11,17 +11,7 @@ import {
   toastUnimplementFeature
 } from '@/utils/common';
 import { useRouter } from 'next/navigation';
-
-import styled, { css } from 'styled-components';
-
-const sideBarCss = css`
-  height: 40px;
-  background-color: #ecedef;
-  padding: 12px 16px !important;
-  color: #717171;
-  display: flex;
-  align-items: center;
-`;
+import styled from 'styled-components';
 
 export const GroupMenuWrapper = styled.div`
   display: flex;
@@ -30,18 +20,20 @@ export const GroupMenuWrapper = styled.div`
 
 export const MenuItemTitle = styled.div`
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 21px;
-  padding: 12px 16px 0 16px;
-
-  ${props => props.isSidebar && sideBarCss}
+  padding: 8px 12px 0;
+  color: #000;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 `;
 
 const MenuItemContentWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: ${props => (!props.$isSidebar ? '12px 0' : '12px 16px')};
+  padding: ${props => (!props.$isSidebar ? '5px 0' : '12px')};
   margin: ${props => !props.$isSidebar && '0 16px'};
   border-bottom: solid 1px #ecedef;
   cursor: pointer;
@@ -58,8 +50,7 @@ const ContentLeft = styled.div`
 
   > span {
     font-size: 14px;
-    font-weight: 400;
-    line-height: 21px;
+    line-height: 24px;
   }
 `;
 
@@ -161,9 +152,10 @@ export const MenuItem = ({
     const mbnUrl = MBN_VLN_MAPPINGS[item.code];
 
     if (item.is_anonymous === false && !authorized) {
+      const url = item.url || window.location.href;
       setOpenLogin(true);
       setStep('login');
-      setReturnUrl(window.location.href);
+      setReturnUrl(url);
     } else {
       if (Object.keys(MBN_VLN_MAPPINGS).includes(item.code)) {
         if (typeof mbnUrl === 'function') {
@@ -213,9 +205,9 @@ export const MenuItem = ({
     }
   };
 
-  if (item.is_auth && !authorized) {
-    return null;
-  }
+  // if (item.is_auth && !authorized) {
+  //   return null;
+  // }
 
   const isDeposit = isAccountHasDeposit(loginInfo);
 
@@ -226,15 +218,8 @@ export const MenuItem = ({
       onClick={() => onClickMenuItem(item)}
     >
       <ContentLeft>
-        {prefixIcon && <img src={prefixIcon} alt="" />}
         <span className="content">{item.name}</span>
       </ContentLeft>
-
-      {suffixIcon && item.code !== 'sign_out' && (
-        <ContentRight>
-          <img src={suffixIcon} alt="" />
-        </ContentRight>
-      )}
 
       {item.code === 'deposit' && (
         <>

@@ -6,14 +6,10 @@ import {
   DropdownWrapper,
   LineVertical,
   TabWrapper,
-  TabItem,
-  ButtonSale,
-  Badge,
-  WrapperButtonRight
+  TabItem
 } from './style';
 import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
-
 import { useEffect, useRef, useState } from 'react';
 import PersonalMenu, { JobseekerCard } from '@/components/common/personal-menu';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
@@ -22,8 +18,6 @@ import ChatNotification from '@/components/common/notification/chat';
 import { NotifyDropDown } from '@/components/common/notify-dropdown';
 import { Button } from '@/components/common/form';
 import GroupMenu from '@/components/common/group-menu';
-import { UnderlineButton } from '../../../style';
-import LoginPopup from '@/components/common/login-popup';
 import { useAsPath } from '@/hooks/use-as-path';
 import { usePathname, useRouter } from 'next/navigation';
 
@@ -118,10 +112,19 @@ const TopbarUser = ({
               />
             </div>
           ) : (
-            <div className="scroll">
+            <div
+              className="scroll"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '4px',
+                marginTop: '16px'
+              }}
+            >
               <GroupMenu
                 data={menuConfig.utilities_employer}
-                title="Tiện ích tuyển dụng"
+                title="Tiện ích"
+                icon_title="/icons/menus/utilities.svg"
                 authorized={authorized}
                 authType={authType}
                 isOpenNewTab={true}
@@ -131,6 +134,7 @@ const TopbarUser = ({
               <GroupMenu
                 data={menuConfig.wallet_utilities}
                 title="Tiện ích ví"
+                icon_title="/icons/menus/wallet.svg"
                 authorized={authorized}
                 authType={authType}
                 isOpenNewTab={true}
@@ -150,11 +154,23 @@ const TopbarUser = ({
   };
 
   return (
-    <UnderlineButton content="Đăng nhập" onClick={onLogin} color={'#000000'} />
+    <Button
+      onClick={onLogin}
+      variant={'solidBlue'}
+      style={{ width: 'fit-content' }}
+    >
+      Đăng nhập ngay
+    </Button>
   );
 };
 
-const HeadNav = ({ menuConfig, config }) => {
+const HeadNav = ({
+  menuConfig,
+  config,
+  setOpenLogin,
+  setStep,
+  setReturnUrl
+}) => {
   const {
     state: {
       user: { authorized, self, authType, unreadInbox }
@@ -169,9 +185,6 @@ const HeadNav = ({ menuConfig, config }) => {
 
   const refTooltip = useRef();
   const [openTooltip, setOpenTooltip] = useState(true);
-  const [openLogin, setOpenLogin] = useState(false);
-  const [step, setStep] = useState('');
-  const [returnUrl, setReturnUrl] = useState('');
 
   //** Effects */
   useEffect(() => {
@@ -235,29 +248,6 @@ const HeadNav = ({ menuConfig, config }) => {
     }
   };
 
-  const onDeposit = () => {
-    const returnUrl = `${Resources.url.rootUrl}${pathname}`;
-    if (authorized) {
-      router.push(Resources.mbnPages.deposit({ returnUrl: returnUrl }));
-    } else {
-      router.push(Resources.mbnPages.login(asPath));
-    }
-  };
-
-  const redirectToManageListing = () => {
-    if (!authorized) {
-      setOpenLogin(true);
-      setStep('login');
-      setReturnUrl(
-        `${Resources.pages.createJobseeker}?code=jobseeker&is_reader=true`
-      );
-    } else {
-      router.push(
-        `${Resources.pages.createJobseeker}?code=jobseeker&is_reader=true`
-      );
-    }
-  };
-
   return (
     <MenuWrapper>
       {config.desktop.header.hiddenRightIcon ? null : (
@@ -278,71 +268,39 @@ const HeadNav = ({ menuConfig, config }) => {
               <ChatNotification />
             </DropdownWrapper>
           )}
-          <RightTopbarIcon
-            icon={
-              <img
-                src="/icons/heart.svg"
-                width="20px"
-                height="20px"
-                alt="favorite"
-              />
-            }
-          />
           <NotifyDropDown badgeCount={unreadInbox} maxBadge={maxBadge} />
-          <WrapperButtonRight>
-            <Button
-              className="btn-posting"
-              variant={'solidGreen'}
-              onClick={redirectToManageListing}
-              size="small"
-            >
-              <span>Tạo hồ sơ miễn phí</span>
-            </Button>
-          </WrapperButtonRight>
+          <TopbarUser
+            authorized={authorized}
+            self={self}
+            menuConfig={menuConfig}
+            jobConfig={jobConfig}
+            citiesConfig={citiesConfig}
+            config={config}
+            authType={authType}
+            setOpenLogin={setOpenLogin}
+            setStep={setStep}
+            setReturnUrl={setReturnUrl}
+          />
           <LineVertical color="#A3A3A3" />
         </>
       )}
-      <TopbarUser
-        authorized={authorized}
-        self={self}
-        menuConfig={menuConfig}
-        jobConfig={jobConfig}
-        citiesConfig={citiesConfig}
-        config={config}
-        authType={authType}
-        setOpenLogin={setOpenLogin}
-        setStep={setStep}
-        setReturnUrl={setReturnUrl}
-      />
-      {/* 
-      {self?.has_deposit_reward && (
-        <ButtonSale onClick={onDeposit}>
-          <img src="/images/newyear/gold.png" alt="" />
-          <span>Nạp tiền</span>
-          <Badge>+30%</Badge>
-        </ButtonSale>
-      )} */}
 
       {config.desktop.header.showToFindJob ? (
-        <UnderlineButton
+        <Button
           onClick={() => router.push('/')}
-          content="Xem & Tìm kiếm tin đăng"
-        />
+          variant={'outline'}
+          style={{ width: 'fit-content' }}
+        >
+          Đến xem tin đăng
+        </Button>
       ) : (
-        <UnderlineButton
+        <Button
           onClick={onSwitch}
-          content="Dành cho nhà tuyển dụng"
-          isCampaign={self?.has_deposit_reward}
-        />
-      )}
-
-      {openLogin && (
-        <LoginPopup
-          open={openLogin}
-          setOpen={setOpenLogin}
-          returnUrl={returnUrl}
-          currentStep={step}
-        />
+          variant={'outline'}
+          style={{ width: 'fit-content' }}
+        >
+          Đến tuyển dụng
+        </Button>
       )}
     </MenuWrapper>
   );

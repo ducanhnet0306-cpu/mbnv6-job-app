@@ -158,14 +158,15 @@ export const LeftContent = styled.div`
   flex-direction: row;
   gap: 24px;
   width: 100%;
-  justify-content: space-between;
   align-items: center;
   ${device.down.lg`
     gap: 12px;
     max-width: 100%;
+    justify-content: space-between;
   `}
   max-width: calc(100% - 630px - 50px);
   ${props => props?.$hiddenRightIcon && `max-width: calc(100% - 320px)`}
+  ${props => !props?.$showTool && `justify-content: space-between;`}
 `;
 
 export const RightContent = styled.div`
