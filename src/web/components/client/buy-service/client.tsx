@@ -40,6 +40,7 @@ import { AccountNavigator } from '@/components/account/style';
 import ProgressBar from '@/components/common/progress-bar/progress-bar';
 import ServiceList from '@/components/buy-service/service-list';
 import CheckoutCard from '@/components/buy-service/checkout-card';
+import useCustomBack from '@/hooks/use-custom-back';
 
 const ConfirmEmail = dynamic(
   () => import('@/components/buy-service/common/confirm-email'),
@@ -138,6 +139,13 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     setOpenWarningChangeUrl,
     setUrlToChange
   });
+
+  // Khi back ở flow Đăng tin -> mdv
+  // Sẽ back về page đăng tin với id để không bị mất data
+  useCustomBack(
+    showProgressBar,
+    `${Resources.pages.postingFlow}#id=${classified?.id}&is_flow_create=true&show_progress_bar=true`
+  );
 
   useEffect(() => {
     getCategoryConfig();
@@ -256,7 +264,7 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
       toast.error(resp.error?.message || Resources.generalError);
       setTimeout(() => {
         router.replace(Resources.pages.manageListing);
-      }, 200)
+      }, 200);
     }
     setLoadingClassified(false);
   };

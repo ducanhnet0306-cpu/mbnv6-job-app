@@ -5,6 +5,7 @@ import Meta from '@/components/common/seo/meta';
 import { getHash } from '@/utils/common';
 import { AddPhoneWithAutoSendOTP } from '@/components/account/phones/add-phone-with-auto-send-otp';
 import { getCommonConfig } from '@/services';
+import { Suspense } from 'react';
 
 const PhoneAdd = () => {
   const router = useRouter();
@@ -27,9 +28,9 @@ const PhoneAdd = () => {
   };
 
   return (
-    <>
+    <Suspense>
       <Meta title={'Thêm số điện thoại'} />
-      <AccountNavigator title="Thông tin tài khoản" />
+      <AccountNavigator title="Xác thực OTP" />
       <div>
         {hashPath['phone'] && (
           <AddPhoneWithAutoSendOTP
@@ -39,14 +40,14 @@ const PhoneAdd = () => {
           />
         )}
       </div>
-    </>
+    </Suspense>
   );
 };
 
 PhoneAdd.config = {
   auth: true,
   layout: Constant.layout.style.common,
-  footer: true,
+  footer: false,
   desktop: {
     header: {
       main: true,

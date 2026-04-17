@@ -135,6 +135,7 @@ const PostingLayout = props => {
       if (!user.full_name || !user.phone) {
         // flow cập nhật thông tin user
         changeDisplayType(false, DISPLAY_TYPE.update_name);
+        return;
       }
       if ('is_anonymous' in hashPath) {
         const isAnonymous = hashPath.is_anonymous === 'true';
