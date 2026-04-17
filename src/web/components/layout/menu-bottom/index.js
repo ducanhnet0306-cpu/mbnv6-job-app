@@ -1,76 +1,43 @@
 'use client';
-import {
-  MenuMobileWrapper,
-  MenuMobileListWrapper,
-  MenuMobileItem
-} from './style';
-import { useAppContext } from '@/context';
-import { Constant, Resources } from '@/resources';
-
-import { toastUnimplementFeature } from '@/utils/common';
-import { useRouter } from 'next/navigation';
-
-const allowChat = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
+import { MenuMobileWrapper } from './style';
+import { Constant } from '@/resources';
+import MenuMobileCommon from './common';
+import { MenuBottomJobseekerData, MenuBottomEmployerData } from './data';
+import LoginPopup from '@/components/common/login-popup';
+import { useState } from 'react';
 
 const MenuBottom = ({ menuConfig, config }) => {
-  const router = useRouter();
-
-  const {
-    state: {
-      user: { authorized, authType, unreadInbox },
-      chat: { notification }
-    }
-  } = useAppContext();
-
-  const getBadge = item => {
-    switch (item.code) {
-      case Constant.menu.code.chat:
-        return notification;
-
-      case Constant.menu.code.notify:
-        return unreadInbox;
-
-      default:
-        return null;
-    }
-  };
-
-  const onClickMenuItem = item => {
-    if (item.code === Constant.menu.code.chat && !allowChat) {
-      toastUnimplementFeature();
-      return;
-    }
-
-    if (item.is_anonymous === false && !authorized) {
-      router.push(Resources.mbnPages.login(item.url));
-    } else {
-      if (item.action === Constant.menu.action.chat) {
-        window.open(Resources.pages.chat(), '_blank');
-      } else if (item.code === Constant.menu.code.employer) {
-        window.open(item.url, '_blank');
-      } else {
-        router.push(item.url);
-      }
-    }
-  };
+  const [openLogin, setOpenLogin] = useState(false);
+  const [returnUrl, setReturnUrl] = useState('');
 
   if (!config.mobile.header.mobile) return <></>;
 
   return (
-    // <MenuMobileWrapper config={config}>
-    //   <MenuMobileListWrapper>
-    //     {menu_bottom.map(item => (
-    //       <MenuMobileItem
-    //         key={item.id}
-    //         item={item}
-    //         authType={authType}
-    //         badgeCount={getBadge(item)}
-    //         onClickMenuItem={onClickMenuItem}
-    //       />
-    //     ))}
-    //   </MenuMobileListWrapper>
-    // </MenuMobileWrapper>
-    <></>
+    <>
+      <MenuMobileWrapper config={config}>
+        {config.mobile.header.layout === Constant.layout.style.common ? (
+          <MenuMobileCommon
+            data={MenuBottomJobseekerData}
+            setOpenLogin={setOpenLogin}
+            setReturnUrl={setReturnUrl}
+          />
+        ) : (
+          <MenuMobileCommon
+            data={MenuBottomEmployerData}
+            setOpenLogin={setOpenLogin}
+            setReturnUrl={setReturnUrl}
+          />
+        )}
+      </MenuMobileWrapper>
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+        />
+      )}
+    </>
   );
 };
 

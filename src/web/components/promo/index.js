@@ -513,7 +513,8 @@ const PromoComponent = () => {
   const router = useRouter();
   const {
     state: {
-      user: { authorized }
+      user: { authorized },
+      common: { isMobile }
     }
   } = useAppContext();
 
@@ -530,6 +531,14 @@ const PromoComponent = () => {
       setOpenLogin(true);
       setLoginData({ step: 'login', returnUrl: path });
     }
+  };
+
+  const onLogin = () => {
+    const url = isMobile
+      ? Resources.pages.employer
+      : Resources.pages.manageListing;
+    setOpenLogin(true);
+    setLoginData({ step: 'login', returnUrl: url });
   };
 
   const BlockContent = ({ title = '', list = [] }) => {
@@ -651,11 +660,8 @@ const PromoComponent = () => {
               Đăng tin ngay - có ứng viên trong 24h!
             </span>
             <WrapperButton className="desktop">
-              <Button
-                variant={'solidBlue'}
-                onClick={() => onChangeRouter(Resources.pages.postingFlow)}
-              >
-                <span>Đăng tin miễn phí</span>
+              <Button variant={'solidBlue'} onClick={onLogin}>
+                <span>Đăng nhập để bắt đầu</span>
               </Button>
             </WrapperButton>
           </BannerContent>
@@ -684,11 +690,8 @@ const PromoComponent = () => {
         </MainBanner>
 
         <WrapperButton className="mobile">
-          <Button
-            variant={'solidBlue'}
-            onClick={() => onChangeRouter(Resources.pages.postingFlow)}
-          >
-            <span>Đăng tin miễn phí</span>
+          <Button variant={'solidBlue'} onClick={onLogin}>
+            <span>Đăng nhập để bắt đầu</span>
           </Button>
         </WrapperButton>
       </Banner>

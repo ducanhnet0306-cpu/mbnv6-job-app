@@ -123,21 +123,6 @@ const EmployerHome = ({ menuConfig }) => {
     setReturnUrl(window.location.href);
   };
 
-  const onAddPosting = async () => {
-    if (!authorized) {
-      setOpenLogin(true);
-      setStep('login');
-      setReturnUrl(Resources.pages.postingFlow);
-      return;
-    }
-    const resp = await classifiedServices.postingCheckBlock({ site_id: 3 });
-    if (resp.success) {
-      router.push(Resources.pages.postingFlow);
-    } else {
-      toast.error(resp.error?.message || Resources.generalError);
-    }
-  };
-
   const onClickMenuItem = item => {
     const isMBNPage = Object.keys(MBN_VLN_MAPPINGS).includes(item.code);
     const mbnUrl = MBN_VLN_MAPPINGS[item.code];
@@ -180,11 +165,11 @@ const EmployerHome = ({ menuConfig }) => {
     <EmployerHeader>
       <EmployerLogo />
       <Button
-        variant={'outlineGray'}
-        style={{ color: '#01163A', borderColor: '#01163A', width: '120px' }}
-        onClick={onAddPosting}
+        variant={'outline'}
+        style={{ width: '142px', height: '32px', fontSize: 14 }}
+        onClick={() => router.push('/')}
       >
-        Đăng tin
+        Đến xem tin đăng
       </Button>
     </EmployerHeader>
   );
