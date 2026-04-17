@@ -34,19 +34,3 @@ export const NotiNum = styled.div`
   border-radius: 8px;
   border: 1px solid white;
 `;
-
-export const BadgeHot = styled.div`
-  position: absolute;
-  top: -6px;
-  right: -12px;
-
-  font-size: 10px;
-  color: #ffffff;
-  line-height: 15px;
-  font-weight: 700;
-
-  padding: 0px 4px;
-  background-color: #bf1d28;
-  border-radius: 8px;
-  border: 1px solid white;
-`;

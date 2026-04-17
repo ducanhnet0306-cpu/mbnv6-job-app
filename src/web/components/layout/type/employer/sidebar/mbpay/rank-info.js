@@ -1,4 +1,4 @@
-import { PayRankItems, PayRankMore, SidebarPay, TypeRankInfo } from '../style';
+import { PayRankMore, SidebarPay, TypeRankInfo } from '../style';
 import { Resources } from '@/resources';
 import { useAppContext } from '@/context';
 import { RankInfo } from '@/utils/common';
@@ -14,15 +14,12 @@ const MBPayRankInfo = () => {
 
   return (
     <SidebarPay>
-      <PayRankItems>
-        <p>Ví MBPay</p>
-
-        <PayRankMore>
-          <a href={Resources.mbnPages.mbpay} target="_blank">
-            Xem chi tiết ví
-          </a>
-        </PayRankMore>
-      </PayRankItems>
+      <PayRankMore>
+        <a href={Resources.mbnPages.mbpay} target="_blank">
+          Xem chi tiết ví
+          <img src={'/icons/quick-view.svg'} alt="" width={14} height={14} />
+        </a>
+      </PayRankMore>
 
       <div className="content-rank">
         {currentRank && (

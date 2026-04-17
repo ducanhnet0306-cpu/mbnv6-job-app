@@ -246,18 +246,23 @@ export const PersonalWrapper = styled.div`
   padding: 0 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
 
   h3.title {
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 23px;
-    color: var(--gray70);
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    > span {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 23px;
+      color: #000;
+    }
   }
 `;
 
 export const PersonalMenu = styled.div`
-  padding: 12px 16px;
+  padding: 5px 0px;
   display: flex;
   gap: 8px;
   align-items: center;
@@ -279,6 +284,10 @@ export const PersonalMenu = styled.div`
     margin-left: auto;
     width: 16px;
     height: 16px;
+  }
+
+  &:last-child {
+    border-bottom: none;
   }
 `;
 export const DepositBadge = styled.div`

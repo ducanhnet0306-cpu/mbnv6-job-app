@@ -306,6 +306,7 @@ export const InputPasswordItem = props => {
         <InputIcon
           $iconStyle={showPassword ? 'eye' : 'eyeClose'}
           onClick={() => setShowPassword(!showPassword)}
+          visible={true}
         />
       </InputWithIcon>
       {error && <LabelError>{error.message}</LabelError>}

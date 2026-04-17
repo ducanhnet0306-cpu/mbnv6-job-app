@@ -12,13 +12,15 @@ const GroupMenu = ({
   config,
   setOpenLogin,
   setStep,
-  setReturnUrl
+  setReturnUrl,
+  icon_title
 }) => {
   return (
     <GroupMenuWrapper>
-      {authorized && (
-        <MenuItemTitle isSidebar={isSidebar}>{title}</MenuItemTitle>
-      )}
+      <MenuItemTitle isSidebar={isSidebar}>
+        <img src={icon_title} width={24} height={24} alt="" />
+        {title}
+      </MenuItemTitle>
 
       <Suspense fallback={null}>
         {data?.map(item => (

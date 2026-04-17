@@ -13,6 +13,7 @@ interface HeaderConfig {
   showHamburgerMenu?: boolean;
   showOtherBtn?: boolean;
   isShowManage?: boolean;
+  showTool?: boolean;
   layout?: string;
 }
 
@@ -56,7 +57,8 @@ const config: LayoutConfig = {
     header: {
       main: true,
       mobile: false,
-      showSearch: false
+      showSearch: false,
+      showTool: true
     },
     footer: true,
     onTop: true

@@ -1,4 +1,4 @@
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import {
   SidebarItemWrapper,
   SidebarItemsContent,
@@ -11,7 +11,10 @@ const Utilities = ({ data, onClickMenuItem }) => {
 
   return (
     <SidebarItemsWrapper>
-      <SidebarItemsTitle>Tiện ích</SidebarItemsTitle>
+      <SidebarItemsTitle>
+        <img src={'/icons/menus/utilities.svg'} width={24} height={24} alt="" />
+        <span>Tiện ích</span>
+      </SidebarItemsTitle>
       <SidebarItemsContent>
         {data?.map(item => (
           <SidebarItemWrapper
@@ -19,7 +22,6 @@ const Utilities = ({ data, onClickMenuItem }) => {
             onClick={() => onClickMenuItem(item)}
             isActive={pathname.startsWith(item.url)}
           >
-            <img src={item.icon_url} width={24} height={24} alt="" />
             <span className="content">{item.name}</span>
           </SidebarItemWrapper>
         ))}
