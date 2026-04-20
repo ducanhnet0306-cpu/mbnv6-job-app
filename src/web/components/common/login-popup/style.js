@@ -309,6 +309,18 @@ export const InputPasswordItem = props => {
     }
   }, [value]);
 
+  // Keep cursor at the end when toggling password visibility
+  useEffect(() => {
+    if (inputRef.current && document.activeElement === inputRef.current) {
+      setTimeout(() => {
+        if (inputRef.current) {
+          const len = inputRef.current.value.length;
+          inputRef.current.setSelectionRange(len, len);
+        }
+      }, 0);
+    }
+  }, [showPassword]);
+
   return (
     <InputGroupItem>
       <InputPlaceholder
