@@ -47,7 +47,7 @@ const AccountContentMain = styled.div`
   flex-direction: column;
   gap: 24px;
   margin-top: 16px;
-  width: calc(100% - 324px - 24px);
+  width: calc(100% - 300px - 24px);
 
   ${device.down.md`
     margin-top: 0;

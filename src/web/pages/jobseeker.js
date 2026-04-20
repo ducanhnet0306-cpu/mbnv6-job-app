@@ -20,7 +20,8 @@ JobseekerPage.config = {
     header: {
       main: true,
       mobile: false,
-      showSearch: false
+      showSearch: false,
+      showTool: true
     },
     footer: true,
     onTop: true

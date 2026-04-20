@@ -56,6 +56,7 @@ export const Resources = {
     suggestJDs: '/cong-viec-phu-hop',
     cvDetail: id => `/dashboard/candidates/${id}`,
     bestJobs: '/viec-lam-tot-nhat',
+    suitJobs: '/viec-lam-phu-hop',
     deposit: '/dashboard/deposit'
   },
   mbnPages: {

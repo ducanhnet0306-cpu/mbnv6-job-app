@@ -22,12 +22,12 @@ export const MenuBottomJobseekerData = [
   {
     id: 3,
     name: 'Ứng tuyển',
-    url: Resources.pages.listing,
+    url: Resources.pages.suitJobs,
     icon_pos: { x: 82, y: 270 },
     icon_active_pos: { x: 82, y: 270 },
     code: 'apply',
     is_special: true,
-    is_auth: false
+    is_auth: true
   },
   {
     id: 4,

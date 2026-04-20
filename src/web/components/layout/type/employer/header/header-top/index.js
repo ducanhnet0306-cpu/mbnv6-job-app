@@ -9,6 +9,9 @@ import { Drawer } from '@/components/common';
 import PersonalMobile from '../../../common/personal-mobile';
 import { EmployerLogo } from '@/components/common/logo';
 import { usePathname, useRouter } from 'next/navigation';
+import HeaderTool from '../../../common/header/header-top/header-tool';
+import LoginPopup from '@/components/common/login-popup';
+import { LeftContent } from '../../../common/header/header-top/style';
 
 const HeaderTop = ({ config, menuConfig, jobConfig, citiesConfig }) => {
   const {
@@ -23,6 +26,9 @@ const HeaderTop = ({ config, menuConfig, jobConfig, citiesConfig }) => {
 
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const [openLogin, setOpenLogin] = useState(false);
+  const [step, setStep] = useState('');
+  const [returnUrl, setReturnUrl] = useState('');
 
   useEffect(() => {
     const controlHeader = () => {
@@ -66,24 +72,34 @@ const HeaderTop = ({ config, menuConfig, jobConfig, citiesConfig }) => {
   return (
     <>
       <HeaderTopWrapper config={config} isVisible={isVisible}>
-        <BackIcon
-          src="/icons/chevron-left.svg"
-          alt="back"
-          showBack={config.mobile.header.showBack}
-          onClick={onBack}
-        />
-
-        <EmployerLogo config={config} />
-
-        <span />
-
-        {(config.desktop.isListing || config.mobile.isListing) && (
-          <HamburgerMenu
-            config={config}
-            menuConfig={menuConfig}
-            setShowMenu={setShowMenu}
+        <LeftContent
+          $hiddenRightIcon={config.desktop.header.hiddenRightIcon}
+          $showTool={config.desktop.header.showTool}
+        >
+          <BackIcon
+            src="/icons/chevron-left.svg"
+            alt="back"
+            showBack={config.mobile.header.showBack}
+            onClick={onBack}
           />
-        )}
+
+          <EmployerLogo config={config} />
+
+          <HeaderTool
+            config={config}
+            setOpenLogin={setOpenLogin}
+            setStep={setStep}
+            setReturnUrl={setReturnUrl}
+          />
+
+          {(config.desktop.isListing || config.mobile.isListing) && (
+            <HamburgerMenu
+              config={config}
+              menuConfig={menuConfig}
+              setShowMenu={setShowMenu}
+            />
+          )}
+        </LeftContent>
 
         <HeadNavBlock menuConfig={menuConfig} config={config} />
       </HeaderTopWrapper>
@@ -100,6 +116,15 @@ const HeaderTop = ({ config, menuConfig, jobConfig, citiesConfig }) => {
           authType={authType}
         />
       </Drawer>
+
+      {openLogin && (
+        <LoginPopup
+          open={openLogin}
+          setOpen={setOpenLogin}
+          returnUrl={returnUrl}
+          currentStep={step}
+        />
+      )}
     </>
   );
 };

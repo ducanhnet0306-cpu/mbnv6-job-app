@@ -6,12 +6,13 @@ import { PropsWithChildren } from 'react';
 interface HeaderConfig {
   main: boolean;
   mobile: boolean;
-  showSearch: boolean;
+  showSearch?: boolean;
   showLogo?: boolean;
   showBack?: boolean;
   showHamburgerMenu?: boolean;
   showOtherBtn?: boolean;
   isShowManage?: boolean;
+  showTool?: boolean;
 }
 
 interface DeviceConfig {
@@ -45,7 +46,7 @@ const config: LayoutConfig = {
   layout: Constant.layout.style.common,
   footer: true,
   desktop: {
-    header: { main: true, mobile: false, showSearch: true },
+    header: { main: true, mobile: false, showTool: true },
     footer: true,
     onTop: true
   },
@@ -53,10 +54,11 @@ const config: LayoutConfig = {
     header: {
       main: true,
       mobile: false,
-      showSearch: true,
+      showSearch: false,
       showLogo: true,
-      showBack: true,
-      showHamburgerMenu: true
+      showBack: false,
+      showHamburgerMenu: true,
+      isShowManage: true
     },
     footer: true,
     onTop: false

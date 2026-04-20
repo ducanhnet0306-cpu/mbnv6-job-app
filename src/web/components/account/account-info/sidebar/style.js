@@ -29,7 +29,7 @@ export const AccountInfoContentLeft = styled.div`
       border-radius: 0 0 4px 0;
     }
     margin-right: 24px;
-    width: 324px;
+    width: 300px;
     flex: none;
   `}
 

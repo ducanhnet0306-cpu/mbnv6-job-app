@@ -4,7 +4,7 @@ import { Breadcrumb, Container } from '@/components/common';
 import { removeAccents } from '@/utils/common';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ChangeEvent, MouseEvent, useState } from 'react';
+import { ChangeEvent, MouseEvent, useEffect, useState } from 'react';
 
 interface LocationSitemapProps {
   name: string;
@@ -14,6 +14,17 @@ interface LocationSitemapProps {
 const LocationSitemapClient = ({ data }: { data: LocationSitemapProps[] }) => {
   const router = useRouter();
   const [listFind, setListFind] = useState<LocationSitemapProps[]>(data);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1024px)');
+    setIsDesktop(media.matches);
+
+    const listener = (e: any) => setIsDesktop(e.matches);
+    media.addEventListener('change', listener);
+
+    return () => media.removeEventListener('change', listener);
+  }, []);
 
   const search = (e: ChangeEvent<HTMLInputElement>): void => {
     const keyword = removeAccents(e.target.value);
@@ -33,6 +44,19 @@ const LocationSitemapClient = ({ data }: { data: LocationSitemapProps[] }) => {
     e.preventDefault();
     router.push(item.url);
   };
+
+  const splitToColumns = (data: LocationSitemapProps[], col = 3) => {
+    const perCol = Math.ceil(data.length / col);
+    const result = [];
+
+    for (let i = 0; i < col; i++) {
+      result.push(data.slice(i * perCol, (i + 1) * perCol));
+    }
+
+    return result;
+  };
+
+  const columns = !isDesktop ? [listFind] : splitToColumns(listFind, 3);
 
   return (
     <Container style={{ marginBottom: '32px' }}>
@@ -67,19 +91,26 @@ const LocationSitemapClient = ({ data }: { data: LocationSitemapProps[] }) => {
           />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-y-[8px] lg:gap-y-[32px] gap-x-[260px] w-full">
-          {listFind.map(item => (
+        <div className="flex w-full flex-col lg:flex-row lg:justify-between">
+          {columns.map((col, colIndex) => (
             <div
-              key={item.url}
-              className="lg:text-[20px] lg:font-bold cursor-pointer text-[14px] lg:pl-0 lg:pr-0 pl-2 pr-2"
+              key={colIndex}
+              className="flex flex-col gap-y-[8px] lg:gap-y-[32px]"
             >
-              <Link
-                className="hover:text-[#084AB9] hover:underline decoration-[#084AB9]"
-                href={item.url}
-                onClick={e => onHandleLink(e, item)}
-              >
-                {item.name}
-              </Link>
+              {col.map(item => (
+                <div
+                  key={item.url}
+                  className="lg:text-[20px] lg:font-bold cursor-pointer text-[14px] lg:pl-0 lg:pr-0 pl-2 pr-2"
+                >
+                  <Link
+                    href={item.url}
+                    className="hover:text-[#084AB9] hover:underline decoration-[#084AB9]"
+                    onClick={e => onHandleLink(e, item)}
+                  >
+                    {item.name}
+                  </Link>
+                </div>
+              ))}
             </div>
           ))}
         </div>
