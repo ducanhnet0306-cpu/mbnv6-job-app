@@ -23,7 +23,8 @@ Posting.config = {
       showSearch: false,
       showLogo: true,
       showToManageListing: true,
-      showToFindJob: false
+      showToFindJob: false,
+      showTool: true
     },
     footer: true,
     onTop: true,
