@@ -30,12 +30,6 @@ interface Props {
 
 const rows = [
   {
-    label: 'Thời gian đăng tuyển',
-    key: 'display_time',
-    is_bold: false,
-    group: 'normal'
-  },
-  {
     label: 'Quyền lợi dịch vụ',
     key: 'addon_time',
     is_bold: true,

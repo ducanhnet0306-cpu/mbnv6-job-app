@@ -86,16 +86,6 @@ const ServiceDetail: React.FC<Props> = props => {
             )}
 
             <div className="flex flex-col lg:flex-row gap-2">
-              {detailService.display_time && (
-                <p className="text-black text-xs lg:text-sm leading-[21px]">
-                  {detailService.display_time}
-                </p>
-              )}
-
-              {service.service_id !== SERVICE_ID.FREE && (
-                <div className="w-[1px] bg-[#DADCDF] hidden lg:block"></div>
-              )}
-
               {detailService.addon_time && (
                 <p className="text-black text-xs lg:text-sm leading-[21px]">
                   {detailService.addon_time}
