@@ -264,61 +264,34 @@ export const InputPhoneItem = props => {
 };
 
 export const InputPasswordItem = props => {
-  const { register, setValue, errors, autoFill, trigger, watch } = props;
+  const { register, errors, trigger, watch } = props;
   const [focused, setFocused] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [hasDomValue, setHasDomValue] = useState(false);
+  const inputRef = useRef(null);
   const field = props.field ?? 'password';
   const label = props.label ?? 'Mật khẩu';
   const error = errors[field];
   const value = watch(field, '');
-  const inputRef = useRef(null);
+  const registerField = register(field, validationPassword);
 
-  // Merge register ref với local ref để truy cập DOM element
-  const { ref: registerRef, ...registerRest } = register(
-    field,
-    validationPassword
-  );
+  const syncDomValue = () => {
+    const domValue = inputRef.current?.value ?? '';
+    setHasDomValue(!!domValue);
+  };
 
   const showPlaceholder = () => {
-    return autoFill || focused || !!value;
+    return focused || !!value || hasDomValue;
   };
 
-  const pendingToggle = useRef(false);
-
-  const handleTogglePassword = () => {
-    // Đọc giá trị từ DOM (browser autofill ghi trực tiếp vào DOM)
-    // và sync vào react-hook-form state trước khi re-render
-    if (inputRef.current) {
-      const domValue = inputRef.current.value;
-      if (domValue && !value && setValue) {
-        // Sync giá trị DOM vào form state TRƯỚC
-        setValue(field, domValue, { shouldDirty: true });
-        // Đánh dấu chờ toggle — sẽ thực hiện ở useEffect sau khi state đã cập nhật
-        pendingToggle.current = true;
-        return;
-      }
-    }
-    setShowPassword(prev => !prev);
-  };
-
-  // Sau khi setValue cập nhật xong (value thay đổi), thực hiện toggle
   useEffect(() => {
-    if (pendingToggle.current && value) {
-      pendingToggle.current = false;
-      setShowPassword(prev => !prev);
-    }
-  }, [value]);
+    // Browser autofill thường đổ value sau khi component mount nên cần sync lại.
+    const timer = setTimeout(syncDomValue, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
-  // Keep cursor at the end when toggling password visibility
   useEffect(() => {
-    if (inputRef.current && document.activeElement === inputRef.current) {
-      setTimeout(() => {
-        if (inputRef.current) {
-          const len = inputRef.current.value.length;
-          inputRef.current.setSelectionRange(len, len);
-        }
-      }, 0);
-    }
+    syncDomValue();
   }, [showPassword]);
 
   return (
@@ -332,20 +305,25 @@ export const InputPasswordItem = props => {
       </InputPlaceholder>
       <InputWithIcon iconPosition="right">
         <Input
-          {...registerRest}
-          ref={e => {
-            registerRef(e);
-            inputRef.current = e;
+          {...registerField}
+          ref={element => {
+            registerField.ref(element);
+            inputRef.current = element;
           }}
           type={showPassword ? 'text' : 'password'}
           id={field}
           name={field}
           maxLength="50"
-          aria-invalid={!!errors.password}
-          onFocus={() => setFocused(true)}
+          aria-invalid={!!error}
+          onFocus={() => {
+            setFocused(true);
+            syncDomValue();
+          }}
+          onInput={syncDomValue}
           onBlur={() => {
             setFocused(false);
-            if (value) {
+            syncDomValue();
+            if (value || inputRef.current?.value) {
               trigger(field);
             }
           }}
@@ -354,8 +332,7 @@ export const InputPasswordItem = props => {
         />
         <InputIcon
           $iconStyle={showPassword ? 'eye' : 'eyeClose'}
-          onMouseDown={e => e.preventDefault()}
-          onClick={handleTogglePassword}
+          onClick={() => setShowPassword(!showPassword)}
           visible={true}
         />
       </InputWithIcon>
