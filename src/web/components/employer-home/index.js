@@ -25,7 +25,8 @@ import { Button } from '../common/form';
 import {
   isAccountHasDeposit,
   MBN_VLN_MAPPINGS,
-  numberWithDots
+  numberWithDots,
+  toastUnimplementFeature
 } from '@/utils/common';
 import { Constant, Resources } from '@/resources';
 import { classifiedServices, jobServices, userServices } from '@/services';
@@ -127,6 +128,11 @@ const EmployerHome = ({ menuConfig }) => {
     const isMBNPage = Object.keys(MBN_VLN_MAPPINGS).includes(item.code);
     const mbnUrl = MBN_VLN_MAPPINGS[item.code];
     const chatUrl = Resources.pages.chat({ user_id: 0, classified_id: 0 });
+
+    if (item.code === 'coupon') {
+      toastUnimplementFeature();
+      return;
+    }
 
     if (item.is_anonymous === false && !authorized) {
       setOpenLogin(true);
