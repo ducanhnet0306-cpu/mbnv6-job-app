@@ -7,8 +7,7 @@ export interface DetailService {
 
 export const detailServiceData: Record<number, DetailService> = {
   9032: {
-    display_time: 'Thời gian hiển thị tin đăng: 30 ngày',
-    addon_time: 'Thời gian hiệu lực của dịch vụ: 1 tuần',
+    addon_time: 'Thời gian hiệu lực của dịch vụ: 7 ngày',
     benefit: [
       '14 lần đẩy tin khung giờ vàng (3 khung giờ có lượt truy cập cao nhất) trong 7 ngày',
       '21 lần đẩy tin khung giờ thường (các khung giờ còn lại)  trong 7 ngày',
@@ -22,8 +21,7 @@ export const detailServiceData: Record<number, DetailService> = {
     ]
   },
   9016: {
-    display_time: 'Thời gian hiển thị tin đăng: 30 ngày',
-    addon_time: 'Thời gian hiệu lực của dịch vụ: 1 tuần',
+    addon_time: 'Thời gian hiệu lực của dịch vụ: 7 ngày',
     benefit: [
       '7 lần đẩy tin khung giờ vàng (3 khung giờ có lượt truy cập cao nhất) trong 7 ngày',
       '14 lần đẩy tin khung giờ thường (các khung giờ còn lại)  trong 7 ngày',
@@ -37,8 +35,7 @@ export const detailServiceData: Record<number, DetailService> = {
     ]
   },
   9008: {
-    display_time: 'Thời gian hiển thị tin đăng: 30 ngày',
-    addon_time: 'Thời gian hiệu lực của dịch vụ: 1 tuần',
+    addon_time: 'Thời gian hiệu lực của dịch vụ: 7 ngày',
     benefit: [
       '2 lần đẩy tin khung giờ vàng (3 khung giờ có lượt truy cập cao nhất) trong 7 ngày',
       '5 lần đẩy tin khung giờ thường (các khung giờ còn lại)  trong 7 ngày',
@@ -51,8 +48,7 @@ export const detailServiceData: Record<number, DetailService> = {
     ]
   },
   9004: {
-    display_time: 'Thời gian hiển thị tin đăng: 30 ngày',
-    addon_time: 'Thời gian hiệu lực của dịch vụ: 1 tuần',
+    addon_time: 'Thời gian hiệu lực của dịch vụ: 7 ngày',
     benefit: [
       '7 lần đẩy tin khung giờ thường (các khung giờ còn lại)  trong 7 ngày'
     ],
@@ -63,8 +59,7 @@ export const detailServiceData: Record<number, DetailService> = {
     ]
   },
   9002: {
-    display_time: 'Thời gian hiển thị tin đăng: 30 ngày',
-    addon_time: 'Thời gian hiệu lực của dịch vụ: 1 tuần',
+    addon_time: 'Thời gian hiệu lực của dịch vụ: 7 ngày',
     benefit: [
       '2 lần đẩy tin khung giờ thường (các khung giờ còn lại)  trong 7 ngày'
     ],
@@ -75,8 +70,7 @@ export const detailServiceData: Record<number, DetailService> = {
     ]
   },
   9001: {
-    display_time: 'Thời gian hiển thị tin đăng: 10 ngày',
-    addon_time: '',
+    addon_time: 'Thời gian hiển thị tin đăng: 10 ngày',
     benefit: [],
     images: [
       '/images/buy-service/free/free-1.png',
