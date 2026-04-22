@@ -137,19 +137,19 @@ const ManageListingClassified = ({ filters }) => {
     };
     const resp = await manageServices.getClassifiedStatistic(newParams);
     if (resp.success) {
-      const arrMerge = filters.data.tabs.map(tab => {
+      const arrMerge = filters?.data?.tabs.map(tab => {
         const obj = resp.data.find(o => o.status_id === tab.id);
         if (obj) {
           return { ...tab, ...obj };
         }
         return { ...tab, status_id: tab.id, total: 0 };
       });
-      const indexAll = arrMerge.findIndex(i => i.id == 0);
-      const totalAll = arrMerge.reduce((acc, item) => acc + item.total, 0);
-      arrMerge[indexAll] = { ...arrMerge[indexAll], total: totalAll };
+      const indexAll = arrMerge?.findIndex(i => i.id == 0);
+      const totalAll = arrMerge?.reduce((acc, item) => acc + item.total, 0);
+      arrMerge[indexAll] = { ...arrMerge?.[indexAll], total: totalAll };
       setFilterTabs(arrMerge);
     } else {
-      const arrMerge = filters.data.tabs.map(tab => {
+      const arrMerge = filters?.data?.tabs.map(tab => {
         return { ...tab, status_id: tab.id, total: 0 };
       });
       setFilterTabs(arrMerge);

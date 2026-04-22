@@ -98,7 +98,6 @@ export const SidebarItemsTitle = styled.div`
 export const SidebarItemsContent = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4px;
 `;
 
 export const SidebarItemWrapper = styled.div`

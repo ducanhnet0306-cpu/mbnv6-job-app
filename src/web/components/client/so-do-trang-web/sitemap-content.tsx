@@ -54,25 +54,21 @@ export default function SitemapClient({ data }: { data: SitemapGroup[] }) {
               <ul className="m-0 list-none p-0 flex flex-col gap-2 md:gap-3">
                 {group.datas?.map((item, idx) => (
                   <li key={idx} className="list-none p-0 m-0 border-none">
-                    {!item.is_action || item.is_org ? (
-                      <Link
-                        href={item.url}
-                        className={`inline-block text-[16px] max-md:text-sm transition-all duration-200 
+                    <Link
+                      href={item.url}
+                      className={`inline-block text-[16px] max-md:text-sm transition-all duration-200 
                           hover:text-[#084AB9] hover:underline decoration-[#084AB9]
                           ${
                             item.is_action
                               ? 'mt-2 flex items-center font-bold text-[#084AB9]'
                               : 'font-medium text-[#000] no-underline'
                           }`}
-                      >
-                        {item.name}
-                        {item.is_action && (
-                          <span className="ml-1 text-[18px] leading-none">
-                            »
-                          </span>
-                        )}
-                      </Link>
-                    ) : null}
+                    >
+                      {item.name}
+                      {item.is_action && (
+                        <span className="ml-1 text-[18px] leading-none">»</span>
+                      )}
+                    </Link>
                   </li>
                 ))}
               </ul>

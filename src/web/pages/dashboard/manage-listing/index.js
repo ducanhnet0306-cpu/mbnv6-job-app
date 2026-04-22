@@ -16,7 +16,8 @@ ManageListing.config = {
       main: true,
       mobile: false,
       showSearch: false,
-      showLogo: true
+      showLogo: true,
+      showTool: true
     },
     footer: true,
     onTop: true,

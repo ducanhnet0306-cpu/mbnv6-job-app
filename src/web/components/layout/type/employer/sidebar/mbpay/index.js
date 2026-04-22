@@ -138,14 +138,14 @@ const MBPayWallet = ({ account, authorized }) => {
           <MBPayBalance>
             <span className="title">Tài khoản chính:</span>
             <span className="balance">
-              {numberWithDots(account?.account_amount)} VNĐ
+              {numberWithDots(account?.account_amount)} Đ
             </span>
           </MBPayBalance>
 
           <MBPayBalance>
             <span className="title">Khuyến mãi:</span>
             <span className="balance">
-              {numberWithDots(account?.account_bonus)} VNĐ
+              {numberWithDots(account?.account_bonus)} Đ
             </span>
           </MBPayBalance>
 

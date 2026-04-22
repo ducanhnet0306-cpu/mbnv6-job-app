@@ -7,8 +7,8 @@ import styled from 'styled-components';
 
 const LogoWrapper = styled.div`
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  justify-content: start;
   cursor: pointer;
 
   display: ${props =>
@@ -20,6 +20,8 @@ const LogoWrapper = styled.div`
 
   img {
     display: block;
+    max-width: 180px;
+    max-height: 30px;
   }
 
   @media (max-width: ${size.lg}px) {

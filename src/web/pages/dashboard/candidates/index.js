@@ -268,7 +268,8 @@ Candidates.config = {
       main: true,
       mobile: false,
       showSearch: false,
-      showLogo: true
+      showLogo: true,
+      showTool: true
     },
     sidebar: true,
     footer: false,

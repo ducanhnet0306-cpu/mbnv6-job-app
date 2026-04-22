@@ -13,6 +13,7 @@ interface HeaderConfig {
   showHamburgerMenu?: boolean;
   showToManageListing?: boolean;
   showToFindJob?: boolean;
+  showTool?: boolean;
 }
 
 interface DeviceConfig {
@@ -57,7 +58,8 @@ const config: LayoutConfig = {
       showSearch: false,
       showLogo: true,
       showToManageListing: true,
-      showToFindJob: false
+      showToFindJob: false,
+      showTool: true
     },
     sidebar: false,
     fullWidth: true,
