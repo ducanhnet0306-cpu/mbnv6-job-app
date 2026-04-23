@@ -1940,7 +1940,14 @@ const mapServiceName = serviceItem => {
 
 const shouldHideServiceHistoryItem = serviceItem => {
   const serviceName = serviceItem?.service_name?.trim()?.toLowerCase?.() || '';
-  return serviceName === 'hiển thị' || serviceName === 'hien thi';
+  const isDisplayService =
+    serviceName === 'hiển thị' ||
+    serviceName === 'hien thi' ||
+    serviceName.startsWith('hiển thị -') ||
+    serviceName.startsWith('hien thi -');
+  const hasInvoiceCode = Number(serviceItem?.invoice_code) > 0;
+
+  return isDisplayService && hasInvoiceCode;
 };
 
 export const PopupServiceHistory = ({ open, setOpen, classified }) => {
