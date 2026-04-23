@@ -1,18 +1,34 @@
 import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import { numberWithDots, toVND } from '@/utils/common';
 import Image from 'next/image';
-import { Cart, ServiceItem } from '@/components/client/buy-service/type';
+import {
+  Cart,
+  Classified,
+  ServiceItem
+} from '@/components/client/buy-service/type';
+import { DISPLAY_SERVICE } from '@/resources';
+import { IconContent } from '@/components/common/button/icon/icon-content';
+import dynamic from 'next/dynamic';
+
+const PopupServiceHistory = dynamic(
+  () =>
+    import('@/components/common/manage-listing/list/style').then(
+      m => m.PopupServiceHistory
+    ),
+  { ssr: false }
+);
 
 interface PaymentProps {
-  onPayment?: () => void;
+  onPayment?: (isOverrideService: boolean) => void;
   onClose?: () => void;
   onOpenPopupCoupon?: () => void;
   cart?: Cart;
   services: ServiceItem[];
   loading?: boolean;
+  classified?: Classified;
 }
 
 const Payment = ({
@@ -28,7 +44,8 @@ const Payment = ({
     coupon: null
   },
   services,
-  loading
+  loading,
+  classified
 }: PaymentProps) => {
   const {
     state: {
@@ -36,8 +53,36 @@ const Payment = ({
     }
   } = useAppContext();
 
+  const [isOverrideService, setIsOverrideService] = useState<boolean | null>(
+    null
+  );
+  const [overrideError, setOverrideError] = useState(false);
+  const [openServiceHistory, setOpenServiceHistory] = useState(false);
+
+  const activeServices = (classified?.datas ?? [])
+    .filter(item => DISPLAY_SERVICE.includes(item.service_id))
+    .filter(item => item.quantity > 0);
+
+  const handlePayment = () => {
+    if (activeServices.length > 0 && isOverrideService === null) {
+      setOverrideError(true);
+      setTimeout(() => {
+        document
+          .getElementById('override-service-label')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 0);
+      return;
+    }
+    onPayment?.(isOverrideService as boolean);
+  };
+
+  const handleSelectOverride = (value: boolean) => {
+    setIsOverrideService(value);
+    setOverrideError(false);
+  };
+
   const footer = (
-    <Button variant={'solidGreen'} onClick={onPayment} spinner={loading}>
+    <Button variant={'solidGreen'} onClick={handlePayment} spinner={loading}>
       Thanh toán ngay
     </Button>
   );
@@ -107,7 +152,7 @@ const Payment = ({
 
       <div className="bg-[#ecedef] w-full h-[8px]" />
 
-      <div className="flex flex-col gap-2 px-4 mt-6">
+      <div className="flex flex-col gap-2 px-4 my-6">
         <span className="text-[15px] font-semibold leading-[22.5px]">
           Chi tiết thanh toán
         </span>
@@ -127,22 +172,109 @@ const Payment = ({
         <div className="bg-[#ecedef] w-full h-[1px]" />
         <Row label="Tổng thanh toán" value={toVND(cart.total_amount)} bold />
       </div>
+
+      {activeServices?.length > 0 && (
+        <>
+          <div className="bg-[#ecedef] w-full h-[8px]" />
+
+          <div className="flex flex-col gap-4 px-4 py-6 pb-0">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[15px] leading-[22.5px] text-[#222]">
+                  Tin đăng đang có:
+                </span>
+                {activeServices.length >= 2 && (
+                  <div
+                    className="flex items-center justify-center cursor-pointer"
+                    onClick={() => setOpenServiceHistory(true)}
+                  >
+                    <span className="text-[14px] leading-[21px] text-[#084ab9]">
+                      Xem tất cả
+                    </span>
+                    <IconContent
+                      icon="/icons/24/arrow-right-blue.svg"
+                      size={24}
+                    />
+                  </div>
+                )}
+              </div>
+              {activeServices[0] && (
+                <ul className="list-disc pl-5 text-[15px] leading-[22.5px] text-[#222]">
+                  <li>
+                    Dịch vụ:{' '}
+                    <span className="font-bold">{activeServices[0].name}</span>
+                  </li>
+                  <li>
+                    Kết thúc:{' '}
+                    <span className="font-bold">
+                      {activeServices[0].expired_time_display}
+                    </span>
+                  </li>
+                </ul>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <p
+                id="override-service-label"
+                className="text-[15px] leading-[22.5px] text-[#222]"
+              >
+                Vui lòng chọn cách thức chạy dịch vụ mới{' '}
+                <span className="text-[#b31312]">*</span>
+              </p>
+              <div className="flex flex-col gap-1">
+                <div className="flex gap-6 max-lg:gap-2 max-lg:flex-col items-center max-lg:items-start flex-wrap">
+                  <RadioOption
+                    label="Chạy ngay lập tức (đè dịch vụ)"
+                    active={isOverrideService === true}
+                    error={overrideError}
+                    onClick={() => handleSelectOverride(true)}
+                  />
+                  <RadioOption
+                    label="Nối tiếp dịch vụ"
+                    active={isOverrideService === false}
+                    error={overrideError}
+                    onClick={() => handleSelectOverride(false)}
+                  />
+                </div>
+                <p className="text-[15px] italic  leading-[22.5px] text-[#717171]">
+                  (Lưu ý dịch vụ cũ có thể mất nếu chạy đè dịch vụ mới)
+                </p>
+                {overrideError && (
+                  <p className="text-[15px] leading-[22.5px] text-[#bf1d28]">
+                    Vui lòng chọn cách thức chạy dịch vụ mới
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 
   return (
-    <Popup
-      open
-      scrollBody
-      onClose={onClose}
-      closeWhenClickOutside
-      type={isMobile ? PopupType.mobileFull : PopupType.center}
-      width="480px"
-      height={!isMobile ? '640px' : undefined}
-      headerConfig={{ title: 'Thanh toán' }}
-      footer={footer}
-      body={body}
-    />
+    <>
+      {openServiceHistory && (
+        <PopupServiceHistory
+          open={openServiceHistory}
+          setOpen={setOpenServiceHistory}
+          classified={classified}
+        />
+      )}
+      <Popup
+        open
+        scrollBody
+        onClose={onClose}
+        closeWhenClickOutside
+        type={isMobile ? PopupType.mobileFull : PopupType.center}
+        width="480px"
+        height={!isMobile ? '640px' : undefined}
+        headerConfig={{ title: 'Thanh toán' }}
+        footer={footer}
+        body={body}
+      />
+    </>
   );
 };
 
@@ -153,6 +285,30 @@ interface RowProps {
   value: string;
   bold?: boolean;
 }
+
+interface RadioOptionProps {
+  label: string;
+  active: boolean;
+  error?: boolean;
+  onClick: () => void;
+}
+
+const RadioOption = ({ label, active, error, onClick }: RadioOptionProps) => (
+  <div className="flex cursor-pointer items-center gap-1 " onClick={onClick}>
+    <div className="flex items-center justify-center w-6 h-6 p-[2px] ">
+      <div
+        className={`w-full h-full flex items-center justify-center rounded-full border border-solid ${
+          active ? 'border-[#084ab9]' : 'border-[#dadcdf]'
+        }`}
+      >
+        {active && (
+          <span className="w-[14px] h-[14px] rounded-[50%] bg-[#084ab9]" />
+        )}
+      </div>
+    </div>
+    <span className="text-[14px] leading-[21px] text-[#27272a]">{label}</span>
+  </div>
+);
 
 const Row = ({ label, value, bold }: RowProps) => (
   <div className="flex items-center justify-between">
