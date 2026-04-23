@@ -1938,6 +1938,11 @@ const mapServiceName = serviceItem => {
   return serviceItem.service_name;
 };
 
+const shouldHideServiceHistoryItem = serviceItem => {
+  const serviceName = serviceItem?.service_name?.trim()?.toLowerCase?.() || '';
+  return serviceName === 'hiển thị' || serviceName === 'hien thi';
+};
+
 export const PopupServiceHistory = ({ open, setOpen, classified }) => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -1962,6 +1967,21 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
     setLoading(false);
   };
 
+  const groupedServiceHistory = Object.entries(
+    data
+      .filter(item => !shouldHideServiceHistoryItem(item))
+      .reduce((groups, item) => {
+        const invoiceCode = item.invoice_code;
+        if (!groups[invoiceCode]) {
+          groups[invoiceCode] = [];
+        }
+        groups[invoiceCode].push(item);
+        return groups;
+      }, {})
+  ).sort(([, servicesA], [, servicesB]) => {
+    return servicesB[0].id - servicesA[0].id;
+  });
+
   return (
     <Popup
       open={open}
@@ -1975,7 +1995,7 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
       zIndex={8001}
       body={
         <ServiceHistoryWrapper>
-          {data.length == 0 ? (
+          {groupedServiceHistory.length == 0 ? (
             <>
               {!loading && (
                 <ErrorWrapper>
@@ -1994,92 +2014,7 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
               {isMobile ? (
                 <>
                   <ServiceHistoryMobileWrapper>
-                    {Object.entries(
-                      data.reduce((groups, item) => {
-                        const invoiceCode = item.invoice_code;
-                        if (!groups[invoiceCode]) {
-                          groups[invoiceCode] = [];
-                        }
-                        groups[invoiceCode].push(item);
-                        return groups;
-                      }, {})
-                    )
-                      .sort(([, servicesA], [, servicesB]) => {
-                        return servicesB[0].id - servicesA[0].id;
-                      })
-                      .map(([invoiceCode, services]) => (
-                        <div className="wrapper" key={invoiceCode}>
-                          {/* Header cho mỗi nhóm invoice */}
-                          <div className="invoice-group-header">
-                            Mã hóa đơn:{' '}
-                            {invoiceCode > 0 ? (
-                              invoiceCode
-                            ) : (
-                              <span className="italic">
-                                Không có mã hóa đơn
-                              </span>
-                            )}
-                          </div>
-
-                          {/* Các services trong nhóm */}
-                          {services.map((item, serviceIndex) => {
-                            return (
-                              <>
-                                <ServiceNameContent className="content">
-                                  {mapServiceName(item)}
-                                </ServiceNameContent>
-                                <ServiceHistoryMobileHeader>
-                                  <span className="title_header custom_width">
-                                    Ngày bắt đầu
-                                  </span>
-                                  <span className="title_header custom_width">
-                                    Ngày kết thúc
-                                  </span>
-                                  <span className="title_header custom_width">
-                                    Ngày còn lại
-                                  </span>
-                                </ServiceHistoryMobileHeader>
-                                <ServiceHistoryContentWrapper key={item.id}>
-                                  <ServiceHistoryContentMobile>
-                                    <span className="content content_mobile">
-                                      {item.start_date_display}
-                                    </span>
-                                    <span className="content content_mobile">
-                                      {item.end_date_display}
-                                    </span>{' '}
-                                    <span className="content content_mobile">
-                                      {/* {calculateRemainingTime(item.end_date)} */}
-                                      {item?.remain_days_display}
-                                    </span>
-                                  </ServiceHistoryContentMobile>
-                                  {/* Line separator giữa các services trong cùng 1 group */}
-                                  {serviceIndex !== services.length - 1 && (
-                                    <LineGrey height="1px" />
-                                  )}
-                                </ServiceHistoryContentWrapper>
-                              </>
-                            );
-                          })}
-                        </div>
-                      ))}
-                  </ServiceHistoryMobileWrapper>
-                </>
-              ) : (
-                <>
-                  {Object.entries(
-                    data.reduce((groups, item) => {
-                      const invoiceCode = item.invoice_code;
-                      if (!groups[invoiceCode]) {
-                        groups[invoiceCode] = [];
-                      }
-                      groups[invoiceCode].push(item);
-                      return groups;
-                    }, {})
-                  )
-                    .sort(([, servicesA], [, servicesB]) => {
-                      return servicesB[0].id - servicesA[0].id;
-                    })
-                    .map(([invoiceCode, services]) => (
+                    {groupedServiceHistory.map(([invoiceCode, services]) => (
                       <div className="wrapper" key={invoiceCode}>
                         {/* Header cho mỗi nhóm invoice */}
                         <div className="invoice-group-header">
@@ -2090,47 +2025,104 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
                             <span className="italic">Không có mã hóa đơn</span>
                           )}
                         </div>
-                        <ServiceHistoryHeader>
-                          <span className="title_header custom_width">
-                            Tên dịch vụ
-                          </span>
-                          <span className="title_header custom_width">
-                            Ngày bắt đầu
-                          </span>
-                          <span className="title_header custom_width">
-                            Ngày kết thúc
-                          </span>
-                          <span className="title_header custom_width">
-                            Ngày còn lại
-                          </span>
-                        </ServiceHistoryHeader>
-                        <div style={{ padding: '0px 16px 16px 16px' }}>
-                          {/* Các services trong nhóm */}
-                          {services.map(item => {
-                            return (
-                              <>
-                                <ServiceHistoryContentWrapper key={item.id}>
-                                  <ServiceHistoryContent>
-                                    <span className="content custom_width">
-                                      {mapServiceName(item)}
-                                    </span>
-                                    <span className="content custom_width">
-                                      {item.start_date_display}
-                                    </span>
-                                    <span className="content custom_width">
-                                      {item.end_date_display}
-                                    </span>{' '}
-                                    <span className="content custom_width">
-                                      {item?.remain_days_display}
-                                    </span>
-                                  </ServiceHistoryContent>
-                                </ServiceHistoryContentWrapper>
-                              </>
-                            );
-                          })}
-                        </div>
+
+                        {/* Các services trong nhóm */}
+                        {services.map((item, serviceIndex) => {
+                          return (
+                            <>
+                              <ServiceNameContent className="content">
+                                {mapServiceName(item)}
+                              </ServiceNameContent>
+                              <ServiceHistoryMobileHeader>
+                                <span className="title_header custom_width">
+                                  Ngày bắt đầu
+                                </span>
+                                <span className="title_header custom_width">
+                                  Ngày kết thúc
+                                </span>
+                                <span className="title_header custom_width">
+                                  Ngày còn lại
+                                </span>
+                              </ServiceHistoryMobileHeader>
+                              <ServiceHistoryContentWrapper key={item.id}>
+                                <ServiceHistoryContentMobile>
+                                  <span className="content content_mobile">
+                                    {item.start_date_display}
+                                  </span>
+                                  <span className="content content_mobile">
+                                    {item.end_date_display}
+                                  </span>{' '}
+                                  <span className="content content_mobile">
+                                    {/* {calculateRemainingTime(item.end_date)} */}
+                                    {item?.remain_days_display}
+                                  </span>
+                                </ServiceHistoryContentMobile>
+                                {/* Line separator giữa các services trong cùng 1 group */}
+                                {serviceIndex !== services.length - 1 && (
+                                  <LineGrey height="1px" />
+                                )}
+                              </ServiceHistoryContentWrapper>
+                            </>
+                          );
+                        })}
                       </div>
                     ))}
+                  </ServiceHistoryMobileWrapper>
+                </>
+              ) : (
+                <>
+                  {groupedServiceHistory.map(([invoiceCode, services]) => (
+                    <div className="wrapper" key={invoiceCode}>
+                      {/* Header cho mỗi nhóm invoice */}
+                      <div className="invoice-group-header">
+                        Mã hóa đơn:{' '}
+                        {invoiceCode > 0 ? (
+                          invoiceCode
+                        ) : (
+                          <span className="italic">Không có mã hóa đơn</span>
+                        )}
+                      </div>
+                      <ServiceHistoryHeader>
+                        <span className="title_header custom_width">
+                          Tên dịch vụ
+                        </span>
+                        <span className="title_header custom_width">
+                          Ngày bắt đầu
+                        </span>
+                        <span className="title_header custom_width">
+                          Ngày kết thúc
+                        </span>
+                        <span className="title_header custom_width">
+                          Ngày còn lại
+                        </span>
+                      </ServiceHistoryHeader>
+                      <div style={{ padding: '0px 16px 16px 16px' }}>
+                        {/* Các services trong nhóm */}
+                        {services.map(item => {
+                          return (
+                            <>
+                              <ServiceHistoryContentWrapper key={item.id}>
+                                <ServiceHistoryContent>
+                                  <span className="content custom_width">
+                                    {mapServiceName(item)}
+                                  </span>
+                                  <span className="content custom_width">
+                                    {item.start_date_display}
+                                  </span>
+                                  <span className="content custom_width">
+                                    {item.end_date_display}
+                                  </span>{' '}
+                                  <span className="content custom_width">
+                                    {item?.remain_days_display}
+                                  </span>
+                                </ServiceHistoryContent>
+                              </ServiceHistoryContentWrapper>
+                            </>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
                 </>
               )}
             </>
