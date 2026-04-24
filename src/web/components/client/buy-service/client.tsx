@@ -477,7 +477,7 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     };
 
     if (servicesDataDisplay?.length > 0) {
-      body.is_override_service = isOverrideService;
+      body.is_immediate = isOverrideService;
     }
 
     // Mua dịch vụ hộ.

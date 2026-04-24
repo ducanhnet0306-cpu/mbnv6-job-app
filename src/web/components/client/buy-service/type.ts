@@ -40,7 +40,7 @@ export interface ActiveService {
   service_id: number;
   quantity: number;
   name: string;
-  expired_time_display: string;
+  expired_display: string;
 }
 
 export interface Classified {

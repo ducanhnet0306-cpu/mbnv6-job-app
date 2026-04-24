@@ -207,7 +207,7 @@ const Payment = ({
                   <li>
                     Kết thúc:{' '}
                     <span className="font-bold">
-                      {activeServices[0].expired_time_display}
+                      {activeServices[0].expired_display}
                     </span>
                   </li>
                 </ul>
