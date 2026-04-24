@@ -83,48 +83,32 @@ const Candidates = ({ citiesConfig }) => {
   }, [self]);
 
   useEffect(() => {
-    let temp = { ...params };
-
-    let data = {};
-
-    if (location.search) {
-      const queryParams = queryString.parse(location.search, {
-        parseNumbers: true
-      });
-      const { keyword } = queryString.parse(location.search);
-
-      //** queryParams.status_ids khi chọn 1 opt [Trạng thái] thì type of value là number */
-      //** khi chọn trên 1 opt thì type of value của queryParams.status_ids là Array */
-      //** nếu queryParams.status_ids là number thì sẽ đổi thành Array */
-      if (queryParams.status_ids) {
-        if (typeof queryParams.status_ids == 'number') {
-          data = {
-            ...temp,
-            ...queryParams,
-            keyword: keyword,
-            status_ids: [queryParams.status_ids]
-          };
-        } else {
-          data = {
-            ...temp,
-            ...queryParams,
-            keyword: keyword,
-            status_ids: queryParams.status_ids
-          };
-        }
-      } else {
-        data = {
-          ...temp,
-          ...queryParams,
-          keyword: keyword
-        };
-      }
-
-      setParams(data);
-      getListCandidates(data, true);
-    } else {
+    if (!location.search) {
       getListCandidates(params, true);
+      return;
     }
+
+    const queryParams = queryString.parse(location.search, {
+      parseNumbers: true
+    });
+
+    //** queryParams.status_ids khi chọn 1 opt [Trạng thái] thì type of value là number */
+    //** khi chọn trên 1 opt thì type of value của queryParams.status_ids là Array */
+    //** nếu queryParams.status_ids là number thì sẽ đổi thành Array */
+    const normalizedStatusIds = queryParams.status_ids
+      ? Array.isArray(queryParams.status_ids)
+        ? queryParams.status_ids
+        : [queryParams.status_ids]
+      : undefined;
+
+    const newParams = {
+      ...params,
+      ...queryParams,
+      ...(normalizedStatusIds && { status_ids: normalizedStatusIds })
+    };
+
+    setParams(newParams);
+    getListCandidates(newParams, true);
   }, []);
 
   //** Functions */
@@ -144,31 +128,37 @@ const Candidates = ({ citiesConfig }) => {
 
   const getListCandidates = async (data, fetchWhenMount = false) => {
     setLoading(true);
-    const query = {
-      ...data,
-      offset: (data.page - 1) * PAGE_LIMIT,
-      limit: PAGE_LIMIT,
-      site_id: Constant.siteId
-    };
 
-    setParams(data);
+    try {
+      const query = {
+        ...data,
+        offset: (data.page - 1) * PAGE_LIMIT,
+        limit: PAGE_LIMIT,
+        site_id: Constant.siteId
+      };
 
-    let convertParams = resetQuery(query);
-    const resp = await jobServices.getAppliedCandidates(convertParams);
+      const convertParams = resetQuery(query);
 
-    if (isUnmounted) return;
+      setParams(data);
 
-    if (resp.success) {
+      const resp = await jobServices.getAppliedCandidates(convertParams);
+
+      if (isUnmounted) return;
+
+      if (!resp.success) {
+        toast.error(resp.error?.message);
+        return;
+      }
+
       setListRecruiter(resp.data.items);
-      setPagination({ ...pagination, totalRows: resp.data.total });
-    } else {
-      toast.error(resp.error?.message);
-    }
+      setPagination(prev => ({
+        ...prev,
+        totalRows: resp.data.total
+      }));
 
-    setLoading(false);
+      const method = fetchWhenMount ? 'replace' : 'push';
 
-    if (fetchWhenMount) {
-      router.replace(
+      router[method](
         {
           pathname: Resources.pages.manageCandidates,
           query: queryString.stringify(convertParams)
@@ -176,15 +166,10 @@ const Candidates = ({ citiesConfig }) => {
         null,
         { shallow: true }
       );
-    } else {
-      router.push(
-        {
-          pathname: Resources.pages.manageCandidates,
-          query: queryString.stringify(convertParams)
-        },
-        null,
-        { shallow: true }
-      );
+    } catch (err) {
+      toast.error(err?.message || 'Something went wrong');
+    } finally {
+      setLoading(false);
     }
   };
 

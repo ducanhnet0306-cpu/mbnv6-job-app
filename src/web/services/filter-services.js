@@ -9,7 +9,7 @@ export const filterServices = {
     return getCache(url, () => publicApi(url));
   },
   getFilterValues: p => {
-    const url = `/listing/v1/jobfilters/values?v={version}&${queryString.stringify(
+    const url = `/listing/v1/jobfilters/values?v=${version}&${queryString.stringify(
       p
     )}`;
     return getCache(url, () => publicApi(url));

@@ -85,77 +85,60 @@ const BusinessFilter = ({
 
   //----------------------Functions-----------------------
   const onChangeCheckbox = (name, value) => {
-    if (!loading) {
-      if (isMobile) {
-        const existedValueRemoved = displayParams[name].filter(
-          i => i !== value
-        );
-        if (displayParams[name].includes(value)) {
-          setDisplayParams({
-            ...displayParams,
-            [name]: existedValueRemoved,
-            keyword: '',
-            page: 1
-          });
-        } else {
-          if (displayParams[name].length < 3) {
-            setDisplayParams({
-              ...displayParams,
-              [name]: [...displayParams[name], value],
-              keyword: '',
-              page: 1
-            });
-          }
-        }
-        setValueInputCompanies('');
-      } else {
-        const existedValueRemoved = params[name].filter(i => i !== value);
-        if (params[name].includes(value)) {
-          setParams({
-            ...params,
-            [name]: existedValueRemoved,
-            keyword: '',
-            page: 1
-          });
-        } else {
-          if (params[name].length < 3) {
-            setParams({
-              ...params,
-              [name]: [...params[name], value],
-              keyword: '',
-              page: 1
-            });
-          }
-        }
-        setValueInputCompanies('');
-      }
+    if (loading) return;
+
+    const state = isMobile ? displayParams : params;
+    const setState = isMobile ? setDisplayParams : setParams;
+
+    const currentValues = state[name] || [];
+    const isSelected = currentValues.includes(value);
+
+    let newValues = currentValues;
+
+    if (isSelected) {
+      newValues = currentValues.filter(i => i !== value);
+    } else if (currentValues.length < 3) {
+      newValues = [...currentValues, value];
     }
+
+    setState({
+      ...state,
+      [name]: newValues,
+      keyword: '',
+      page: 1
+    });
+
+    setValueInputCompanies('');
   };
 
   const onChangeRadio = (name, value) => {
-    if (!loading) {
-      if (isMobile) {
-        setDisplayParams({
-          ...displayParams,
-          [name]: value,
-          keyword: '',
-          page: 1
-        });
-      } else {
-        setParams({ ...params, [name]: value, keyword: '', page: 1 });
-        setValueInputCompanies('');
-      }
+    if (loading) return;
+
+    const state = isMobile ? displayParams : params;
+    const setState = isMobile ? setDisplayParams : setParams;
+
+    setState({
+      ...state,
+      [name]: value,
+      keyword: '',
+      page: 1
+    });
+
+    if (!isMobile) {
+      setValueInputCompanies('');
     }
   };
 
   const onChangeInput = (name, value) => {
-    if (!loading) {
-      if (isMobile) {
-        setDisplayParams({ ...displayParams, [name]: value });
-      } else {
-        setParams({ ...params, [name]: value });
-      }
-    }
+    if (loading) return;
+
+    const state = isMobile ? displayParams : params;
+    const setState = isMobile ? setDisplayParams : setParams;
+
+    setState({
+      ...state,
+      [name]: value
+    });
   };
 
   const onResetValues = () => {
