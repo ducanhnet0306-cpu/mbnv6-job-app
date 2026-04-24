@@ -1958,9 +1958,12 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
       common: { isMobile }
     }
   } = useAppContext();
+  const mountRef = useRef();
 
   useEffect(() => {
+    if (mountRef.current) return;
     if (classified && classified.id) {
+      mountRef.current = true;
       getServiceHistory();
     }
   }, [classified.id]);

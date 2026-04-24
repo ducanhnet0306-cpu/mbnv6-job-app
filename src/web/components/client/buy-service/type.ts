@@ -36,6 +36,13 @@ export interface Cart {
   items: ServiceItem[];
 }
 
+export interface ActiveService {
+  service_id: number;
+  quantity: number;
+  name: string;
+  expired_display: string;
+}
+
 export interface Classified {
   id?: number;
   user_id?: number;
@@ -46,6 +53,7 @@ export interface Classified {
   mac?: string;
   title?: string;
   recent_service?: number;
+  datas?: ActiveService[];
 }
 
 export interface ServiceSettings {
