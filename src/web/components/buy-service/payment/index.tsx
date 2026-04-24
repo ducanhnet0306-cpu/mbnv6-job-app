@@ -10,19 +10,20 @@ import {
   ServiceItem
 } from '@/components/client/buy-service/type';
 import { DISPLAY_SERVICE } from '@/resources';
-import { IconContent } from '@/components/common/button/icon/icon-content';
-import dynamic from 'next/dynamic';
+// import { IconContent } from '@/components/common/button/icon/icon-content';
+// import dynamic from 'next/dynamic';
 
-const PopupServiceHistory = dynamic(
-  () =>
-    import('@/components/common/manage-listing/list/style').then(
-      m => m.PopupServiceHistory
-    ),
-  { ssr: false }
-);
+// const PopupServiceHistory = dynamic(
+//   () =>
+//     import('@/components/common/manage-listing/list/style').then(
+//       m => m.PopupServiceHistory
+//     ),
+//   { ssr: false }
+// );
 
 interface PaymentProps {
-  onPayment?: (isOverrideService: boolean) => void;
+  // onPayment?: (isOverrideService: boolean) => void;
+  onPayment?: () => void;
   onClose?: () => void;
   onOpenPopupCoupon?: () => void;
   cart?: Cart;
@@ -64,16 +65,16 @@ const Payment = ({
     .filter(item => item.quantity > 0);
 
   const handlePayment = () => {
-    if (activeServices.length > 0 && isOverrideService === null) {
-      setOverrideError(true);
-      setTimeout(() => {
-        document
-          .getElementById('override-service-label')
-          ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 0);
-      return;
-    }
-    onPayment?.(isOverrideService as boolean);
+    // if (activeServices.length > 0 && isOverrideService === null) {
+    //   setOverrideError(true);
+    //   setTimeout(() => {
+    //     document
+    //       .getElementById('override-service-label')
+    //       ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    //   }, 0);
+    //   return;
+    // }
+    // onPayment?.(isOverrideService as boolean);
   };
 
   const handleSelectOverride = (value: boolean) => {
@@ -82,7 +83,7 @@ const Payment = ({
   };
 
   const footer = (
-    <Button variant={'solidGreen'} onClick={handlePayment} spinner={loading}>
+    <Button variant={'solidGreen'} onClick={onPayment} spinner={loading}>
       Thanh toán ngay
     </Button>
   );
@@ -173,7 +174,7 @@ const Payment = ({
         <Row label="Tổng thanh toán" value={toVND(cart.total_amount)} bold />
       </div>
 
-      {activeServices?.length > 0 && (
+      {/* {activeServices?.length > 0 && (
         <>
           <div className="bg-[#ecedef] w-full h-[8px]" />
 
@@ -249,19 +250,19 @@ const Payment = ({
             </div>
           </div>
         </>
-      )}
+      )} */}
     </div>
   );
 
   return (
     <>
-      {openServiceHistory && (
+      {/* {openServiceHistory && (
         <PopupServiceHistory
           open={openServiceHistory}
           setOpen={setOpenServiceHistory}
           classified={classified}
         />
-      )}
+      )} */}
       <Popup
         open
         scrollBody
