@@ -223,7 +223,7 @@ const Payment = ({
                 <span className="text-[#b31312]">*</span>
               </p>
               <div className="flex flex-col gap-1">
-                <div className="flex gap-6 max-lg:gap-2 max-lg:flex-col items-center max-lg:items-start flex-wrap">
+                <div className="flex gap-12 max-lg:gap-2 max-lg:flex-col items-center max-lg:items-start flex-wrap">
                   <RadioOption
                     label="Chạy ngay lập tức (đè dịch vụ)"
                     active={isOverrideService === true}
@@ -241,7 +241,7 @@ const Payment = ({
                   (Lưu ý dịch vụ cũ có thể mất nếu chạy đè dịch vụ mới)
                 </p>
                 {overrideError && (
-                  <p className="text-[15px] leading-[22.5px] text-[#bf1d28]">
+                  <p className="text-[15px] leading-[22.5px] text-[#bf1d28] pt-1">
                     Vui lòng chọn cách thức chạy dịch vụ mới
                   </p>
                 )}
