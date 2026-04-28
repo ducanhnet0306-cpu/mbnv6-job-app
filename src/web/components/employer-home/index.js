@@ -125,52 +125,57 @@ const EmployerHome = ({ menuConfig }) => {
   };
 
   const onClickMenuItem = item => {
-    const isMBNPage = Object.keys(MBN_VLN_MAPPINGS).includes(item.code);
-    const mbnUrl = MBN_VLN_MAPPINGS[item.code];
+    const isMBNPage = MBN_VLN_MAPPINGS[item.code];
+    const mbnUrl = isMBNPage
+      ? typeof MBN_VLN_MAPPINGS[item.code] === 'function'
+        ? MBN_VLN_MAPPINGS[item.code]()
+        : MBN_VLN_MAPPINGS[item.code]
+      : null;
+
     const chatUrl = Resources.pages.chat({ user_id: 0, classified_id: 0 });
 
+    // Feature chưa implement
     if (item.code === 'coupon') {
       toastUnimplementFeature();
       return;
     }
 
-    if (item.is_anonymous === false && !authorized) {
+    // Chưa login
+    if (!item.is_anonymous && !authorized) {
       setOpenLogin(true);
       setStep('login');
-      if (isMBNPage) {
-        if (typeof mbnUrl === 'function') {
-          const url = mbnUrl();
-          setReturnUrl(url);
-        } else {
-          setReturnUrl(mbnUrl);
-        }
-      } else {
-        setReturnUrl(item.code === 'chat' ? chatUrl : item.url);
-      }
-    } else {
-      if (isMBNPage) {
-        if (typeof mbnUrl === 'function') {
-          const url = mbnUrl();
-          redirectToMBN(url, authorized, true);
-        } else {
-          redirectToMBN(mbnUrl, authorized, true);
-        }
-        return;
-      } else {
-        if (item.code == 'change_password') {
-          setOpenLogin(true);
-          setStep('change_password');
-          return;
-        }
 
-        if (item.code === 'chat') {
-          window.open(chatUrl);
-          return;
-        }
-      }
+      const returnUrl = isMBNPage
+        ? mbnUrl
+        : item.code === 'chat'
+        ? chatUrl
+        : item.url;
 
-      router.push(item.url);
+      setReturnUrl(returnUrl);
+      return;
     }
+
+    // MBN page
+    if (isMBNPage) {
+      redirectToMBN(mbnUrl, authorized, true);
+      return;
+    }
+
+    // Change password
+    if (item.code === 'change_password') {
+      setOpenLogin(true);
+      setStep('change_password');
+      return;
+    }
+
+    // Chat
+    if (item.code === 'chat') {
+      window.open(chatUrl);
+      return;
+    }
+
+    // Default
+    router.push(item.url);
   };
 
   const renderHeader = () => (
