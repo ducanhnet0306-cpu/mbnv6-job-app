@@ -18,6 +18,7 @@ const ToolName = styled.div`
   font-weight: 600;
   line-height: 24px;
   user-select: none;
+  white-space: nowrap;
 
   ${({ $isActive }) =>
     $isActive &&

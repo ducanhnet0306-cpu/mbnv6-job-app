@@ -19,7 +19,7 @@ import { NotifyDropDown } from '@/components/common/notify-dropdown';
 import { Button } from '@/components/common/form';
 import GroupMenu from '@/components/common/group-menu';
 import { useAsPath } from '@/hooks/use-as-path';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 
 const isChatSandbox = process.env.NEXT_PUBLIC_CHAT_SANDBOX === 'true';
 const maxBadge = 99;
@@ -177,8 +177,6 @@ const HeadNav = ({
     }
   } = useAppContext();
   const router = useRouter();
-  const asPath = useAsPath();
-  const pathname = usePathname();
 
   const [jobConfig, setJobConfig] = useState({});
   const [citiesConfig, setCitiesConfig] = useState({});
