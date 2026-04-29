@@ -9,7 +9,7 @@ const BreadcrumbWrapper = styled(Container)`
   background-color: transparent;
 
   ${device.down.md`
-    padding: 0 8px;
+    padding: 0 8px !important;
     width: 100%;
     white-space: nowrap;
     overflow-x: auto;

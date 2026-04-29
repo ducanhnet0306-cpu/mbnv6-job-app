@@ -262,7 +262,7 @@ export const PersonalWrapper = styled.div`
 `;
 
 export const PersonalMenu = styled.div`
-  padding: 5px 0px;
+  padding: 6.5px 0px;
   display: flex;
   gap: 8px;
   align-items: center;
@@ -276,7 +276,7 @@ export const PersonalMenu = styled.div`
   span.name {
     font-size: 14px;
     font-weight: 400;
-    line-height: 21px;
+    line-height: 24px;
     color: #000;
   }
 
