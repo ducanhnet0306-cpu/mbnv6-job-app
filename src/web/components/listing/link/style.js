@@ -131,7 +131,7 @@ const ListingViewAllItemWrapper = styled.div`
   }
 
   ${device.down.lg`
-    padding: 8px 0;
+    padding: 0 0;
     width: 80px;
     margin: 0;
     justify-self: center;
