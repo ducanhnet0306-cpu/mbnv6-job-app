@@ -2039,7 +2039,7 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
                         {/* Các services trong nhóm */}
                         {services.map((item, serviceIndex) => {
                           return (
-                            <>
+                            <Fragment key={item.id}>
                               <ServiceNameContent className="content">
                                 {mapServiceName(item)}
                               </ServiceNameContent>
@@ -2072,7 +2072,7 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
                                   <LineGrey height="1px" />
                                 )}
                               </ServiceHistoryContentWrapper>
-                            </>
+                            </Fragment>
                           );
                         })}
                       </div>
@@ -2110,7 +2110,7 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
                         {/* Các services trong nhóm */}
                         {services.map(item => {
                           return (
-                            <>
+                            <Fragment key={item.id}>
                               <ServiceHistoryContentWrapper key={item.id}>
                                 <ServiceHistoryContent>
                                   <span className="content custom_width">
@@ -2127,7 +2127,7 @@ export const PopupServiceHistory = ({ open, setOpen, classified }) => {
                                   </span>
                                 </ServiceHistoryContent>
                               </ServiceHistoryContentWrapper>
-                            </>
+                            </Fragment>
                           );
                         })}
                       </div>
