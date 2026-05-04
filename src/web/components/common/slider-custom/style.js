@@ -54,6 +54,7 @@ export const SliderContainer = styled.div`
 
     ${device.down.md`
       padding: 0 4px;
+      min-width: calc(100vw - 28px );
       gap: 16px;
     `}
     .slick-slide > div {
