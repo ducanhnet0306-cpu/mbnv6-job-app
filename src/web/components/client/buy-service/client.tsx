@@ -231,13 +231,6 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
       const serviceToUse = shouldUseRecent ? recentService : defaultService;
 
       setCurrentDisplayService(serviceToUse);
-      newItems = [serviceToUse];
-      const newServiceCodes = buildServiceCodes(newItems);
-
-      const price = await calculatePrice(newItems, null, invalidServiceIds);
-      const newCart = { ...cart, items: newItems, ...price, coupon: null };
-      setCart(newCart);
-      setServiceCodes(newServiceCodes);
     };
 
     getInfoService();
@@ -350,11 +343,10 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
       );
 
       const isSameDisplay = currentDisplay?.service_id === service_id;
-      // Tin chưa hết hạn → click lại thì remove
-      if (!classified.is_expired && isSameDisplay) {
+      if (isSameDisplay) {
         setCoupons([]);
         newItems = newItems.filter(item => item.service_id !== service_id);
-      } else if (!isSameDisplay) {
+      } else {
         // Replace display service
         newItems = [
           ...newItems.filter(
@@ -362,8 +354,6 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
           ),
           service
         ];
-      } else {
-        return;
       }
     }
 

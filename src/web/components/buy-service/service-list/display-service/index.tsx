@@ -42,16 +42,8 @@ const ServiceItems: React.FC<ServiceItemsProps> = ({
 
   const getCheckbox = (isDisabled: boolean, item: ServiceItem) => {
     if (isDisabled) return '/icons/form/radio-disabled.svg';
-
-    if (getActiveService(item)) {
-      if (classified?.is_expired) {
-        return '/icons/form/radio-green-check.svg';
-      } else {
-        return '/icons/form/tick-green.svg';
-      }
-    } else {
-      return '/icons/form/radio-uncheck-2.svg';
-    }
+    if (getActiveService(item)) return '/icons/form/tick-green.svg';
+    return '/icons/form/radio-uncheck-2.svg';
   };
 
   return (
