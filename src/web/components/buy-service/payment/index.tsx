@@ -1,7 +1,7 @@
 import { Button } from '@/components/common/form';
 import Popup, { PopupType } from '@/components/common/popup';
 import { useAppContext } from '@/context';
-import { Fragment, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { numberWithDots, toVND } from '@/utils/common';
 import Image from 'next/image';
 import {
@@ -10,20 +10,19 @@ import {
   ServiceItem
 } from '@/components/client/buy-service/type';
 import { DISPLAY_SERVICE } from '@/resources';
-// import { IconContent } from '@/components/common/button/icon/icon-content';
-// import dynamic from 'next/dynamic';
+import { IconContent } from '@/components/common/button/icon/icon-content';
+import dynamic from 'next/dynamic';
 
-// const PopupServiceHistory = dynamic(
-//   () =>
-//     import('@/components/common/manage-listing/list/style').then(
-//       m => m.PopupServiceHistory
-//     ),
-//   { ssr: false }
-// );
+const PopupServiceHistory = dynamic(
+  () =>
+    import('@/components/common/manage-listing/list/style').then(
+      m => m.PopupServiceHistory
+    ),
+  { ssr: false }
+);
 
 interface PaymentProps {
-  // onPayment?: (isOverrideService: boolean) => void;
-  onPayment?: () => void;
+  onPayment?: (isOverrideService: boolean) => void;
   onClose?: () => void;
   onOpenPopupCoupon?: () => void;
   cart?: Cart;
@@ -60,21 +59,35 @@ const Payment = ({
   const [overrideError, setOverrideError] = useState(false);
   const [openServiceHistory, setOpenServiceHistory] = useState(false);
 
-  const activeServices = (classified?.datas ?? [])
-    .filter(item => DISPLAY_SERVICE.includes(item.service_id))
-    .filter(item => item.quantity > 0);
+  const activeServices = useMemo(() => {
+    const currentServices = (classified?.datas ?? []).filter(item =>
+      DISPLAY_SERVICE.includes(item.service_id)
+    );
+
+    const servicesInCart = cart.items.filter(item =>
+      DISPLAY_SERVICE.includes(item.service_id)
+    );
+
+    if (servicesInCart.length === 0) return null;
+
+    const getActiveService = currentServices.find(
+      service => servicesInCart[0].service_id === service.service_id
+    );
+
+    return getActiveService;
+  }, [classified, cart?.items]);
 
   const handlePayment = () => {
-    // if (activeServices.length > 0 && isOverrideService === null) {
-    //   setOverrideError(true);
-    //   setTimeout(() => {
-    //     document
-    //       .getElementById('override-service-label')
-    //       ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    //   }, 0);
-    //   return;
-    // }
-    // onPayment?.(isOverrideService as boolean);
+    if (activeServices?.is_active && isOverrideService === null) {
+      setOverrideError(true);
+      setTimeout(() => {
+        document
+          .getElementById('override-service-label')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 0);
+      return;
+    }
+    onPayment?.(isOverrideService as boolean);
   };
 
   const handleSelectOverride = (value: boolean) => {
@@ -83,7 +96,7 @@ const Payment = ({
   };
 
   const footer = (
-    <Button variant={'solidGreen'} onClick={onPayment} spinner={loading}>
+    <Button variant={'solidGreen'} onClick={handlePayment} spinner={loading}>
       Thanh toán ngay
     </Button>
   );
@@ -174,7 +187,7 @@ const Payment = ({
         <Row label="Tổng thanh toán" value={toVND(cart.total_amount)} bold />
       </div>
 
-      {/* {activeServices?.length > 0 && (
+      {activeServices?.is_active && (
         <>
           <div className="bg-[#ecedef] w-full h-[8px]" />
 
@@ -184,35 +197,31 @@ const Payment = ({
                 <span className="text-[15px] leading-[22.5px] text-[#222]">
                   Tin đăng đang có:
                 </span>
-                {activeServices.length >= 2 && (
-                  <div
-                    className="flex items-center justify-center cursor-pointer"
-                    onClick={() => setOpenServiceHistory(true)}
-                  >
-                    <span className="text-[14px] leading-[21px] text-[#084ab9]">
-                      Xem tất cả
-                    </span>
-                    <IconContent
-                      icon="/icons/24/arrow-right-blue.svg"
-                      size={24}
-                    />
-                  </div>
-                )}
+                <div
+                  className="flex items-center justify-center cursor-pointer"
+                  onClick={() => setOpenServiceHistory(true)}
+                >
+                  <span className="text-[14px] leading-[21px] text-[#084ab9]">
+                    Xem tất cả
+                  </span>
+                  <IconContent
+                    icon="/icons/24/arrow-right-blue.svg"
+                    size={24}
+                  />
+                </div>
               </div>
-              {activeServices[0] && (
-                <ul className="list-disc pl-5 text-[15px] leading-[22.5px] text-[#222]">
-                  <li>
-                    Dịch vụ:{' '}
-                    <span className="font-bold">{activeServices[0].name}</span>
-                  </li>
-                  <li>
-                    Kết thúc:{' '}
-                    <span className="font-bold">
-                      {activeServices[0].expired_display}
-                    </span>
-                  </li>
-                </ul>
-              )}
+              <ul className="list-disc pl-5 text-[15px] leading-[22.5px] text-[#222]">
+                <li>
+                  Dịch vụ:{' '}
+                  <span className="font-bold">{activeServices?.name}</span>
+                </li>
+                <li>
+                  Kết thúc:{' '}
+                  <span className="font-bold">
+                    {activeServices?.expired_display}
+                  </span>
+                </li>
+              </ul>
             </div>
 
             <div className="flex flex-col gap-2">
@@ -250,19 +259,19 @@ const Payment = ({
             </div>
           </div>
         </>
-      )} */}
+      )}
     </div>
   );
 
   return (
     <>
-      {/* {openServiceHistory && (
+      {openServiceHistory && (
         <PopupServiceHistory
           open={openServiceHistory}
           setOpen={setOpenServiceHistory}
           classified={classified}
         />
-      )} */}
+      )}
       <Popup
         open
         scrollBody

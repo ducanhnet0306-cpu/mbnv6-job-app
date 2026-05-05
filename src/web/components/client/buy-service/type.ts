@@ -41,6 +41,7 @@ export interface ActiveService {
   quantity: number;
   name: string;
   expired_display: string;
+  is_active: boolean;
 }
 
 export interface Classified {

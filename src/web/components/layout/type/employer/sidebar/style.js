@@ -114,7 +114,7 @@ export const SidebarItemWrapper = styled.div`
     color: #000;
   }
 
-  ${props => props.isActive && 'background-color: #DCF4FD;'}
+  ${props => props.isActive && 'background-color: #ECF6FE;'}
   ${props => (props.isLogout && !props.isAuthorized ? 'display: none;' : '')}
 
   &:last-child {

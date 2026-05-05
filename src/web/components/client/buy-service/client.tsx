@@ -457,15 +457,15 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
     }
   };
 
-  const preparePaymentBody = () => {
+  const preparePaymentBody = (isOverrideService: boolean) => {
     const serviceCart = cart.items?.map(item => {
       const { service_id, service_type } = item;
       return { service_id, service_type, quantity: 1 };
     });
 
-    // const servicesDataDisplay = (classified?.datas ?? [])
-    //   .filter(item => DISPLAY_SERVICE.includes(item.service_id))
-    //   .filter(item => item.quantity > 0);
+    const servicesDataDisplay = (classified?.datas ?? [])
+      .filter(item => DISPLAY_SERVICE.includes(item.service_id))
+      .filter(item => item.quantity > 0);
 
     const body: Record<string, any> = {
       classified_id: classified.id,
@@ -476,9 +476,9 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
       user: {}
     };
 
-    // if (servicesDataDisplay?.length > 0) {
-    //   body.is_immediate = isOverrideService;
-    // }
+    if (servicesDataDisplay?.length > 0) {
+      body.is_immediate = isOverrideService;
+    }
 
     // Mua dịch vụ hộ.
     if (classified.is_staff) {
@@ -509,11 +509,11 @@ const BuyServiceClient: React.FC<BuyServiceClientProps> = props => {
         return 'Các gói dịch vụ đăng tin khác';
     }
   };
-  const onPayment = async () => {
+  const onPayment = async (isOverrideService: boolean) => {
     try {
       setLoadingPayment(true);
 
-      const body = preparePaymentBody();
+      const body = preparePaymentBody(isOverrideService);
 
       // ===== Build items =====
       const items = (cart?.items || []).map((item, index) => ({
