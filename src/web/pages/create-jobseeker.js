@@ -2,7 +2,6 @@ import { storage } from '@/browser/storage';
 import { Container, PageLoader } from '@/components/common';
 import Meta from '@/components/common/seo/meta';
 import CreateJobseekerStep from '@/components/create-jobseeker';
-import CreateJobseekerStepAI from '@/components/create-jobseeker/create-ai';
 import { useAppContext } from '@/context';
 
 import { Constant, Resources } from '@/resources';

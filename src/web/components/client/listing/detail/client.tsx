@@ -6,7 +6,7 @@ import PostDetail from '@/components/post-detail';
 import SlickStyle from '@/styles/slick';
 import { useAppContext } from '@/context';
 import { useOnClickOutside } from '@/hooks/use-click-outside';
-import { gaPostItemEvent } from '@/utils/ga';
+import { gaView } from '@/utils/ga';
 import { gaPageView } from '@/utils/ga-pageview';
 import { trackingView } from '@/utils/listing';
 import React from 'react';
@@ -151,14 +151,7 @@ export default function DetailClient(props: DetailClientProps) {
   useEffect(() => {
     if (!detail?.id) return;
 
-    gaPostItemEvent(
-      'view_job',
-      props.categoryConfig,
-      detail,
-      null,
-      self,
-      jobseeker
-    );
+    gaView('view_job', props.categoryConfig, detail, null, self);
 
     trackingView(detail.id, detail.user_id);
   }, [detail]);

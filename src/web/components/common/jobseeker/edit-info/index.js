@@ -12,6 +12,9 @@ import { bodyOverflow } from '@/utils/common';
 import Popup, { PopupType } from '../../popup';
 import { Constant } from '@/resources';
 import InputWithError from './input-with-error';
+import { useAppContext } from '@/context';
+import { useCommon, UseCommonType } from '@/hooks/use-common';
+import { gaCVEvent } from '@/utils/ga-cv';
 
 const ModalInputWrapper = styled.div`
   padding: 16px 12px;
@@ -72,6 +75,16 @@ export const EditInfoModal = ({
 
   // Upload avatar state.
   const [uploading, setUploading] = useState(false);
+
+  const {
+    state: {
+      common: {
+        commonData: { categories }
+      }
+    }
+  } = useAppContext();
+
+  useCommon(UseCommonType.Categories);
 
   const {
     handleSubmit,
@@ -190,6 +203,7 @@ export const EditInfoModal = ({
     let data = {
       ...values
     };
+
     if (values?.cities) {
       data = {
         ...data,
@@ -199,27 +213,11 @@ export const EditInfoModal = ({
     delete data?.cities;
     delete data?.districts;
 
-    const getWards =
-      data?.locations &&
-      data?.locations?.length > 0 &&
-      data?.locations.filter((_, index) => index !== 0);
     setLoading(true);
     const resp = await jobseekerServices.edit(data);
     setLoading(false);
     if (resp.success) {
-      dataLayer.push({
-        event: 'cv_updated',
-        user_id: self?.id ?? null,
-        jobseeker_id: data?.user_id ?? null,
-        jobseeker_g: data?.gender ?? null,
-        jobseeker_a: data?.age ?? null,
-        jobtypes: data?.job_types ?? null,
-        cities:
-          data?.locations && data?.locations?.length > 0
-            ? [data?.locations[0]]
-            : [],
-        wards: getWards
-      });
+      gaCVEvent('edit_profile', self, data, jobConfig, categories);
 
       toast.success(resp.data.message);
       onCloseAndReload(true);

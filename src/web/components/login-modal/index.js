@@ -316,13 +316,15 @@ const LoginModal = ({ detail, onClose, open }) => {
       is_reader: true
     });
     if (resp.success) {
+      onLoginSuccess(resp.data.access_token);
       dataLayer.push({
         event: 'sign_up',
         user_id: resp.data.id ?? null,
         user_role: 'jobseeker',
-        method: 'phone'
+        method: 'phone',
+        customer_type: 'new',
+        email: null
       });
-      onLoginSuccess(resp.data.access_token);
     } else {
       toast.error(resp.error.message);
     }
@@ -362,9 +364,10 @@ const LoginModal = ({ detail, onClose, open }) => {
       dataLayer.push({
         event: 'login',
         user_id: resp?.data?.id ?? null,
-        user_type: 'Return user',
-        login_type: 'phone',
-        user_role: null
+        customer_type: 'returning',
+        method: 'phone',
+        email: resp?.data?.email ?? null,
+        user_role: ''
       });
     }
   };

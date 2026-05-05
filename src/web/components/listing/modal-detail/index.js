@@ -30,6 +30,7 @@ import { classifiedServices } from '@/services';
 import {
   bodyOverflow,
   copyToClipboard,
+  formatDate,
   toastUnimplementFeature
 } from '@/utils/common';
 import { toast } from 'react-toastify';
@@ -213,7 +214,10 @@ export const ModalDetail = ({
   const gaContactCall = success => {
     if (success) {
       gaPostDetail('contact_call');
-      gaPostDetail('apply_success', { post_action: 'call' });
+      gaPostDetail('apply_success', {
+        post_action: 'call',
+        apply_date: formatDate(new Date(), 'yyyy-MM-dd')
+      });
     } else {
       gaPostDetail('contact_call_start');
     }

@@ -371,7 +371,9 @@ const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
         event: 'sign_up',
         user_id: resp.data.id ?? null,
         user_role: getUserRole(getValues(fields.role)),
-        method: 'phone'
+        method: 'phone',
+        customer_type: 'new',
+        email: null
       });
       setStep(steps.success);
       toast.success(message || 'Đăng ký tài khoản thành công');
