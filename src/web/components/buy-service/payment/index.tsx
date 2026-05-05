@@ -59,26 +59,20 @@ const Payment = ({
   const [overrideError, setOverrideError] = useState(false);
   const [openServiceHistory, setOpenServiceHistory] = useState(false);
 
-  const activeServices = useMemo(() => {
-    const currentServices = (classified?.datas ?? []).filter(item =>
-      DISPLAY_SERVICE.includes(item.service_id)
-    );
+  const activeServices = (classified?.datas ?? [])
+    .filter(item => DISPLAY_SERVICE.includes(item.service_id))
+    .filter(item => item.quantity > 0);
 
-    const servicesInCart = cart.items.filter(item =>
-      DISPLAY_SERVICE.includes(item.service_id)
-    );
+  const servicesRunning = useMemo(() => {
+    const currentServices = (classified?.datas ?? [])
+      .filter(item => DISPLAY_SERVICE.includes(item.service_id))
+      .filter(services => services.is_active);
 
-    if (servicesInCart.length === 0) return null;
-
-    const getActiveService = currentServices.find(
-      service => servicesInCart[0].service_id === service.service_id
-    );
-
-    return getActiveService;
+    return currentServices;
   }, [classified, cart?.items]);
 
   const handlePayment = () => {
-    if (activeServices?.is_active && isOverrideService === null) {
+    if (activeServices.length > 0 && isOverrideService === null) {
       setOverrideError(true);
       setTimeout(() => {
         document
@@ -187,7 +181,7 @@ const Payment = ({
         <Row label="Tổng thanh toán" value={toVND(cart.total_amount)} bold />
       </div>
 
-      {activeServices?.is_active && (
+      {activeServices?.length > 0 && (
         <>
           <div className="bg-[#ecedef] w-full h-[8px]" />
 
@@ -197,28 +191,30 @@ const Payment = ({
                 <span className="text-[15px] leading-[22.5px] text-[#222]">
                   Tin đăng đang có:
                 </span>
-                <div
-                  className="flex items-center justify-center cursor-pointer"
-                  onClick={() => setOpenServiceHistory(true)}
-                >
-                  <span className="text-[14px] leading-[21px] text-[#084ab9]">
-                    Xem tất cả
-                  </span>
-                  <IconContent
-                    icon="/icons/24/arrow-right-blue.svg"
-                    size={24}
-                  />
-                </div>
+                {activeServices?.length >= 2 && (
+                  <div
+                    className="flex items-center justify-center cursor-pointer"
+                    onClick={() => setOpenServiceHistory(true)}
+                  >
+                    <span className="text-[14px] leading-[21px] text-[#084ab9]">
+                      Xem tất cả
+                    </span>
+                    <IconContent
+                      icon="/icons/24/arrow-right-blue.svg"
+                      size={24}
+                    />
+                  </div>
+                )}
               </div>
               <ul className="list-disc pl-5 text-[15px] leading-[22.5px] text-[#222]">
                 <li>
                   Dịch vụ:{' '}
-                  <span className="font-bold">{activeServices?.name}</span>
+                  <span className="font-bold">{servicesRunning[0]?.name}</span>
                 </li>
                 <li>
                   Kết thúc:{' '}
                   <span className="font-bold">
-                    {activeServices?.expired_display}
+                    {servicesRunning[0]?.expired_display}
                   </span>
                 </li>
               </ul>
