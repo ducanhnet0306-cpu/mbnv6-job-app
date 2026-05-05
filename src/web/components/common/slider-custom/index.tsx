@@ -41,15 +41,11 @@ interface SliderCustomProps<T> {
   data: T[];
   total?: number;
   limit?: number;
-  rows: number;
   index: number;
   setIndex: (index: number) => void;
   currentPage: number;
   setCurrentPage: (page: number) => void;
 }
-
-const DESKTOP_COLS = 3;
-const DESKTOP_ROWS = 2;
 
 const SliderCustom = <T,>({
   children,
@@ -59,7 +55,6 @@ const SliderCustom = <T,>({
   data = [],
   total,
   limit,
-  rows,
   index,
   setIndex,
   currentPage,
@@ -70,16 +65,6 @@ const SliderCustom = <T,>({
       common: { isMobile }
     }
   } = useAppContext();
-
-  const slideCount = data.length;
-
-  const actualDesktopRows = data.length > 3 ? DESKTOP_ROWS : 1;
-
-  const actualRows = isMobile ? rows : actualDesktopRows;
-
-  const totalPages = Math.ceil(slideCount / (slidesToShow * actualRows));
-
-  // const isLastPage = currentPage + 1 === totalPages;
 
   const next = () => {
     sliderRef.current?.slickNext();
@@ -96,7 +81,7 @@ const SliderCustom = <T,>({
     initialSlide: 0,
     slidesToShow,
     slidesToScroll: slidesToShow,
-    rows: actualRows,
+    rows: 2,
     slidesPerRow: 1,
     autoplay: false,
     autoplaySpeed: 10000,

@@ -51,7 +51,9 @@ export const SliderContainer = styled.div`
     row-gap: 24px;
     box-sizing: border-box;
     padding: 0 12px 6px;
-
+    ${device.down.lg`
+      min-width: calc(100vw - 50px);
+    `}
     ${device.down.md`
       padding: 0 4px;
       gap: 16px;

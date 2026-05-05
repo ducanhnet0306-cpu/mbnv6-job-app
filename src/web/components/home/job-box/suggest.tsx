@@ -117,7 +117,6 @@ const JobBoxSuggest: FC<RecruiterProps> = ({
               data={listCurrent || []}
               total={listCurrent.length}
               limit={currentLimit}
-              rows={isMobile ? 3 : 2}
               index={index}
               setIndex={setIndex}
               currentPage={currentPage}

@@ -122,7 +122,7 @@ const SuggestItem: FC<ItemProps> = ({
 
         <div className="w-full flex flex-col gap-3 pt-[12px] max-lg:pt-1">
           <PriceDisplay price={item.price_display} />
-          <div className={`flex items-center gap-1 min-w-0 w-full`}>
+          <div className={`flex items-center gap-1 min-w-0 w-full min-h-4`}>
             {getJobsName && (
               <>
                 <IconContent icon="/icons/16/job-types.svg" size={16} />
