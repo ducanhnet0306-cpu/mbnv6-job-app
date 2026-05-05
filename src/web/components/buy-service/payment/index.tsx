@@ -69,10 +69,24 @@ const Payment = ({
       .filter(services => services.is_active);
 
     return currentServices;
-  }, [classified, cart?.items]);
+  }, [classified]);
+
+  const showOverrideOption = useMemo(() => {
+    const serviceDisplayInCart = cart.items.filter(item =>
+      DISPLAY_SERVICE.includes(item.service_id)
+    );
+    if (serviceDisplayInCart[0]?.service_id === servicesRunning[0]?.service_id)
+      return false;
+
+    return true;
+  }, [cart.items, servicesRunning]);
 
   const handlePayment = () => {
-    if (activeServices.length > 0 && isOverrideService === null) {
+    if (
+      activeServices.length > 0 &&
+      isOverrideService === null &&
+      showOverrideOption
+    ) {
       setOverrideError(true);
       setTimeout(() => {
         document
@@ -181,7 +195,7 @@ const Payment = ({
         <Row label="Tổng thanh toán" value={toVND(cart.total_amount)} bold />
       </div>
 
-      {activeServices?.length > 0 && (
+      {activeServices?.length > 0 && showOverrideOption && (
         <>
           <div className="bg-[#ecedef] w-full h-[8px]" />
 
