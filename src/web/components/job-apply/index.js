@@ -10,7 +10,7 @@ import { useAppContext } from '@/context';
 import { ConfirmApplyExistInfoModal } from './sub-modal/confirm-apply-exist-info';
 import { EditExistInfoModal } from './sub-modal/edit-exist-info';
 import { toast } from 'react-toastify';
-import { bodyOverflow } from '@/utils/common';
+import { bodyOverflow, formatDate } from '@/utils/common';
 import { userAction } from '@/context/actions/user-action';
 import WarningInvalidInfoModal from '../post-detail/warning-invalid-info-modal';
 import { JobApplyInfoAI } from './info-ai';
@@ -160,7 +160,10 @@ const JobApply = ({
 
     const resp = await jobServices.jobApply(applyParams);
     if (resp.success) {
-      gaApplyEvent('apply_success', detail, { post_action: 'apply' });
+      gaApplyEvent('apply_success', {
+        post_action: 'apply',
+        apply_date: formatDate(new Date(), 'yyyy-MM-dd')
+      });
       toast.success(resp.data.message);
       await reloadJobseeker();
       setActive(false);

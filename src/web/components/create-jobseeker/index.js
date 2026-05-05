@@ -36,6 +36,8 @@ import styled from 'styled-components';
 import { InputRender } from '../common/recruit/input-render';
 import { UploadAvatar } from './upload-avatar';
 import SEO from '../common/seo';
+import { gaCVEvent } from '@/utils/ga-cv';
+import { useCommon, UseCommonType } from '@/hooks/use-common';
 
 const codeRedirect = {
   mbn_listing: 'mbn_listing',
@@ -131,10 +133,15 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
   const {
     state: {
       user: { self, jobseeker, authorized },
-      common: { isMobile }
+      common: {
+        isMobile,
+        commonData: { categories }
+      }
     },
     dispatch
   } = useAppContext();
+
+  useCommon(UseCommonType.Categories);
 
   const {
     handleSubmit,
@@ -278,10 +285,7 @@ const CreateJobseekerStep = ({ jobConfig = {}, citiesConfig, seo }) => {
     }
 
     if (resp.success) {
-      dataLayer.push({
-        event: 'create_profile_success',
-        user_id: self?.id ?? null
-      });
+      gaCVEvent('create_profile_success', self, data, jobConfig, categories);
 
       setAddSuccess(true);
       resetCounter(3);

@@ -88,7 +88,7 @@ const TopbarUser = ({
           </TabWrapper>
 
           {tab === 'tab1' ? (
-            <div className="scroll">
+            <div className="scroll" style={{ marginTop: '16px' }}>
               <JobseekerCard
                 self={self}
                 authorized={authorized}

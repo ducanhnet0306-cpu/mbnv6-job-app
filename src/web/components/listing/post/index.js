@@ -8,7 +8,7 @@ import {
   ImpressionTrackingWrapper
 } from './style';
 import { SplitLine } from '@/components/common';
-import { bodyOverflow, isShowTooltipApply } from '@/utils/common';
+import { bodyOverflow, formatDate, isShowTooltipApply } from '@/utils/common';
 import { trackingContact, trackingView } from '@/utils/listing';
 import { Constant, Resources } from '@/resources';
 import { useAppContext } from '@/context';
@@ -16,7 +16,7 @@ import { SidebarDetail } from '../sidebar-detail';
 import { allowShowContact, classifiedServices, jobServices } from '@/services';
 import { toast } from 'react-toastify';
 import JobApply from '@/components/job-apply';
-import { gaPostItemEvent, getDetailListingGA } from '@/utils/ga';
+import { gaPostItemEvent, gaView, getDetailListingGA } from '@/utils/ga';
 import { ModalDetail } from '../modal-detail';
 import SpecialJob from '../special';
 
@@ -219,14 +219,7 @@ const ListingPosting = ({
         trackingView(id, resp.data?.user_id);
       }
 
-      gaPostItemEvent(
-        'view_job',
-        categoryConfig,
-        resp.data,
-        null,
-        self,
-        jobseeker
-      );
+      gaView('view_job', categoryConfig, resp.data, null, self);
 
       setOpenTooltip(
         isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)
@@ -296,8 +289,15 @@ const ListingPosting = ({
   };
 
   const gaPostDetail = (event, i, others) => {
-    const item = i || detail;
-    gaPostItemEvent(event, categoryConfig, item, null, self, jobseeker, others);
+    gaPostItemEvent(
+      event,
+      categoryConfig,
+      detail,
+      null,
+      self,
+      jobseeker,
+      others
+    );
   };
 
   const gaPostItem = (i, event, others) => {
@@ -312,7 +312,10 @@ const ListingPosting = ({
     }
 
     gaPostDetail('contact_message');
-    gaPostDetail('apply_success', { post_action: 'message' });
+    gaPostDetail('apply_success', {
+      post_action: 'message',
+      apply_date: formatDate(new Date(), 'yyyy-MM-dd')
+    });
     openChat();
     trackingContact(
       detail.id,
@@ -360,7 +363,10 @@ const ListingPosting = ({
     const item = i || detail;
     if (success) {
       gaPostDetail('contact_call', item);
-      gaPostDetail('apply_success', item, { post_action: 'call' });
+      gaPostDetail('apply_success', item, {
+        post_action: 'call',
+        apply_date: formatDate(new Date(), 'yyyy-MM-dd')
+      });
     } else {
       gaPostDetail('contact_call_start', item);
     }

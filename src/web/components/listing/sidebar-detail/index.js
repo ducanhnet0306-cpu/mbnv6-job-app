@@ -19,7 +19,11 @@ import {
   BlockTime
 } from './style';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { copyToClipboard, toastUnimplementFeature } from '@/utils/common';
+import {
+  copyToClipboard,
+  formatDate,
+  toastUnimplementFeature
+} from '@/utils/common';
 import { toast } from 'react-toastify';
 import { gaPostItemEvent, getDetailListingGA } from '@/utils/ga';
 import { ImageSlider } from './cover-slider';
@@ -169,7 +173,10 @@ export const SidebarDetail = ({
   const gaContactCall = success => {
     if (success) {
       gaPostDetail('contact_call');
-      gaPostDetail('apply_success', { post_action: 'call' });
+      gaPostDetail('apply_success', {
+        post_action: 'call',
+        apply_date: formatDate(new Date(), 'yyyy-MM-dd')
+      });
     } else {
       gaPostDetail('contact_call_start');
     }

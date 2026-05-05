@@ -93,9 +93,10 @@ const LoginPopup = ({
       dataLayer.push({
         event: 'login',
         user_id: resp?.data?.id ?? null,
-        user_type: 'Return user',
-        login_type: 'phone',
-        user_role: null
+        customer_type: 'returning',
+        method: 'phone',
+        email: resp?.data?.email ?? null,
+        user_role: ''
       });
     }
 

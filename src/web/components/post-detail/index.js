@@ -44,6 +44,7 @@ import {
 import {
   bodyOverflow,
   copyToClipboard,
+  formatDate,
   isServiceExpired,
   toastUnimplementFeature
 } from '@/utils/common';
@@ -421,7 +422,10 @@ const PostDetail = ({
   const gaContactCall = success => {
     if (success) {
       gaPostDetail('contact_call');
-      gaPostDetail('apply_success', { post_action: 'call' });
+      gaPostDetail('apply_success', {
+        post_action: 'call',
+        apply_date: formatDate(new Date(), 'yyyy-MM-dd')
+      });
     } else {
       gaPostDetail('contact_call_start');
     }
@@ -481,7 +485,10 @@ const PostDetail = ({
     );
 
     gaPostDetail('contact_message');
-    gaPostDetail('apply_success', { post_action: 'message' });
+    gaPostDetail('apply_success', {
+      post_action: 'message',
+      apply_date: formatDate(new Date(), 'yyyy-MM-dd')
+    });
     openChat();
   };
 

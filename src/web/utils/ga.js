@@ -75,7 +75,15 @@ export const gaPostItemEvent = (
     user_id: self?.id,
     services: [item.service_id],
     service_start: new Date(item.service_start).getTime() || null,
+    service_apply_time: Date.now(),
     customer_type: self?.is_new ? 'new' : 'returning',
+    email: self?.email || null,
+    post_url: item.job_url,
+    post_salary: item.price_display || null,
+    post_job_level: null,
+    work_type: item.job_contract_type_name || null,
+    apply_source: 'web',
+    post_keywords: null,
     ...others
   };
 
@@ -86,13 +94,40 @@ export const gaPostItemEvent = (
     data.job_type = categories[jobTypes[0]]?.name;
   }
   if (org) {
-    data.org_id = org?.id || null;
-    data.org_name = org?.name || null;
+    data.post_company_name = org?.name || null;
   }
   if (jobSeeker) {
     data.jobseeker_id = jobSeeker?.user_id ?? null;
     data.jobseeker_g = jobSeeker?.gender ?? null;
     data.jobseeker_a = jobSeeker?.age ?? null;
+  }
+
+  dataLayer.push(data);
+};
+
+export const gaView = (event, categories, item, listName, self) => {
+  const data = {
+    event: event,
+    post_id: item.id,
+    post_name: item.title,
+    post_list_name: listName || null,
+    post_list_position: item.position || null,
+    post_location: item.location || null,
+    post_user_id: item.user_id,
+    city_id: item.city_id,
+    district_id: item.district_id,
+    ward_id: item.ward_id || null,
+    user_id: self?.id,
+    services: [item.service_id],
+    service_start: new Date(item.service_start).getTime() || null,
+    customer_type: self?.is_new ? 'new' : 'returning',
+    email: self?.email || null
+  };
+
+  const jobTypes = item.job_types;
+  if (jobTypes && jobTypes.length > 0) {
+    data.job_type_id = jobTypes[0];
+    data.job_type = categories[jobTypes[0]]?.name;
   }
 
   dataLayer.push(data);

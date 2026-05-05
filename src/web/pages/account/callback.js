@@ -26,9 +26,10 @@ const Callback = () => {
     dataLayer.push({
       event: 'login',
       user_id: self?.id ?? null,
-      user_type: 'Return user',
-      login_type: provider,
-      user_role: null
+      customer_type: 'returning',
+      method: provider,
+      email: self?.email ?? null,
+      user_role: ''
     });
   };
 

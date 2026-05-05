@@ -17,8 +17,8 @@ import { Constant, Resources } from '@/resources';
 import { classifiedServices, jobServices } from '@/services';
 import { ClassifiedItem } from '@/types/listing.types';
 import { QuickLink } from '@/types/seo.types';
-import { isShowTooltipApply, numberWithDots } from '@/utils/common';
-import { gaPostItemEvent, getDetailListingGA } from '@/utils/ga';
+import { formatDate, isShowTooltipApply, numberWithDots } from '@/utils/common';
+import { gaPostItemEvent, gaView, getDetailListingGA } from '@/utils/ga';
 import { trackingContact, trackingView } from '@/utils/listing';
 import Image from 'next/image';
 import React, { useRef, useState } from 'react';
@@ -104,14 +104,7 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
     if (resp.success) {
       quickClick ? setItemDetail(resp.data) : setDetail(resp.data);
       trackingView(id, resp.data?.user_id);
-      gaPostItemEvent(
-        'view_job',
-        categoryConfig,
-        resp.data,
-        null,
-        self,
-        jobseeker
-      );
+      gaView('view_job', categoryConfig, resp.data, null, self);
 
       setOpenTooltip(
         isShowTooltipApply(resp.data.service_end, resp.data.subcategory_id)
@@ -146,7 +139,7 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
   const gaPostDetail = (
     event: string,
     i?: ClassifiedItem,
-    others?: { post_action: string }
+    others?: { post_action: string; apply_date?: string }
   ) => {
     const item = i || detail;
     gaPostItemEvent(event, categoryConfig, item, null, self, jobseeker, others);
@@ -156,7 +149,10 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
     const item = i || detail;
     if (success) {
       gaPostDetail('contact_call', item);
-      gaPostDetail('apply_success', item, { post_action: 'call' });
+      gaPostDetail('apply_success', item, {
+        post_action: 'call',
+        apply_date: formatDate(new Date(), 'yyyy-MM-dd')
+      });
     } else {
       gaPostDetail('contact_call_start', item);
     }
@@ -226,7 +222,10 @@ const ListingPosting: React.FC<ListingPostingProps> = ({
     }
     if (detail) {
       gaPostDetail('contact_message');
-      gaPostDetail('apply_success', detail, { post_action: 'message' });
+      gaPostDetail('apply_success', detail, {
+        post_action: 'message',
+        apply_date: formatDate(new Date(), 'yyyy-MM-dd')
+      });
       openChat();
       trackingContact(
         detail?.id,
