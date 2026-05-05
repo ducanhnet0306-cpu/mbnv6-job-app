@@ -50,6 +50,10 @@ const Input = styled.input.attrs(props => ({
   transition: all 0.1s;
   padding-right: 30px;
   line-height: 21px;
+
+  ${device.down.md`
+    font-size: 16px;
+  `}
 `;
 
 const ButtonSearch = styled.button`
