@@ -141,6 +141,7 @@ const ListingBase: FC<ListingBaseProps> = props => {
   const [isActiveToggleEmail, setIsActiveToggleEmail] = useState(false);
 
   useEffect(() => {
+    if (!self) return;
     gaPageView('Listing', null, self);
   }, [self]);
 

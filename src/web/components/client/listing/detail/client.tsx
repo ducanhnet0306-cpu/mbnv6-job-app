@@ -145,8 +145,9 @@ export default function DetailClient(props: DetailClientProps) {
   useOnClickOutside(refTooltip, () => setOpenTooltip(false));
 
   useEffect(() => {
+    if (!self) return;
     gaPageView('Post-Detail', null, self);
-  }, []);
+  }, [self]);
 
   useEffect(() => {
     if (!detail?.id) return;
