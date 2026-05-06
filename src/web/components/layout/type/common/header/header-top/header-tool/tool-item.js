@@ -51,6 +51,12 @@ const ToolLink = styled(Link)`
   &:last-child {
     border-bottom: none;
   }
+
+  @media (min-width: 1024px) {
+    &:hover {
+      color: #084ab9;
+    }
+  }
 `;
 
 const Icon = styled.img`

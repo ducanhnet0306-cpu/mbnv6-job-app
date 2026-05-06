@@ -135,11 +135,21 @@ const NotifyInfoContent = styled.div`
     font-size: 12px;
     font-weight: 700;
     line-height: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
   }
   .content {
     font-size: 12px;
     font-weight: 400;
     line-height: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
   span {
     font-size: 11px;

@@ -277,6 +277,10 @@ export const TooltipApply = styled.div`
         clip-path: polygon(50% 0, 100% 100%, 0 100%);
       `}
   }
+
+  ${device.down.lg`
+    display: none;
+  `}
 `;
 
 export const WrapperDescription = styled.div`

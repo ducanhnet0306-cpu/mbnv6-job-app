@@ -55,6 +55,12 @@ export const AccountManageWrapper = styled.div`
   background-color: var(--blue-lightest);
   padding: 16px;
 
+  img {
+    width: 44px !important;
+    height: 44px !important;
+    flex-shrink: 0;
+  }
+
   .info {
     display: flex;
     flex-direction: column;

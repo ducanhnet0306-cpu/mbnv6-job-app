@@ -6,6 +6,7 @@ export const SlideWrapper = styled.div`
   ${device.down.md`
     max-height: 148px;
   `}
+  padding-bottom: 32px;
 
   .slick-list {
     border-radius: 16px;
@@ -29,7 +30,10 @@ export const SlideWrapper = styled.div`
 
   /* Custom Dots */
   .slick-dots {
-    bottom: -16px !important;
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
     display: flex !important;
     justify-content: center;
     align-items: center;
@@ -37,7 +41,6 @@ export const SlideWrapper = styled.div`
     padding: 0;
     margin: 0;
     gap: 8px;
-    position: relative;
   }
 
   .slick-dots li {

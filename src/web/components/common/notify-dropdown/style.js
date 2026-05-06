@@ -35,7 +35,7 @@ export const NotifyWrapper = styled.div`
   z-index: 20;
   background-color: #fff;
   box-shadow: 0px 1px 4px 0px #00000033;
-  width: 360px;
+  width: 420px;
   height: 620px;
   border-radius: 16px;
   overflow: hidden;

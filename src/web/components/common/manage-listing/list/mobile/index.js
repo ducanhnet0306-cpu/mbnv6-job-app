@@ -5,7 +5,7 @@ import {
   ManageListingListMobileItem,
   PaginationWrapper
 } from './style';
-import Pagination from '@/components/common/pagination';
+import ListingPagination from '@/components/listing/pagination';
 import {
   ConfirmBox,
   PopupHistory,
@@ -186,10 +186,11 @@ const ManageListingListMobile = ({
         ))}
 
       <PaginationWrapper>
-        <Pagination
-          pagination={pagination}
+        <ListingPagination
+          activePage={pagination.page}
+          totalPage={Math.ceil(pagination.totalRows / pagination.rowPerPage)}
           onPageChange={onPageChange}
-          isChangeColor={true}
+          loading={loading}
         />
       </PaginationWrapper>
 

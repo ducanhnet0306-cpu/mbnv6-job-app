@@ -131,3 +131,6 @@ dist
 .vs/
 
 package-lock.json
+
+# CLAUDE.md - Local development documentation
+CLAUDE.md
