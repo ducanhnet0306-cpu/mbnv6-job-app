@@ -288,7 +288,7 @@ const ListingPosting = ({
     setLoadingApply(false);
   };
 
-  const gaPostDetail = (event, i, others) => {
+  const gaPostDetail = (event, others) => {
     gaPostItemEvent(
       event,
       categoryConfig,
@@ -377,49 +377,6 @@ const ListingPosting = ({
       empty={classifieds?.length === 0 && similars?.length === 0}
     >
       <JobListing showDetail={!!detail}>
-        {/* <SortByWrapper>
-        <span>Lọc tin theo:</span>
-        <SortByRadioWrapper>
-          {sorts.map(s => (
-            <Radio
-              key={s.id}
-              id={s.id}
-              value={s.id}
-              label={s.name}
-              checked={sortBy === s.id}
-              onCheck={onChangeSort}
-            />
-          ))}
-        </SortByRadioWrapper>
-      </SortByWrapper> */}
-        {/* {classifieds?.length > 0 && !isHideTopAds && (
-          <SpecialJob
-            specials={specials}
-            jobConfig={jobConfig}
-            onTrackingGA={onTrackingGA}
-            onClick={onClickSpecial}
-            showDetail={!!detail}
-            activeItem={detail}
-            categoryConfig={categoryConfig}
-            isSpecial={isDetailSpecial}
-            trackingIds={trackingIds}
-            isListingSpecial={isListingSpecial}
-            sortValue={sortValue}
-            setSortValue={setSortValue}
-            getListingBySort={getListingBySort}
-            setIsShowPhoneTooltip={setIsShowPhoneTooltip}
-            setToggleEmail={setToggleEmail}
-            activeToggleEmail={activeToggleEmail}
-            setActiveToggleEmail={setActiveToggleEmail}
-            hasBackground={hasBackground}
-            gaContactCall={gaContactCall}
-            setShowLogin={setShowLogin}
-            pushApplyGA={pushApplyGA}
-            onApply={onApply}
-            getDetail={getDetail}
-          />
-        )} */}
-
         {classifieds?.length > 0 && (
           <JobListWrapper
             emptySpecialList={emptySpecialList || isHideTopAds}

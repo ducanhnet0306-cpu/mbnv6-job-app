@@ -75,6 +75,11 @@ const Payment = ({
     const serviceDisplayInCart = cart.items.filter(item =>
       DISPLAY_SERVICE.includes(item.service_id)
     );
+
+    // Return false if no service in cart is in DISPLAY_SERVICE
+    if (serviceDisplayInCart.length === 0) return false;
+
+    // Return false if the service in cart matches any service running
     if (serviceDisplayInCart[0]?.service_id === servicesRunning[0]?.service_id)
       return false;
 

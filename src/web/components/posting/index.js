@@ -88,6 +88,7 @@ const PostingLayout = props => {
   }, []);
 
   useEffect(() => {
+    if (!self) return;
     gaPageView(hashPath.id ? 'Post-Edit' : 'Post', null, self);
     // lấy thông tin Tin đăng
     if (hashPath.id) {
@@ -98,7 +99,7 @@ const PostingLayout = props => {
       getUser(hashPath.user_id);
       getLoginInfo(hashPath.user_id);
     }
-  }, []);
+  }, [self, hashPath]);
 
   useEffect(() => {
     if (!hashPath.user_id) {

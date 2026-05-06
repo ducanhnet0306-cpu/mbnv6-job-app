@@ -87,6 +87,7 @@ const BestJobClient: React.FC<BestJobClientProps> = props => {
   /**------------------------Effects------------------------- */
 
   useEffect(() => {
+    if (!self) return;
     gaPageView('Listing-Viec-Lam-Tot-Nhat', null, self);
   }, [self]);
 

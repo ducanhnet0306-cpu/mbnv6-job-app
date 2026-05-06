@@ -83,7 +83,6 @@ export const gaPostItemEvent = (
     post_job_level: null,
     work_type: item.job_contract_type_name || null,
     apply_source: 'web',
-    post_keywords: null,
     ...others
   };
 

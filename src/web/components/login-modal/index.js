@@ -323,7 +323,8 @@ const LoginModal = ({ detail, onClose, open }) => {
         user_role: 'jobseeker',
         method: 'phone',
         customer_type: 'new',
-        email: null
+        email: null,
+        page_platform: 'Web'
       });
     } else {
       toast.error(resp.error.message);
@@ -367,7 +368,8 @@ const LoginModal = ({ detail, onClose, open }) => {
         customer_type: 'returning',
         method: 'phone',
         email: resp?.data?.email ?? null,
-        user_role: ''
+        user_role: '',
+        page_platform: 'Web'
       });
     }
   };

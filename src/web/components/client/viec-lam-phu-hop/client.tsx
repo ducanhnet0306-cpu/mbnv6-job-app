@@ -55,6 +55,7 @@ const SuitableJobClient = () => {
   }, [authorized, loadingJobseeker, jobseeker]);
 
   useEffect(() => {
+    if (!self) return;
     gaPageView('Listing-Viec-Lam-Phu-Hop', null, self);
   }, [self]);
 
