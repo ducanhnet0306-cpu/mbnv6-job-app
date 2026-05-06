@@ -29,7 +29,7 @@ export const SlideWrapper = styled.div`
 
   /* Custom Dots */
   .slick-dots {
-    bottom: 16px !important;
+    bottom: -16px !important;
     display: flex !important;
     justify-content: center;
     align-items: center;
