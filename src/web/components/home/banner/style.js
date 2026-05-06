@@ -26,6 +26,54 @@ export const SlideWrapper = styled.div`
       display: block !important;
     }
   }
+
+  /* Custom Dots */
+  .slick-dots {
+    bottom: 16px !important;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 8px;
+    position: relative;
+  }
+
+  .slick-dots li {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .slick-dots li button {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #b1b3b5;
+    font-size: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+  }
+
+  .slick-dots li button::before {
+    content: '' !important;
+  }
+
+  .slick-dots li.slick-active button {
+    background-color: #084ab9;
+    width: 24px;
+    height: 8px;
+    border-radius: 6px;
+  }
+
+  .slick-dots li button:hover {
+    background-color: #084ab9;
+  }
 `;
 
 export const BannerItem = styled.div`
