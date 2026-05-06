@@ -119,8 +119,9 @@ const CandidatesListing = props => {
   const refCaptcha = useRef();
 
   useEffect(() => {
+    if (!self) return;
     gaPageView('Candidate-Listing', null, self);
-  }, []);
+  }, [self]);
 
   useEffect(() => {
     if (props.id === currentId) {
