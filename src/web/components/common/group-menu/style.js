@@ -12,6 +12,7 @@ import {
 } from '@/utils/common';
 import { useRouter } from 'next/navigation';
 import styled from 'styled-components';
+import { device } from '@/styles/break-points';
 
 export const GroupMenuWrapper = styled.div`
   display: flex;
@@ -37,10 +38,17 @@ const MenuItemContentWrapper = styled.div`
   margin: ${props => !props.$isSidebar && '0 16px'};
   border-bottom: solid 1px #ecedef;
   cursor: pointer;
+  transition: all ease-in 0.25s;
 
   &:last-child {
     border-bottom: none;
   }
+
+  ${device.up.lg`
+    &:hover {
+      color: #084AB9;
+    }
+  `}
 `;
 
 const ContentLeft = styled.div`

@@ -132,7 +132,7 @@ const NotifyInfoContent = styled.div`
   display: flex;
   flex-direction: column;
   .title {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     line-height: 20px;
     overflow: hidden;
