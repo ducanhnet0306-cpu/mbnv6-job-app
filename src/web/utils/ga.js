@@ -75,7 +75,6 @@ export const gaPostItemEvent = (
     user_id: self?.id,
     services: [item.service_id],
     service_start: new Date(item.service_start).getTime() || null,
-    service_apply_time: Date.now(),
     customer_type: self?.is_new ? 'new' : 'returning',
     email: self?.email || null,
     post_url: item.job_url,

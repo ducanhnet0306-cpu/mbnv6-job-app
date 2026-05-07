@@ -211,7 +211,7 @@ const JobApplyInfoAI = props => {
     delete applyParams?.districts;
     const res = await jobServices.jobApply(applyParams);
     if (res.success) {
-      pushApplySuccessGA('apply_success', {
+      pushApplySuccessGA('apply_success', applyParams, {
         post_action: 'apply',
         apply_date: formatDate(new Date(), 'yyyy-MM-dd')
       });
