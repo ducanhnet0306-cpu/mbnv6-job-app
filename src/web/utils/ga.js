@@ -83,22 +83,14 @@ export const gaPostItemEvent = (
     post_job_level: null,
     work_type: item.job_contract_type_name || null,
     apply_source: 'web',
+    post_company_name: item?.organization?.name || null,
     ...others
   };
 
-  const jobTypes = item.job_types,
-    org = item.organization;
+  const jobTypes = item.job_types;
   if (jobTypes && jobTypes.length > 0) {
     data.job_type_id = jobTypes[0];
     data.job_type = categories[jobTypes[0]]?.name;
-  }
-  if (org) {
-    data.post_company_name = org?.name || null;
-  }
-  if (jobSeeker) {
-    data.jobseeker_id = jobSeeker?.user_id ?? null;
-    data.jobseeker_g = jobSeeker?.gender ?? null;
-    data.jobseeker_a = jobSeeker?.age ?? null;
   }
 
   dataLayer.push(data);
