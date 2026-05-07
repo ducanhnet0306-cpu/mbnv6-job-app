@@ -160,7 +160,7 @@ const JobApply = ({
 
     const resp = await jobServices.jobApply(applyParams);
     if (resp.success) {
-      gaApplyEvent('apply_success', {
+      gaApplyEvent('apply_success', applyParams, {
         post_action: 'apply',
         apply_date: formatDate(new Date(), 'yyyy-MM-dd')
       });

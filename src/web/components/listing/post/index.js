@@ -288,16 +288,9 @@ const ListingPosting = ({
     setLoadingApply(false);
   };
 
-  const gaPostDetail = (event, others) => {
-    gaPostItemEvent(
-      event,
-      categoryConfig,
-      detail,
-      null,
-      self,
-      jobseeker,
-      others
-    );
+  const gaPostDetail = (event, i, others) => {
+    const item = i || detail;
+    gaPostItemEvent(event, categoryConfig, item, null, self, jobseeker, others);
   };
 
   const gaPostItem = (i, event, others) => {
@@ -312,7 +305,7 @@ const ListingPosting = ({
     }
 
     gaPostDetail('contact_message');
-    gaPostDetail('apply_success', {
+    gaPostDetail('apply_success', null, {
       post_action: 'message',
       apply_date: formatDate(new Date(), 'yyyy-MM-dd')
     });
