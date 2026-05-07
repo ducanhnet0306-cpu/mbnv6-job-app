@@ -1,6 +1,6 @@
 import { device } from '@/styles/break-points';
 import styled from 'styled-components';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { removeAccents } from '@/utils/common';
 import {
   ErrorSpan,
@@ -443,7 +443,7 @@ export const LocationModal = ({
 
         <OptionsWrapper className="mb-scroll-y">
           {listFindCities.map(item => (
-            <>
+            <Fragment key={item.id}>
               <li
                 key={item.id}
                 className={getIsActiveCity(item.id) ? 'active' : ''}
@@ -453,7 +453,7 @@ export const LocationModal = ({
               </li>
 
               <LineHR />
-            </>
+            </Fragment>
           ))}
         </OptionsWrapper>
       </OptionsContent>
