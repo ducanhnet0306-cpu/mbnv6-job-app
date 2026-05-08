@@ -29,7 +29,8 @@ const Callback = () => {
       customer_type: 'returning',
       method: provider,
       email: self?.email ?? null,
-      user_role: ''
+      user_role: '',
+      page_platform: 'Web'
     });
   };
 

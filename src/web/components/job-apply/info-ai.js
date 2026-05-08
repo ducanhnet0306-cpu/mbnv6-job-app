@@ -30,6 +30,8 @@ import { ContentAI } from './info-apply/content-ai';
 import { stepApplyJobConfigAI } from './info-apply/data-ai';
 import { LocationModal } from '../common/recruit-ai';
 import { formatDate } from '@/utils/common';
+import { useCommon, UseCommonType } from '@/hooks/use-common';
+import { gaCVEvent } from '@/utils/ga-cv';
 
 const MessageAddPhoneSuccess = () => {
   return (
@@ -92,9 +94,13 @@ const JobApplyInfoAI = props => {
 
   const {
     state: {
-      user: { self }
+      user: { self },
+      common: {
+        commonData: { categories }
+      }
     }
   } = useAppContext();
+  useCommon(UseCommonType.Categories);
 
   const refCaptcha = useRef();
 
@@ -205,10 +211,17 @@ const JobApplyInfoAI = props => {
     delete applyParams?.districts;
     const res = await jobServices.jobApply(applyParams);
     if (res.success) {
-      pushApplySuccessGA('apply_success', {
+      pushApplySuccessGA('apply_success', applyParams, {
         post_action: 'apply',
         apply_date: formatDate(new Date(), 'yyyy-MM-dd')
       });
+      gaCVEvent(
+        'create_profile_success',
+        self,
+        applyParams,
+        jobConfig,
+        categories
+      );
       toast.success(res.data.message);
       successCallback();
     } else {

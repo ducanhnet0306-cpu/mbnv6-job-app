@@ -54,8 +54,9 @@ const Candidates = ({ citiesConfig }) => {
   }, []);
 
   useEffect(() => {
+    if (!self) return;
     gaPageView('Dashboard-Candidate', null, self);
-  }, []);
+  }, [self]);
 
   useEffect(() => {
     if (Object.keys(jobConfig).length == 0) {

@@ -212,6 +212,7 @@ export default function HomeClient(props: HomeClientProps) {
   useCommon(UseCommonType.JobConfig);
 
   useEffect(() => {
+    if (!self) return;
     gaPageView('Home', null, self);
   }, [self]);
 

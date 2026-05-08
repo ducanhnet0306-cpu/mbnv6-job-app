@@ -86,8 +86,9 @@ const Jobseeker = props => {
   const [url, setUrl] = useState('');
 
   useEffect(() => {
+    if (!self) return;
     gaPageView('Candidate-Profile', null, self);
-  }, []);
+  }, [self]);
 
   useEffect(() => {
     if (jobseeker) {

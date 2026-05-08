@@ -373,7 +373,8 @@ const StepRegister = ({ onClose, onResolved, onSetStep, parentStep }) => {
         user_role: getUserRole(getValues(fields.role)),
         method: 'phone',
         customer_type: 'new',
-        email: null
+        email: null,
+        page_platform: 'Web'
       });
       setStep(steps.success);
       toast.success(message || 'Đăng ký tài khoản thành công');

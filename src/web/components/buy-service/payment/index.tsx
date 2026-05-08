@@ -72,18 +72,39 @@ const Payment = ({
   }, [classified]);
 
   const showOverrideOption = useMemo(() => {
+    // Phải có service đang chạy
+    if (servicesRunning.length === 0) return false;
+
+    // Phải có service trong giỏ hàng
     const serviceDisplayInCart = cart.items.filter(item =>
       DISPLAY_SERVICE.includes(item.service_id)
     );
-    if (serviceDisplayInCart[0]?.service_id === servicesRunning[0]?.service_id)
+
+    if (serviceDisplayInCart.length === 0) return false;
+
+    // Kiểm tra service được chọn có is_active = true không
+    const selectedService = classified?.datas?.find(
+      item => item.service_id === serviceDisplayInCart[0]?.service_id
+    );
+
+    // Nếu service được chọn có is_active = true thì không hiển thị
+    if (selectedService?.is_active === true) {
       return false;
+    }
+
+    // Nếu service được chọn là service đang chạy thì không hiển thị
+    if (
+      serviceDisplayInCart[0]?.service_id === servicesRunning[0]?.service_id
+    ) {
+      return false;
+    }
 
     return true;
-  }, [cart.items, servicesRunning]);
+  }, [cart.items, servicesRunning, classified]);
 
   const handlePayment = () => {
     if (
-      activeServices.length > 0 &&
+      servicesRunning.length > 0 &&
       isOverrideService === null &&
       showOverrideOption
     ) {
@@ -205,7 +226,7 @@ const Payment = ({
                 <span className="text-[15px] leading-[22.5px] text-[#222]">
                   Tin đăng đang có:
                 </span>
-                {activeServices?.length >= 2 && (
+                {activeServices?.length > 1 && (
                   <div
                     className="flex items-center justify-center cursor-pointer"
                     onClick={() => setOpenServiceHistory(true)}

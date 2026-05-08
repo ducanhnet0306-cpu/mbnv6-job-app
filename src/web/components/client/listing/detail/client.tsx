@@ -145,16 +145,18 @@ export default function DetailClient(props: DetailClientProps) {
   useOnClickOutside(refTooltip, () => setOpenTooltip(false));
 
   useEffect(() => {
+    if (!self) return;
     gaPageView('Post-Detail', null, self);
-  }, []);
+  }, [self]);
 
   useEffect(() => {
     if (!detail?.id) return;
+    if (!self) return;
 
     gaView('view_job', props.categoryConfig, detail, null, self);
 
     trackingView(detail.id, detail.user_id);
-  }, [detail]);
+  }, [detail, self]);
 
   if (props.notFound) {
     return null;

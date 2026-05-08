@@ -31,8 +31,9 @@ const CreateJobseeker = ({ citiesConfig = {}, jobConfig = {}, seo }) => {
   }, []);
 
   useEffect(() => {
+    if (!self) return;
     gaPageView('Candidate-Create Profile', null, self);
-  }, []);
+  }, [self]);
 
   const getJobseeker = async () => {
     const resp = await jobseekerServices.getSelf();

@@ -49,8 +49,9 @@ const Candidate = props => {
   }, []);
 
   useEffect(() => {
+    if (!self) return;
     gaPageView('Candidate-Detail', null, self);
-  }, []);
+  }, [self]);
 
   const getDetail = async (id, returnData) => {
     const resp = await jobseekerServices.getDetail({ id });
