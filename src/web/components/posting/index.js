@@ -88,18 +88,23 @@ const PostingLayout = props => {
   }, []);
 
   useEffect(() => {
-    if (!self) return;
-    gaPageView(hashPath.id ? 'Post-Edit' : 'Post', null, self);
     // lấy thông tin Tin đăng
     if (hashPath.id) {
       editClassifiedFunc();
     }
+  }, [hashPath.id]);
 
+  useEffect(() => {
     if (hashPath.user_id) {
       getUser(hashPath.user_id);
       getLoginInfo(hashPath.user_id);
     }
-  }, [self, hashPath]);
+  }, [hashPath.user_id]);
+
+  useEffect(() => {
+    if (!self) return;
+    gaPageView(hashPath.id ? 'Post-Edit' : 'Post', null, self);
+  }, [self]);
 
   useEffect(() => {
     if (!hashPath.user_id) {

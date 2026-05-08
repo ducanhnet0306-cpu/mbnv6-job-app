@@ -131,3 +131,7 @@ dist
 .vs/
 
 package-lock.json
+
+.claude
+.cursor
+CLAUDE.md
