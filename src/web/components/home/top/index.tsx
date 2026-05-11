@@ -179,7 +179,7 @@ const JobCategory = ({ items, itemsPerPage = 5 }: JobCategoryProps) => {
                   <div className=" flex flex-1 items-center justify-between ">
                     <div className="w-8 h-8 flex justify-center items-center flex-shrink-0">
                       <img
-                        src={`/icons/job-types/${item.id}.png?v=${process.env.NEXT_PUBLIC_STATIC_VERSION}`}
+                        src={`/icons/job-types/${item.id}.png?v=${process.env.NEXT_PUBLIC_VERSION}`}
                         alt=""
                         width={32}
                         height={32}
