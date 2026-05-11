@@ -2,9 +2,7 @@ import { useAppContext } from '@/context';
 import { Resources } from '@/resources';
 import { usePathname, useRouter } from 'next/navigation';
 import React from 'react';
-import styled, { css } from 'styled-components';
-
-const ICON_URL = '/images/menus/icon-bgr.png';
+import styled from 'styled-components';
 
 const Wrapper = styled.div`
   position: fixed;
@@ -26,20 +24,6 @@ const Item = styled.div`
   cursor: pointer;
 `;
 
-const Icon = styled.div`
-  width: 24px;
-  height: 24px;
-  background-image: url(${ICON_URL});
-  background-repeat: no-repeat;
-
-  ${({ $active, $pos, $activePos }) => {
-    const pos = $active ? $activePos : $pos;
-    return css`
-      background-position: -${pos.x}px -${pos.y}px;
-    `;
-  }}
-`;
-
 const Label = styled.span`
   font-size: 12px;
   margin-top: 4px;
@@ -52,41 +36,6 @@ const SpecialWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-`;
-
-const SpecialButton = styled.div`
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 24px;
-  cursor: pointer;
-  background-image: url(${ICON_URL});
-  background-repeat: no-repeat;
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 3px; /* chỉ nằm phía dưới */
-    left: 50%;
-    transform: translateX(-50%);
-    width: 70%;
-    height: 20px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.2);
-    filter: blur(8px);
-    z-index: -1;
-  }
-
-  ${({ $active, $pos, $activePos }) => {
-    const pos = $active ? $activePos : $pos;
-    return css`
-      background-position: -${pos.x}px -${pos.y}px;
-    `;
-  }}
 `;
 
 const MenuMobileCommon = ({ data, setOpenLogin, setReturnUrl }) => {
@@ -124,11 +73,7 @@ const MenuMobileCommon = ({ data, setOpenLogin, setReturnUrl }) => {
         if (item.is_special) {
           return (
             <SpecialWrapper key={item.id} onClick={() => handleClick(item)}>
-              <SpecialButton
-                $active={isActive}
-                $pos={item.icon_pos}
-                $activePos={item.icon_active_pos}
-              />
+              <img src={`/icons/menus-bottom/${item.code}.svg`} alt="" />
 
               <Label>{item.name}</Label>
             </SpecialWrapper>
@@ -137,11 +82,12 @@ const MenuMobileCommon = ({ data, setOpenLogin, setReturnUrl }) => {
 
         return (
           <Item key={item.id} onClick={() => handleClick(item)}>
-            <Icon
-              $active={isActive}
-              $pos={item.icon_pos}
-              $activePos={item.icon_active_pos}
-            />
+            {isActive ? (
+              <img src={`/icons/menus-bottom/${item.code}_active.svg`} alt="" />
+            ) : (
+              <img src={`/icons/menus-bottom/${item.code}.svg`} alt="" />
+            )}
+
             <Label $active={isActive}>{item.name}</Label>
           </Item>
         );

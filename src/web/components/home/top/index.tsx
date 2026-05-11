@@ -178,14 +178,11 @@ const JobCategory = ({ items, itemsPerPage = 5 }: JobCategoryProps) => {
                 <li className="h-[40px] flex items-center justify-between border-t border-solid border-[#e4e4e47f] px-4 py-1 hover:text-[#003A9B] cursor-pointer">
                   <div className=" flex flex-1 items-center justify-between ">
                     <div className="w-8 h-8 flex justify-center items-center flex-shrink-0">
-                      <div
-                        className="w-full h-full bg-no-repeat bg-center"
-                        style={{
-                          backgroundImage: `url('/images/job-types/jobs-home.png')`,
-                          backgroundPosition: item.icon_pos
-                            ? `-${item.icon_pos.x}px -${item.icon_pos.y}px`
-                            : '-15px -15px'
-                        }}
+                      <img
+                        src={`/icons/job-types/${item.id}.png?v=${process.env.NEXT_PUBLIC_VERSION}`}
+                        alt=""
+                        width={32}
+                        height={32}
                       />
                     </div>
 

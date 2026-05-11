@@ -11,7 +11,6 @@ import {
   ParameterItem,
   ParameterWrapper,
   JobDescription,
-  JobDescriptionContent,
   ParameterListWrapper,
   PostTitle,
   PostSalary,
@@ -62,11 +61,7 @@ import { Constant, Resources } from '@/resources';
 import ShareButton from '../common/share-button';
 import WarningInvalidInfoModal from './warning-invalid-info-modal';
 import { trackingContact } from '@/utils/listing';
-import {
-  TooltipApply,
-  TooltipCopy,
-  WrapperTooltipApply
-} from '../listing/style';
+import { TooltipCopy, WrapperTooltipApply } from '../listing/style';
 import ReportViolation from './report-violation';
 import LoginModal from '../login-modal';
 import { getEncryptedPhone } from '@/utils/detail';
@@ -691,15 +686,6 @@ const PostDetail = ({
                   >
                     Ứng tuyển
                   </Button>
-
-                  {checkAllowOpenApplyTooltip() && (
-                    <TooltipApply
-                      ref={refTooltip}
-                      positionBottom={!scrollOver ?? true}
-                    >
-                      <span>🌟 Tạo hồ sơ thông minh với AI</span>
-                    </TooltipApply>
-                  )}
                 </WrapperTooltipApply>
               )}
 

@@ -242,7 +242,7 @@ export const PaginationWrapper = styled.div`
   display: flex;
   flex-grow: 1;
   align-items: end;
-  justify-content: flex-end;
+  justify-content: center;
   margin-top: 32px;
   padding-right: 16px;
   ${device.down.md`

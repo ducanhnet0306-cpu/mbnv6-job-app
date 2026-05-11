@@ -80,14 +80,14 @@ const ProposedJob: FC<ProposedJobProps> = ({
 
   const onSubmit = async (data: Field) => {
     setLoading(true);
-    if (jobType?.id) {
-      storage.setCache(Constant.storageKey.jobseeker_data, {
-        record: { ...data, job_types: [data.job_types], is_home: true }
-      });
-      await checkInfo();
-    } else {
-      setError('job_types', {});
-    }
+    storage.setCache(Constant.storageKey.jobseeker_data, {
+      record: {
+        ...data,
+        job_types: jobType?.id ? [jobType.id] : [],
+        is_home: true
+      }
+    });
+    await checkInfo();
     setLoading(false);
   };
 
@@ -124,12 +124,7 @@ const ProposedJob: FC<ProposedJobProps> = ({
   };
 
   const onError = () => {
-    clearErrors('job_types');
-    if (jobType?.id) {
-      clearErrors('job_types');
-    } else {
-      setError('job_types', {});
-    }
+    clearErrors();
   };
 
   return (
@@ -153,14 +148,12 @@ const ProposedJob: FC<ProposedJobProps> = ({
             autoComplete="off"
           >
             <input
-              className={`h-[40px]  flex-1 border rounded border-[#DDDDE3] border-solid text-[#27272A]  placeholder:text-[#27272A]  
+              className={`h-[40px]  flex-1 border rounded border-[#DDDDE3] border-solid text-[#27272A]  placeholder:text-[#27272A]
               px-4 py-[10px] text-base font-normal outline-none truncate whitespace-nowrap overflow-hidden ${
                 errors.full_name ? 'border-[--state-negative]' : ''
               }`}
               placeholder="Họ tên"
-              {...register('full_name', {
-                required: 'Vui lòng nhập họ tên'
-              })}
+              {...register('full_name')}
             />
 
             <div className="h-[40px] flex-1 relative " ref={refDropdown}>
