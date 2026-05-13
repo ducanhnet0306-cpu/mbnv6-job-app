@@ -8,7 +8,6 @@ import { userAction } from '@/context/actions/user-action';
 import { Constant } from '@/resources';
 import { jobseekerServices } from '@/services';
 import { getCandidateStatus } from '@/utils/common';
-import { pushDataLayer } from '@/utils/data-layer';
 import { getJobTypes } from '@/utils/job-types';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
@@ -142,10 +141,6 @@ const BoxJobseekerJobSuitable = ({
 
   const onClickEdit = () => {
     setOpenEdit(true);
-    pushDataLayer({
-      event: 'edit_profile',
-      user_id: self?.id ?? null
-    });
   };
 
   const JobStatus = ({

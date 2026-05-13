@@ -205,10 +205,6 @@ const Jobseeker = props => {
 
   const onClickEdit = () => {
     setOpenEdit(true);
-    dataLayer.push({
-      event: 'edit_profile',
-      user_id: self?.id ?? null
-    });
   };
 
   const onPress = () => {
