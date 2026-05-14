@@ -472,6 +472,7 @@ export const isPostingUrgent = classified => {
   return false;
 };
 
+// prettier-ignore
 export const VLNServices = [
   // Dịch vụ hiển thị
   { id: 9032, name: 'Nổi bật', service_id: 9032 },
@@ -481,24 +482,9 @@ export const VLNServices = [
   { id: 9002, name: 'Tiết kiệm', service_id: 9002 },
   { id: 9001, name: 'Hiển thị', service_id: 9001 },
   // Dịch vụ add-on
-  {
-    id: 10016,
-    name: 'Ghim trang đầu',
-    service_id: 10016,
-    service_add_on: 10016
-  },
-  {
-    id: 10008,
-    name: 'Hiển thị "đãi ngộ" hấp dẫn',
-    service_id: 10008,
-    service_add_on: 10008
-  },
-  {
-    id: 10004,
-    name: 'Tiêu đề nổi bật',
-    service_id: 10004,
-    service_add_on: 10004
-  },
+  { id: 10016, name: 'Ghim trang đầu', service_id: 10016, service_add_on: 10016 },
+  { id: 10008, name: 'Hiển thị "đãi ngộ" hấp dẫn', service_id: 10008, service_add_on: 10008 },
+  { id: 10004, name: 'Tiêu đề nổi bật', service_id: 10004, service_add_on: 10004 },
   { id: 10002, name: 'Nhãn HOT', service_id: 10002, service_add_on: 10002 },
   { id: 10001, name: 'Nhãn Gấp', service_id: 10001, service_add_on: 10001 }
 ];
