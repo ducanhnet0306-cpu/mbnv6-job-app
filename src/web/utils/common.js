@@ -473,25 +473,60 @@ export const isPostingUrgent = classified => {
 };
 
 export const VLNServices = [
-  { id: 128, name: 'Tin thường', service_ids: [128, 1, 2, 4, 7004] }, // RV, VIP3, VIP2, VIP1, Display.
-  { id: 16, name: 'Tin TopAds', service_id: 16, service_add_on: 7016 },
-  { id: 8, name: 'Tin tuyển gấp', service_id: 8, service_add_on: 7008 }
+  // Dịch vụ hiển thị
+  { id: 9032, name: 'Nổi bật', service_id: 9032 },
+  { id: 9016, name: 'Cao cấp', service_id: 9016 },
+  { id: 9008, name: 'Chuyên nghiệp', service_id: 9008 },
+  { id: 9004, name: 'Tiêu chuẩn', service_id: 9004 },
+  { id: 9002, name: 'Tiết kiệm', service_id: 9002 },
+  { id: 9001, name: 'Hiển thị', service_id: 9001 },
+  // Dịch vụ add-on
+  {
+    id: 10016,
+    name: 'Ghim trang đầu',
+    service_id: 10016,
+    service_add_on: 10016
+  },
+  {
+    id: 10008,
+    name: 'Hiển thị "đãi ngộ" hấp dẫn',
+    service_id: 10008,
+    service_add_on: 10008
+  },
+  {
+    id: 10004,
+    name: 'Tiêu đề nổi bật',
+    service_id: 10004,
+    service_add_on: 10004
+  },
+  { id: 10002, name: 'Nhãn HOT', service_id: 10002, service_add_on: 10002 },
+  { id: 10001, name: 'Nhãn Gấp', service_id: 10001, service_add_on: 10001 }
 ];
 
 export const getServiceName = id => {
   switch (id) {
-    case 1: // VIP3.
-    case 2: // VIP2.
-    case 4: // VIP1.
-    case 128: // Tin thường.
-      return 'Tin thường';
-
-    case 8:
-      return 'Tuyển gấp';
-
-    case 16:
+    case 9032:
       return 'Nổi bật';
-
+    case 9016:
+      return 'Cao cấp';
+    case 9008:
+      return 'Chuyên nghiệp';
+    case 9004:
+      return 'Tiêu chuẩn';
+    case 9002:
+      return 'Tiết kiệm';
+    case 9001:
+      return 'Hiển thị';
+    case 10016:
+      return 'Ghim trang đầu';
+    case 10008:
+      return 'Hiển thị "đãi ngộ" hấp dẫn';
+    case 10004:
+      return 'Tiêu đề nổi bật';
+    case 10002:
+      return 'Nhãn HOT';
+    case 10001:
+      return 'Nhãn Gấp';
     default:
       return '';
   }
